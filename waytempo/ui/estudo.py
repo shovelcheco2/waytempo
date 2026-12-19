@@ -71,7 +71,7 @@ class PaginaEstudo(Gtk.Box):
         topo = hbox(12)
         self.topo = topo
         cab = vbox(2, hexpand=True)
-        self.l_onde = rotulo("", "ciano", "minusculo")
+        self.l_onde = rotulo("", "destaque", "minusculo")
         self.l_titulo = rotulo("", "titulo-dia", ellipsize=3)
         cab.append(self.l_onde)
         cab.append(self.l_titulo)
@@ -428,7 +428,7 @@ class DialogoResumo(Adw.Dialog):
         elif pos.get("texto"):
             onde = f"Você parou em: {pos['texto']}. O Início vai mostrar Retomar."
         if onde:
-            c.append(rotulo(onde, "ciano", wrap=True))
+            c.append(rotulo(onde, "destaque", wrap=True))
         c.append(rotulo("Resumo rápido (opcional). Vai para o fim da nota desta aula, com a data de hoje.", "sutil", wrap=True))
         self.texto = Gtk.TextView(wrap_mode=Gtk.WrapMode.WORD_CHAR, top_margin=10, bottom_margin=10, left_margin=10, right_margin=10)
         self.texto.add_css_class("card")

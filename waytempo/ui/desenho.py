@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import math
-import random
 from datetime import date, timedelta
 
 import gi
@@ -143,40 +142,12 @@ def _ao_mudar_tema(area: Gtk.Widget) -> None:
     Adw.StyleManager.get_default().connect("notify::dark", lambda *_: area.queue_draw())
 
 
-def poligono_marcatexto(x: float, y: float, w: float, h: float, semente: int) -> list[tuple[float, float]]:
-    r = random.Random(semente)
-    inc = h * 0.18
-    return [
-        (x + r.uniform(0, 3), y + inc + r.uniform(-1, 1.5)),
-        (x + w * 0.5, y + inc * 0.5 + r.uniform(-1, 1)),
-        (x + w - r.uniform(0, 2), y + r.uniform(0, 2)),
-        (x + w + r.uniform(0, 3), y + h * 0.5),
-        (x + w - r.uniform(0, 3), y + h - inc + r.uniform(-1, 1)),
-        (x + w * 0.5, y + h - inc * 0.4 + r.uniform(-1, 1)),
-        (x + r.uniform(0, 2), y + h + r.uniform(-1.5, 0.5)),
-        (x - r.uniform(0, 2), y + h * 0.55),
-    ]
+class BarraProgresso(Tela):
 
-
-def pintar_marcatexto(cr, x, y, w, h, cor: str, semente: int, alfa: float = 1.0) -> None:
-    if w <= 1:
-        return
-    pts = poligono_marcatexto(x, y, w, h, semente)
-    cr.move_to(*pts[0])
-    for p in pts[1:]:
-        cr.line_to(*p)
-    cr.close_path()
-    cr.set_source_rgba(*rgba(cor, alfa))
-    cr.fill()
-
-
-class Marcatexto(Tela):
-
-    def __init__(self, fracao: float = 0.0, cor: str = "lima", semente: int = 1, altura: int = 10):
+    def __init__(self, fracao: float = 0.0, cor: str = "sucesso", altura: int = 10):
         super().__init__()
         self.fracao = fracao
         self.cor = cor
-        self.semente = semente
         self.set_content_height(altura)
         self.set_hexpand(True)
         _ao_mudar_tema(self)
@@ -187,11 +158,15 @@ class Marcatexto(Tela):
 
     def _desenhar(self, _a, cr, w, h):
         p = paleta()
-        cr.set_source_rgba(*rgba(p["texto"], 0.08))
-        cr.rectangle(0, h * 0.35, w, h * 0.3)
+        e = max(4.0, round(h * 0.6))
+        y = (h - e) / 2
+        _ret_arred(cr, 0, y, w, e, e / 2)
+        cr.set_source_rgba(*rgba(p["texto"], 0.1))
         cr.fill()
         if self.fracao > 0:
-            pintar_marcatexto(cr, 0, 0, w * self.fracao, h, p[self.cor], self.semente, 0.95 if self.fracao >= 1 else 0.75)
+            _ret_arred(cr, 0, y, max(e, w * self.fracao), e, e / 2)
+            cr.set_source_rgba(*rgba(p[self.cor]))
+            cr.fill()
 
 
 class BarraVida(Tela):
@@ -213,7 +188,7 @@ class BarraVida(Tela):
         cr.fill()
         if self.fracao > 0:
             _ret_arred(cr, 0, 0, max(h, w * self.fracao), h, h / 2)
-            cr.set_source_rgba(*rgba(p["magenta"]))
+            cr.set_source_rgba(*rgba(p["atencao"]))
             cr.fill()
         cr.set_source_rgba(*rgba(p["cartao"], 0.9))
         cr.set_line_width(2)
@@ -228,7 +203,7 @@ class Anel(Tela):
     def __init__(self, tamanho: int = 280):
         super().__init__()
         self.fracao = 0.0
-        self.cor = "ciano"
+        self.cor = "destaque"
         self.set_content_width(tamanho)
         self.set_content_height(tamanho)
         _ao_mudar_tema(self)
@@ -249,10 +224,6 @@ class Anel(Tela):
             ini = -math.pi / 2
             fim = ini + 2 * math.pi * min(1, self.fracao)
             cr.set_line_cap(1)
-            cr.set_source_rgba(*rgba(p[self.cor], 0.25))
-            cr.set_line_width(14)
-            cr.arc(cx, cy, r, ini, fim)
-            cr.stroke()
             cr.set_source_rgba(*rgba(p[self.cor]))
             cr.set_line_width(6)
             cr.arc(cx, cy, r, ini, fim)
@@ -286,7 +257,7 @@ def _texto(cr, s: str, x: float, y: float, cor, tam: float = 11, alinhar: str = 
 
 class Barras(Tela):
 
-    def __init__(self, altura: int = 200, cor: str = "magenta"):
+    def __init__(self, altura: int = 200, cor: str = "atencao"):
         super().__init__()
         self.dados: list[tuple[str, float, str]] = []
         self.referencia: float | None = None
@@ -336,7 +307,7 @@ class Barras(Tela):
             self._geo.append((x0, x0 + bw))
             if bh > 0:
                 _barra_topo_arred(cr, x0, topo + ph - bh, bw, bh, 4)
-                alfa = 1.0 if i == self.destaque or self.destaque < 0 else 0.55
+                alfa = 1.0 if i == self.destaque or self.destaque < 0 else 0.7
                 cr.set_source_rgba(*rgba(p[self.cor], alfa))
                 cr.fill()
             if i == self.destaque or i == n - 1 or (n <= 8) or i % max(1, n // 6) == 0:
@@ -427,7 +398,7 @@ class MapaCalor(Tela):
                     cr.save()
                     _ret_arred(cr, x, y, self.CEL, self.CEL, 2.5)
                     cr.clip()
-                    cr.set_source_rgba(*rgba(p["magenta"], 0.75))
+                    cr.set_source_rgba(*rgba(p["atencao"], 0.75))
                     cr.set_line_width(1.2)
                     for k in range(-self.CEL, self.CEL, 4):
                         cr.move_to(x + k, y + self.CEL)
@@ -436,7 +407,7 @@ class MapaCalor(Tela):
                     cr.restore()
                 if d == self.fim:
                     _ret_arred(cr, x - 1.5, y - 1.5, self.CEL + 3, self.CEL + 3, 3.5)
-                    cr.set_source_rgba(*rgba(p["ciano"]))
+                    cr.set_source_rgba(*rgba(p["destaque"]))
                     cr.set_line_width(1.5)
                     cr.stroke()
 
@@ -468,7 +439,7 @@ class BarrasHorizontais(Tela):
             cr.fill()
             if bw > 0:
                 _ret_arred(cr, rot_w, y + 7, max(6, bw), 14, 4)
-                cr.set_source_rgba(*rgba(p["lima"]))
+                cr.set_source_rgba(*rgba(p["sucesso"]))
                 cr.fill()
             _texto(cr, txt, w, y + 18, rgba(p["texto"]), 11.5, "dir")
 
@@ -511,7 +482,7 @@ class Previsao(Tela):
             cr.line_to(w - dir_, Y(v) + 0.5)
         cr.stroke()
         _texto(cr, "100%", esq, Y(1) - 4, rgba(p["texto3"]), 10)
-        cr.set_source_rgba(*rgba(p["ciano"]))
+        cr.set_source_rgba(*rgba(p["destaque"]))
         cr.set_line_width(2)
         cr.move_to(X(self.pontos[0][0]), Y(self.pontos[0][1]))
         for d, v in self.pontos[1:]:
@@ -521,7 +492,7 @@ class Previsao(Tela):
         if self.alvo:
             cr.set_dash([5, 4])
             cr.set_line_width(1.5)
-            cr.set_source_rgba(*rgba(p["ciano"], 0.7))
+            cr.set_source_rgba(*rgba(p["destaque"], 0.7))
             cr.move_to(X(ud), Y(uv))
             cr.line_to(X(self.alvo), Y(1))
             cr.stroke()
@@ -531,14 +502,14 @@ class Previsao(Tela):
             _texto(cr, self.alvo.strftime("%b/%Y").lower(), min(X(self.alvo), w - 60), h - 8, rgba(p["texto"]), 11, "centro", negrito=True)
         if self.prazo:
             x = X(self.prazo)
-            cr.set_source_rgba(*rgba(p["magenta"], 0.8))
+            cr.set_source_rgba(*rgba(p["atencao"], 0.8))
             cr.set_dash([2, 3])
             cr.move_to(x, topo)
             cr.line_to(x, topo + ph)
             cr.stroke()
             cr.set_dash([])
-            _texto(cr, "prazo", x - 4, topo + 10, rgba(p["magenta_txt"]), 10, "dir")
-        cr.set_source_rgba(*rgba(p["ciano"]))
+            _texto(cr, "prazo", x - 4, topo + 10, rgba(p["atencao_txt"]), 10, "dir")
+        cr.set_source_rgba(*rgba(p["destaque"]))
         cr.arc(X(ud), Y(uv), 4.5, 0, 2 * math.pi)
         cr.fill()
         _texto(cr, "hoje", X(ud), h - 8, rgba(p["texto3"]), 10.5, "centro")

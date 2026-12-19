@@ -9,7 +9,7 @@ from ..core import regras
 from ..core.trilha import topico_disponivel
 from ..integracoes import ferramentas
 from .comum import botao, duracao, hbox, limpar, painel, rolavel, rotulo, titulo_secao, toast, vbox
-from .desenho import BarraVida, Marcatexto
+from .desenho import BarraVida, BarraProgresso
 
 CURTOS = {0: "Fundamentos", 1: "JS · TS", 2: "Back-end", 3: "Front-end", 4: "AWS", 5: "Go"}
 
@@ -80,7 +80,7 @@ class PaginaTrilha(Gtk.Box):
         prog = e.progresso_fase(fase.id)
         feitas = sum(t.horas for t in fase.topicos if t.id in concl)
         dir_.append(rotulo(f"{round(prog * 100)}%", "numero-grande", xalign=1))
-        dir_.append(Marcatexto(prog, "lima", semente=fase.id + 11, altura=10))
+        dir_.append(BarraProgresso(prog, "sucesso", altura=10))
         dir_.append(rotulo(f"{feitas:.0f} de {fase.horas:.0f} h · {fase.meses}", "numero", "minusculo", "sutil", xalign=1))
         cab.append(dir_)
         self.corpo.append(cab)
@@ -115,7 +115,7 @@ class PaginaTrilha(Gtk.Box):
                 row.add_css_class("dim-label")
             elif prox is not None and prox.id == t.id:
                 bol.add_css_class("agora")
-                row.add_suffix(rotulo("agora", "ciano", "minusculo"))
+                row.add_suffix(rotulo("agora", "destaque", "minusculo"))
             row.add_prefix(bol)
             row.connect("activated", lambda _r, tid=t.id: self.janela.abrir_topico(tid))
             lista.append(row)
@@ -190,7 +190,7 @@ class PaginaTrilha(Gtk.Box):
         caixa = vbox(10, "chefao-caixa")
         cab = hbox(12)
         txt = vbox(2, hexpand=True)
-        txt.append(rotulo("Chefão", "magenta", "minusculo"))
+        txt.append(rotulo("Chefão", "atencao", "minusculo"))
         txt.append(rotulo(fase.chefao.nome, "secao"))
         txt.append(rotulo(fase.chefao.descricao, "sutil", wrap=True))
         cab.append(txt)
@@ -199,7 +199,7 @@ class PaginaTrilha(Gtk.Box):
         vida = e.vida_chefao(fase.id)
         info = vbox(4, valign=Gtk.Align.CENTER, width_request=220)
         if acordado:
-            info.append(rotulo("derrotado" if vida == 0 else f"vida {round(vida * 100)}%", "numero", "magenta", xalign=1))
+            info.append(rotulo("derrotado" if vida == 0 else f"vida {round(vida * 100)}%", "numero", "atencao", xalign=1))
             info.append(BarraVida(vida))
         else:
             info.append(rotulo("dormindo", "numero", "sutil", xalign=1))
@@ -254,7 +254,7 @@ class DialogoTopico(Adw.Dialog):
         trilha = next(tr for tr in fase.trilhas if tr.id == t.trilha)
 
         cab = vbox(4)
-        cab.append(rotulo(f"Fase {fase.id} · {trilha.nome} · {t.horas:g} h estimadas", "ciano", "minusculo"))
+        cab.append(rotulo(f"Fase {fase.id} · {trilha.nome} · {t.horas:g} h estimadas", "destaque", "minusculo"))
         cab.append(rotulo(t.titulo, "titulo-dia", wrap=True))
         if t.resumo:
             cab.append(rotulo(t.resumo, "sutil", wrap=True))
@@ -334,7 +334,7 @@ class DialogoTopico(Adw.Dialog):
         notas = vbox(8)
         caminho = s.caminho_anotacao(t)
         ganhou = t.id in e.anotacao_bonus
-        notas.append(titulo_secao("Anotação", rotulo("XP de anotação recebido" if ganhou else "5 linhas suas rendem +15 XP", "minusculo", "lima" if ganhou else "sutil")))
+        notas.append(titulo_secao("Anotação", rotulo("XP de anotação recebido" if ganhou else "5 linhas suas rendem +15 XP", "minusculo", "sucesso" if ganhou else "sutil")))
         moldura = Gtk.Frame()
         self.texto = Gtk.TextView(wrap_mode=Gtk.WrapMode.WORD_CHAR, monospace=True, top_margin=12, bottom_margin=12, left_margin=14, right_margin=14)
         self.texto.set_size_request(-1, 260)

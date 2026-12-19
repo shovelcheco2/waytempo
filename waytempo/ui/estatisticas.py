@@ -33,10 +33,10 @@ class PaginaEstatisticas(Gtk.Box):
         total_min = sum(e.minutos.values())
         seq = e.planejador.sequencia()
         for titulo, valor, extra, cor in (
-            ("XP total", milhar(e.xp), f"nível {e.nivel}", "magenta"),
+            ("XP total", milhar(e.xp), f"nível {e.nivel}", "atencao"),
             ("Tempo de foco", duracao(total_min), f"{sum(1 for v in e.minutos.values() if v)} dias com estudo", ""),
             ("Melhor sequência", f"{seq.melhor}", f"atual {seq.atual} dias", ""),
-            ("Trilha", f"{round(e.progresso_geral() * 100)}%", f"{len(e.concluidos)} tópicos", "lima"),
+            ("Trilha", f"{round(e.progresso_geral() * 100)}%", f"{len(e.concluidos)} tópicos", "sucesso"),
         ):
             t = painel(4)
             t.append(rotulo(titulo, "minusculo", "sutil"))
@@ -50,7 +50,7 @@ class PaginaEstatisticas(Gtk.Box):
         valores = [v for _, v in semanas]
         media = sum(valores[:-1]) / max(1, len(valores) - 1)
         p.append(titulo_secao("XP por semana", rotulo("últimas 12 semanas", "minusculo", "sutil")))
-        b = Barras(190, "magenta")
+        b = Barras(190, "destaque")
         b.formato = lambda v: f"{v:.0f} XP"
         b.definir([(f"{d.day}/{d.month}", v, f"semana de {d.day} {MESES_CURTOS[d.month - 1]}") for d, v in semanas],
                   referencia=media if media > 0 else None, rotulo_ref=f"média {media:.0f}", destaque=len(semanas) - 1)
@@ -58,7 +58,7 @@ class PaginaEstatisticas(Gtk.Box):
         self.corpo.append(p)
 
         p = painel(8)
-        p.append(titulo_secao("Minutos estudados", rotulo("hachurado = plantão", "minusculo", "magenta")))
+        p.append(titulo_secao("Minutos estudados", rotulo("hachurado = plantão", "minusculo", "atencao")))
         mapa = MapaCalor()
         ini = hoje - timedelta(weeks=53)
         metas, plantao = {}, set()
@@ -105,7 +105,7 @@ class PaginaEstatisticas(Gtk.Box):
         g.definir(pontos, prev.data, s.config.prazo)
         p.append(g)
         if prev.data and s.config.prazo and prev.data > s.config.prazo:
-            p.append(rotulo("Passa do seu prazo. Nada de culpa: ajuste metas ou corte opcionais quando fizer sentido.", "minusculo", "magenta", wrap=True))
+            p.append(rotulo("Passa do seu prazo. Nada de culpa: ajuste metas ou corte opcionais quando fizer sentido.", "minusculo", "atencao", wrap=True))
         dupla.append(p)
         self.corpo.append(dupla)
 

@@ -6,7 +6,7 @@ from gi.repository import Adw, Gtk
 
 from ..core.escala import TipoDia, inicio_semana
 from .comum import DIAS, DIAS_CURTOS, botao, confirmar, data_longa, duracao, hbox, limpar, mes_ano, painel, rolavel, rotulo, titulo_secao, vbox
-from .desenho import Marcatexto
+from .desenho import BarraProgresso
 from .inicio import CLASSE_CODIGO
 
 STATUS = {
@@ -58,7 +58,7 @@ class PaginaAgenda(Gtk.Box):
         sem = e.planejador.semana(hoje)
         p = painel(10)
         p.append(titulo_secao("Semana atual", rotulo(f"{duracao(sem.feito)} de {duracao(sem.meta)}", "numero", "sutil")))
-        p.append(Marcatexto(min(1, sem.feito / sem.meta) if sem.meta else 0, "lima", semente=sem.inicio.toordinal(), altura=10))
+        p.append(BarraProgresso(min(1, sem.feito / sem.meta) if sem.meta else 0, "sucesso", altura=10))
         p.append(rotulo("Se a semana fechar a meta, os dias que ficaram para trás são compensados e a sequência não quebra.", "minusculo", "sutil", wrap=True))
         self.corpo.append(p)
 
@@ -84,9 +84,9 @@ class PaginaAgenda(Gtk.Box):
         topo = hbox(4)
         topo.append(rotulo(str(d.day), "numero", "minusculo", "sutil" if d.month != self.mes.month else "", hexpand=True))
         if "dia_livre" in dm.itens:
-            topo.append(rotulo("livre", "minusculo", "lima"))
+            topo.append(rotulo("livre", "minusculo", "sucesso"))
         elif "meia_meta" in dm.itens:
-            topo.append(rotulo("½", "minusculo", "lima"))
+            topo.append(rotulo("½", "minusculo", "sucesso"))
         c.append(topo)
         cod = rotulo(dm.dia.codigo, "codigo-dia", "codigo-celula")
         cod.set_halign(Gtk.Align.START)

@@ -7,7 +7,7 @@ from gi.repository import Adw, Gtk
 from ..core.escala import TipoDia
 from .comum import DIAS_CURTOS, botao, data_longa, duracao, hbox, limpar, milhar, painel, rolavel, rotulo, titulo_secao, vbox
 from .boas_vindas import passos_iniciais
-from .desenho import BarraVida, Marcatexto
+from .desenho import BarraVida, BarraProgresso
 from .estudo import mmss
 
 CLASSE_CODIGO = {TipoDia.PLANTAO: "codigo-plantao", TipoDia.FOLGA: "codigo-folga", TipoDia.FERIAS: "codigo-folga"}
@@ -47,10 +47,10 @@ class PaginaInicio(Gtk.Box):
         else:
             linha.append(rotulo(f"{dm.feito} min" if dm.feito else "Sem meta hoje", "numero-grande" if dm.feito else "secao"))
         meta.append(linha)
-        mt = Marcatexto(dm.fracao if dm.meta else (1.0 if dm.feito else 0), "lima", semente=hoje.toordinal(), altura=12)
+        mt = BarraProgresso(dm.fracao if dm.meta else (1.0 if dm.feito else 0), "sucesso", altura=12)
         meta.append(mt)
         legenda = "meta feita" if dm.cumprido else ("tudo o que vier hoje é bônus" if dm.meta <= 0 else f"faltam {duracao(dm.meta - dm.feito)}")
-        meta.append(rotulo(legenda, "minusculo", "lima" if dm.cumprido else "sutil", xalign=1))
+        meta.append(rotulo(legenda, "minusculo", "sucesso" if dm.cumprido else "sutil", xalign=1))
         topo.append(meta)
         self.corpo.append(topo)
 
@@ -64,10 +64,10 @@ class PaginaInicio(Gtk.Box):
         t1 = painel(6)
         t1.append(rotulo("Nível", "sutil", "minusculo"))
         l = hbox(8)
-        l.append(rotulo(str(e.nivel), "numero-grande", "magenta"))
+        l.append(rotulo(str(e.nivel), "numero-grande", "atencao"))
         l.append(rotulo(f"{milhar(xp)} / {milhar(fim)} XP", "numero", "sutil", valign=Gtk.Align.CENTER))
         t1.append(l)
-        t1.append(Marcatexto((xp - ini) / max(1, fim - ini), "magenta", semente=7, altura=8))
+        t1.append(BarraProgresso((xp - ini) / max(1, fim - ini), "atencao", altura=8))
         seq = e.planejador.sequencia()
         t2 = painel(6)
         t2.append(rotulo("Sequência", "sutil", "minusculo"))
@@ -79,7 +79,7 @@ class PaginaInicio(Gtk.Box):
         t3 = painel(6)
         t3.append(rotulo("Moedas", "sutil", "minusculo"))
         l = hbox(8)
-        l.append(rotulo(str(e.moedas), "numero-grande", "lima"))
+        l.append(rotulo(str(e.moedas), "numero-grande", "sucesso"))
         plantao = next((hoje + timedelta(days=i) for i in range(14)
                         if e.planejador.dia(hoje + timedelta(days=i)).dia.tipo == TipoDia.PLANTAO and e.planejador.dia(hoje + timedelta(days=i)).meta > 0), None)
         if plantao:
@@ -118,7 +118,7 @@ class PaginaInicio(Gtk.Box):
         no.add_css_class("no-waytempo")
         linha.append(no)
         txt = vbox(2, hexpand=True)
-        txt.append(rotulo(f"Fase {fase.id} · {trilha.nome}", "ciano", "minusculo"))
+        txt.append(rotulo(f"Fase {fase.id} · {trilha.nome}", "destaque", "minusculo"))
         txt.append(rotulo(t.titulo, "secao", wrap=True))
         pos = e.posicoes.get(t.id, {})
         parou = ""
@@ -130,15 +130,12 @@ class PaginaInicio(Gtk.Box):
         elif pos.get("texto"):
             parou = f"Parou em: {pos['texto']}"
         if parou:
-            txt.append(rotulo(parou, "lima", "numero", wrap=True))
+            txt.append(rotulo(parou, "sucesso", "numero", wrap=True))
         elif t.resumo:
             txt.append(rotulo(t.resumo, "sutil", wrap=True))
         linha.append(txt)
-        fio = Gtk.Box(valign=Gtk.Align.CENTER, width_request=56)
-        fio.add_css_class("fio-waytempo")
-        linha.append(fio)
         acoes = vbox(6, valign=Gtk.Align.CENTER)
-        b = botao("Retomar" if parou else "Continuar", "suggested-action", "pill", "botao-conectado", ao_clicar=lambda: self.janela.comecar_sessao(t.id))
+        b = botao("Retomar" if parou else "Continuar", "suggested-action", "pill", ao_clicar=lambda: self.janela.comecar_sessao(t.id))
         b.set_tooltip_text("Abre a tela Estudando, no ponto em que você parou, e começa o timer")
         acoes.append(b)
         acoes.append(botao("Ver tópico", "flat", ao_clicar=lambda: self.janela.abrir_topico(t.id)))
@@ -189,7 +186,7 @@ class PaginaInicio(Gtk.Box):
             row = Adw.ActionRow(title=titulo)
             icone = Gtk.Image(icon_name="object-select-symbolic" if ok else "radio-symbolic")
             if ok:
-                icone.add_css_class("lima")
+                icone.add_css_class("sucesso")
                 row.add_css_class("dim-label")
             row.add_prefix(icone)
             if not ok:
@@ -216,7 +213,7 @@ class PaginaInicio(Gtk.Box):
             if dm.data == hoje:
                 col.add_css_class("hoje")
             cab = hbox(4)
-            cab.append(rotulo(DIAS_CURTOS[dm.data.weekday()], "minusculo", "ciano" if dm.data == hoje else "sutil"))
+            cab.append(rotulo(DIAS_CURTOS[dm.data.weekday()], "minusculo", "destaque" if dm.data == hoje else "sutil"))
             cab.append(rotulo(str(dm.data.day), "minusculo", "numero", "sutil", hexpand=True, xalign=1))
             col.append(cab)
             cod = rotulo(dm.dia.codigo, "codigo-dia")
@@ -235,9 +232,9 @@ class PaginaInicio(Gtk.Box):
                 txt = f"{dm.feito}" if dm.feito else "—"
             col.append(rotulo(txt, "numero", "minusculo", "sutil"))
             if dm.status not in ("cumprido",) and dm.meta > 0 and dm.feito > 0:
-                col.append(Marcatexto(dm.fracao, "lima", semente=dm.data.toordinal(), altura=6))
+                col.append(BarraProgresso(dm.fracao, "sucesso", altura=6))
             if dm.status == "congelado":
-                col.append(rotulo("congelado", "minusculo", "ciano"))
+                col.append(rotulo("congelado", "minusculo", "destaque"))
             grade.append(col)
         p.append(grade)
         rod = hbox(8)
@@ -267,7 +264,7 @@ class PaginaInicio(Gtk.Box):
         p = painel(8)
         p.append(rotulo("Revisão espaçada", "sutil", "minusculo"))
         linha = hbox(8)
-        linha.append(rotulo(str(pend), "numero-grande", "ciano" if pend else "sutil"))
+        linha.append(rotulo(str(pend), "numero-grande", "destaque" if pend else "sutil"))
         linha.append(rotulo("cartão para hoje" if pend == 1 else "cartões para hoje", "sutil", valign=Gtk.Align.CENTER))
         p.append(linha)
         total = len(e.baralho.cartoes)

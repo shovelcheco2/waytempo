@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import zlib
 from datetime import timedelta
 
 from gi.repository import Adw, Gtk
@@ -8,10 +7,10 @@ from gi.repository import Adw, Gtk
 from ..core import regras
 from ..core.conquistas import RARIDADES
 from .comum import DIAS, botao, confirmar, data_curta, hbox, icone_svg, limpar, rolavel, rotulo, vbox
-from .desenho import Marcatexto
+from .desenho import BarraProgresso
 from .tema import paleta
 
-COR_RARIDADE = {"comum": "texto2", "rara": "ciano", "epica": "magenta", "lendaria": "lima"}
+COR_RARIDADE = {"comum": "texto2", "rara": "destaque", "epica": "atencao", "lendaria": "sucesso"}
 
 
 class PaginaConquistas(Gtk.Box):
@@ -57,7 +56,7 @@ class PaginaConquistas(Gtk.Box):
                 card.append(topo)
                 card.append(rotulo(c.descricao, "minusculo", "sutil", wrap=True))
                 if not ok:
-                    card.append(Marcatexto(prog.get(c.id, 0), "ciano", semente=zlib.crc32(c.id.encode()), altura=6))
+                    card.append(BarraProgresso(prog.get(c.id, 0), "destaque", altura=6))
                 fb.append(card)
             self.corpo.append(fb)
 
@@ -81,7 +80,7 @@ class PaginaLoja(Gtk.Box):
         hoje = s.hoje()
         cab = hbox(8)
         cab.append(rotulo("Loja", "titulo-dia", hexpand=True))
-        cab.append(rotulo(f"{e.moedas} moedas", "numero-grande", "lima"))
+        cab.append(rotulo(f"{e.moedas} moedas", "numero-grande", "sucesso"))
         self.corpo.append(cab)
         self.corpo.append(rotulo("Moedas só compram tempo de estudo: folgas, metas menores e trocas de dia. "
                                  "Blocos de foco, exercícios, revisões, commits e semanas cumpridas rendem moedas.", "sutil", wrap=True))
@@ -101,7 +100,7 @@ class PaginaLoja(Gtk.Box):
             sub = " · ".join(partes) + f" · meta {dm.meta} min"
             row = Adw.ActionRow(title=titulo, subtitle=sub)
             if "dia_livre" in dm.itens:
-                row.add_suffix(rotulo("livre", "lima", "numero"))
+                row.add_suffix(rotulo("livre", "sucesso", "numero"))
             else:
                 for item, nome in (("meia_meta", "½ meta"), ("dia_livre", "Dia livre")):
                     erro = p.pode_comprar(item, d)

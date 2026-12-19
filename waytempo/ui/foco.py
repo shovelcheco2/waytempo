@@ -8,9 +8,9 @@ from ..core import datas
 from ..core.pomodoro import Fase
 from ..core.trilha import topico_disponivel
 from .comum import botao, confirmar, duracao, hbox, limpar, painel, rolavel, rotulo, titulo_secao, vbox
-from .desenho import Anel, Marcatexto
+from .desenho import Anel, BarraProgresso
 
-COR_FASE = {Fase.FOCO: "ciano", Fase.LIVRE: "ciano", Fase.PAUSA_CURTA: "lima", Fase.PAUSA_LONGA: "lima", Fase.PARADO: "ciano"}
+COR_FASE = {Fase.FOCO: "destaque", Fase.LIVRE: "destaque", Fase.PAUSA_CURTA: "sucesso", Fase.PAUSA_LONGA: "sucesso", Fase.PARADO: "destaque"}
 
 
 class PaginaFoco(Gtk.Box):
@@ -89,7 +89,7 @@ class PaginaFoco(Gtk.Box):
         cab.get_first_child().set_hexpand(True)
         cab.append(botao("Registrar tempo", "flat", icone="list-add-symbolic", ao_clicar=lambda: DialogoTempo(self.janela, self._topico_escolhido()).present(self.janela)))
         self.hoje.append(cab)
-        self.hoje.append(Marcatexto(dm.fracao if dm.meta else (1 if dm.feito else 0), "lima", semente=hoje.toordinal(), altura=10))
+        self.hoje.append(BarraProgresso(dm.fracao if dm.meta else (1 if dm.feito else 0), "sucesso", altura=10))
         blocos = s.focos_do_dia(hoje)
         if not blocos:
             self.hoje.append(rotulo("Nenhum bloco ainda. Um bloco de 25 min já vale 10 XP e 5 moedas. Estudou sem o cronômetro? Use Registrar tempo.", "sutil", wrap=True))
@@ -133,7 +133,7 @@ class PaginaFoco(Gtk.Box):
         if f == Fase.PARADO:
             mins = int(self.servico.config["pomodoro"]["foco"])
             self.l_relogio.set_text("∞" if self.modo.get_active_name() == "livre" else f"{mins:02d}:00")
-            self.anel.definir(0, "ciano")
+            self.anel.definir(0, "destaque")
         else:
             self.l_relogio.set_text(ses.texto_relogio())
             self.anel.definir(ses.fracao(), COR_FASE[f])

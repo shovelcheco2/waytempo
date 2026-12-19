@@ -32,7 +32,7 @@ class PaginaRevisao(Gtk.Box):
         self.corpo.append(cab)
         if pend:
             c = pend[0]
-            self.corpo.append(rotulo(f"{len(pend)} para hoje", "numero", "ciano"))
+            self.corpo.append(rotulo(f"{len(pend)} para hoje", "numero", "destaque"))
             card = vbox(14, "cartao-revisao")
             t = self.servico.curriculo.topico(c.topico)
             if t:
@@ -61,7 +61,7 @@ class PaginaRevisao(Gtk.Box):
             self.corpo.append(card)
         else:
             vazio = vbox(8, "painel", "painel-pad")
-            vazio.append(Gtk.Image(icon_name="object-select-symbolic", pixel_size=40, margin_top=12, css_classes=["lima"]))
+            vazio.append(Gtk.Image(icon_name="object-select-symbolic", pixel_size=40, margin_top=12, css_classes=["sucesso"]))
             vazio.append(rotulo("Tudo revisado", "secao", xalign=0.5))
             desc = self._proxima(e) if e.baralho.cartoes else "Crie cartões a partir das suas anotações: selecione um trecho e use “Criar cartão da seleção”."
             vazio.append(rotulo(desc, "sutil", xalign=0.5, wrap=True, justify=Gtk.Justification.CENTER, margin_bottom=12))

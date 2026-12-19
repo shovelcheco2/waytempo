@@ -7,20 +7,22 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gtk
 
 ESCURO = {
-    "fundo": "#141519", "lateral": "#1b1c21", "cartao": "#1d1e23", "inset": "#25262c", "linha": "#2b2c33",
-    "texto": "#ecebe6", "texto2": "#a9a8a3", "texto3": "#7b7a76",
-    "ciano": "#3be3ff", "magenta": "#ff4fa8", "lima": "#d4ff4f",
-    "ciano_txt": "#3be3ff", "magenta_txt": "#ff4fa8", "lima_txt": "#d4ff4f", "sobre_lima": "#15170a", "sobre_ciano": "#041a1f",
-    "calor": ["#25262c", "#3b4a1c", "#6b8a22", "#a3cf34", "#d4ff4f"],
-    "vista": "#17181c", "cabecalho": "#17181c", "hachura": "rgba(255, 79, 168, 0.07)",
+    "fundo": "#20262e", "lateral": "#1b2027", "cartao": "#29313a",
+    "texto": "#e4f4f1", "texto2": "#b0bec0", "texto3": "#9eabb2",
+    "destaque": "#7bcfc5", "destaque_txt": "#7bcfc5", "sobre_destaque": "#20262e",
+    "sucesso": "#a9d18e", "sucesso_txt": "#a9d18e",
+    "atencao": "#e5b36d", "atencao_txt": "#e5b36d",
+    "calor": ["#313a44", "#3b5134", "#5b7d45", "#83aa66", "#a9d18e"],
+    "vista": "#1b2027", "cabecalho": "#20262e", "hachura": "rgba(229, 179, 109, 0.08)",
 }
 CLARO = {
-    "fundo": "#f4f3ee", "lateral": "#ebeae3", "cartao": "#ffffff", "inset": "#f1f0ea", "linha": "#e2e1da",
-    "texto": "#1d1e22", "texto2": "#5e5d58", "texto3": "#86857f",
-    "ciano": "#4fe3ff", "magenta": "#ff5fb0", "lima": "#c8f23a",
-    "ciano_txt": "#007f99", "magenta_txt": "#c8136c", "lima_txt": "#4d6a00", "sobre_lima": "#1d1e22", "sobre_ciano": "#06262e",
-    "calor": ["#ecebe4", "#e3f6a8", "#c8f23a", "#8fbf1a", "#4d6a00"],
-    "vista": "#f8f7f3", "cabecalho": "#f0efe9", "hachura": "rgba(200, 19, 108, 0.08)",
+    "fundo": "#f4f7f7", "lateral": "#e8efee", "cartao": "#ffffff",
+    "texto": "#20262e", "texto2": "#414d57", "texto3": "#56626c",
+    "destaque": "#2e7f76", "destaque_txt": "#28716a", "sobre_destaque": "#ffffff",
+    "sucesso": "#4f8a2c", "sucesso_txt": "#3a681a",
+    "atencao": "#a86c14", "atencao_txt": "#86560c",
+    "calor": ["#e8efee", "#cde3be", "#9cc77d", "#6c9f47", "#41711f"],
+    "vista": "#fafbfb", "cabecalho": "#eef3f2", "hachura": "rgba(168, 108, 20, 0.09)",
 }
 
 CSS_ESQUEMA = """
@@ -32,92 +34,88 @@ CSS_ESQUEMA = """
   --card-bg-color: {cartao};
   --dialog-bg-color: {cartao};
   --popover-bg-color: {cartao};
-  --accent-bg-color: {ciano};
-  --accent-fg-color: {sobre_ciano};
-  --accent-color: {ciano_txt};
-  --tinta-ciano: {ciano_txt};
-  --tinta-magenta: {magenta_txt};
-  --tinta-lima: {lima_txt};
-  --fundo-lima: {lima};
-  --texto-lima: {sobre_lima};
+  --window-fg-color: {texto};
+  --view-fg-color: {texto};
+  --sidebar-fg-color: {texto};
+  --headerbar-fg-color: {texto};
+  --card-fg-color: {texto};
+  --dialog-fg-color: {texto};
+  --popover-fg-color: {texto};
+  --accent-bg-color: {destaque};
+  --accent-fg-color: {sobre_destaque};
+  --accent-color: {destaque_txt};
+  --tinta-sucesso: {sucesso_txt};
+  --tinta-atencao: {atencao_txt};
   --hachura: {hachura};
 }}
-@define-color tinta_ciano {ciano};
-@define-color tinta_magenta {magenta};
-@define-color tinta_lima {lima};
+@define-color tinta_destaque {destaque};
+@define-color tinta_sucesso {sucesso};
+@define-color tinta_atencao {atencao};
 """
 
 CSS = """
 .mono, .numero { font-family: "Ubuntu Sans Mono", "Adwaita Mono", monospace; font-feature-settings: "tnum"; }
 .numero-grande { font-family: "Ubuntu Sans Mono", "Adwaita Mono", monospace; font-size: 26px; font-weight: 700; }
 .numero-gigante { font-family: "Ubuntu Sans Mono", "Adwaita Mono", monospace; font-size: 88px; font-weight: 700; letter-spacing: -2px; }
-.ciano { color: var(--tinta-ciano); }
-.magenta { color: var(--tinta-magenta); }
-.lima { color: var(--tinta-lima); }
+.destaque { color: var(--accent-color); }
+.atencao { color: var(--tinta-atencao); }
+.sucesso { color: var(--tinta-sucesso); }
 .titulo-dia { font-size: 20px; font-weight: 700; }
 .secao { font-size: 15px; font-weight: 700; }
-.sutil { color: alpha(currentColor, 0.62); }
+.sutil { color: alpha(currentColor, 0.7); }
 .minusculo { font-size: 12px; }
 
 .painel { background: var(--card-bg-color); border-radius: 12px; border: 1px solid alpha(currentColor, 0.09); }
 .painel-pad { padding: 18px 20px; }
 .inset { background: alpha(currentColor, 0.05); border-radius: 10px; }
 
-.risco {
-  background: linear-gradient(176deg, transparent 18%, var(--fundo-lima) 20%, var(--fundo-lima) 84%, transparent 86%);
-  color: var(--texto-lima);
-  border-radius: 2px 6px 3px 7px;
-  padding: 0 3px;
-}
+.risco { background: alpha(@tinta_sucesso, 0.16); color: var(--tinta-sucesso); border-radius: 6px; padding: 0 4px; }
 .codigo-dia { font-family: "Ubuntu Sans Mono", monospace; font-size: 17px; font-weight: 700; }
 .codigo-celula { font-size: 15px; }
-.codigo-plantao { color: var(--tinta-magenta); }
-.codigo-folga { color: var(--tinta-ciano); }
+.codigo-plantao { color: var(--tinta-atencao); }
+.codigo-folga { color: var(--accent-color); }
 .dia-coluna { padding: 12px 12px 10px; border-right: 1px solid alpha(currentColor, 0.08); }
 .dia-coluna.ultimo { border-right: none; }
 .dia-coluna.plantao { background: repeating-linear-gradient(135deg, transparent 0, transparent 9px, var(--hachura) 9px, var(--hachura) 10px); }
-.dia-coluna.hoje { background-color: alpha(@tinta_ciano, 0.07); box-shadow: inset 0 2px 0 var(--tinta-ciano); }
+.dia-coluna.hoje { background-color: alpha(@tinta_destaque, 0.07); box-shadow: inset 0 2px 0 @tinta_destaque; }
 .semana-grade { border: 1px solid alpha(currentColor, 0.09); border-radius: 8px; }
 
-.no-waytempo { min-width: 12px; min-height: 12px; border-radius: 99px; background: @tinta_ciano;
-  box-shadow: 0 0 0 4px alpha(@tinta_ciano, 0.15), 0 0 16px 2px alpha(@tinta_ciano, 0.55); }
-.fio-waytempo { min-height: 1px; background: linear-gradient(to right, alpha(@tinta_ciano, 0), alpha(@tinta_ciano, 0.7));
-  box-shadow: 0 0 6px alpha(@tinta_ciano, 0.6); }
-.botao-conectado { box-shadow: inset 0 0 0 1px alpha(@tinta_ciano, 0.6); }
+.no-waytempo { min-width: 10px; min-height: 10px; border-radius: 99px; background: @tinta_destaque;
+  box-shadow: 0 0 0 4px alpha(@tinta_destaque, 0.18); }
 
 .no-trilha { padding: 9px 12px; border-radius: 9px; background: var(--card-bg-color); border: 1px solid alpha(currentColor, 0.09); }
-.no-trilha.agora { border-color: var(--tinta-ciano); background-color: alpha(@tinta_ciano, 0.06); }
+.no-trilha.agora { border-color: @tinta_destaque; background-color: alpha(@tinta_destaque, 0.06); }
 .no-trilha.bloqueado { opacity: 0.5; }
 .no-trilha:hover { background-color: alpha(currentColor, 0.04); }
 .bolinha { min-width: 12px; min-height: 12px; border-radius: 99px; border: 2px solid alpha(currentColor, 0.4); }
-.bolinha.feito { background: @tinta_lima; border-color: @tinta_lima; }
-.bolinha.agora { border-color: @tinta_ciano; box-shadow: 0 0 10px alpha(@tinta_ciano, 0.6); }
+.bolinha.feito { background: @tinta_sucesso; border-color: @tinta_sucesso; }
+.bolinha.agora { border-color: @tinta_destaque; }
 .bolinha.bloqueado { border-style: dashed; }
-.chefao-caixa { padding: 14px 16px; border-radius: 10px; border: 1px dashed alpha(@tinta_magenta, 0.5);
+.chefao-caixa { padding: 14px 16px; border-radius: 10px; border: 1px dashed alpha(@tinta_atencao, 0.5);
   background: repeating-linear-gradient(135deg, transparent 0, transparent 9px, var(--hachura) 9px, var(--hachura) 10px); }
 
 .etiqueta { padding: 2px 9px; border-radius: 6px; background: alpha(currentColor, 0.07); font-size: 12.5px; }
-.etiqueta.ok { background: alpha(@tinta_lima, 0.25); color: var(--tinta-lima); }
-.xp-ganho { font-family: "Ubuntu Sans Mono", monospace; font-weight: 700; font-size: 12px; color: var(--tinta-magenta); }
+.etiqueta.ok { background: alpha(@tinta_sucesso, 0.16); color: var(--tinta-sucesso); }
+.xp-ganho { font-family: "Ubuntu Sans Mono", monospace; font-weight: 700; font-size: 12px; color: var(--tinta-atencao); }
 
 .ferramentas-faixa { padding: 10px 12px 14px; border-top: 1px solid alpha(currentColor, 0.08); }
 .ferramenta { min-width: 30px; min-height: 32px; padding: 0; border-radius: 8px; }
 .navegacao row { border-radius: 8px; margin: 1px 0; }
 .navegacao row label.contador { font-family: "Ubuntu Sans Mono", monospace; font-weight: 700; font-size: 11px;
-  padding: 1px 7px; border-radius: 99px; background: @tinta_magenta; color: #22030f; }
+  padding: 1px 7px; border-radius: 99px; background: var(--accent-bg-color); color: var(--accent-fg-color); }
 
 .conquista { padding: 14px; border-radius: 12px; background: var(--card-bg-color); border: 1px solid alpha(currentColor, 0.09); }
 .conquista.bloqueada { opacity: 0.55; }
 .raridade-comum { color: alpha(currentColor, 0.7); }
-.raridade-rara { color: var(--tinta-ciano); }
-.raridade-epica { color: var(--tinta-magenta); }
-.raridade-lendaria { color: var(--tinta-lima); }
+.raridade-rara { color: var(--accent-color); }
+.raridade-epica { color: var(--tinta-atencao); }
+.raridade-lendaria { color: var(--tinta-sucesso); }
 
 .cartao-revisao { padding: 28px; border-radius: 14px; background: var(--card-bg-color); border: 1px solid alpha(currentColor, 0.09); }
 .cartao-frente { font-size: 20px; font-weight: 600; }
 .cartao-verso { font-size: 16px; }
 .timer-anel { padding: 8px; }
-.subida-nivel { font-family: "Ubuntu Sans Mono", monospace; font-size: 42px; font-weight: 800; color: var(--tinta-magenta); }
+.subida-nivel { font-family: "Ubuntu Sans Mono", monospace; font-size: 42px; font-weight: 800; color: var(--tinta-atencao); }
 """
 
 
