@@ -4,6 +4,8 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .conquistas import Conquista, construir
+
 
 @dataclass(frozen=True)
 class Link:
@@ -70,6 +72,14 @@ class Chefao:
 
 
 @dataclass(frozen=True)
+class Curso:
+    id: str
+    nome: str
+    url: str
+    nota: str = ""
+
+
+@dataclass(frozen=True)
 class Acao:
     titulo: str
     tipo: str
@@ -93,7 +103,8 @@ class Fase:
     descricao: str
     meses: str
     trilhas: tuple[Trilha, ...]
-    chefao: Chefao
+    curto: str = ""
+    chefao: Chefao | None = None
     acoes: tuple[Acao, ...] = ()
     roadmap: tuple[Link, ...] = ()
     opcionais: tuple[Link, ...] = ()
@@ -188,15 +199,22 @@ def carregar_fase(caminho: Path, rota: str) -> Fase:
                 Link(am["titulo"], am["url"], am.get("nota", "")) if am else None,
             )
         )
-    c = d["chefao"]
-    chefao = Chefao(
-        c["nome"],
-        c.get("descricao", ""),
-        tuple(Requisito(q(r["id"]), r["titulo"], int(r.get("peso", 1)), r.get("auto", "")) for r in c["requisitos"]),
+    c = d.get("chefao")
+    chefao = (
+        Chefao(
+            c["nome"],
+            c.get("descricao", ""),
+            tuple(
+                Requisito(q(r["id"]), r["titulo"], int(r.get("peso", 1)), r.get("auto", "")) for r in c["requisitos"]
+            ),
+        )
+        if c
+        else None
     )
     return Fase(
         id=fid,
         nome=d["nome"],
+        curto=d.get("curto", d["nome"]),
         descricao=d.get("descricao", ""),
         meses=d.get("meses", ""),
         trilhas=tuple(trilhas),
@@ -213,17 +231,44 @@ def carregar_fase(caminho: Path, rota: str) -> Fase:
 class Curriculo:
     rota: str
     fases: list[Fase] = field(default_factory=list)
+    nome: str = ""
+    pasta: str = ""
+    banco_desde_fase: int | None = None
+    repositorios: dict[int, str] = field(default_factory=dict)
+    cursos: tuple[Curso, ...] = ()
+    conquistas: list[Conquista] = field(default_factory=list)
 
     @classmethod
     def carregar(cls, pasta: Path) -> Curriculo:
         pasta = Path(pasta)
-        rota = _id_local(tomllib.loads((pasta / "rota.toml").read_text(encoding="utf-8"))["id"])
+        d = tomllib.loads((pasta / "rota.toml").read_text(encoding="utf-8"))
+        rota = _id_local(d["id"])
         fases = sorted((carregar_fase(p, rota) for p in pasta.glob("fase-*.toml")), key=lambda f: f.id)
-        cur = cls(rota, fases)
+        banco = d.get("banco_desde_fase")
+        cur = cls(
+            rota,
+            fases,
+            nome=d.get("nome", rota),
+            pasta=d.get("pasta", rota),
+            banco_desde_fase=int(banco) if banco is not None else None,
+            repositorios={int(k): v for k, v in d.get("repositorios", {}).items()},
+            cursos=tuple(Curso(c["id"], c["nome"], c["url"], c.get("nota", "")) for c in d.get("cursos", [])),
+            conquistas=construir(d.get("conquista", []), lambda i: qualificar(rota, _id_local(i))),
+        )
         cur.validar()
         return cur
 
     def validar(self) -> None:
+        fids = {f.id for f in self.fases}
+        if self.banco_desde_fase is not None and self.banco_desde_fase not in fids:
+            raise ValueError(f"banco_desde_fase cita fase inexistente: {self.banco_desde_fase}")
+        for fid in self.repositorios:
+            if fid not in fids:
+                raise ValueError(f"repositório para fase inexistente: {fid}")
+        if len({c.id for c in self.cursos}) != len(self.cursos):
+            raise ValueError("curso com id duplicado")
+        if len({c.id for c in self.conquistas}) != len(self.conquistas):
+            raise ValueError("conquista da rota com id duplicado")
         ids: set[str] = set()
         for t in self.topicos():
             if t.id in ids:
@@ -303,7 +348,9 @@ def chefao_acordado(cur: Curriculo, fase_id: int, concluidos: set[str], limiar: 
     return progresso_fase(anteriores[-1], concluidos) >= limiar
 
 
-def vida_chefao(chefao: Chefao, feitos: set[str]) -> float:
+def vida_chefao(chefao: Chefao | None, feitos: set[str]) -> float:
+    if chefao is None:
+        return 0.0
     total = chefao.vida_total
     if total <= 0:
         return 0.0

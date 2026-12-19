@@ -11,8 +11,6 @@ from ..integracoes import ferramentas
 from .comum import botao, duracao, hbox, limpar, painel, rolavel, rotulo, titulo_secao, toast, vbox
 from .desenho import BarraProgresso, BarraVida
 
-CURTOS = {0: "Fundamentos", 1: "JS · TS", 2: "Back-end", 3: "Front-end", 4: "AWS", 5: "Go"}
-
 
 class PaginaTrilha(Gtk.Box):
     titulo = "Trilha"
@@ -26,7 +24,7 @@ class PaginaTrilha(Gtk.Box):
         self.seletor = Adw.ToggleGroup(halign=Gtk.Align.CENTER, margin_top=14, margin_bottom=2)
         self.seletor.add_css_class("round")
         for f in self.servico.curriculo.fases:
-            self.seletor.add(Adw.Toggle(label=f"{f.id} · {CURTOS.get(f.id, f.nome)}", name=str(f.id)))
+            self.seletor.add(Adw.Toggle(label=f"{f.id} · {f.curto}", name=str(f.id)))
         self.seletor.connect("notify::active-name", self._trocou)
         self.append(self.seletor)
         self.modo = Adw.ToggleGroup(halign=Gtk.Align.CENTER, margin_top=8)
@@ -98,7 +96,8 @@ class PaginaTrilha(Gtk.Box):
         else:
             self.corpo.append(self._arvore(fase, concl, prox))
 
-        self.corpo.append(self._chefao(fase, e))
+        if fase.chefao is not None:
+            self.corpo.append(self._chefao(fase, e))
         self._rodape(fase)
 
     def _roteiro(self, fase, concl, prox) -> Gtk.Widget:

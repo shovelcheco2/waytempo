@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import shutil
 from datetime import date
+from gettext import gettext as _
 from pathlib import Path
 
 from gi.repository import Adw, Gio, Gtk
@@ -10,27 +11,6 @@ from ..core import datas
 from ..integracoes import ferramentas
 from .comum import botao, confirmar, hbox, limpar, rolavel, rotulo, vbox
 
-CURSOS = [
-    (
-        "cs50x",
-        "CS50x (Harvard)",
-        "https://cs50.harvard.edu/x/",
-        "Gratuito, com certificado gratuito do próprio CS50. O edX só é preciso para o certificado pago, que não vamos usar.",
-    ),
-    (
-        "exercism",
-        "Exercism · TypeScript e Go",
-        "https://exercism.org/tracks/typescript",
-        "Login com GitHub. Os envios pelo CLI contam sozinhos no Waytempo.",
-    ),
-    (
-        "skillbuilder",
-        "AWS Skill Builder",
-        "https://skillbuilder.aws/",
-        "Só na Fase 4. Plano gratuito: não aceite assinatura nem teste grátis.",
-    ),
-    ("nextjs", "Next.js Learn", "https://nextjs.org/learn", "Opcional. Login com GitHub para salvar o progresso."),
-]
 STATUS = {"feita": "Feita", "pendente": "Pendente", "manual": "Terminar manualmente"}
 
 
@@ -81,7 +61,11 @@ class PaginaBiblioteca(Gtk.Box):
         add = botao("Adicionar", "flat", icone="list-add-symbolic", ao_clicar=self._novo_certificado)
         g.set_header_suffix(add)
         if not e.certificados:
-            g.add(Adw.ActionRow(title="Nenhum certificado ainda", subtitle="O primeiro deve ser o do CS50x."))
+            g.add(
+                Adw.ActionRow(
+                    title="Nenhum certificado ainda", subtitle=_("Adicione os certificados dos cursos que concluir.")
+                )
+            )
         for c in e.certificados:
             row = Adw.ActionRow(
                 title=c["nome"], subtitle=f"{c.get('emissor', '')} · {datas.br(date.fromisoformat(c['data']))}"
@@ -115,23 +99,25 @@ class PaginaBiblioteca(Gtk.Box):
             g.add(row)
         self.corpo.append(g)
 
+        if not s.curriculo.cursos:
+            return
         g = Adw.PreferencesGroup(
             title="Inscrições",
             description="Login, senha, código e CAPTCHA são sempre seus. Nada pago é aceito: se só houver opção paga, fica pendente.",
         )
-        for cid, nome, url, nota in CURSOS:
-            atual = e.inscricoes.get(cid, {}).get("status", "pendente")
-            row = Adw.ComboRow(title=nome, subtitle=nota, model=Gtk.StringList.new(list(STATUS.values())))
+        for curso in s.curriculo.cursos:
+            atual = e.inscricoes.get(curso.id, {}).get("status", "pendente")
+            row = Adw.ComboRow(title=curso.nome, subtitle=curso.nota, model=Gtk.StringList.new(list(STATUS.values())))
             row.set_subtitle_lines(3)
             row.set_selected(list(STATUS).index(atual))
-            row.connect("notify::selected", lambda r, *_, c=cid: self._status(c, list(STATUS)[r.get_selected()]))
+            row.connect("notify::selected", lambda r, *_, c=curso.id: self._status(c, list(STATUS)[r.get_selected()]))
             b = Gtk.Button(
                 icon_name="adw-external-link-symbolic",
                 valign=Gtk.Align.CENTER,
                 tooltip_text="Abrir página de inscrição",
             )
             b.add_css_class("flat")
-            b.connect("clicked", lambda *_, u=url: ferramentas.abrir_url(u))
+            b.connect("clicked", lambda *_, u=curso.url: ferramentas.abrir_url(u))
             row.add_suffix(b)
             g.add(row)
         self.corpo.append(g)

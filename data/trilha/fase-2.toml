@@ -1,5 +1,6 @@
 id = 2
 nome = "Back-end"
+curto = "Back-end"
 descricao = "Node por dentro, SQL puro antes do ORM, NestJS com testes e tudo rodando em contêiner."
 meses = "2–3 meses"
 como_seguir = "Um curso por vez, com duas exceções necessárias: o Docker vem antes do PostgreSQL, porque o banco roda num contêiner (no seu PC só há o cliente psql), e o Bruno entra logo depois da primeira API do NestJS, para testar as rotas."

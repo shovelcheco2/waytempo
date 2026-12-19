@@ -1,1 +1,108 @@
 id = "sinapse-dev"
+nome = "Desenvolvimento web (Sinapse)"
+pasta = ""
+banco_desde_fase = 2
+
+[repositorios]
+0 = "cs50-projeto-final"
+1 = "reescrita-ts"
+2 = "api"
+3 = "front"
+4 = "infra-aws"
+5 = "servico-go"
+
+[[cursos]]
+id = "cs50x"
+nome = "CS50x (Harvard)"
+url = "https://cs50.harvard.edu/x/"
+nota = "Gratuito, com certificado gratuito do próprio CS50. O edX só é preciso para o certificado pago, que não vamos usar."
+
+[[cursos]]
+id = "exercism"
+nome = "Exercism · TypeScript e Go"
+url = "https://exercism.org/tracks/typescript"
+nota = "Login com GitHub. Os envios pelo CLI contam sozinhos no Waytempo."
+
+[[cursos]]
+id = "skillbuilder"
+nome = "AWS Skill Builder"
+url = "https://skillbuilder.aws/"
+nota = "Só na Fase 4. Plano gratuito: não aceite assinatura nem teste grátis."
+
+[[cursos]]
+id = "nextjs"
+nome = "Next.js Learn"
+url = "https://nextjs.org/learn"
+nota = "Opcional. Login com GitHub para salvar o progresso."
+
+[[conquista]]
+id = "git-mestre"
+nome = "Galhos no lugar"
+descricao = "Concluir a trilha de Git da Fase 0."
+raridade = "rara"
+metrica = "trilha:git"
+alvo = 1
+icone = "branch"
+
+[[conquista]]
+id = "bandit-20"
+nome = "Bandit nível 20"
+descricao = "Concluir a trilha de terminal, com o Bandit até o nível 20."
+raridade = "rara"
+metrica = "trilha:terminal"
+alvo = 1
+icone = "terminal"
+
+[[conquista]]
+id = "cs50"
+nome = "CS50 concluído"
+descricao = "Concluir todas as semanas do CS50x."
+raridade = "epica"
+metrica = "trilha:cs50"
+alvo = 1
+icone = "diploma"
+
+[[conquista]]
+id = "api-no-ar"
+nome = "Primeira API no ar"
+descricao = "A API da Fase 2 sobe inteira com docker compose up."
+raridade = "epica"
+metrica = "requisito:f2-docker"
+alvo = 1
+icone = "servidor"
+
+[[conquista]]
+id = "chefao-0"
+nome = "Fundamentos dominados"
+descricao = "Derrotar o chefão da Fase 0."
+raridade = "epica"
+metrica = "chefao:0"
+alvo = 1
+icone = "escudo"
+
+[[conquista]]
+id = "deploy-aws"
+nome = "Deploy na AWS"
+descricao = "Colocar o projeto no ar na AWS."
+raridade = "lendaria"
+metrica = "requisito:f4-deploy"
+alvo = 1
+icone = "nuvem"
+
+[[conquista]]
+id = "certificado-aws"
+nome = "Certificado pela AWS"
+descricao = "Passar na prova Cloud Practitioner."
+raridade = "lendaria"
+metrica = "requisito:f4-ccp"
+alvo = 1
+icone = "diploma"
+
+[[conquista]]
+id = "go"
+nome = "Gopher"
+descricao = "Derrotar o chefão da Fase 5."
+raridade = "lendaria"
+metrica = "chefao:5"
+alvo = 1
+icone = "escudo"

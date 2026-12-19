@@ -407,10 +407,12 @@ class Janela(Adw.ApplicationWindow):
         if fid == "terminal" and comando:
             ferramentas.terminal(pasta, comando)
         elif fid == "dbeaver":
-            repo = s.estado.repos.get(fase, "")
-            ferramentas.dbeaver(
-                f"Waytempo · Fase {fase}" + (f" · {repo.split('/')[-1]}" if repo else "")
-            ) if fase >= 2 else ferramentas.abrir("dbeaver")
+            desde = s.curriculo.banco_desde_fase
+            if desde is not None and fase >= desde:
+                repo = s.estado.repos.get(fase, "")
+                ferramentas.dbeaver(f"Waytempo · Fase {fase}" + (f" · {repo.split('/')[-1]}" if repo else ""))
+            else:
+                ferramentas.abrir("dbeaver")
         elif fid == "navegador":
             t = s.estado.proximo()
             ferramentas.abrir_url(t.links[0].url if t and t.links else "https://roadmap.sh")

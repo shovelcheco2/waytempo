@@ -226,3 +226,32 @@ def test_ler_mmss():
     for ruim in ("1:75", "a:b", "", "-1:00"):
         with pytest.raises(ValueError):
             ler_mmss(ruim)
+
+
+def test_pasta_vazia_da_rota_mantem_caminhos(servico, tmp_path):
+    t = servico.curriculo.topico("sinapse-dev/git-1")
+    est = tmp_path / "Estudos"
+    assert (
+        servico.caminho_anotacao(t).parent
+        == est / "Anotações" / f"Fase {t.fase} - {servico.curriculo.fase(t.fase).nome}"
+    )
+    assert servico.material(t, "a.pdf") == est / "Materiais" / f"Fase {t.fase}" / "a.pdf"
+
+
+def test_rota_sem_pasta_usa_subpasta_com_o_id(servico, tmp_path):
+    from dataclasses import replace
+
+    servico.curriculo = replace(servico.curriculo, pasta="sinapse-dev")
+    t = servico.curriculo.topico("sinapse-dev/git-1")
+    est = tmp_path / "Estudos"
+    assert servico.caminho_anotacao(t).parent.parent == est / "Anotações" / "sinapse-dev"
+    assert servico.material(t, "a.pdf") == est / "Materiais" / "sinapse-dev" / f"Fase {t.fase}" / "a.pdf"
+
+
+def test_pasta_do_projeto_usa_chave_da_fase_na_config(servico, tmp_path):
+    proj = tmp_path / "proj"
+    proj.mkdir()
+    servico.vincular_repo(2, "eu/api", str(proj))
+    assert Config(servico.config.arquivo)["projetos"] == {"sinapse-dev/fase-2": str(proj)}
+    assert '"sinapse-dev/fase-2"' in dump_toml(servico.config.dados)
+    assert servico.pasta_projeto(2) == proj and servico.pasta_projeto(1) is None

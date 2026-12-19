@@ -36,7 +36,9 @@ class Servico:
         self._hoje = hoje or date.today
         self._agora = agora or (lambda: datetime.now().astimezone())
         self.curriculo = Curriculo.carregar(DIR_RECURSOS / "trilha")
-        self.conquistas = mod_conquistas.carregar(DIR_RECURSOS / "conquistas.toml")
+        self.conquistas = mod_conquistas.juntar(
+            mod_conquistas.carregar(DIR_RECURSOS / "conquistas.toml"), self.curriculo.conquistas
+        )
         maquina = self.config["geral"].get("maquina") or nome_maquina()
         self.registro = Registro(self.pasta_sync, maquina)
         self.agenda: list[tuple[date, str]] = []
@@ -202,20 +204,20 @@ class Servico:
 
     def vincular_repo(self, fase: int, repo: str, pasta: str = "") -> None:
         if pasta:
-            self.config["projetos"][str(fase)] = pasta
+            self.config["projetos"][self.curriculo.chave_fase(fase)] = pasta
             self.config.salvar()
         self.evento("repo_vinculado", {"fase": self.curriculo.chave_fase(fase), "repo": repo})
 
     def pasta_projeto(self, fase: int | None = None) -> Path | None:
         fase = self.estado.fase_atual() if fase is None else fase
-        p = self.config["projetos"].get(str(fase))
+        p = self.config["projetos"].get(self.curriculo.chave_fase(fase))
         if p and Path(p).expanduser().is_dir():
             return Path(p).expanduser()
         return None
 
     def caminho_anotacao(self, t: Topico) -> Path:
         fase = self.curriculo.fase(t.fase)
-        pasta = self.config.pasta("anotacoes") / f"Fase {fase.id} - {fase.nome}"
+        pasta = self.config.pasta("anotacoes") / self.curriculo.pasta / f"Fase {fase.id} - {fase.nome}"
         novo = pasta / f"{nome_de_nota(t.titulo)}.md"
         antigo = pasta / f"{slug(t.titulo)}.md"
         if antigo.exists() and not novo.exists():
@@ -271,7 +273,7 @@ class Servico:
         return novas
 
     def material(self, t: Topico, arquivo: str) -> Path:
-        return self.config.pasta("materiais") / f"Fase {t.fase}" / arquivo
+        return self.config.pasta("materiais") / self.curriculo.pasta / f"Fase {t.fase}" / arquivo
 
     def agenda_janela(self) -> tuple[date, date]:
         h = self.hoje()
@@ -300,7 +302,7 @@ class Servico:
         self._estado = None
         e = self.estado
         for f in self.curriculo.fases:
-            if not e.chefao_acordado(f.id):
+            if f.chefao is None or not e.chefao_acordado(f.id):
                 continue
             repo = e.repos.get(f.id)
             feitos = e.requisitos.get(f.id, set())

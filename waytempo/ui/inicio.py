@@ -122,7 +122,8 @@ class PaginaInicio(Gtk.Box):
         self.corpo.append(self._semana(e, hoje))
 
         dupla = hbox(12, homogeneous=True)
-        dupla.append(self._chefao(e))
+        if self.servico.curriculo.fase(e.fase_atual()).chefao is not None:
+            dupla.append(self._chefao(e))
         dupla.append(self._revisao(e))
         self.corpo.append(dupla)
 

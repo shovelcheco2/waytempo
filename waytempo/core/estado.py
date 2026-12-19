@@ -310,6 +310,8 @@ class Estado:
             moedas = min(n * regras.MOEDAS["commit"], regras.MOEDAS["commit_teto_dia"])
             g.append(Ganho(dia, "commit", f"{n} commit(s)", xp, moedas))
         for fase in self.curriculo.fases:
+            if fase.chefao is None:
+                continue
             feitos = self.requisitos.get(fase.id, set())
             for r in fase.chefao.requisitos:
                 if r.id in feitos:
@@ -429,10 +431,12 @@ class Estado:
         }
         for f in self.curriculo.fases:
             m[f"fase:{f.id}"] = self.progresso_fase(f.id)
-            m[f"chefao:{f.id}"] = 1.0 if f.chefao.requisitos and self.vida_chefao(f.id) == 0 else 0.0
             for tr in f.trilhas:
                 ids = [t.id for t in tr.topicos]
                 m[f"trilha:{tr.id}"] = sum(1 for i in ids if i in self.concluidos) / len(ids) if ids else 0
+            if f.chefao is None:
+                continue
+            m[f"chefao:{f.id}"] = 1.0 if f.chefao.requisitos and self.vida_chefao(f.id) == 0 else 0.0
             for r in f.chefao.requisitos:
                 m[f"requisito:{r.id}"] = 1.0 if r.id in self.requisitos.get(f.id, set()) else 0.0
         return m

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import tomllib
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,24 +20,41 @@ class Conquista:
     secreta: bool = False
 
 
-def carregar(caminho: Path) -> list[Conquista]:
-    d = tomllib.loads(Path(caminho).read_text(encoding="utf-8"))
+def construir(itens: list[dict], qualificar: Callable[[str], str] | None = None) -> list[Conquista]:
     out = []
-    for c in d["conquista"]:
+    for c in itens:
         if c["raridade"] not in RARIDADES:
             raise ValueError(f"raridade inválida em {c['id']}")
+        metrica = c["metrica"]
+        if qualificar and metrica.startswith("requisito:"):
+            metrica = "requisito:" + qualificar(metrica.removeprefix("requisito:"))
         out.append(
             Conquista(
                 c["id"],
                 c["nome"],
                 c["descricao"],
                 c["raridade"],
-                c["metrica"],
+                metrica,
                 float(c["alvo"]),
                 c.get("icone", "trophy"),
                 bool(c.get("secreta", False)),
             )
         )
+    return out
+
+
+def carregar(caminho: Path) -> list[Conquista]:
+    return construir(tomllib.loads(Path(caminho).read_text(encoding="utf-8"))["conquista"])
+
+
+def juntar(*listas: list[Conquista]) -> list[Conquista]:
+    out: list[Conquista] = []
+    vistos: set[str] = set()
+    for c in (c for lista in listas for c in lista):
+        if c.id in vistos:
+            raise ValueError(f"conquista repetida: {c.id}")
+        vistos.add(c.id)
+        out.append(c)
     return out
 
 

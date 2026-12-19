@@ -1,5 +1,6 @@
 id = 1
 nome = "JavaScript e TypeScript"
+curto = "JS · TS"
 descricao = "A linguagem da web por dentro e o sistema de tipos que deixa o código confiável."
 meses = "2 meses"
 como_seguir = "JavaScript inteiro, depois TypeScript inteiro (ele é JavaScript com tipos, então depende da base). Exercism e projeto no fim, com a linguagem completa na mão."

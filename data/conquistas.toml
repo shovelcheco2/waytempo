@@ -62,24 +62,6 @@ alvo = 1
 icone = "calendario"
 
 [[conquista]]
-id = "git-mestre"
-nome = "Galhos no lugar"
-descricao = "Concluir a trilha de Git da Fase 0."
-raridade = "rara"
-metrica = "trilha:git"
-alvo = 1
-icone = "branch"
-
-[[conquista]]
-id = "bandit-20"
-nome = "Bandit nível 20"
-descricao = "Concluir a trilha de terminal, com o Bandit até o nível 20."
-raridade = "rara"
-metrica = "trilha:terminal"
-alvo = 1
-icone = "terminal"
-
-[[conquista]]
 id = "foco-100h"
 nome = "Cem horas"
 descricao = "Somar 100 horas de foco."
@@ -116,15 +98,6 @@ alvo = 100
 icone = "commit"
 
 [[conquista]]
-id = "cs50"
-nome = "CS50 concluído"
-descricao = "Concluir todas as semanas do CS50x."
-raridade = "epica"
-metrica = "trilha:cs50"
-alvo = 1
-icone = "diploma"
-
-[[conquista]]
 id = "revisoes-30"
 nome = "Revisões em dia por 30 dias"
 descricao = "Zerar as revisões do dia 30 dias seguidos."
@@ -143,15 +116,6 @@ alvo = 100
 icone = "codigo"
 
 [[conquista]]
-id = "api-no-ar"
-nome = "Primeira API no ar"
-descricao = "A API da Fase 2 sobe inteira com docker compose up."
-raridade = "epica"
-metrica = "requisito:sinapse-dev/f2-docker"
-alvo = 1
-icone = "servidor"
-
-[[conquista]]
 id = "semanas-12"
 nome = "Doze semanas fechadas"
 descricao = "Cumprir a meta semanal em 12 semanas."
@@ -161,33 +125,6 @@ alvo = 12
 icone = "calendario"
 
 [[conquista]]
-id = "chefao-0"
-nome = "Fundamentos dominados"
-descricao = "Derrotar o chefão da Fase 0."
-raridade = "epica"
-metrica = "chefao:0"
-alvo = 1
-icone = "escudo"
-
-[[conquista]]
-id = "deploy-aws"
-nome = "Deploy na AWS"
-descricao = "Colocar o projeto no ar na AWS."
-raridade = "lendaria"
-metrica = "requisito:sinapse-dev/f4-deploy"
-alvo = 1
-icone = "nuvem"
-
-[[conquista]]
-id = "certificado-aws"
-nome = "Certificado pela AWS"
-descricao = "Passar na prova Cloud Practitioner."
-raridade = "lendaria"
-metrica = "requisito:sinapse-dev/f4-ccp"
-alvo = 1
-icone = "diploma"
-
-[[conquista]]
 id = "sequencia-100"
 nome = "Cem dias"
 descricao = "Sequência de 100 dias."
@@ -195,15 +132,6 @@ raridade = "lendaria"
 metrica = "sequencia"
 alvo = 100
 icone = "chama"
-
-[[conquista]]
-id = "go"
-nome = "Gopher"
-descricao = "Derrotar o chefão da Fase 5."
-raridade = "lendaria"
-metrica = "chefao:5"
-alvo = 1
-icone = "escudo"
 
 [[conquista]]
 id = "trilha-completa"

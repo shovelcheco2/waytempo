@@ -1,5 +1,6 @@
 id = 5
 nome = "Go"
+curto = "Go"
 descricao = "Uma segunda linguagem, simples e rápida, para reescrever um serviço do projeto."
 meses = "1–2 meses"
 como_seguir = "A linguagem inteira primeiro, depois o Exercism e o projeto."

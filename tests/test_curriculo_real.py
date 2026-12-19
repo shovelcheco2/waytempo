@@ -45,8 +45,8 @@ def test_conquistas_usam_metricas_existentes():
     }
     fases = {f"fase:{f.id}" for f in c.fases} | {f"chefao:{f.id}" for f in c.fases}
     validas = fixas | fases | ids_trilhas | ids_req
-    lista = conquistas.carregar(DADOS / "conquistas.toml")
-    assert len({x.id for x in lista}) == len(lista)
+    lista = conquistas.juntar(conquistas.carregar(DADOS / "conquistas.toml"), c.conquistas)
+    assert len(lista) == 24
     for x in lista:
         assert x.metrica in validas, x.metrica
         assert (DADOS / "icones" / "conquistas" / f"{x.icone}.svg").exists(), x.icone

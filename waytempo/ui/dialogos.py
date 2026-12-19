@@ -31,7 +31,8 @@ class DialogoRepo(Adw.Dialog):
         self.combo = Adw.ComboRow(title="Repositório", model=Gtk.StringList.new(["Carregando…"]), sensitive=False)
         g.add(self.combo)
         self.pasta = Adw.EntryRow(
-            title="Pasta local (opcional)", text=self.servico.config["projetos"].get(str(fid), "")
+            title="Pasta local (opcional)",
+            text=self.servico.config["projetos"].get(self.servico.curriculo.chave_fase(fid), ""),
         )
         g.add(self.pasta)
         b = botao("Vincular", "suggested-action", ao_clicar=self._vincular)
@@ -42,21 +43,14 @@ class DialogoRepo(Adw.Dialog):
         g2 = Adw.PreferencesGroup(
             title="Criar um novo, privado", description="Cria no GitHub com README e clona na pasta de projetos."
         )
-        nome_padrao = {
-            0: "cs50-projeto-final",
-            1: "reescrita-ts",
-            2: "api",
-            3: "front",
-            4: "infra-aws",
-            5: "servico-go",
-        }.get(fid, f"fase-{fid}")
+        nome_padrao = self.servico.curriculo.repositorios.get(fid, f"fase-{fid}")
         self.nome = Adw.EntryRow(title="Nome", text=nome_padrao)
         g2.add(self.nome)
         corpo.append(g2)
         self.b_criar = botao("Criar repositório privado", ao_clicar=self._criar)
         self.b_criar.set_halign(Gtk.Align.END)
         corpo.append(self.b_criar)
-        self.desc = f"Projeto da Fase {fid}: {fase.chefao.nome}"
+        self.desc = f"Projeto da Fase {fid}: {fase.chefao.nome if fase.chefao else fase.nome}"
         tv.set_content(corpo)
         self.set_child(tv)
         self.repos: list[str] = []

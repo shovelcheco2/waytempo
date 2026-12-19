@@ -1,5 +1,6 @@
 id = 4
 nome = "AWS"
+curto = "AWS"
 descricao = "Fundamentos de nuvem, o projeto no ar com infraestrutura como código e duas certificações."
 meses = "1–2 meses"
 como_seguir = "Primeiro o alerta de custo, sempre. Depois fundamentos e serviços, infraestrutura como código com o deploy e, por fim, as provas."

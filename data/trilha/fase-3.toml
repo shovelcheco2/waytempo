@@ -1,5 +1,6 @@
 id = 3
 nome = "Front-end"
+curto = "Front-end"
 descricao = "React pelo jeito oficial e Next.js para dar uma cara à API."
 meses = "1–2 meses"
 como_seguir = "React inteiro pelo site oficial, depois Next.js, depois o projeto."
