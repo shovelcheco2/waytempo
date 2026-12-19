@@ -8,7 +8,7 @@ Rotas de estudo de programação para o GNOME, com metas diárias que se ajustam
 
 Em desenvolvimento. Hoje o app traz uma rota de exemplo (fundamentos de computação até TypeScript, Node, React, AWS e Go). Rotas importadas de currículos abertos, como o OSSU, e a rotina configurável para qualquer escala estão a caminho.
 
-<!-- captura principal: docs/inicio.png -->
+![Tela Início no tema escuro: meta do dia, próximo tópico da trilha e os tópicos seguintes](docs/inicio-escuro.png)
 
 - Rota em fases, com tópicos, links oficiais, exercícios e um projeto no fim de cada fase
 - Meta diária diferente para dia de trabalho, folga, plantão, férias e viagem, com exceções lidas da sua agenda
@@ -18,6 +18,11 @@ Em desenvolvimento. Hoje o app traz uma rota de exemplo (fundamentos de computa�
 - Estatísticas, mapa de calor do ano e previsão de conclusão pelo ritmo real
 - XP, moedas, conquistas e chefões de fase; as moedas só compram tempo de estudo
 - Sincronização entre computadores por um repositório git privado e backup semanal
+
+| Trilha da fase com o tópico atual | Estatísticas com XP por semana e mapa de calor |
+| --- | --- |
+| ![Trilha da fase 0 com os tópicos em ordem, os concluídos e o atual](docs/trilha.png) | ![Estatísticas com cartões de resumo, barras de XP por semana e mapa de calor dos minutos estudados](docs/estatisticas.png) |
+
 
 ## Instalação
 
