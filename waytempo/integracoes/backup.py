@@ -4,6 +4,8 @@ import zipfile
 from datetime import date, datetime
 from pathlib import Path
 
+from waytempo.core.importar import converter_linhas
+
 PASTAS = ("sync", "Anotações", "Certificados")
 
 
@@ -56,13 +58,14 @@ def importar(arquivo: Path, estudos: Path, substituir: bool = False, guarda: Pat
                 continue
             alvo = estudos / nome
             if partes[0] == "sync":
+                dados = converter_linhas(z.read(nome).decode("utf-8"))
                 if substituir:
                     alvo.parent.mkdir(parents=True, exist_ok=True)
-                    alvo.write_bytes(z.read(nome))
+                    alvo.write_text(dados, encoding="utf-8")
                 else:
                     importado = estudos / "sync" / f"importado-{Path(nome).stem}-{datetime.now():%Y%m%d%H%M%S}.jsonl"
                     importado.parent.mkdir(parents=True, exist_ok=True)
-                    importado.write_bytes(z.read(nome))
+                    importado.write_text(dados, encoding="utf-8")
                 n += 1
             elif substituir or not alvo.exists():
                 alvo.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,11 @@
+hoje = "2027-03-10"
+inicio = "2027-03-01"
+feriados = true
+facultativos = true
+
+[metas]
+posto = 60
+folga = 120
+plantao = 15
+indisponivel = 0
+ferias = 150

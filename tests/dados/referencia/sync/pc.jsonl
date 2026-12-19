@@ -1,0 +1,17 @@
+{"dados": {"topico": "cs50-s0"}, "id": "38190567bc304442bc25a8289fd93ea8", "maquina": "pc", "tipo": "topico_concluido", "ts": "2027-03-01T15:00:00+00:00"}
+{"dados": {"topico": "cs50-s1"}, "id": "1888ac8b48b5452ca38cea2a4906e3f6", "maquina": "pc", "tipo": "topico_concluido", "ts": "2027-03-02T15:00:00+00:00"}
+{"dados": {"topico": "cs50-s1"}, "id": "ab6ec7bb3e7e4eed89c384e2ec7c521d", "maquina": "pc", "tipo": "topico_reaberto", "ts": "2027-03-03T15:00:00+00:00"}
+{"dados": {"topico": "git-1"}, "id": "46c0ab315c72466291f8c5d9d736bac0", "maquina": "pc", "tipo": "topico_concluido", "ts": "2027-03-03T15:00:00+00:00"}
+{"dados": {"topico": "cs50-s2"}, "id": "57ffd0d529a1404ba90ef9d726dc5ad1", "maquina": "pc", "tipo": "atual", "ts": "2027-03-04T15:00:00+00:00"}
+{"dados": {"segundos": 120, "topico": "cs50-s2", "video": "abc"}, "id": "0dd457680a1f4a78a07174d5d0ca93e6", "maquina": "pc", "tipo": "posicao", "ts": "2027-03-04T15:00:00+00:00"}
+{"dados": {"topico": "cs50-s0"}, "id": "4fec9de593a848c68156880ded4761ff", "maquina": "pc", "tipo": "anotacao_bonus", "ts": "2027-03-04T15:00:00+00:00"}
+{"dados": {"inicio": "2027-03-05T14:00:00+00:00", "segundos": 3000, "tipo": "foco", "topico": "cs50-s2"}, "id": "9fcf57e4aa1a4196bf15b6fb1d6cf158", "maquina": "pc", "tipo": "foco", "ts": "2027-03-05T15:00:00+00:00"}
+{"dados": {"inicio": "2027-03-05T16:00:00+00:00", "segundos": 1500, "tipo": "foco", "topico": "git-1"}, "id": "67f0e0ec95d4490986bff9007dda0fa4", "maquina": "pc", "tipo": "foco", "ts": "2027-03-05T15:00:00+00:00"}
+{"dados": {"inicio": "2027-03-06T16:00:00+00:00", "segundos": 1200, "tipo": "foco", "topico": ""}, "id": "542b5aa130494fb9b1ba3e76519538ac", "maquina": "pc", "tipo": "foco", "ts": "2027-03-06T15:00:00+00:00"}
+{"dados": {"fonte": "manual", "id": "manual-1", "titulo": "Ex", "topico": "cs50-s0"}, "id": "35d9b61e8f22416bb43b08489b0abf7d", "maquina": "pc", "tipo": "exercicio", "ts": "2027-03-06T15:00:00+00:00"}
+{"dados": {"frente": "f", "id": "c1", "topico": "cs50-s0", "verso": "v"}, "id": "9162da8274af4918b7b870b34d300728", "maquina": "pc", "tipo": "cartao_criado", "ts": "2027-03-06T15:00:00+00:00"}
+{"dados": {"fase": 0, "feito": true, "requisito": "f0-repo"}, "id": "8e0691e10b8340798c9d606680add9cd", "maquina": "pc", "tipo": "requisito", "ts": "2027-03-07T15:00:00+00:00"}
+{"dados": {"fase": 0, "feito": true, "requisito": "f0-readme"}, "id": "f2454a5e50cc4dabb49c90e30a8de543", "maquina": "pc", "tipo": "requisito", "ts": "2027-03-07T15:00:00+00:00"}
+{"dados": {"fase": 0, "feito": false, "requisito": "f0-readme"}, "id": "71ac4a9082df4535a9eea56051b5b2fc", "maquina": "pc", "tipo": "requisito", "ts": "2027-03-08T15:00:00+00:00"}
+{"dados": {"fase": 0, "repo": "exemplo/projeto"}, "id": "84dac5c64e99471f98e4f9409d3a3322", "maquina": "pc", "tipo": "repo_vinculado", "ts": "2027-03-08T15:00:00+00:00"}
+{"dados": {"data": "2027-03-09", "tipo": "plantao"}, "id": "2a7862fd9270432baab37dc5c5c8aca4", "maquina": "pc", "tipo": "escala_ajuste", "ts": "2027-03-08T15:00:00+00:00"}

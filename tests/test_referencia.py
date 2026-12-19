@@ -1,64 +1,48 @@
-import json
+import shutil
 import sys
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import referencia  # noqa: E402
 
+from waytempo.core import importar  # noqa: E402
 from waytempo.core.eventos import Registro  # noqa: E402
 
-HOJE = date(2027, 3, 10)
-
-CONFIG = """[geral]
-inicio = "2027-03-01"
-
-[metas]
-posto = 60
-folga = 120
-plantao = 15
-indisponivel = 0
-ferias = 150
-
-[escala]
-feriados = true
-facultativos = true
-"""
+FIXTURE = Path(__file__).resolve().parent / "dados" / "referencia"
 
 
-def _log(pasta: Path) -> None:
-    r = Registro(pasta, "pc")
-    ts = datetime(2027, 3, 2, 15, tzinfo=timezone.utc)
-    r.adicionar("foco", {"segundos": 3600, "topico": "cs50-s0", "tipo": "foco"}, ts)
-    r.adicionar("topico_concluido", {"topico": "cs50-s0"}, ts)
-    r.adicionar("escala_ajuste", {"data": "2027-03-05", "tipo": "plantao"}, ts)
-
-
-def test_captura_e_confere_sem_tocar_na_origem(tmp_path):
-    origem = tmp_path / "origem"
-    _log(origem)
-    antes = {p.name: p.read_bytes() for p in origem.iterdir()}
-    (tmp_path / "config.toml").write_text(CONFIG)
+def _copia(tmp_path) -> Path:
     pasta = tmp_path / "ref"
-    referencia.capturar(origem, None, tmp_path / "config.toml", pasta, HOJE)
+    shutil.copytree(FIXTURE, pasta)
+    return pasta
 
-    assert {p.name: p.read_bytes() for p in origem.iterdir()} == antes
-    ref = json.loads((pasta / "referencia.json").read_text())
-    assert ref["concluidos"] == {"cs50-s0": "2027-03-02"}
-    assert ref["dias"]["2027-03-05"]["tipo"] == "plantao"
-    assert ref["xp"] > 0
+
+def test_confere_sem_tocar_na_pasta(tmp_path):
+    pasta = _copia(tmp_path)
+    antes = {p.relative_to(pasta): p.read_bytes() for p in pasta.rglob("*") if p.is_file()}
     assert referencia.conferir(pasta) == 0
+    assert {p.relative_to(pasta): p.read_bytes() for p in pasta.rglob("*") if p.is_file()} == antes
 
 
 def test_conferir_aponta_diferenca(tmp_path):
-    origem = tmp_path / "origem"
-    _log(origem)
-    (tmp_path / "config.toml").write_text(CONFIG)
-    pasta = tmp_path / "ref"
-    referencia.capturar(origem, None, tmp_path / "config.toml", pasta, HOJE)
-    Registro(pasta / "sync", "pc").adicionar("topico_reaberto", {"topico": "cs50-s0"}, datetime(2027, 3, 3, tzinfo=timezone.utc))
+    pasta = _copia(tmp_path)
+    Registro(pasta / "sync", "pc").adicionar("topico_reaberto", {"topico": "cs50-s0"}, datetime(2027, 3, 9, tzinfo=timezone.utc))
     assert referencia.conferir(pasta) == 1
+
+
+def test_esquecer_de_qualificar_o_atual_falha(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(importar, "COM_TOPICO", importar.COM_TOPICO - {"atual"})
+    assert referencia.conferir(_copia(tmp_path)) == 1
+    assert "atual: 'cs50-s2' → 'SEM-ROTA:cs50-s2'" in capsys.readouterr().out
+
+
+def test_esquecer_de_qualificar_posicao_e_anotacao_falha(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(importar, "COM_TOPICO", importar.COM_TOPICO - {"posicao", "anotacao_bonus"})
+    assert referencia.conferir(_copia(tmp_path)) == 1
+    saida = capsys.readouterr().out
+    assert "posicoes" in saida and "anotacao_bonus" in saida
 
 
 def test_diferencas_aninhadas():

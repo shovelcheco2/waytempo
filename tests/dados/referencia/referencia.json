@@ -1,0 +1,817 @@
+{
+ "xp": 160,
+ "moedas": 32,
+ "nivel": 2,
+ "ganhos": [
+  [
+   "2027-03-01",
+   "topico",
+   "Semana 0 · Scratch",
+   10,
+   1
+  ],
+  [
+   "2027-03-02",
+   "topico",
+   "Semana 1 · C",
+   10,
+   1
+  ],
+  [
+   "2027-03-03",
+   "topico",
+   "Pro Git · cap. 1 · Primeiros passos",
+   10,
+   1
+  ],
+  [
+   "2027-03-04",
+   "anotacao",
+   "cs50-s0",
+   15,
+   0
+  ],
+  [
+   "2027-03-09",
+   "topico",
+   "Semana 2 · Arrays",
+   10,
+   1
+  ],
+  [
+   "2027-03-06",
+   "exercicio",
+   "Ex",
+   25,
+   3
+  ],
+  [
+   "2027-03-05",
+   "foco",
+   "75 min de foco",
+   30,
+   15
+  ],
+  [
+   "2027-03-07",
+   "chefao",
+   "Repositório vinculado à fase",
+   50,
+   10
+  ]
+ ],
+ "concluidos": {
+  "cs50-s0": "2027-03-01",
+  "cs50-s2": "2027-03-09",
+  "git-1": "2027-03-03"
+ },
+ "exercicios": [
+  "manual-1"
+ ],
+ "requisitos": {
+  "0": [
+   "f0-repo"
+  ]
+ },
+ "repos": {
+  "0": "exemplo/projeto"
+ },
+ "conquistas": {},
+ "compras": [],
+ "cartoes": 1,
+ "atual": "cs50-s2",
+ "minutos_topico": {
+  "cs50-s2": 50,
+  "git-1": 25
+ },
+ "metricas": {
+  "cartoes": 1,
+  "certificados": 0,
+  "chefao:0": 0.0,
+  "chefao:1": 0.0,
+  "chefao:2": 0.0,
+  "chefao:3": 0.0,
+  "chefao:4": 0.0,
+  "chefao:5": 0.0,
+  "commits": 0,
+  "dias_estudados": 2,
+  "dias_livres": 0,
+  "exercicios": 1,
+  "exercism": 0,
+  "fase:0": 0.128571,
+  "fase:1": 0.0,
+  "fase:2": 0.0,
+  "fase:3": 0.0,
+  "fase:4": 0.0,
+  "fase:5": 0.0,
+  "foco_horas": 1.583333,
+  "geral": 0.030981,
+  "nivel": 2,
+  "requisito:f0-certificado": 0.0,
+  "requisito:f0-commits": 0.0,
+  "requisito:f0-escopo": 0.0,
+  "requisito:f0-readme": 0.0,
+  "requisito:f0-repo": 1.0,
+  "requisito:f0-submit": 0.0,
+  "requisito:f0-video": 0.0,
+  "requisito:f1-ci": 0.0,
+  "requisito:f1-commits": 0.0,
+  "requisito:f1-exercism": 0.0,
+  "requisito:f1-readme": 0.0,
+  "requisito:f1-repo": 0.0,
+  "requisito:f1-strict": 0.0,
+  "requisito:f1-testes": 0.0,
+  "requisito:f2-auth": 0.0,
+  "requisito:f2-banco": 0.0,
+  "requisito:f2-bruno": 0.0,
+  "requisito:f2-ci": 0.0,
+  "requisito:f2-docker": 0.0,
+  "requisito:f2-readme": 0.0,
+  "requisito:f2-repo": 0.0,
+  "requisito:f2-testes": 0.0,
+  "requisito:f3-ci": 0.0,
+  "requisito:f3-login": 0.0,
+  "requisito:f3-readme": 0.0,
+  "requisito:f3-repo": 0.0,
+  "requisito:f3-telas": 0.0,
+  "requisito:f3-testes": 0.0,
+  "requisito:f4-budget": 0.0,
+  "requisito:f4-ccp": 0.0,
+  "requisito:f4-deploy": 0.0,
+  "requisito:f4-destroy": 0.0,
+  "requisito:f4-iac": 0.0,
+  "requisito:f4-rds": 0.0,
+  "requisito:f5-ci": 0.0,
+  "requisito:f5-docker": 0.0,
+  "requisito:f5-exercism": 0.0,
+  "requisito:f5-integra": 0.0,
+  "requisito:f5-repo": 0.0,
+  "requisito:f5-testes": 0.0,
+  "revisoes": 0,
+  "revisoes_seguidas": 0,
+  "semanas_cumpridas": 0,
+  "sequencia": 1,
+  "topicos": 3,
+  "trilha:aws-base": 0.0,
+  "trilha:cert": 0.0,
+  "trilha:cs50": 0.181818,
+  "trilha:docker": 0.0,
+  "trilha:exercism-go": 0.0,
+  "trilha:exercism-ts": 0.0,
+  "trilha:git": 0.166667,
+  "trilha:go-base": 0.0,
+  "trilha:iac": 0.0,
+  "trilha:js": 0.0,
+  "trilha:nest": 0.0,
+  "trilha:next": 0.0,
+  "trilha:node": 0.0,
+  "trilha:react": 0.0,
+  "trilha:sql": 0.0,
+  "trilha:terminal": 0.0,
+  "trilha:ts": 0.0
+ },
+ "sequencia": {
+  "atual": 0,
+  "melhor": 1,
+  "congelamentos": 0,
+  "congelados": []
+ },
+ "semanas_cumpridas": [],
+ "previsao": [
+  563.0,
+  1.108333,
+  "2036-12-03"
+ ],
+ "dias": {
+  "2027-03-01": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "perdido",
+   "itens": []
+  },
+  "2027-03-02": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "perdido",
+   "itens": []
+  },
+  "2027-03-03": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "perdido",
+   "itens": []
+  },
+  "2027-03-04": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "perdido",
+   "itens": []
+  },
+  "2027-03-05": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 75,
+   "status": "perdido",
+   "itens": []
+  },
+  "2027-03-06": {
+   "tipo": "plantao",
+   "codigo": "UPA",
+   "origem": "escala",
+   "meta": 15,
+   "feito": 20,
+   "status": "cumprido",
+   "itens": []
+  },
+  "2027-03-07": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "perdido",
+   "itens": []
+  },
+  "2027-03-08": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "pendente",
+   "itens": []
+  },
+  "2027-03-09": {
+   "tipo": "plantao",
+   "codigo": "PLANTÃO",
+   "origem": "manual",
+   "meta": 15,
+   "feito": 0,
+   "status": "pendente",
+   "itens": []
+  },
+  "2027-03-10": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "hoje",
+   "itens": []
+  },
+  "2027-03-11": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-12": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-13": {
+   "tipo": "plantao",
+   "codigo": "UPA",
+   "origem": "escala",
+   "meta": 15,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-14": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-15": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-16": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-17": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-18": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-19": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-20": {
+   "tipo": "plantao",
+   "codigo": "UPA",
+   "origem": "escala",
+   "meta": 15,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-21": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-22": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-23": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-24": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-25": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-26": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-27": {
+   "tipo": "plantao",
+   "codigo": "UPA",
+   "origem": "escala",
+   "meta": 15,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-28": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-29": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-30": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-03-31": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-01": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-02": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-03": {
+   "tipo": "plantao",
+   "codigo": "UPA",
+   "origem": "escala",
+   "meta": 15,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-04": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-05": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-06": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-07": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-08": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-09": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-10": {
+   "tipo": "plantao",
+   "codigo": "UPA",
+   "origem": "escala",
+   "meta": 15,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-11": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-12": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-13": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-14": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-15": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-16": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-17": {
+   "tipo": "plantao",
+   "codigo": "UPA",
+   "origem": "escala",
+   "meta": 15,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-18": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-19": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-20": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-21": {
+   "tipo": "folga",
+   "codigo": "FERIADO",
+   "origem": "feriado",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-22": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-23": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-24": {
+   "tipo": "plantao",
+   "codigo": "UPA",
+   "origem": "escala",
+   "meta": 15,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-25": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-26": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-27": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-28": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-29": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-04-30": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-05-01": {
+   "tipo": "plantao",
+   "codigo": "UPA",
+   "origem": "escala",
+   "meta": 15,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-05-02": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-05-03": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-05-04": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-05-05": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-05-06": {
+   "tipo": "posto",
+   "codigo": "POSTO",
+   "origem": "escala",
+   "meta": 60,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-05-07": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-05-08": {
+   "tipo": "plantao",
+   "codigo": "UPA",
+   "origem": "escala",
+   "meta": 15,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  },
+  "2027-05-09": {
+   "tipo": "folga",
+   "codigo": "FOLGA",
+   "origem": "escala",
+   "meta": 120,
+   "feito": 0,
+   "status": "futuro",
+   "itens": []
+  }
+ }
+}

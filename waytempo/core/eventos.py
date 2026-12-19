@@ -44,6 +44,21 @@ def nome_maquina() -> str:
     return "".join(c if c.isalnum() or c in "-_" else "-" for c in nome)
 
 
+def ler_pasta(pasta: Path) -> dict[str, Evento]:
+    eventos: dict[str, Evento] = {}
+    for arq in sorted(Path(pasta).glob("*.jsonl")):
+        for linha in arq.read_text(encoding="utf-8").splitlines():
+            linha = linha.strip()
+            if not linha:
+                continue
+            try:
+                ev = Evento.de_json(linha)
+            except (ValueError, KeyError):
+                continue
+            eventos[ev.id] = ev
+    return eventos
+
+
 class Registro:
 
     def __init__(self, pasta: Path, maquina: str | None = None):
@@ -59,17 +74,7 @@ class Registro:
         return self.pasta / f"{self.maquina}.jsonl"
 
     def recarregar(self) -> None:
-        eventos: dict[str, Evento] = {}
-        for arq in sorted(self.pasta.glob("*.jsonl")):
-            for n, linha in enumerate(arq.read_text(encoding="utf-8").splitlines(), 1):
-                linha = linha.strip()
-                if not linha:
-                    continue
-                try:
-                    ev = Evento.de_json(linha)
-                except (ValueError, KeyError):
-                    continue
-                eventos[ev.id] = ev
+        eventos = ler_pasta(self.pasta)
         self._eventos = sorted(eventos.values(), key=lambda e: (e.ts, e.id))
         self._ids = set(eventos)
 
