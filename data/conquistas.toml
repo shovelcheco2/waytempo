@@ -147,7 +147,7 @@ id = "api-no-ar"
 nome = "Primeira API no ar"
 descricao = "A API da Fase 2 sobe inteira com docker compose up."
 raridade = "epica"
-metrica = "requisito:f2-docker"
+metrica = "requisito:sinapse-dev/f2-docker"
 alvo = 1
 icone = "servidor"
 
@@ -174,7 +174,7 @@ id = "deploy-aws"
 nome = "Deploy na AWS"
 descricao = "Colocar o projeto no ar na AWS."
 raridade = "lendaria"
-metrica = "requisito:f4-deploy"
+metrica = "requisito:sinapse-dev/f4-deploy"
 alvo = 1
 icone = "nuvem"
 
@@ -183,7 +183,7 @@ id = "certificado-aws"
 nome = "Certificado pela AWS"
 descricao = "Passar na prova Cloud Practitioner."
 raridade = "lendaria"
-metrica = "requisito:f4-ccp"
+metrica = "requisito:sinapse-dev/f4-ccp"
 alvo = 1
 icone = "diploma"
 

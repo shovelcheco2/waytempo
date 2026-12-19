@@ -148,7 +148,7 @@ class Servico:
         self.evento("revisao", {"cartao": cid, "nota": nota})
 
     def marcar_requisito(self, fase: int, req: str, feito: bool = True) -> None:
-        self.evento("requisito", {"fase": fase, "requisito": req, "feito": feito})
+        self.evento("requisito", {"fase": self.curriculo.chave_fase(fase), "requisito": req, "feito": feito})
 
     def comprar(self, item: str, dia: date, para: date | None = None) -> str | None:
         p = self.estado.planejador
@@ -179,7 +179,7 @@ class Servico:
         if pasta:
             self.config["projetos"][str(fase)] = pasta
             self.config.salvar()
-        self.evento("repo_vinculado", {"fase": fase, "repo": repo})
+        self.evento("repo_vinculado", {"fase": self.curriculo.chave_fase(fase), "repo": repo})
 
     def pasta_projeto(self, fase: int | None = None) -> Path | None:
         fase = self.estado.fase_atual() if fase is None else fase
@@ -283,7 +283,7 @@ class Servico:
                 if not req.auto or req.id in feitos:
                     continue
                 if self._auto_ok(req.auto, repo, e, r):
-                    self.registro.adicionar("requisito", {"fase": f.id, "requisito": req.id, "feito": True, "auto": True})
+                    self.registro.adicionar("requisito", {"fase": self.curriculo.chave_fase(f.id), "requisito": req.id, "feito": True, "auto": True})
                     novidades.append(f"chefão: {req.titulo}")
         self.mudou()
         return novidades

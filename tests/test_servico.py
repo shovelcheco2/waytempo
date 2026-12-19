@@ -53,12 +53,12 @@ def test_compra_desconta_moedas_e_recusa_sem_saldo(servico):
 
 
 def test_anotacao_so_da_xp_com_texto_proprio(servico):
-    t = servico.curriculo.topico("git-1")
+    t = servico.curriculo.topico("sinapse-dev/git-1")
     modelo = servico.modelo_anotacao(t)
     servico.salvar_anotacao(t, modelo + "uma\nduas\n")
-    assert "git-1" not in servico.estado.anotacao_bonus
+    assert "sinapse-dev/git-1" not in servico.estado.anotacao_bonus
     servico.salvar_anotacao(t, modelo + "uma\nduas\ntrês\nquatro\ncinco\n")
-    assert "git-1" in servico.estado.anotacao_bonus
+    assert "sinapse-dev/git-1" in servico.estado.anotacao_bonus
     assert servico.caminho_anotacao(t).read_text().endswith("cinco\n")
 
 
@@ -73,7 +73,7 @@ def test_aplicar_coleta_sem_duplicar_e_requisitos_automaticos(servico):
     servico.aplicar(r)
     e = servico.estado
     assert len(e.commits) == 15 and len(e.exercicios) == 1
-    assert {"f0-repo", "f0-commits", "f0-readme"} <= e.requisitos[0]
+    assert {"sinapse-dev/f0-repo", "sinapse-dev/f0-commits", "sinapse-dev/f0-readme"} <= e.requisitos[0]
     assert any("chefão" in n for n in novidades)
 
 
@@ -139,22 +139,22 @@ def test_tempo_manual_conta_e_pode_ser_apagado(servico):
     s = servico
     dia = s.hoje()
     fim = datetime(dia.year, dia.month, dia.day, 10, 0).astimezone()
-    s.registrar_foco(fim - timedelta(minutes=29), 29 * 60, "cs50-s0", "manual")
+    s.registrar_foco(fim - timedelta(minutes=29), 29 * 60, "sinapse-dev/cs50-s0", "manual")
     assert s.estado.minutos[dia] == 29
-    assert s.estado.minutos_topico["cs50-s0"] == 29
+    assert s.estado.minutos_topico["sinapse-dev/cs50-s0"] == 29
     ev = s.focos_do_dia(dia)[0]
     assert ev.dados["tipo"] == "manual"
     s.remover_foco(ev.id)
     assert s.estado.minutos[dia] == 0
-    assert s.estado.minutos_topico["cs50-s0"] == 0
+    assert s.estado.minutos_topico["sinapse-dev/cs50-s0"] == 0
     assert s.focos_do_dia(dia) == []
 
 
 def test_posicao_do_video_e_onde_parei(servico):
     s = servico
-    s.salvar_posicao("cs50-s2", "h5Gc1n8ZuU8", 1745.6)
-    s.salvar_posicao("cs50-s2", "vdCJU-1mB-A", 300)
-    p = s.estado.posicoes["cs50-s2"]
+    s.salvar_posicao("sinapse-dev/cs50-s2", "h5Gc1n8ZuU8", 1745.6)
+    s.salvar_posicao("sinapse-dev/cs50-s2", "vdCJU-1mB-A", 300)
+    p = s.estado.posicoes["sinapse-dev/cs50-s2"]
     assert p["video"] == "vdCJU-1mB-A" and p["videos"]["h5Gc1n8ZuU8"] == 1745.6
     s.salvar_posicao("git-2", texto=" cap. 2.3 ")
     assert s.estado.posicoes["git-2"]["texto"] == "cap. 2.3"
@@ -162,7 +162,7 @@ def test_posicao_do_video_e_onde_parei(servico):
 
 def test_nota_existente_nao_e_sobrescrita_e_resumo_vai_pro_fim(servico):
     s = servico
-    t = s.curriculo.topico("cs50-s0")
+    t = s.curriculo.topico("sinapse-dev/cs50-s0")
     p = s.caminho_anotacao(t)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text("# minha nota\nlinha minha\n", encoding="utf-8")
@@ -174,7 +174,7 @@ def test_nota_existente_nao_e_sobrescrita_e_resumo_vai_pro_fim(servico):
 
 def test_nota_nova_usa_o_modelo_e_xp_vem_do_arquivo(servico):
     s = servico
-    t = s.curriculo.topico("cs50-s1")
+    t = s.curriculo.topico("sinapse-dev/cs50-s1")
     p = s.garantir_nota(t)
     assert p.read_text(encoding="utf-8") == s.modelo_anotacao(t)
     assert not s.checar_nota(t)
@@ -186,7 +186,7 @@ def test_nota_nova_usa_o_modelo_e_xp_vem_do_arquivo(servico):
 
 def test_nota_antiga_ganha_nome_legivel_sem_titulo_repetido(servico):
     s = servico
-    t = s.curriculo.topico("cs50-s0")
+    t = s.curriculo.topico("sinapse-dev/cs50-s0")
     pasta = s.config.pasta("anotacoes") / "Fase 0 - Fundamentos"
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "semana-0-scratch.md").write_text("# Semana 0 · Scratch\n\n- [Aula](u)\n\n## O que aprendi\nbinário\n", encoding="utf-8")

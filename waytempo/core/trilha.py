@@ -115,22 +115,49 @@ class Fase:
         return sum(t.horas for t in self.topicos)
 
 
+def qualificar(rota: str, ident: str) -> str:
+    return ident if not ident or "/" in ident else f"{rota}/{ident}"
+
+
+def rota_de(ident: str) -> str:
+    return ident.partition("/")[0] if "/" in ident else ""
+
+
+def chave_fase(rota: str, fid: int) -> str:
+    return f"{rota}/fase-{fid}"
+
+
+def ler_chave_fase(chave: str) -> tuple[str, int]:
+    rota, _, fase = chave.partition("/")
+    return rota, int(fase.removeprefix("fase-"))
+
+
 def _links(itens) -> tuple[Link, ...]:
     return tuple(Link(i["titulo"], i["url"], i.get("nota", "")) for i in itens or [])
 
 
-def carregar_fase(caminho: Path) -> Fase:
+def _id_local(ident: str) -> str:
+    if "/" in ident:
+        raise ValueError(f"id com barra: {ident}")
+    return ident
+
+
+def carregar_fase(caminho: Path, rota: str) -> Fase:
     d = tomllib.loads(Path(caminho).read_text(encoding="utf-8"))
     fid = int(d["id"])
+
+    def q(ident: str) -> str:
+        return qualificar(rota, _id_local(ident))
+
     trilhas = []
     for tr in d.get("trilhas", []):
         topicos = []
         anterior = None
         for t in tr.get("topicos", []):
-            requer = tuple(t["requer"]) if "requer" in t else ((anterior,) if anterior else ())
+            requer = tuple(q(r) for r in t["requer"]) if "requer" in t else ((anterior,) if anterior else ())
             topicos.append(
                 Topico(
-                    id=t["id"],
+                    id=q(t["id"]),
                     titulo=t["titulo"],
                     fase=fid,
                     trilha=tr["id"],
@@ -146,7 +173,7 @@ def carregar_fase(caminho: Path) -> Fase:
                     videos=tuple(Video(v["yt"], v["titulo"], v.get("idioma", "en")) for v in t.get("videos", [])),
                 )
             )
-            anterior = t["id"]
+            anterior = q(t["id"])
         aj = tr.get("ajuda")
         am = tr.get("ambiente")
         trilhas.append(Trilha(tr["id"], tr["nome"], tuple(topicos), Link(aj["titulo"], aj["url"]) if aj else None,
@@ -155,7 +182,7 @@ def carregar_fase(caminho: Path) -> Fase:
     chefao = Chefao(
         c["nome"],
         c.get("descricao", ""),
-        tuple(Requisito(r["id"], r["titulo"], int(r.get("peso", 1)), r.get("auto", "")) for r in c["requisitos"]),
+        tuple(Requisito(q(r["id"]), r["titulo"], int(r.get("peso", 1)), r.get("auto", "")) for r in c["requisitos"]),
     )
     return Fase(
         id=fid,
@@ -167,19 +194,22 @@ def carregar_fase(caminho: Path) -> Fase:
         acoes=tuple(Acao(a["titulo"], a["tipo"], a.get("alvo", ""), a.get("dica", "")) for a in d.get("acoes", [])),
         roadmap=_links(d.get("roadmap")),
         opcionais=_links(d.get("opcionais")),
-        roteiro=tuple(d.get("roteiro", [])),
+        roteiro=tuple(q(i) for i in d.get("roteiro", [])),
         como_seguir=d.get("como_seguir", ""),
     )
 
 
 @dataclass
 class Curriculo:
+    rota: str
     fases: list[Fase] = field(default_factory=list)
 
     @classmethod
     def carregar(cls, pasta: Path) -> Curriculo:
-        fases = sorted((carregar_fase(p) for p in Path(pasta).glob("fase-*.toml")), key=lambda f: f.id)
-        cur = cls(fases)
+        pasta = Path(pasta)
+        rota = _id_local(tomllib.loads((pasta / "rota.toml").read_text(encoding="utf-8"))["id"])
+        fases = sorted((carregar_fase(p, rota) for p in pasta.glob("fase-*.toml")), key=lambda f: f.id)
+        cur = cls(rota, fases)
         cur.validar()
         return cur
 
@@ -222,6 +252,9 @@ class Curriculo:
 
     def fase(self, fid: int) -> Fase:
         return next(f for f in self.fases if f.id == fid)
+
+    def chave_fase(self, fid: int) -> str:
+        return chave_fase(self.rota, fid)
 
     def exercicio(self, eid: str) -> tuple[Topico, Exercicio] | None:
         for t in self.topicos():

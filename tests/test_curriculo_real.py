@@ -47,6 +47,7 @@ def test_roteiro_cobre_todos_os_topicos_na_ordem_dos_requisitos():
 def test_roteiro_fora_de_ordem_e_recusado(tmp_path):
     import pytest
 
+    (tmp_path / "rota.toml").write_text('id = "x"\n')
     (tmp_path / "fase-0.toml").write_text(
         'id = 0\nnome = "x"\nroteiro = ["b", "a"]\n[[trilhas]]\nid = "t"\nnome = "T"\n'
         '[[trilhas.topicos]]\nid = "a"\ntitulo = "A"\n[[trilhas.topicos]]\nid = "b"\ntitulo = "B"\n'
@@ -60,11 +61,11 @@ def test_proximos_seguem_o_roteiro():
     from waytempo.core.trilha import proximo_topico, proximos_topicos
 
     c = Curriculo.carregar(DADOS / "trilha")
-    assert [t.id for t in proximos_topicos(c, set(), None, 3)] == ["cs50-s0", "cs50-s1", "cs50-s2"]
-    cs50 = {f"cs50-s{i}" for i in range(11)}
-    assert proximo_topico(c, cs50).id == "git-1"
+    assert [t.id for t in proximos_topicos(c, set(), None, 3)] == ["sinapse-dev/cs50-s0", "sinapse-dev/cs50-s1", "sinapse-dev/cs50-s2"]
+    cs50 = {f"sinapse-dev/cs50-s{i}" for i in range(11)}
+    assert proximo_topico(c, cs50).id == "sinapse-dev/git-1"
     fase2 = [t.id for t in c.fase(2).ordem()]
-    assert fase2.index("docker-compose") < fase2.index("pg") and fase2.index("nest-base") + 1 == fase2.index("bruno")
+    assert fase2.index("sinapse-dev/docker-compose") < fase2.index("sinapse-dev/pg") and fase2.index("sinapse-dev/nest-base") + 1 == fase2.index("sinapse-dev/bruno")
 
 
 def test_toda_trilha_tem_onde_pedir_ajuda():
@@ -77,6 +78,6 @@ def test_toda_trilha_tem_onde_pedir_ajuda():
 def test_aulas_do_cs50_tem_video_em_ingles_e_portugues():
     c = Curriculo.carregar(DADOS / "trilha")
     for n in range(10):
-        idiomas = {v.idioma for v in c.topico(f"cs50-s{n}").videos}
+        idiomas = {v.idioma for v in c.topico(f"sinapse-dev/cs50-s{n}").videos}
         assert idiomas == {"en", "pt"}, n
-    assert len(c.topico("ms-dados").videos) == 2
+    assert len(c.topico("sinapse-dev/ms-dados").videos) == 2

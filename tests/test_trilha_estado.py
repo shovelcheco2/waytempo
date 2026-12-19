@@ -24,28 +24,29 @@ def estado(tmp_path, curriculo, eventos=(), hoje=SEG + timedelta(days=2)):
 
 
 def test_prerequisitos_padrao_e_explicitos(curriculo):
-    a2 = curriculo.topico("a2")
-    c1 = curriculo.topico("c1")
-    assert a2.requer == ("a1",)
+    a2 = curriculo.topico("teste/a2")
+    c1 = curriculo.topico("teste/c1")
+    assert a2.requer == ("teste/a1",)
     assert not topico_disponivel(a2, set())
-    assert topico_disponivel(a2, {"a1"})
-    assert not topico_disponivel(c1, {"a2"})
-    assert topico_disponivel(c1, {"a2", "b1"})
+    assert topico_disponivel(a2, {"teste/a1"})
+    assert not topico_disponivel(c1, {"teste/a2"})
+    assert topico_disponivel(c1, {"teste/a2", "teste/b1"})
 
 
 def test_progresso_ponderado_por_horas(curriculo):
     f0 = curriculo.fase(0)
-    assert progresso_fase(f0, {"a1"}) == pytest.approx(0.4)
-    assert progresso_fase(f0, {"a1", "a2", "b1"}) == 1
+    assert progresso_fase(f0, {"teste/a1"}) == pytest.approx(0.4)
+    assert progresso_fase(f0, {"teste/a1", "teste/a2", "teste/b1"}) == 1
 
 
 def test_chefao_acorda_com_fase_anterior_em_80(curriculo):
     assert chefao_acordado(curriculo, 0, set())
-    assert not chefao_acordado(curriculo, 1, {"a1"})
-    assert chefao_acordado(curriculo, 1, {"a1", "a2"})
+    assert not chefao_acordado(curriculo, 1, {"teste/a1"})
+    assert chefao_acordado(curriculo, 1, {"teste/a1", "teste/a2"})
 
 
 def test_curriculo_rejeita_prerequisito_inexistente(tmp_path):
+    (tmp_path / "rota.toml").write_text('id = "x"\n')
     (tmp_path / "fase-0.toml").write_text(
         'id=0\nnome="x"\n[[trilhas]]\nid="t"\nnome="t"\n[[trilhas.topicos]]\nid="x"\ntitulo="x"\nrequer=["nada"]\n'
         '[chefao]\nnome="c"\nrequisitos=[{id="r",titulo="r"}]\n'
@@ -72,9 +73,9 @@ def test_registro_ignora_linha_corrompida(tmp_path):
 
 def test_xp_de_topico_nao_duplica_ao_reabrir(tmp_path, curriculo):
     ev = [
-        ("topico_concluido", {"topico": "a1"}, local(SEG)),
-        ("topico_reaberto", {"topico": "a1"}, local(SEG, 21)),
-        ("topico_concluido", {"topico": "a1"}, local(SEG, 22)),
+        ("topico_concluido", {"topico": "teste/a1"}, local(SEG)),
+        ("topico_reaberto", {"topico": "teste/a1"}, local(SEG, 21)),
+        ("topico_concluido", {"topico": "teste/a1"}, local(SEG, 22)),
     ]
     e = estado(tmp_path, curriculo, ev)
     assert e.xp == regras.XP["topico"]
@@ -97,13 +98,13 @@ def test_exercism_por_dificuldade(tmp_path, curriculo):
 
 def test_foco_em_blocos_de_25_minutos_por_dia(tmp_path, curriculo):
     ev = [
-        ("foco", {"inicio": local(SEG, 19).isoformat(), "segundos": 20 * 60, "topico": "a1"}, local(SEG, 19, 20)),
-        ("foco", {"inicio": local(SEG, 21).isoformat(), "segundos": 31 * 60, "topico": "a1"}, local(SEG, 21, 31)),
+        ("foco", {"inicio": local(SEG, 19).isoformat(), "segundos": 20 * 60, "topico": "teste/a1"}, local(SEG, 19, 20)),
+        ("foco", {"inicio": local(SEG, 21).isoformat(), "segundos": 31 * 60, "topico": "teste/a1"}, local(SEG, 21, 31)),
     ]
     e = estado(tmp_path, curriculo, ev)
     assert e.minutos[SEG] == 51
     assert e.xp == 2 * regras.XP["foco_bloco"]
-    assert e.minutos_fase[0] == 51
+    assert e.minutos_fase["teste/fase-0"] == 51
 
 
 def test_commits_tem_teto_diario(tmp_path, curriculo):
@@ -125,16 +126,24 @@ def test_revisoes_zeradas_dao_bonus_uma_vez_por_dia(tmp_path, curriculo):
 
 def test_chefao_derrotado(tmp_path, curriculo):
     ev = [
-        ("requisito", {"fase": 0, "requisito": "ra"}, local(SEG)),
-        ("requisito", {"fase": 0, "requisito": "rb"}, local(SEG, 21)),
+        ("requisito", {"fase": "teste/fase-0", "requisito": "teste/ra"}, local(SEG)),
+        ("requisito", {"fase": "teste/fase-0", "requisito": "teste/rb"}, local(SEG, 21)),
     ]
     e = estado(tmp_path, curriculo, ev)
     assert e.vida_chefao(0) == 0
     assert e.xp == 50 + 150 + regras.XP["chefao_derrotado"]
 
 
+def test_fase_sem_rota_e_ignorada_sem_quebrar(tmp_path, curriculo):
+    e = estado(tmp_path, curriculo, [
+        ("requisito", {"fase": 0, "requisito": "teste/ra"}, local(SEG)),
+        ("repo_vinculado", {"fase": "0", "repo": "u/r"}, local(SEG)),
+    ])
+    assert e.requisitos.get(0, set()) == set() and e.repos == {}
+
+
 def test_vida_do_chefao_diminui_por_peso(tmp_path, curriculo):
-    e = estado(tmp_path, curriculo, [("requisito", {"fase": 0, "requisito": "ra"}, local(SEG))])
+    e = estado(tmp_path, curriculo, [("requisito", {"fase": "teste/fase-0", "requisito": "teste/ra"}, local(SEG))])
     assert e.vida_chefao(0) == pytest.approx(0.75)
 
 

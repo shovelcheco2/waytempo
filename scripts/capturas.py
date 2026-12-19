@@ -55,18 +55,18 @@ def popular(s: Servico) -> None:
         d += timedelta(days=1)
     concl = ["git-1", "git-2", "git-lgb1", "ms-shell", "ms-scripts", "cs50-s0", "cs50-s1", "bandit-1", "git-3"]
     for i, tid in enumerate(concl):
-        reg.adicionar("topico_concluido", {"topico": tid}, ts(INICIO + timedelta(days=6 * i + 3)))
-    reg.adicionar("atual", {"topico": "cs50-s2"}, ts(HOJE - timedelta(days=2)))
+        reg.adicionar("topico_concluido", {"topico": f"sinapse-dev/{tid}"}, ts(INICIO + timedelta(days=6 * i + 3)))
+    reg.adicionar("atual", {"topico": "sinapse-dev/cs50-s2"}, ts(HOJE - timedelta(days=2)))
     for i, ex in enumerate(["cs50-ps0", "cs50-ps1", "bandit-0-10", "lgb-basico"]):
         reg.adicionar("exercicio", {"id": ex, "fonte": "manual", "titulo": ex, "evidencia": "https://github.com/" if i % 2 else ""},
                       ts(INICIO + timedelta(days=9 * i + 5)))
     for i in range(14):
-        reg.adicionar("cartao_criado", {"id": f"c{i}", "frente": f"O que faz `git rebase -i`? ({i})", "verso": "Reescreve commits.", "topico": "git-3"},
+        reg.adicionar("cartao_criado", {"id": f"c{i}", "frente": f"O que faz `git rebase -i`? ({i})", "verso": "Reescreve commits.", "topico": "sinapse-dev/git-3"},
                       ts(HOJE - timedelta(days=3)))
     for rid in ("f0-escopo", "f0-repo", "f0-commits"):
-        reg.adicionar("requisito", {"fase": 0, "requisito": rid, "feito": True}, ts(HOJE - timedelta(days=5)))
-    reg.adicionar("repo_vinculado", {"fase": 0, "repo": "shovelcheco2/cs50-projeto-final"}, ts(HOJE - timedelta(days=20)))
-    reg.adicionar("foco", {"inicio": datetime(HOJE.year, HOJE.month, HOJE.day, 17, 5, tzinfo=timezone.utc).isoformat(), "segundos": 35 * 60, "topico": "cs50-s2"},
+        reg.adicionar("requisito", {"fase": "sinapse-dev/fase-0", "requisito": f"sinapse-dev/{rid}", "feito": True}, ts(HOJE - timedelta(days=5)))
+    reg.adicionar("repo_vinculado", {"fase": "sinapse-dev/fase-0", "repo": "shovelcheco2/cs50-projeto-final"}, ts(HOJE - timedelta(days=20)))
+    reg.adicionar("foco", {"inicio": datetime(HOJE.year, HOJE.month, HOJE.day, 17, 5, tzinfo=timezone.utc).isoformat(), "segundos": 35 * 60, "topico": "sinapse-dev/cs50-s2"},
                   ts(HOJE, 18))
     s.agenda = [(date(2027, 3, 20), "Bia→"), (date(2027, 3, 21), "DOM"), (date(2027, 3, 13), "→Lia"), (date(2027, 3, 7), "DOM")]
     s.agenda_status = "atualizada"
@@ -119,7 +119,7 @@ def main():
 
                 from waytempo.ui.boas_vindas import BoasVindas
 
-                dialogos = [("boas-vindas", lambda: BoasVindas(j)), ("topico", lambda: DialogoTopico(j, "cs50-s2")), ("dia", lambda: DialogoDia(j, date(2027, 3, 20))),
+                dialogos = [("boas-vindas", lambda: BoasVindas(j)), ("topico", lambda: DialogoTopico(j, "sinapse-dev/cs50-s2")), ("dia", lambda: DialogoDia(j, date(2027, 3, 20))),
                             ("preferencias", lambda: Preferencias(j)), ("cartao", lambda: DialogoCartao(j, "Pergunta")),
                             ("repo", lambda: DialogoRepo(j, 0)), ("agenda-ics", lambda: DialogoAgenda(j)),
                             ("certificado", lambda: DialogoCertificado(j)), ("tempo", lambda: DialogoTempo(j, "cs50-s2", 29)), ("ajuste", lambda: DialogoAjuste(j.paginas["estudo"]))]

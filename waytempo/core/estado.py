@@ -15,10 +15,12 @@ from .trilha import (
     Curriculo,
     chefao_acordado,
     horas_restantes,
+    ler_chave_fase,
     progresso_fase,
     progresso_geral,
     proximo_topico,
     proximos_topicos,
+    rota_de,
     vida_chefao,
 )
 
@@ -71,7 +73,8 @@ class Estado:
         self.minutos: dict[date, int] = defaultdict(int)
         self.focos: dict[str, tuple[date, int, str]] = {}
         self.minutos_topico: dict[str, int] = defaultdict(int)
-        self.minutos_fase: dict[int, int] = defaultdict(int)
+        self.minutos_fase: dict[str, int] = defaultdict(int)
+        self.minutos_rota: dict[str, int] = defaultdict(int)
         self.baralho = Baralho()
         self.revisoes_por_dia: dict[date, int] = defaultdict(int)
         self.revisoes_zeradas: set[date] = set()
@@ -164,9 +167,10 @@ class Estado:
         self.minutos[dia] += minutos
         if tid:
             self.minutos_topico[tid] += minutos
+            self.minutos_rota[rota_de(tid)] += minutos
             t = self.curriculo.topico(tid)
             if t:
-                self.minutos_fase[t.fase] += minutos
+                self.minutos_fase[self.curriculo.chave_fase(t.fase)] += minutos
 
     def _ev_cartao_criado(self, ev, _):
         d = ev.dados
@@ -191,8 +195,16 @@ class Estado:
         if chave not in self.commits:
             self.commits[chave] = {**d, "dia": dia_local(d["data"]) if d.get("data") else data_local(ev.ts)}
 
+    def _fase_ativa(self, chave) -> int | None:
+        if not isinstance(chave, str) or "/" not in chave:
+            return None
+        rota, fid = ler_chave_fase(chave)
+        return fid if rota == self.curriculo.rota else None
+
     def _ev_requisito(self, ev, _):
-        f, r = int(ev.dados["fase"]), ev.dados["requisito"]
+        f, r = self._fase_ativa(ev.dados["fase"]), ev.dados["requisito"]
+        if f is None:
+            return
         if ev.dados.get("feito", True):
             if r not in self.requisitos[f]:
                 self.requisitos_data[r] = data_local(ev.ts)
@@ -222,7 +234,9 @@ class Estado:
             self.escala.ajustes.pop(d, None)
 
     def _ev_repo_vinculado(self, ev, _):
-        self.repos[int(ev.dados["fase"])] = ev.dados["repo"]
+        f = self._fase_ativa(ev.dados["fase"])
+        if f is not None:
+            self.repos[f] = ev.dados["repo"]
 
     def _ev_certificado(self, ev, _):
         self.certificados.append({**ev.dados, "id": ev.id})

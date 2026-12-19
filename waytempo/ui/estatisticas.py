@@ -81,10 +81,13 @@ class PaginaEstatisticas(Gtk.Box):
         p.append(titulo_secao("Tempo por fase"))
         hb = BarrasHorizontais()
         dados = []
-        sem_topico = sum(e.minutos.values()) - sum(e.minutos_fase.values())
+        outras = sum(m for rota, m in e.minutos_rota.items() if rota not in ("", s.curriculo.rota))
+        sem_topico = sum(e.minutos.values()) - sum(e.minutos_fase.values()) - outras
         for f in s.curriculo.fases:
-            m = e.minutos_fase.get(f.id, 0)
+            m = e.minutos_fase.get(s.curriculo.chave_fase(f.id), 0)
             dados.append((f"{f.id} · {f.nome}", m, duracao(m)))
+        if outras > 0:
+            dados.append(("Outras rotas", outras, duracao(outras)))
         if sem_topico > 0:
             dados.append(("Sem tópico", sem_topico, duracao(sem_topico)))
         hb.definir(dados)
