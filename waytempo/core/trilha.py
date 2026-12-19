@@ -165,9 +165,12 @@ def carregar_fase(caminho: Path, rota: str) -> Fase:
                     requer=requer,
                     links=_links(t.get("links")),
                     apoio=_links(t.get("apoio")),
-                    exercicios=tuple(Exercicio(e["id"], e["titulo"], e.get("url", "")) for e in t.get("exercicios", [])),
+                    exercicios=tuple(
+                        Exercicio(e["id"], e["titulo"], e.get("url", "")) for e in t.get("exercicios", [])
+                    ),
                     downloads=tuple(
-                        Download(x["titulo"], x["url"], x["arquivo"], x.get("licenca", "")) for x in t.get("downloads", [])
+                        Download(x["titulo"], x["url"], x["arquivo"], x.get("licenca", ""))
+                        for x in t.get("downloads", [])
                     ),
                     resumo=t.get("resumo", ""),
                     videos=tuple(Video(v["yt"], v["titulo"], v.get("idioma", "en")) for v in t.get("videos", [])),
@@ -176,8 +179,15 @@ def carregar_fase(caminho: Path, rota: str) -> Fase:
             anterior = q(t["id"])
         aj = tr.get("ajuda")
         am = tr.get("ambiente")
-        trilhas.append(Trilha(tr["id"], tr["nome"], tuple(topicos), Link(aj["titulo"], aj["url"]) if aj else None,
-                              Link(am["titulo"], am["url"], am.get("nota", "")) if am else None))
+        trilhas.append(
+            Trilha(
+                tr["id"],
+                tr["nome"],
+                tuple(topicos),
+                Link(aj["titulo"], aj["url"]) if aj else None,
+                Link(am["titulo"], am["url"], am.get("nota", "")) if am else None,
+            )
+        )
     c = d["chefao"]
     chefao = Chefao(
         c["nome"],

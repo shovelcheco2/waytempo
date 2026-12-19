@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 import pytest
 
@@ -9,7 +9,7 @@ from waytempo.core.importar import converter, importar
 from waytempo.core.trilha import Curriculo
 from waytempo.integracoes import backup
 
-TS = datetime(2027, 3, 2, 15, tzinfo=timezone.utc)
+TS = datetime(2027, 3, 2, 15, tzinfo=UTC)
 HOJE = date(2027, 3, 10)
 
 
@@ -17,7 +17,9 @@ def ev(tipo, dados):
     return Evento(tipo, dados, TS, "x", "pc")
 
 
-@pytest.mark.parametrize("tipo", ["topico_concluido", "topico_reaberto", "atual", "posicao", "anotacao_bonus", "foco", "cartao_criado"])
+@pytest.mark.parametrize(
+    "tipo", ["topico_concluido", "topico_reaberto", "atual", "posicao", "anotacao_bonus", "foco", "cartao_criado"]
+)
 def test_topico_ganha_a_rota(tipo):
     assert converter(ev(tipo, {"topico": "cs50-s0"})).dados["topico"] == "sinapse-dev/cs50-s0"
 
@@ -25,7 +27,10 @@ def test_topico_ganha_a_rota(tipo):
 def test_requisito_e_repo_qualificam_fase_e_requisito():
     r = converter(ev("requisito", {"fase": 2, "requisito": "f2-docker", "feito": True}))
     assert r.dados == {"fase": "sinapse-dev/fase-2", "requisito": "sinapse-dev/f2-docker", "feito": True}
-    assert converter(ev("repo_vinculado", {"fase": 0, "repo": "u/r"})).dados == {"fase": "sinapse-dev/fase-0", "repo": "u/r"}
+    assert converter(ev("repo_vinculado", {"fase": 0, "repo": "u/r"})).dados == {
+        "fase": "sinapse-dev/fase-0",
+        "repo": "u/r",
+    }
 
 
 def test_eventos_globais_e_topico_vazio_nao_mudam():
@@ -58,7 +63,10 @@ def test_importar_nao_toca_na_origem_e_mantem_uma_pasta_por_maquina(tmp_path):
     antes = {p.name: p.read_bytes() for p in (tmp_path / "sinapse").iterdir()}
     assert importar(tmp_path / "sinapse", tmp_path / "v2") == 4
     assert {p.name: p.read_bytes() for p in (tmp_path / "sinapse").iterdir()} == antes
-    assert sorted(p.name for p in (tmp_path / "v2").iterdir()) == ["importado-desktop.jsonl", "importado-notebook.jsonl"]
+    assert sorted(p.name for p in (tmp_path / "v2").iterdir()) == [
+        "importado-desktop.jsonl",
+        "importado-notebook.jsonl",
+    ]
     reg = Registro(tmp_path / "v2", "leitura")
     assert {e.dados.get("topico") for e in reg.todos()} >= {"sinapse-dev/cs50-s0", "sinapse-dev/cs50-s1"}
     assert {e.maquina for e in reg.todos()} == {"desktop", "notebook"}
@@ -127,7 +135,7 @@ def test_mesmo_id_em_duas_rotas_nao_se_mistura(tmp_path):
     reg.adicionar("requisito", {"fase": "rota-b/fase-0", "requisito": "rota-b/r1", "feito": True}, TS)
     reg.adicionar("repo_vinculado", {"fase": "rota-b/fase-0", "repo": "u/b"}, TS)
     reg.adicionar("foco", {"segundos": 1800, "topico": "rota-b/intro", "inicio": TS.isoformat()}, TS)
-    e = Estado(reg, a, Escala(), HOJE, datetime(2027, 3, 10, 23, tzinfo=timezone.utc), date(2027, 3, 1))
+    e = Estado(reg, a, Escala(), HOJE, datetime(2027, 3, 10, 23, tzinfo=UTC), date(2027, 3, 1))
     assert e.progresso_fase(0) == 0
     assert e.requisitos.get(0, set()) == set() and e.repos == {}
     assert e.vida_chefao(0) == 1

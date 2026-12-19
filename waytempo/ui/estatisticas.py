@@ -10,7 +10,6 @@ from .comum import MESES_CURTOS, duracao, hbox, limpar, milhar, painel, rolavel,
 from .desenho import Barras, BarrasHorizontais, MapaCalor, Previsao
 
 
-
 class PaginaEstatisticas(Gtk.Box):
     titulo = "Estatísticas"
     icone = "power-profile-performance-symbolic"
@@ -52,8 +51,12 @@ class PaginaEstatisticas(Gtk.Box):
         p.append(titulo_secao("XP por semana", rotulo("últimas 12 semanas", "minusculo", "sutil")))
         b = Barras(190, "destaque")
         b.formato = lambda v: f"{v:.0f} XP"
-        b.definir([(f"{d.day}/{d.month}", v, f"semana de {d.day} {MESES_CURTOS[d.month - 1]}") for d, v in semanas],
-                  referencia=media if media > 0 else None, rotulo_ref=f"média {media:.0f}", destaque=len(semanas) - 1)
+        b.definir(
+            [(f"{d.day}/{d.month}", v, f"semana de {d.day} {MESES_CURTOS[d.month - 1]}") for d, v in semanas],
+            referencia=media if media > 0 else None,
+            rotulo_ref=f"média {media:.0f}",
+            destaque=len(semanas) - 1,
+        )
         p.append(b)
         self.corpo.append(p)
 
@@ -98,8 +101,10 @@ class PaginaEstatisticas(Gtk.Box):
         p = painel(8)
         p.append(titulo_secao("Previsão de conclusão"))
         if prev.data:
-            txt = (f"No ritmo atual ({prev.horas_semana:.1f} h/semana), faltam {prev.horas_restantes:.0f} h: "
-                   f"termina por volta de {MESES_CURTOS[prev.data.month - 1]}/{prev.data.year}.").replace(".", ",", 1)
+            txt = (
+                f"No ritmo atual ({prev.horas_semana:.1f} h/semana), faltam {prev.horas_restantes:.0f} h: "
+                f"termina por volta de {MESES_CURTOS[prev.data.month - 1]}/{prev.data.year}."
+            ).replace(".", ",", 1)
         else:
             txt = "Ainda sem ritmo para calcular. Estude alguns dias e a previsão aparece."
         p.append(rotulo(txt, "sutil", wrap=True))
@@ -108,7 +113,14 @@ class PaginaEstatisticas(Gtk.Box):
         g.definir(pontos, prev.data, s.config.prazo)
         p.append(g)
         if prev.data and s.config.prazo and prev.data > s.config.prazo:
-            p.append(rotulo("Passa do seu prazo. Nada de culpa: ajuste metas ou corte opcionais quando fizer sentido.", "minusculo", "atencao", wrap=True))
+            p.append(
+                rotulo(
+                    "Passa do seu prazo. Nada de culpa: ajuste metas ou corte opcionais quando fizer sentido.",
+                    "minusculo",
+                    "atencao",
+                    wrap=True,
+                )
+            )
         dupla.append(p)
         self.corpo.append(dupla)
 

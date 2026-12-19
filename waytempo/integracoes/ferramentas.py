@@ -24,13 +24,66 @@ class Ferramenta:
 CATALOGO = {
     f.id: f
     for f in [
-        Ferramenta("vscode", "VS Code", "text-editor-symbolic", "Editor de código: abre a pasta do projeto atual", "code", "code.desktop", "vscode"),
-        Ferramenta("terminal", "Terminal", "utilities-terminal-symbolic", "Terminal (Ptyxis) na pasta do projeto atual", "ptyxis", "org.gnome.Ptyxis.desktop"),
-        Ferramenta("dbeaver", "DBeaver", "drive-multidisk-symbolic", "Cliente de banco de dados: abre a conexão do projeto", "dbeaver", "dbeaver-ce.desktop", "dbeaver"),
-        Ferramenta("bruno", "Bruno", "network-transmit-receive-symbolic", "Cliente de API para testar as rotas do projeto", "bruno", "bruno.desktop", "bruno"),
-        Ferramenta("obsidian", "Obsidian", "accessories-text-editor-symbolic", "Suas anotações, no mesmo vault do Waytempo", "obsidian", "obsidian.desktop", "obsidian"),
-        Ferramenta("navegador", "Navegador", "web-browser-symbolic", "Abre o material do tópico atual no navegador padrão", "xdg-open"),
-        Ferramenta("docker", "Docker", "application-x-executable-symbolic", "Contêineres do projeto (docker compose ps)", "docker", item_setup="docker", grafica=False),
+        Ferramenta(
+            "vscode",
+            "VS Code",
+            "text-editor-symbolic",
+            "Editor de código: abre a pasta do projeto atual",
+            "code",
+            "code.desktop",
+            "vscode",
+        ),
+        Ferramenta(
+            "terminal",
+            "Terminal",
+            "utilities-terminal-symbolic",
+            "Terminal (Ptyxis) na pasta do projeto atual",
+            "ptyxis",
+            "org.gnome.Ptyxis.desktop",
+        ),
+        Ferramenta(
+            "dbeaver",
+            "DBeaver",
+            "drive-multidisk-symbolic",
+            "Cliente de banco de dados: abre a conexão do projeto",
+            "dbeaver",
+            "dbeaver-ce.desktop",
+            "dbeaver",
+        ),
+        Ferramenta(
+            "bruno",
+            "Bruno",
+            "network-transmit-receive-symbolic",
+            "Cliente de API para testar as rotas do projeto",
+            "bruno",
+            "bruno.desktop",
+            "bruno",
+        ),
+        Ferramenta(
+            "obsidian",
+            "Obsidian",
+            "accessories-text-editor-symbolic",
+            "Suas anotações, no mesmo vault do Waytempo",
+            "obsidian",
+            "obsidian.desktop",
+            "obsidian",
+        ),
+        Ferramenta(
+            "navegador",
+            "Navegador",
+            "web-browser-symbolic",
+            "Abre o material do tópico atual no navegador padrão",
+            "xdg-open",
+        ),
+        Ferramenta(
+            "docker",
+            "Docker",
+            "application-x-executable-symbolic",
+            "Contêineres do projeto (docker compose ps)",
+            "docker",
+            item_setup="docker",
+            grafica=False,
+        ),
     ]
 }
 
@@ -51,8 +104,12 @@ CLI = [
     ("obsidian", "Obsidian", ["dpkg-query", "-W", "-f=${Version}", "obsidian"], "obsidian"),
 ]
 
-PATHS_EXTRA = ["/usr/local/go/bin", str(Path.home() / "go/bin"), str(Path.home() / ".local/bin"),
-               str(Path.home() / ".local/share/fnm/aliases/default/bin")]
+PATHS_EXTRA = [
+    "/usr/local/go/bin",
+    str(Path.home() / "go/bin"),
+    str(Path.home() / ".local/bin"),
+    str(Path.home() / ".local/share/fnm/aliases/default/bin"),
+]
 _atual = os.environ.get("PATH", "").split(":")
 os.environ["PATH"] = ":".join(_atual + [p for p in PATHS_EXTRA if p not in _atual])
 
@@ -93,7 +150,9 @@ def obsidian(vault: Path, arquivo: Path | None = None) -> None:
     soltar(["xdg-open", "obsidian://open?path=" + urllib.parse.quote(str(alvo))])
 
 
-def dbeaver(nome: str, banco: str = "app", usuario: str = "postgres", senha_no_compose: bool = True, porta: int = 5432) -> None:
+def dbeaver(
+    nome: str, banco: str = "app", usuario: str = "postgres", senha_no_compose: bool = True, porta: int = 5432
+) -> None:
     con = f"driver=postgresql|host=localhost|port={porta}|database={banco}|user={usuario}|name={nome}|connect=false|save=true"
     soltar(["dbeaver", "-con", con])
 

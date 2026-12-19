@@ -9,7 +9,7 @@ from ..core import regras
 from ..core.trilha import topico_disponivel
 from ..integracoes import ferramentas
 from .comum import botao, duracao, hbox, limpar, painel, rolavel, rotulo, titulo_secao, toast, vbox
-from .desenho import BarraVida, BarraProgresso
+from .desenho import BarraProgresso, BarraVida
 
 CURTOS = {0: "Fundamentos", 1: "JS · TS", 2: "Back-end", 3: "Front-end", 4: "AWS", 5: "Go"}
 
@@ -72,7 +72,13 @@ class PaginaTrilha(Gtk.Box):
         esq.append(rotulo(fase.descricao, "sutil", wrap=True))
         links = hbox(6)
         for l in fase.roadmap:
-            b = botao(l.titulo, "flat", "minusculo", icone="adw-external-link-symbolic", ao_clicar=lambda u=l.url: ferramentas.abrir_url(u))
+            b = botao(
+                l.titulo,
+                "flat",
+                "minusculo",
+                icone="adw-external-link-symbolic",
+                ao_clicar=lambda u=l.url: ferramentas.abrir_url(u),
+            )
             links.append(b)
         esq.append(links)
         cab.append(esq)
@@ -81,7 +87,9 @@ class PaginaTrilha(Gtk.Box):
         feitas = sum(t.horas for t in fase.topicos if t.id in concl)
         dir_.append(rotulo(f"{round(prog * 100)}%", "numero-grande", xalign=1))
         dir_.append(BarraProgresso(prog, "sucesso", altura=10))
-        dir_.append(rotulo(f"{feitas:.0f} de {fase.horas:.0f} h · {fase.meses}", "numero", "minusculo", "sutil", xalign=1))
+        dir_.append(
+            rotulo(f"{feitas:.0f} de {fase.horas:.0f} h · {fase.meses}", "numero", "minusculo", "sutil", xalign=1)
+        )
         cab.append(dir_)
         self.corpo.append(cab)
 
@@ -140,7 +148,11 @@ class PaginaTrilha(Gtk.Box):
     def _rodape(self, fase) -> None:
         if fase.opcionais:
             p = painel(6)
-            p.append(titulo_secao("Extras", rotulo("opcional · não conta na trilha, na meta nem no chefão", "minusculo", "sutil")))
+            p.append(
+                titulo_secao(
+                    "Extras", rotulo("opcional · não conta na trilha, na meta nem no chefão", "minusculo", "sutil")
+                )
+            )
             for l in fase.opcionais:
                 linha = Adw.ActionRow(title=l.titulo, subtitle=l.nota, activatable=True)
                 linha.set_subtitle_lines(0)
@@ -173,7 +185,16 @@ class PaginaTrilha(Gtk.Box):
             bol.add_css_class("bloqueado")
             b.add_css_class("bloqueado")
         caixa.append(bol)
-        caixa.append(rotulo(f"{ordem:02d}", "numero", "minusculo", "sutil", valign=Gtk.Align.CENTER, tooltip_text=f"{ordem}º no roteiro"))
+        caixa.append(
+            rotulo(
+                f"{ordem:02d}",
+                "numero",
+                "minusculo",
+                "sutil",
+                valign=Gtk.Align.CENTER,
+                tooltip_text=f"{ordem}º no roteiro",
+            )
+        )
         txt = rotulo(t.titulo, wrap=True, hexpand=True)
         if feito:
             txt.add_css_class("sutil")
@@ -199,7 +220,9 @@ class PaginaTrilha(Gtk.Box):
         vida = e.vida_chefao(fase.id)
         info = vbox(4, valign=Gtk.Align.CENTER, width_request=220)
         if acordado:
-            info.append(rotulo("derrotado" if vida == 0 else f"vida {round(vida * 100)}%", "numero", "atencao", xalign=1))
+            info.append(
+                rotulo("derrotado" if vida == 0 else f"vida {round(vida * 100)}%", "numero", "atencao", xalign=1)
+            )
             info.append(BarraVida(vida))
         else:
             info.append(rotulo("dormindo", "numero", "sutil", xalign=1))
@@ -222,7 +245,14 @@ class PaginaTrilha(Gtk.Box):
             lista.append(linha)
         caixa.append(lista)
         rod = hbox(8)
-        rod.append(rotulo(f"Repositório: {repo}" if repo else "Sem repositório vinculado a esta fase.", "minusculo", "sutil", hexpand=True))
+        rod.append(
+            rotulo(
+                f"Repositório: {repo}" if repo else "Sem repositório vinculado a esta fase.",
+                "minusculo",
+                "sutil",
+                hexpand=True,
+            )
+        )
         rod.append(botao("Vincular repositório", "flat", ao_clicar=lambda: self.janela.vincular_repo(fase.id)))
         caixa.append(rod)
         return caixa
@@ -264,17 +294,33 @@ class DialogoTopico(Adw.Dialog):
         self.corpo.append(cab)
 
         acoes = hbox(8)
-        acoes.append(botao("Estudar agora", "suggested-action", "pill", icone="media-playback-start-symbolic",
-                           ao_clicar=lambda: (self.close(), self.janela.comecar_sessao(t.id))))
+        acoes.append(
+            botao(
+                "Estudar agora",
+                "suggested-action",
+                "pill",
+                icone="media-playback-start-symbolic",
+                ao_clicar=lambda: (self.close(), self.janela.comecar_sessao(t.id)),
+            )
+        )
         if feito:
             acoes.append(botao("Reabrir", "pill", ao_clicar=lambda: self._concluir(False)))
         else:
-            acoes.append(botao("Concluir tópico", "pill", icone="object-select-symbolic", ao_clicar=lambda: self._concluir(True)))
+            acoes.append(
+                botao("Concluir tópico", "pill", icone="object-select-symbolic", ao_clicar=lambda: self._concluir(True))
+            )
         if e.atual != t.id and not feito:
             acoes.append(botao("Fazer deste o próximo passo", "flat", ao_clicar=self._definir_atual))
         if not topico_disponivel(t, concl) and not feito:
             faltam = ", ".join(s.curriculo.topico(r).titulo for r in t.requer if r not in concl)
-            self.corpo.append(rotulo(f"Sugestão de ordem: antes vem {faltam}. Nada impede de começar já.", "minusculo", "sutil", wrap=True))
+            self.corpo.append(
+                rotulo(
+                    f"Sugestão de ordem: antes vem {faltam}. Nada impede de começar já.",
+                    "minusculo",
+                    "sutil",
+                    wrap=True,
+                )
+            )
         self.corpo.append(acoes)
 
         if t.links:
@@ -288,7 +334,10 @@ class DialogoTopico(Adw.Dialog):
             g.add(row)
             self.corpo.append(g)
         if trilha.ajuda:
-            g = Adw.PreferencesGroup(title="Travou?", description="Empacar faz parte. Pergunte a quem já passou por isso, mostrando o que tentou.")
+            g = Adw.PreferencesGroup(
+                title="Travou?",
+                description="Empacar faz parte. Pergunte a quem já passou por isso, mostrando o que tentou.",
+            )
             row = Adw.ActionRow(title=f"Pedir ajuda: {trilha.ajuda.titulo}", activatable=True)
             row.add_prefix(Gtk.Image(icon_name="help-faq-symbolic"))
             row.add_suffix(Gtk.Image(icon_name="adw-external-link-symbolic"))
@@ -312,7 +361,9 @@ class DialogoTopico(Adw.Dialog):
                 g.add(row)
             self.corpo.append(g)
         if t.exercicios:
-            g = Adw.PreferencesGroup(title="Exercícios", description="Evidência (link do commit, print, gist) é opcional e dá +50% de XP.")
+            g = Adw.PreferencesGroup(
+                title="Exercícios", description="Evidência (link do commit, print, gist) é opcional e dá +50% de XP."
+            )
             for ex in t.exercicios:
                 row = Adw.ActionRow(title=ex.titulo)
                 feito_ex = ex.id in e.exercicios
@@ -324,7 +375,9 @@ class DialogoTopico(Adw.Dialog):
                 ch.connect("toggled", lambda c, x=ex: self._exercicio(c, x))
                 row.add_prefix(ch)
                 if ex.url:
-                    b = Gtk.Button(icon_name="adw-external-link-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Abrir enunciado")
+                    b = Gtk.Button(
+                        icon_name="adw-external-link-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Abrir enunciado"
+                    )
                     b.add_css_class("flat")
                     b.connect("clicked", lambda *_, u=ex.url: ferramentas.abrir_url(u))
                     row.add_suffix(b)
@@ -334,9 +387,25 @@ class DialogoTopico(Adw.Dialog):
         notas = vbox(8)
         caminho = s.caminho_anotacao(t)
         ganhou = t.id in e.anotacao_bonus
-        notas.append(titulo_secao("Anotação", rotulo("XP de anotação recebido" if ganhou else "5 linhas suas rendem +15 XP", "minusculo", "sucesso" if ganhou else "sutil")))
+        notas.append(
+            titulo_secao(
+                "Anotação",
+                rotulo(
+                    "XP de anotação recebido" if ganhou else "5 linhas suas rendem +15 XP",
+                    "minusculo",
+                    "sucesso" if ganhou else "sutil",
+                ),
+            )
+        )
         moldura = Gtk.Frame()
-        self.texto = Gtk.TextView(wrap_mode=Gtk.WrapMode.WORD_CHAR, monospace=True, top_margin=12, bottom_margin=12, left_margin=14, right_margin=14)
+        self.texto = Gtk.TextView(
+            wrap_mode=Gtk.WrapMode.WORD_CHAR,
+            monospace=True,
+            top_margin=12,
+            bottom_margin=12,
+            left_margin=14,
+            right_margin=14,
+        )
         self.texto.set_size_request(-1, 260)
         conteudo = s.ler_anotacao(t) or s.modelo_anotacao(t)
         self.texto.get_buffer().set_text(conteudo)
@@ -345,7 +414,9 @@ class DialogoTopico(Adw.Dialog):
         moldura.set_child(self.texto)
         notas.append(moldura)
         rod = hbox(8)
-        rod.append(rotulo(str(caminho).replace(str(caminho.home()), "~"), "minusculo", "sutil", hexpand=True, ellipsize=3))
+        rod.append(
+            rotulo(str(caminho).replace(str(caminho.home()), "~"), "minusculo", "sutil", hexpand=True, ellipsize=3)
+        )
         rod.append(botao("Criar cartão da seleção", "flat", ao_clicar=self._cartao_da_selecao))
         rod.append(botao("Abrir no Obsidian", "flat", ao_clicar=self._obsidian))
         notas.append(rod)
@@ -446,7 +517,10 @@ class DialogoTopico(Adw.Dialog):
         self._alterado = False
         buf = self.texto.get_buffer()
         texto = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
-        if texto.strip() == self.servico.modelo_anotacao(self.t).strip() and not self.servico.caminho_anotacao(self.t).exists():
+        if (
+            texto.strip() == self.servico.modelo_anotacao(self.t).strip()
+            and not self.servico.caminho_anotacao(self.t).exists()
+        ):
             return False
         antes = self.t.id in self.servico.estado.anotacao_bonus
         self.servico.salvar_anotacao(self.t, texto)

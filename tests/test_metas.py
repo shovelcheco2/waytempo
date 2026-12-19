@@ -63,7 +63,7 @@ def test_congelamento_ganho_e_usado_automaticamente():
     ini = SEG
     m = {ini + timedelta(days=i): 200 for i in range(7)}
     m[ini + timedelta(days=7)] = 0
-    for i, v in zip(range(8, 14), [60, 60, 60, 120, 15, 120]):
+    for i, v in zip(range(8, 14), [60, 60, 60, 120, 15, 120], strict=True):
         m[ini + timedelta(days=i)] = v
     p = plan(m, hoje=ini + timedelta(days=15), inicio=ini)
     s = p.sequencia()

@@ -3,7 +3,7 @@ import os
 import random
 import sys
 import tempfile
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -20,9 +20,18 @@ HOJE = date(2027, 3, 16)
 INICIO = date(2027, 1, 4)
 (tmp / "config" / "waytempo" / "config.toml").write_text(
     f'[geral]\ninicio = "{INICIO.isoformat()}"\nmaquina = "demo"\nboas_vindas = true\n\n[pastas]\n'
-    + "".join(f'{k} = "{estudos / v}"\n' for k, v in (("estudos", ""), ("anotacoes", "Anotações"), ("materiais", "Materiais"),
-                                                       ("certificados", "Certificados"), ("backups", "Backups"), ("projetos", "Projetos")))
-    + '\n[sync]\nativo = false\nbackup_semanal = false\n\n[notificacoes]\nativas = false\n'
+    + "".join(
+        f'{k} = "{estudos / v}"\n'
+        for k, v in (
+            ("estudos", ""),
+            ("anotacoes", "Anotações"),
+            ("materiais", "Materiais"),
+            ("certificados", "Certificados"),
+            ("backups", "Backups"),
+            ("projetos", "Projetos"),
+        )
+    )
+    + "\n[sync]\nativo = false\nbackup_semanal = false\n\n[notificacoes]\nativas = false\n"
 )
 
 import gi  # noqa: E402
@@ -41,7 +50,7 @@ def popular(s: Servico) -> None:
     reg = s.registro
 
     def ts(d: date, h: int = 20) -> datetime:
-        return datetime(d.year, d.month, d.day, h, r.randint(0, 59), tzinfo=timezone.utc)
+        return datetime(d.year, d.month, d.day, h, r.randint(0, 59), tzinfo=UTC)
 
     d = INICIO
     while d < HOJE:
@@ -58,20 +67,51 @@ def popular(s: Servico) -> None:
         reg.adicionar("topico_concluido", {"topico": f"sinapse-dev/{tid}"}, ts(INICIO + timedelta(days=6 * i + 3)))
     reg.adicionar("atual", {"topico": "sinapse-dev/cs50-s2"}, ts(HOJE - timedelta(days=2)))
     for i, ex in enumerate(["cs50-ps0", "cs50-ps1", "bandit-0-10", "lgb-basico"]):
-        reg.adicionar("exercicio", {"id": ex, "fonte": "manual", "titulo": ex, "evidencia": "https://github.com/" if i % 2 else ""},
-                      ts(INICIO + timedelta(days=9 * i + 5)))
+        reg.adicionar(
+            "exercicio",
+            {"id": ex, "fonte": "manual", "titulo": ex, "evidencia": "https://github.com/" if i % 2 else ""},
+            ts(INICIO + timedelta(days=9 * i + 5)),
+        )
     for i in range(14):
-        reg.adicionar("cartao_criado", {"id": f"c{i}", "frente": f"O que faz `git rebase -i`? ({i})", "verso": "Reescreve commits.", "topico": "sinapse-dev/git-3"},
-                      ts(HOJE - timedelta(days=3)))
+        reg.adicionar(
+            "cartao_criado",
+            {
+                "id": f"c{i}",
+                "frente": f"O que faz `git rebase -i`? ({i})",
+                "verso": "Reescreve commits.",
+                "topico": "sinapse-dev/git-3",
+            },
+            ts(HOJE - timedelta(days=3)),
+        )
     for rid in ("f0-escopo", "f0-repo", "f0-commits"):
-        reg.adicionar("requisito", {"fase": "sinapse-dev/fase-0", "requisito": f"sinapse-dev/{rid}", "feito": True}, ts(HOJE - timedelta(days=5)))
-    reg.adicionar("repo_vinculado", {"fase": "sinapse-dev/fase-0", "repo": "shovelcheco2/cs50-projeto-final"}, ts(HOJE - timedelta(days=20)))
-    reg.adicionar("foco", {"inicio": datetime(HOJE.year, HOJE.month, HOJE.day, 17, 5, tzinfo=timezone.utc).isoformat(), "segundos": 35 * 60, "topico": "sinapse-dev/cs50-s2"},
-                  ts(HOJE, 18))
-    s.agenda = [(date(2027, 3, 20), "Bia→"), (date(2027, 3, 21), "DOM"), (date(2027, 3, 13), "→Lia"), (date(2027, 3, 7), "DOM")]
+        reg.adicionar(
+            "requisito",
+            {"fase": "sinapse-dev/fase-0", "requisito": f"sinapse-dev/{rid}", "feito": True},
+            ts(HOJE - timedelta(days=5)),
+        )
+    reg.adicionar(
+        "repo_vinculado",
+        {"fase": "sinapse-dev/fase-0", "repo": "shovelcheco2/cs50-projeto-final"},
+        ts(HOJE - timedelta(days=20)),
+    )
+    reg.adicionar(
+        "foco",
+        {
+            "inicio": datetime(HOJE.year, HOJE.month, HOJE.day, 17, 5, tzinfo=UTC).isoformat(),
+            "segundos": 35 * 60,
+            "topico": "sinapse-dev/cs50-s2",
+        },
+        ts(HOJE, 18),
+    )
+    s.agenda = [
+        (date(2027, 3, 20), "Bia→"),
+        (date(2027, 3, 21), "DOM"),
+        (date(2027, 3, 13), "→Lia"),
+        (date(2027, 3, 7), "DOM"),
+    ]
     s.agenda_status = "atualizada"
     s.mudou()
-    for c in s.novas_conquistas():
+    for _ in s.novas_conquistas():
         pass
 
 
@@ -92,24 +132,41 @@ def main():
     app = Adw.Application(application_id="io.github.shovelcheco2.Waytempo.Capturas")
 
     def ativar(a):
-        Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK if tema == "escuro" else Adw.ColorScheme.FORCE_LIGHT)
+        Adw.StyleManager.get_default().set_color_scheme(
+            Adw.ColorScheme.FORCE_DARK if tema == "escuro" else Adw.ColorScheme.FORCE_LIGHT
+        )
         mod_tema.carregar()
         from waytempo.ui.janela import Janela
 
-        s = Servico(Config(), hoje=lambda: HOJE, agora=lambda: datetime(HOJE.year, HOJE.month, HOJE.day, 19, 0).astimezone())
+        s = Servico(
+            Config(), hoje=lambda: HOJE, agora=lambda: datetime(HOJE.year, HOJE.month, HOJE.day, 19, 0).astimezone()
+        )
         popular(s)
         j = Janela(a, s)
         j._primeira_sincronia = lambda: False
         j.sincronizar = lambda *x, **k: None
         j.set_default_size(1360, 900)
         j.present()
-        telas = ["inicio", "estudo", "trilha", "trilha-arvore", "foco", "revisao", "agenda", "estatisticas", "conquistas", "loja", "biblioteca"]
+        telas = [
+            "inicio",
+            "estudo",
+            "trilha",
+            "trilha-arvore",
+            "foco",
+            "revisao",
+            "agenda",
+            "estatisticas",
+            "conquistas",
+            "loja",
+            "biblioteca",
+        ]
         fila = list(telas)
 
         def passo():
             if not fila:
                 from waytempo.ui.agenda import DialogoDia
                 from waytempo.ui.biblioteca import DialogoCertificado
+                from waytempo.ui.boas_vindas import BoasVindas
                 from waytempo.ui.dialogos import DialogoAgenda, DialogoRepo
                 from waytempo.ui.estudo import DialogoAjuste
                 from waytempo.ui.foco import DialogoTempo
@@ -117,12 +174,18 @@ def main():
                 from waytempo.ui.revisao import DialogoCartao
                 from waytempo.ui.trilha import DialogoTopico
 
-                from waytempo.ui.boas_vindas import BoasVindas
-
-                dialogos = [("boas-vindas", lambda: BoasVindas(j)), ("topico", lambda: DialogoTopico(j, "sinapse-dev/cs50-s2")), ("dia", lambda: DialogoDia(j, date(2027, 3, 20))),
-                            ("preferencias", lambda: Preferencias(j)), ("cartao", lambda: DialogoCartao(j, "Pergunta")),
-                            ("repo", lambda: DialogoRepo(j, 0)), ("agenda-ics", lambda: DialogoAgenda(j)),
-                            ("certificado", lambda: DialogoCertificado(j)), ("tempo", lambda: DialogoTempo(j, "cs50-s2", 29)), ("ajuste", lambda: DialogoAjuste(j.paginas["estudo"]))]
+                dialogos = [
+                    ("boas-vindas", lambda: BoasVindas(j)),
+                    ("topico", lambda: DialogoTopico(j, "sinapse-dev/cs50-s2")),
+                    ("dia", lambda: DialogoDia(j, date(2027, 3, 20))),
+                    ("preferencias", lambda: Preferencias(j)),
+                    ("cartao", lambda: DialogoCartao(j, "Pergunta")),
+                    ("repo", lambda: DialogoRepo(j, 0)),
+                    ("agenda-ics", lambda: DialogoAgenda(j)),
+                    ("certificado", lambda: DialogoCertificado(j)),
+                    ("tempo", lambda: DialogoTempo(j, "cs50-s2", 29)),
+                    ("ajuste", lambda: DialogoAjuste(j.paginas["estudo"])),
+                ]
 
                 def proximo_dialogo():
                     if not dialogos:

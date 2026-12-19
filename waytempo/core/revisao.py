@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fsrs import Card, Rating, Scheduler
 
@@ -30,7 +30,7 @@ class Cartao:
 
 
 def _utc(d: datetime) -> datetime:
-    return d.astimezone(timezone.utc)
+    return d.astimezone(UTC)
 
 
 class Baralho:
@@ -62,7 +62,7 @@ class Baralho:
         return c
 
     def pendentes(self, agora: datetime | None = None) -> list[Cartao]:
-        agora = _utc(agora or datetime.now(timezone.utc))
+        agora = _utc(agora or datetime.now(UTC))
         return sorted((c for c in self.cartoes.values() if c.vence <= agora), key=lambda c: c.vence)
 
     def previsao(self, cid: str, agora: datetime) -> dict[str, datetime]:

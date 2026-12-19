@@ -36,7 +36,14 @@ def _documentos() -> Path:
 ESTUDOS = _documentos() / "Waytempo"
 
 PADRAO = {
-    "geral": {"inicio": "", "maquina": "", "boas_vindas": False, "esconder_passos": False, "modo_trilha": "roteiro", "prazo": ""},
+    "geral": {
+        "inicio": "",
+        "maquina": "",
+        "boas_vindas": False,
+        "esconder_passos": False,
+        "modo_trilha": "roteiro",
+        "prazo": "",
+    },
     "pastas": {
         "estudos": str(ESTUDOS),
         "anotacoes": str(ESTUDOS / "Anotações"),

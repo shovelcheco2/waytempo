@@ -1,5 +1,5 @@
 import zipfile
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 import pytest
 
@@ -17,12 +17,21 @@ def servico(tmp_path, monkeypatch):
     cfg = tmp_path / "config.toml"
     cfg.write_text(
         '[geral]\ninicio = "2027-03-01"\nmaquina = "teste"\n[pastas]\n'
-        + "".join(f'{k} = "{est / v}"\n' for k, v in (("estudos", ""), ("anotacoes", "Anotações"), ("materiais", "Materiais"),
-                                                       ("certificados", "Certificados"), ("backups", "Backups"), ("projetos", "Projetos")))
+        + "".join(
+            f'{k} = "{est / v}"\n'
+            for k, v in (
+                ("estudos", ""),
+                ("anotacoes", "Anotações"),
+                ("materiais", "Materiais"),
+                ("certificados", "Certificados"),
+                ("backups", "Backups"),
+                ("projetos", "Projetos"),
+            )
+        )
     )
     from waytempo.servico import Servico
 
-    return Servico(Config(cfg), hoje=lambda: HOJE, agora=lambda: datetime(2027, 3, 16, 20, tzinfo=timezone.utc))
+    return Servico(Config(cfg), hoje=lambda: HOJE, agora=lambda: datetime(2027, 3, 16, 20, tzinfo=UTC))
 
 
 def test_config_preenche_padroes_e_round_trip(tmp_path):
@@ -45,7 +54,7 @@ def test_config_invalida_vira_padrao(tmp_path):
 def test_compra_desconta_moedas_e_recusa_sem_saldo(servico):
     assert servico.comprar("dia_livre", date(2027, 3, 20)) == "Faltam 5 moedas."
     for i in range(4):
-        servico.registrar_foco(datetime(2027, 3, 15, 10 + i, tzinfo=timezone.utc), 25 * 60)
+        servico.registrar_foco(datetime(2027, 3, 15, 10 + i, tzinfo=UTC), 25 * 60)
     antes = servico.estado.moedas
     assert servico.comprar("meia_meta", date(2027, 3, 18)) is None
     assert servico.estado.moedas == antes - 10
@@ -65,8 +74,12 @@ def test_anotacao_so_da_xp_com_texto_proprio(servico):
 def test_aplicar_coleta_sem_duplicar_e_requisitos_automaticos(servico):
     servico.vincular_repo(0, "eu/projeto")
     r = Resultado(
-        commits=[{"repo": "eu/projeto", "sha": f"s{i}", "data": "2027-03-10T12:00:00Z", "mensagem": "m"} for i in range(15)],
-        exercicios=[{"id": "exercism:typescript/two-fer", "fonte": "exercism", "titulo": "Two Fer", "dificuldade": "easy"}],
+        commits=[
+            {"repo": "eu/projeto", "sha": f"s{i}", "data": "2027-03-10T12:00:00Z", "mensagem": "m"} for i in range(15)
+        ],
+        exercicios=[
+            {"id": "exercism:typescript/two-fer", "fonte": "exercism", "titulo": "Two Fer", "dificuldade": "easy"}
+        ],
         readme={"eu/projeto": True},
     )
     novidades = servico.aplicar(r)
@@ -169,7 +182,11 @@ def test_nota_existente_nao_e_sobrescrita_e_resumo_vai_pro_fim(servico):
     assert s.garantir_nota(t).read_text(encoding="utf-8") == "# minha nota\nlinha minha\n"
     s.anexar_resumo(t, "Binário usa posição.")
     texto = p.read_text(encoding="utf-8")
-    assert texto.startswith("# minha nota\nlinha minha") and "## Resumo de" in texto and texto.rstrip().endswith("Binário usa posição.")
+    assert (
+        texto.startswith("# minha nota\nlinha minha")
+        and "## Resumo de" in texto
+        and texto.rstrip().endswith("Binário usa posição.")
+    )
 
 
 def test_nota_nova_usa_o_modelo_e_xp_vem_do_arquivo(servico):
@@ -189,7 +206,9 @@ def test_nota_antiga_ganha_nome_legivel_sem_titulo_repetido(servico):
     t = s.curriculo.topico("sinapse-dev/cs50-s0")
     pasta = s.config.pasta("anotacoes") / "Fase 0 - Fundamentos"
     pasta.mkdir(parents=True, exist_ok=True)
-    (pasta / "semana-0-scratch.md").write_text("# Semana 0 · Scratch\n\n- [Aula](u)\n\n## O que aprendi\nbinário\n", encoding="utf-8")
+    (pasta / "semana-0-scratch.md").write_text(
+        "# Semana 0 · Scratch\n\n- [Aula](u)\n\n## O que aprendi\nbinário\n", encoding="utf-8"
+    )
     p = s.caminho_anotacao(t)
     assert p.name == "Semana 0 · Scratch.md"
     assert not (pasta / "semana-0-scratch.md").exists()

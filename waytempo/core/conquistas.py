@@ -26,8 +26,16 @@ def carregar(caminho: Path) -> list[Conquista]:
         if c["raridade"] not in RARIDADES:
             raise ValueError(f"raridade inválida em {c['id']}")
         out.append(
-            Conquista(c["id"], c["nome"], c["descricao"], c["raridade"], c["metrica"], float(c["alvo"]),
-                      c.get("icone", "trophy"), bool(c.get("secreta", False)))
+            Conquista(
+                c["id"],
+                c["nome"],
+                c["descricao"],
+                c["raridade"],
+                c["metrica"],
+                float(c["alvo"]),
+                c.get("icone", "trophy"),
+                bool(c.get("secreta", False)),
+            )
         )
     return out
 

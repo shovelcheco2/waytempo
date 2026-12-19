@@ -40,8 +40,14 @@ class PaginaConquistas(Gtk.Box):
             if not itens:
                 continue
             self.corpo.append(rotulo(nome, "secao", f"raridade-{rar}"))
-            fb = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True, max_children_per_line=4, min_children_per_line=2,
-                             row_spacing=10, column_spacing=10)
+            fb = Gtk.FlowBox(
+                selection_mode=Gtk.SelectionMode.NONE,
+                homogeneous=True,
+                max_children_per_line=4,
+                min_children_per_line=2,
+                row_spacing=10,
+                column_spacing=10,
+            )
             for c in itens:
                 ok = c.id in ganhas
                 card = vbox(8, "conquista")
@@ -51,7 +57,13 @@ class PaginaConquistas(Gtk.Box):
                 topo.append(icone_svg(c.icone, p[COR_RARIDADE[rar]] if ok else p["texto3"], 30))
                 tt = vbox(2, hexpand=True)
                 tt.append(rotulo(c.nome, "secao", wrap=True))
-                tt.append(rotulo(f"{RARIDADES[rar]}" + (f" · {data_curta(ganhas[c.id])}" if ok else ""), "minusculo", f"raridade-{rar}"))
+                tt.append(
+                    rotulo(
+                        f"{RARIDADES[rar]}" + (f" · {data_curta(ganhas[c.id])}" if ok else ""),
+                        "minusculo",
+                        f"raridade-{rar}",
+                    )
+                )
                 topo.append(tt)
                 card.append(topo)
                 card.append(rotulo(c.descricao, "minusculo", "sutil", wrap=True))
@@ -82,10 +94,19 @@ class PaginaLoja(Gtk.Box):
         cab.append(rotulo("Loja", "titulo-dia", hexpand=True))
         cab.append(rotulo(f"{e.moedas} moedas", "numero-grande", "sucesso"))
         self.corpo.append(cab)
-        self.corpo.append(rotulo("Moedas só compram tempo de estudo: folgas, metas menores e trocas de dia. "
-                                 "Blocos de foco, exercícios, revisões, commits e semanas cumpridas rendem moedas.", "sutil", wrap=True))
+        self.corpo.append(
+            rotulo(
+                "Moedas só compram tempo de estudo: folgas, metas menores e trocas de dia. "
+                "Blocos de foco, exercícios, revisões, commits e semanas cumpridas rendem moedas.",
+                "sutil",
+                wrap=True,
+            )
+        )
 
-        g = Adw.PreferencesGroup(title="Próximos dias", description="Plantão tem meta pequena e nada é bloqueado: se der para estudar, conta.")
+        g = Adw.PreferencesGroup(
+            title="Próximos dias",
+            description="Plantão tem meta pequena e nada é bloqueado: se der para estudar, conta.",
+        )
         for i in range(14):
             d = hoje + timedelta(days=i)
             dm = p.dia(d)
@@ -116,10 +137,19 @@ class PaginaLoja(Gtk.Box):
 
         regras_g = Adw.PreferencesGroup(title="Como funciona")
         for t, sub in (
-            ("Dia livre", f"Custa um terço da meta do dia. Do {regras.DIAS_LIVRES_SEM_ACRESCIMO + 1}º na mesma semana em diante, +50%."),
+            (
+                "Dia livre",
+                f"Custa um terço da meta do dia. Do {regras.DIAS_LIVRES_SEM_ACRESCIMO + 1}º na mesma semana em diante, +50%.",
+            ),
             ("Meia meta", "Metade do preço do dia livre."),
-            ("Trocar dia", f"{regras.PRECO_TROCAR_DIA} moedas: leva a meta para outro dia da mesma semana (pela Agenda)."),
-            ("Congelamento", f"A cada {regras.DIAS_POR_CONGELAMENTO} dias cumpridos você ganha um, até {regras.MAX_CONGELAMENTOS}. Ele protege a sequência sozinho."),
+            (
+                "Trocar dia",
+                f"{regras.PRECO_TROCAR_DIA} moedas: leva a meta para outro dia da mesma semana (pela Agenda).",
+            ),
+            (
+                "Congelamento",
+                f"A cada {regras.DIAS_POR_CONGELAMENTO} dias cumpridos você ganha um, até {regras.MAX_CONGELAMENTOS}. Ele protege a sequência sozinho.",
+            ),
         ):
             regras_g.add(Adw.ActionRow(title=t, subtitle=sub))
         self.corpo.append(regras_g)
@@ -128,7 +158,10 @@ class PaginaLoja(Gtk.Box):
             h = Adw.PreferencesGroup(title="Compras")
             nomes = {"dia_livre": "Dia livre", "meia_meta": "Meia meta", "trocar_dia": "Troca de dia"}
             for c in reversed(e.compras[-20:]):
-                row = Adw.ActionRow(title=f"{nomes.get(c.item, c.item)} · {data_curta(c.data)}" + (f" → {data_curta(c.para)}" if c.para else ""))
+                row = Adw.ActionRow(
+                    title=f"{nomes.get(c.item, c.item)} · {data_curta(c.data)}"
+                    + (f" → {data_curta(c.para)}" if c.para else "")
+                )
                 row.add_suffix(rotulo(f"−{c.preco}", "numero", "sutil"))
                 h.add(row)
             self.corpo.append(h)
@@ -138,4 +171,6 @@ class PaginaLoja(Gtk.Box):
             erro = self.servico.comprar(item, d)
             self.janela.mostrar_toast(erro or f"{nome} em {DIAS[d.weekday()]} {d.day}: −{preco} moedas")
 
-        confirmar(self, f"{nome}?", f"{DIAS[d.weekday()].capitalize()}, {data_curta(d)} · {preco} moedas.", "Comprar", ok)
+        confirmar(
+            self, f"{nome}?", f"{DIAS[d.weekday()].capitalize()}, {data_curta(d)} · {preco} moedas.", "Comprar", ok
+        )

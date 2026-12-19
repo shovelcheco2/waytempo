@@ -2,14 +2,13 @@ from __future__ import annotations
 
 import json
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from gi.repository import GLib, GObject
 
 from .config import DIR_DADOS
 from .core.pomodoro import Config as ConfigTimer
 from .core.pomodoro import Fase, Timer
-
 
 ARQ_ABERTA = DIR_DADOS / "sessao-aberta.json"
 
@@ -39,7 +38,9 @@ class Sessao(GObject.Object):
 
     def _config(self) -> ConfigTimer:
         c = self.servico.config["pomodoro"]
-        return ConfigTimer(int(c["foco"]) * 60, int(c["pausa_curta"]) * 60, int(c["pausa_longa"]) * 60, int(c["ciclos"]))
+        return ConfigTimer(
+            int(c["foco"]) * 60, int(c["pausa_curta"]) * 60, int(c["pausa_longa"]) * 60, int(c["ciclos"])
+        )
 
     @property
     def ativa(self) -> bool:
@@ -111,7 +112,7 @@ class Sessao(GObject.Object):
         ARQ_ABERTA.unlink(missing_ok=True)
         self._salvo = 0.0
         if bloco:
-            inicio = datetime.fromtimestamp(bloco.inicio, timezone.utc)
+            inicio = datetime.fromtimestamp(bloco.inicio, UTC)
             self.servico.registrar_foco(inicio, bloco.segundos, self.topico, "livre" if self.timer.livre else "foco")
 
     def _ligar(self) -> None:
@@ -125,7 +126,7 @@ class Sessao(GObject.Object):
         self._salvo = agora
         if self.em_foco and not self.timer.pausado:
             seg = int(self.decorrido())
-            d = {"fim": datetime.now(timezone.utc).isoformat(), "segundos": seg, "topico": self.topico}
+            d = {"fim": datetime.now(UTC).isoformat(), "segundos": seg, "topico": self.topico}
             try:
                 ARQ_ABERTA.write_text(json.dumps(d), encoding="utf-8")
             except OSError:

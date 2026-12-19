@@ -5,9 +5,22 @@ from datetime import timedelta
 from gi.repository import Adw, Gtk
 
 from ..core.escala import TipoDia
-from .comum import DIAS_CURTOS, botao, data_longa, duracao, hbox, limpar, milhar, painel, rolavel, rotulo, titulo_secao, vbox
 from .boas_vindas import passos_iniciais
-from .desenho import BarraVida, BarraProgresso
+from .comum import (
+    DIAS_CURTOS,
+    botao,
+    data_longa,
+    duracao,
+    hbox,
+    limpar,
+    milhar,
+    painel,
+    rolavel,
+    rotulo,
+    titulo_secao,
+    vbox,
+)
+from .desenho import BarraProgresso, BarraVida
 from .estudo import mmss
 
 CLASSE_CODIGO = {TipoDia.PLANTAO: "codigo-plantao", TipoDia.FOLGA: "codigo-folga", TipoDia.FERIAS: "codigo-folga"}
@@ -45,11 +58,17 @@ class PaginaInicio(Gtk.Box):
             linha.append(rotulo(f"{dm.feito}", "numero-grande"))
             linha.append(rotulo(f"/ {dm.meta} min", "numero", "sutil", valign=Gtk.Align.BASELINE))
         else:
-            linha.append(rotulo(f"{dm.feito} min" if dm.feito else "Sem meta hoje", "numero-grande" if dm.feito else "secao"))
+            linha.append(
+                rotulo(f"{dm.feito} min" if dm.feito else "Sem meta hoje", "numero-grande" if dm.feito else "secao")
+            )
         meta.append(linha)
         mt = BarraProgresso(dm.fracao if dm.meta else (1.0 if dm.feito else 0), "sucesso", altura=12)
         meta.append(mt)
-        legenda = "meta feita" if dm.cumprido else ("tudo o que vier hoje é bônus" if dm.meta <= 0 else f"faltam {duracao(dm.meta - dm.feito)}")
+        legenda = (
+            "meta feita"
+            if dm.cumprido
+            else ("tudo o que vier hoje é bônus" if dm.meta <= 0 else f"faltam {duracao(dm.meta - dm.feito)}")
+        )
         meta.append(rotulo(legenda, "minusculo", "sucesso" if dm.cumprido else "sutil", xalign=1))
         topo.append(meta)
         self.corpo.append(topo)
@@ -75,13 +94,22 @@ class PaginaInicio(Gtk.Box):
         l.append(rotulo(f"{seq.atual}", "numero-grande"))
         l.append(rotulo("dia" if seq.atual == 1 else "dias", "sutil", valign=Gtk.Align.CENTER))
         t2.append(l)
-        t2.append(rotulo(f"{seq.congelamentos} congelamento(s) guardado(s) · recorde {seq.melhor}", "minusculo", "sutil"))
+        t2.append(
+            rotulo(f"{seq.congelamentos} congelamento(s) guardado(s) · recorde {seq.melhor}", "minusculo", "sutil")
+        )
         t3 = painel(6)
         t3.append(rotulo("Moedas", "sutil", "minusculo"))
         l = hbox(8)
         l.append(rotulo(str(e.moedas), "numero-grande", "sucesso"))
-        plantao = next((hoje + timedelta(days=i) for i in range(14)
-                        if e.planejador.dia(hoje + timedelta(days=i)).dia.tipo == TipoDia.PLANTAO and e.planejador.dia(hoje + timedelta(days=i)).meta > 0), None)
+        plantao = next(
+            (
+                hoje + timedelta(days=i)
+                for i in range(14)
+                if e.planejador.dia(hoje + timedelta(days=i)).dia.tipo == TipoDia.PLANTAO
+                and e.planejador.dia(hoje + timedelta(days=i)).meta > 0
+            ),
+            None,
+        )
         if plantao:
             dica = f"liberar o plantão de {DIAS_CURTOS[plantao.weekday()]} custa {e.planejador.preco('dia_livre', plantao)}"
             l.append(rotulo(dica, "sutil", "minusculo", valign=Gtk.Align.CENTER))
@@ -105,7 +133,9 @@ class PaginaInicio(Gtk.Box):
         p = painel(10)
         if t is None:
             p.append(rotulo("Trilha completa", "secao"))
-            p.append(rotulo("Todos os tópicos foram concluídos. Os chefões que faltam estão na Trilha.", "sutil", wrap=True))
+            p.append(
+                rotulo("Todos os tópicos foram concluídos. Os chefões que faltam estão na Trilha.", "sutil", wrap=True)
+            )
             return p
         fase = self.servico.curriculo.fase(t.fase)
         trilha = next(tr for tr in fase.trilhas if tr.id == t.trilha)
@@ -135,7 +165,12 @@ class PaginaInicio(Gtk.Box):
             txt.append(rotulo(t.resumo, "sutil", wrap=True))
         linha.append(txt)
         acoes = vbox(6, valign=Gtk.Align.CENTER)
-        b = botao("Retomar" if parou else "Continuar", "suggested-action", "pill", ao_clicar=lambda: self.janela.comecar_sessao(t.id))
+        b = botao(
+            "Retomar" if parou else "Continuar",
+            "suggested-action",
+            "pill",
+            ao_clicar=lambda: self.janela.comecar_sessao(t.id),
+        )
         b.set_tooltip_text("Abre a tela Estudando, no ponto em que você parou, e começa o timer")
         acoes.append(b)
         acoes.append(botao("Ver tópico", "flat", ao_clicar=lambda: self.janela.abrir_topico(t.id)))
@@ -146,7 +181,14 @@ class PaginaInicio(Gtk.Box):
             p.append(Gtk.Separator(margin_top=4))
             cab2 = hbox(8)
             cab2.append(rotulo("Depois", "minusculo", "sutil", hexpand=True))
-            cab2.append(botao("Ver roteiro da fase", "flat", "minusculo", ao_clicar=lambda: self.janela.ir("trilha", fase=t.fase, modo="roteiro")))
+            cab2.append(
+                botao(
+                    "Ver roteiro da fase",
+                    "flat",
+                    "minusculo",
+                    ao_clicar=lambda: self.janela.ir("trilha", fase=t.fase, modo="roteiro"),
+                )
+            )
             p.append(cab2)
             for i, x in enumerate(depois, 2):
                 b = Gtk.Button()
@@ -171,7 +213,12 @@ class PaginaInicio(Gtk.Box):
         if feitos == len(passos):
             return None
         p = painel(8)
-        esconder = botao("Esconder", "flat", "minusculo", ao_clicar=lambda: (cfg.definir("geral", "esconder_passos", True), self.atualizar()))
+        esconder = botao(
+            "Esconder",
+            "flat",
+            "minusculo",
+            ao_clicar=lambda: (cfg.definir("geral", "esconder_passos", True), self.atualizar()),
+        )
         p.append(titulo_secao(f"Comece por aqui · {feitos} de {len(passos)}", esconder))
         lista = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         lista.add_css_class("boxed-list")
@@ -179,7 +226,14 @@ class PaginaInicio(Gtk.Box):
             "boas_vindas": ("Como usar", self.janela.como_usar),
             "agenda": ("Configurar", self.janela.configurar_agenda),
             "sessao": ("Começar", lambda: self.janela.comecar_sessao()),
-            "topico": ("Abrir tópico", lambda: self.janela.abrir_topico(self.servico.estado.proximo().id) if self.servico.estado.proximo() else None),
+            "topico": (
+                "Abrir tópico",
+                lambda: (
+                    self.janela.abrir_topico(self.servico.estado.proximo().id)
+                    if self.servico.estado.proximo()
+                    else None
+                ),
+            ),
             "repo": ("Preferências", self.janela.preferencias),
         }
         for titulo, ok, chave in passos:
@@ -238,7 +292,15 @@ class PaginaInicio(Gtk.Box):
             grade.append(col)
         p.append(grade)
         rod = hbox(8)
-        rod.append(rotulo("Plantão é sempre opcional: a meta é pequena e tudo o que você estudar conta.", "minusculo", "sutil", hexpand=True, wrap=True))
+        rod.append(
+            rotulo(
+                "Plantão é sempre opcional: a meta é pequena e tudo o que você estudar conta.",
+                "minusculo",
+                "sutil",
+                hexpand=True,
+                wrap=True,
+            )
+        )
         rod.append(botao("Planejar semana", "flat", ao_clicar=lambda: self.janela.ir("agenda")))
         p.append(rod)
         return p
@@ -255,7 +317,14 @@ class PaginaInicio(Gtk.Box):
         else:
             vida = e.vida_chefao(fid)
             p.append(BarraVida(vida))
-            p.append(rotulo(f"vida {round(vida * 100)}% · {len(feitos)} de {len(fase.chefao.requisitos)} requisitos", "numero", "minusculo", "sutil"))
+            p.append(
+                rotulo(
+                    f"vida {round(vida * 100)}% · {len(feitos)} de {len(fase.chefao.requisitos)} requisitos",
+                    "numero",
+                    "minusculo",
+                    "sutil",
+                )
+            )
         p.append(botao("Ver requisitos", "flat", ao_clicar=lambda: self.janela.ir("trilha", fase=fid)))
         return p
 
@@ -269,5 +338,7 @@ class PaginaInicio(Gtk.Box):
         p.append(linha)
         total = len(e.baralho.cartoes)
         p.append(rotulo(f"{total} no baralho · zerar as revisões do dia rende XP", "minusculo", "sutil", wrap=True))
-        p.append(botao("Revisar agora" if pend else "Criar cartão", "flat", ao_clicar=lambda: self.janela.ir("revisao")))
+        p.append(
+            botao("Revisar agora" if pend else "Criar cartão", "flat", ao_clicar=lambda: self.janela.ir("revisao"))
+        )
         return p

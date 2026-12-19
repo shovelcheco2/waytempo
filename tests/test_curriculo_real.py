@@ -26,8 +26,23 @@ def test_conquistas_usam_metricas_existentes():
     c = Curriculo.carregar(DADOS / "trilha")
     ids_trilhas = {f"trilha:{tr.id}" for f in c.fases for tr in f.trilhas}
     ids_req = {f"requisito:{r.id}" for f in c.fases for r in f.chefao.requisitos}
-    fixas = {"topicos", "exercicios", "exercism", "commits", "foco_horas", "sequencia", "dias_estudados", "semanas_cumpridas",
-             "cartoes", "revisoes", "revisoes_seguidas", "certificados", "nivel", "dias_livres", "geral"}
+    fixas = {
+        "topicos",
+        "exercicios",
+        "exercism",
+        "commits",
+        "foco_horas",
+        "sequencia",
+        "dias_estudados",
+        "semanas_cumpridas",
+        "cartoes",
+        "revisoes",
+        "revisoes_seguidas",
+        "certificados",
+        "nivel",
+        "dias_livres",
+        "geral",
+    }
     fases = {f"fase:{f.id}" for f in c.fases} | {f"chefao:{f.id}" for f in c.fases}
     validas = fixas | fases | ids_trilhas | ids_req
     lista = conquistas.carregar(DADOS / "conquistas.toml")
@@ -61,11 +76,17 @@ def test_proximos_seguem_o_roteiro():
     from waytempo.core.trilha import proximo_topico, proximos_topicos
 
     c = Curriculo.carregar(DADOS / "trilha")
-    assert [t.id for t in proximos_topicos(c, set(), None, 3)] == ["sinapse-dev/cs50-s0", "sinapse-dev/cs50-s1", "sinapse-dev/cs50-s2"]
+    assert [t.id for t in proximos_topicos(c, set(), None, 3)] == [
+        "sinapse-dev/cs50-s0",
+        "sinapse-dev/cs50-s1",
+        "sinapse-dev/cs50-s2",
+    ]
     cs50 = {f"sinapse-dev/cs50-s{i}" for i in range(11)}
     assert proximo_topico(c, cs50).id == "sinapse-dev/git-1"
     fase2 = [t.id for t in c.fase(2).ordem()]
-    assert fase2.index("sinapse-dev/docker-compose") < fase2.index("sinapse-dev/pg") and fase2.index("sinapse-dev/nest-base") + 1 == fase2.index("sinapse-dev/bruno")
+    assert fase2.index("sinapse-dev/docker-compose") < fase2.index("sinapse-dev/pg") and fase2.index(
+        "sinapse-dev/nest-base"
+    ) + 1 == fase2.index("sinapse-dev/bruno")
 
 
 def test_toda_trilha_tem_onde_pedir_ajuda():

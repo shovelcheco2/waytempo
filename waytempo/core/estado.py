@@ -113,7 +113,9 @@ class Estado:
             premiados.add(tid)
             t = self.curriculo.topico(tid)
             nome = t.titulo if t else tid
-            self._ganhos_eventos.append(Ganho(data_local(ev.ts), "topico", nome, regras.XP["topico"], regras.MOEDAS["topico"]))
+            self._ganhos_eventos.append(
+                Ganho(data_local(ev.ts), "topico", nome, regras.XP["topico"], regras.MOEDAS["topico"])
+            )
 
     def _ev_topico_reaberto(self, ev, _):
         self.concluidos.pop(ev.dados["topico"], None)
@@ -142,8 +144,13 @@ class Estado:
         if d["id"] in self.exercicios:
             return
         self.exercicios[d["id"]] = Exercicio(
-            d["id"], d.get("fonte", "manual"), d.get("titulo", d["id"]), data_local(ev.ts),
-            d.get("topico", ""), d.get("dificuldade", ""), d.get("evidencia", ""),
+            d["id"],
+            d.get("fonte", "manual"),
+            d.get("titulo", d["id"]),
+            data_local(ev.ts),
+            d.get("topico", ""),
+            d.get("dificuldade", ""),
+            d.get("evidencia", ""),
         )
 
     def _ev_exercicio_desfeito(self, ev, _):
@@ -216,7 +223,12 @@ class Estado:
     def _ev_compra(self, ev, _):
         d = ev.dados
         self.compras.append(
-            Compra(d["item"], date.fromisoformat(d["data"]), int(d["preco"]), date.fromisoformat(d["para"]) if d.get("para") else None)
+            Compra(
+                d["item"],
+                date.fromisoformat(d["data"]),
+                int(d["preco"]),
+                date.fromisoformat(d["para"]) if d.get("para") else None,
+            )
         )
         self.gasto += int(d["preco"])
 
@@ -260,7 +272,9 @@ class Estado:
         for e in self.exercicios.values():
             if e.fonte == "exercism":
                 dif = e.dificuldade if e.dificuldade in regras.XP["exercism"] else "easy"
-                g.append(Ganho(e.data, "exercism", e.titulo, regras.XP["exercism"][dif], regras.MOEDAS["exercism"][dif]))
+                g.append(
+                    Ganho(e.data, "exercism", e.titulo, regras.XP["exercism"][dif], regras.MOEDAS["exercism"][dif])
+                )
             else:
                 xp = regras.XP["exercicio_manual"]
                 if e.evidencia.strip():
@@ -269,9 +283,25 @@ class Estado:
         for dia, minutos in self.minutos.items():
             blocos = floor(minutos / regras.MINUTOS_BLOCO_FOCO)
             if blocos:
-                g.append(Ganho(dia, "foco", f"{minutos} min de foco", blocos * regras.XP["foco_bloco"], blocos * regras.MOEDAS["foco_bloco"]))
+                g.append(
+                    Ganho(
+                        dia,
+                        "foco",
+                        f"{minutos} min de foco",
+                        blocos * regras.XP["foco_bloco"],
+                        blocos * regras.MOEDAS["foco_bloco"],
+                    )
+                )
         for dia in self.revisoes_zeradas:
-            g.append(Ganho(dia, "revisao", "revisões do dia em dia", regras.XP["revisoes_zeradas"], regras.MOEDAS["revisoes_zeradas"]))
+            g.append(
+                Ganho(
+                    dia,
+                    "revisao",
+                    "revisões do dia em dia",
+                    regras.XP["revisoes_zeradas"],
+                    regras.MOEDAS["revisoes_zeradas"],
+                )
+            )
         por_dia: dict[date, int] = defaultdict(int)
         for c in self.commits.values():
             por_dia[c["dia"]] += 1
@@ -283,10 +313,26 @@ class Estado:
             feitos = self.requisitos.get(fase.id, set())
             for r in fase.chefao.requisitos:
                 if r.id in feitos:
-                    g.append(Ganho(self.requisitos_data.get(r.id, self.hoje), "chefao", r.titulo, r.peso, regras.MOEDAS["requisito_chefao"]))
+                    g.append(
+                        Ganho(
+                            self.requisitos_data.get(r.id, self.hoje),
+                            "chefao",
+                            r.titulo,
+                            r.peso,
+                            regras.MOEDAS["requisito_chefao"],
+                        )
+                    )
             if fase.chefao.requisitos and vida_chefao(fase.chefao, feitos) == 0:
                 quando = max(self.requisitos_data.get(r.id, self.hoje) for r in fase.chefao.requisitos)
-                g.append(Ganho(quando, "chefao", f"{fase.chefao.nome} derrotado", regras.XP["chefao_derrotado"], regras.MOEDAS["chefao_derrotado"]))
+                g.append(
+                    Ganho(
+                        quando,
+                        "chefao",
+                        f"{fase.chefao.nome} derrotado",
+                        regras.XP["chefao_derrotado"],
+                        regras.MOEDAS["chefao_derrotado"],
+                    )
+                )
         for ini in self.planejador.semanas_cumpridas():
             g.append(Ganho(ini + timedelta(days=6), "semana", "semana cumprida", 0, regras.MOEDAS["semana_cumprida"]))
         return g

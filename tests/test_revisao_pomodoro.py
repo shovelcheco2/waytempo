@@ -1,9 +1,9 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from waytempo.core.pomodoro import Config, Fase, Timer
 from waytempo.core.revisao import Baralho, intervalo_legivel
 
-T0 = datetime(2027, 3, 8, 20, 0, tzinfo=timezone.utc)
+T0 = datetime(2027, 3, 8, 20, 0, tzinfo=UTC)
 
 
 def test_cartao_novo_vence_na_criacao():

@@ -54,7 +54,9 @@ def carregar(url: str | None, cache: Path, inicio: date, fim: date) -> tuple[lis
             motivo = "sem conexão"
     if cache.exists():
         try:
-            return eventos_do_ics(cache.read_bytes(), inicio, fim), f"cópia local ({motivo})" if motivo else "cópia local"
+            return eventos_do_ics(
+                cache.read_bytes(), inicio, fim
+            ), f"cópia local ({motivo})" if motivo else "cópia local"
         except Exception:
             pass
     return [], motivo or "sem agenda"

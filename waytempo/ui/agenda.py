@@ -5,13 +5,35 @@ from datetime import date, timedelta
 from gi.repository import Adw, Gtk
 
 from ..core.escala import TipoDia, inicio_semana
-from .comum import DIAS, DIAS_CURTOS, botao, confirmar, data_longa, duracao, hbox, limpar, mes_ano, painel, rolavel, rotulo, titulo_secao, vbox
+from .comum import (
+    DIAS,
+    DIAS_CURTOS,
+    botao,
+    confirmar,
+    data_longa,
+    duracao,
+    hbox,
+    limpar,
+    mes_ano,
+    painel,
+    rolavel,
+    rotulo,
+    titulo_secao,
+    vbox,
+)
 from .desenho import BarraProgresso
 from .inicio import CLASSE_CODIGO
 
 STATUS = {
-    "cumprido": "meta feita", "hoje": "hoje", "pendente": "dá para compensar na semana", "compensado": "a semana compensou",
-    "perdido": "ficou para trás", "congelado": "congelamento usado", "livre": "dia livre", "neutro": "sem meta", "futuro": "",
+    "cumprido": "meta feita",
+    "hoje": "hoje",
+    "pendente": "dá para compensar na semana",
+    "compensado": "a semana compensou",
+    "perdido": "ficou para trás",
+    "congelado": "congelamento usado",
+    "livre": "dia livre",
+    "neutro": "sem meta",
+    "futuro": "",
 }
 
 
@@ -34,9 +56,22 @@ class PaginaAgenda(Gtk.Box):
         hoje = s.hoje()
 
         cab = hbox(8)
-        cab.append(botao("", "flat", "circular", icone="go-previous-symbolic", ao_clicar=lambda: self._mudar(-1), dica="Mês anterior"))
+        cab.append(
+            botao(
+                "",
+                "flat",
+                "circular",
+                icone="go-previous-symbolic",
+                ao_clicar=lambda: self._mudar(-1),
+                dica="Mês anterior",
+            )
+        )
         cab.append(rotulo(mes_ano(self.mes).capitalize(), "titulo-dia"))
-        cab.append(botao("", "flat", "circular", icone="go-next-symbolic", ao_clicar=lambda: self._mudar(1), dica="Próximo mês"))
+        cab.append(
+            botao(
+                "", "flat", "circular", icone="go-next-symbolic", ao_clicar=lambda: self._mudar(1), dica="Próximo mês"
+            )
+        )
         cab.append(botao("Hoje", "flat", ao_clicar=self._hoje))
         esp = Gtk.Box(hexpand=True)
         cab.append(esp)
@@ -57,16 +92,31 @@ class PaginaAgenda(Gtk.Box):
 
         sem = e.planejador.semana(hoje)
         p = painel(10)
-        p.append(titulo_secao("Semana atual", rotulo(f"{duracao(sem.feito)} de {duracao(sem.meta)}", "numero", "sutil")))
+        p.append(
+            titulo_secao("Semana atual", rotulo(f"{duracao(sem.feito)} de {duracao(sem.meta)}", "numero", "sutil"))
+        )
         p.append(BarraProgresso(min(1, sem.feito / sem.meta) if sem.meta else 0, "sucesso", altura=10))
-        p.append(rotulo("Se a semana fechar a meta, os dias que ficaram para trás são compensados e a sequência não quebra.", "minusculo", "sutil", wrap=True))
+        p.append(
+            rotulo(
+                "Se a semana fechar a meta, os dias que ficaram para trás são compensados e a sequência não quebra.",
+                "minusculo",
+                "sutil",
+                wrap=True,
+            )
+        )
         self.corpo.append(p)
 
         leg = painel(8)
         leg.append(rotulo("Códigos da agenda", "secao"))
-        leg.append(rotulo("Plantão ou DOM: plantão seu · →Nome: você cobre (ocupado) · Nome→: cobrem você (livre) · $Nome: repasse pago · "
-                          "C7h: começo coberto, ainda é plantão · SSA: viagem. Clique num dia para comprar folga ou corrigir a escala.",
-                          "minusculo", "sutil", wrap=True))
+        leg.append(
+            rotulo(
+                "Plantão ou DOM: plantão seu · →Nome: você cobre (ocupado) · Nome→: cobrem você (livre) · $Nome: repasse pago · "
+                "C7h: começo coberto, ainda é plantão · SSA: viagem. Clique num dia para comprar folga ou corrigir a escala.",
+                "minusculo",
+                "sutil",
+                wrap=True,
+            )
+        )
         self.corpo.append(leg)
 
     def _celula(self, d: date, hoje: date) -> Gtk.Widget:
@@ -82,7 +132,9 @@ class PaginaAgenda(Gtk.Box):
             b.add_css_class("hoje")
         c = vbox(3)
         topo = hbox(4)
-        topo.append(rotulo(str(d.day), "numero", "minusculo", "sutil" if d.month != self.mes.month else "", hexpand=True))
+        topo.append(
+            rotulo(str(d.day), "numero", "minusculo", "sutil" if d.month != self.mes.month else "", hexpand=True)
+        )
         if "dia_livre" in dm.itens:
             topo.append(rotulo("livre", "minusculo", "sucesso"))
         elif "meia_meta" in dm.itens:
@@ -136,9 +188,13 @@ class DialogoDia(Adw.Dialog):
         e = s.estado
         p = e.planejador
         dm = p.dia(d)
-        origem = {"agenda": "pela agenda", "manual": "ajuste manual", "feriado": "feriado", "escala": "escala fixa"}[dm.dia.origem]
+        origem = {"agenda": "pela agenda", "manual": "ajuste manual", "feriado": "feriado", "escala": "escala fixa"}[
+            dm.dia.origem
+        ]
         info = Adw.PreferencesGroup()
-        info.add(Adw.ActionRow(title=dm.dia.tipo.rotulo, subtitle=f"{dm.dia.codigo} · {dm.dia.detalhe or '—'} · {origem}"))
+        info.add(
+            Adw.ActionRow(title=dm.dia.tipo.rotulo, subtitle=f"{dm.dia.codigo} · {dm.dia.detalhe or '—'} · {origem}")
+        )
         r = Adw.ActionRow(title="Meta", subtitle=STATUS.get(dm.status, ""))
         r.add_suffix(rotulo(f"{dm.feito} / {dm.meta} min" if dm.meta else f"{dm.feito} min · sem meta", "numero"))
         info.add(r)
@@ -147,7 +203,11 @@ class DialogoDia(Adw.Dialog):
         if d >= s.hoje():
             loja = Adw.PreferencesGroup(title="Loja", description=f"Você tem {e.moedas} moedas.")
             for item, titulo, sub in (
-                ("dia_livre", "Comprar dia livre", "Zera a meta do dia. Do 4º na mesma semana em diante custa 50% a mais."),
+                (
+                    "dia_livre",
+                    "Comprar dia livre",
+                    "Zera a meta do dia. Do 4º na mesma semana em diante custa 50% a mais.",
+                ),
                 ("meia_meta", "Meia meta", "Corta a meta do dia pela metade."),
             ):
                 row = Adw.ActionRow(title=titulo, subtitle=sub)
@@ -163,7 +223,10 @@ class DialogoDia(Adw.Dialog):
                 loja.add(row)
             outros = [x for x in (inicio_semana(d) + timedelta(days=i) for i in range(7)) if x != d and x >= s.hoje()]
             if outros and dm.meta > 0:
-                row = Adw.ComboRow(title="Trocar a meta para outro dia", subtitle=f"Leva a meta inteira para outro dia da semana · {p.preco('trocar_dia', d)} moedas")
+                row = Adw.ComboRow(
+                    title="Trocar a meta para outro dia",
+                    subtitle=f"Leva a meta inteira para outro dia da semana · {p.preco('trocar_dia', d)} moedas",
+                )
                 row.set_model(Gtk.StringList.new([f"{DIAS[x.weekday()]} {x.day}" for x in outros]))
                 b = botao("Trocar", "flat")
                 b.set_valign(Gtk.Align.CENTER)
@@ -172,7 +235,10 @@ class DialogoDia(Adw.Dialog):
                 loja.add(row)
             self.corpo.append(loja)
 
-        ajuste = Adw.PreferencesGroup(title="Corrigir a escala", description="Use quando a agenda não tiver o código certo. A correção vale só para este dia.")
+        ajuste = Adw.PreferencesGroup(
+            title="Corrigir a escala",
+            description="Use quando a agenda não tiver o código certo. A correção vale só para este dia.",
+        )
         opcoes = [None, TipoDia.POSTO, TipoDia.FOLGA, TipoDia.PLANTAO, TipoDia.INDISPONIVEL, TipoDia.FERIAS]
         nomes = ["Automático (agenda e escala)"] + [o.rotulo for o in opcoes[1:]]
         combo = Adw.ComboRow(title="Tipo do dia", model=Gtk.StringList.new(nomes))

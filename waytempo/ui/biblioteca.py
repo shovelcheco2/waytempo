@@ -11,9 +11,24 @@ from ..integracoes import ferramentas
 from .comum import botao, confirmar, hbox, limpar, rolavel, rotulo, vbox
 
 CURSOS = [
-    ("cs50x", "CS50x (Harvard)", "https://cs50.harvard.edu/x/", "Gratuito, com certificado gratuito do próprio CS50. O edX só é preciso para o certificado pago, que não vamos usar."),
-    ("exercism", "Exercism · TypeScript e Go", "https://exercism.org/tracks/typescript", "Login com GitHub. Os envios pelo CLI contam sozinhos no Waytempo."),
-    ("skillbuilder", "AWS Skill Builder", "https://skillbuilder.aws/", "Só na Fase 4. Plano gratuito: não aceite assinatura nem teste grátis."),
+    (
+        "cs50x",
+        "CS50x (Harvard)",
+        "https://cs50.harvard.edu/x/",
+        "Gratuito, com certificado gratuito do próprio CS50. O edX só é preciso para o certificado pago, que não vamos usar.",
+    ),
+    (
+        "exercism",
+        "Exercism · TypeScript e Go",
+        "https://exercism.org/tracks/typescript",
+        "Login com GitHub. Os envios pelo CLI contam sozinhos no Waytempo.",
+    ),
+    (
+        "skillbuilder",
+        "AWS Skill Builder",
+        "https://skillbuilder.aws/",
+        "Só na Fase 4. Plano gratuito: não aceite assinatura nem teste grátis.",
+    ),
     ("nextjs", "Next.js Learn", "https://nextjs.org/learn", "Opcional. Login com GitHub para salvar o progresso."),
 ]
 STATUS = {"feita": "Feita", "pendente": "Pendente", "manual": "Terminar manualmente"}
@@ -36,10 +51,19 @@ class PaginaBiblioteca(Gtk.Box):
         e = s.estado
         cab = hbox(8)
         cab.append(rotulo("Biblioteca", "titulo-dia", hexpand=True))
-        cab.append(botao("Abrir pasta de estudos", "flat", icone="folder-open-symbolic", ao_clicar=lambda: ferramentas.abrir_url(s.pasta_estudos.as_uri())))
+        cab.append(
+            botao(
+                "Abrir pasta de estudos",
+                "flat",
+                icone="folder-open-symbolic",
+                ao_clicar=lambda: ferramentas.abrir_url(s.pasta_estudos.as_uri()),
+            )
+        )
         self.corpo.append(cab)
 
-        g = Adw.PreferencesGroup(title="Materiais para ler offline", description="Só downloads gratuitos e legais, com a licença indicada.")
+        g = Adw.PreferencesGroup(
+            title="Materiais para ler offline", description="Só downloads gratuitos e legais, com a licença indicada."
+        )
         for t in s.curriculo.topicos():
             for d in t.downloads:
                 destino = s.material(t, d.arquivo)
@@ -59,28 +83,53 @@ class PaginaBiblioteca(Gtk.Box):
         if not e.certificados:
             g.add(Adw.ActionRow(title="Nenhum certificado ainda", subtitle="O primeiro deve ser o do CS50x."))
         for c in e.certificados:
-            row = Adw.ActionRow(title=c["nome"], subtitle=f"{c.get('emissor', '')} · {datas.br(date.fromisoformat(c['data']))}")
+            row = Adw.ActionRow(
+                title=c["nome"], subtitle=f"{c.get('emissor', '')} · {datas.br(date.fromisoformat(c['data']))}"
+            )
             if c.get("arquivo"):
-                b = Gtk.Button(icon_name="document-open-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Abrir arquivo")
+                b = Gtk.Button(
+                    icon_name="document-open-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Abrir arquivo"
+                )
                 b.add_css_class("flat")
-                b.connect("clicked", lambda *_, a=c["arquivo"]: ferramentas.abrir_url((s.config.pasta("certificados") / a).as_uri()))
+                b.connect(
+                    "clicked",
+                    lambda *_, a=c["arquivo"]: ferramentas.abrir_url((s.config.pasta("certificados") / a).as_uri()),
+                )
                 row.add_suffix(b)
-            rm = Gtk.Button(icon_name="user-trash-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Remover do registro")
+            rm = Gtk.Button(
+                icon_name="user-trash-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Remover do registro"
+            )
             rm.add_css_class("flat")
-            rm.connect("clicked", lambda *_, cc=c: confirmar(self, "Remover certificado?", "O arquivo continua na pasta Certificados.", "Remover",
-                                                            lambda: s.evento("certificado_removido", {"id": cc["id"]}), destrutivo=True))
+            rm.connect(
+                "clicked",
+                lambda *_, cc=c: confirmar(
+                    self,
+                    "Remover certificado?",
+                    "O arquivo continua na pasta Certificados.",
+                    "Remover",
+                    lambda: s.evento("certificado_removido", {"id": cc["id"]}),
+                    destrutivo=True,
+                ),
+            )
             row.add_suffix(rm)
             g.add(row)
         self.corpo.append(g)
 
-        g = Adw.PreferencesGroup(title="Inscrições", description="Login, senha, código e CAPTCHA são sempre seus. Nada pago é aceito: se só houver opção paga, fica pendente.")
+        g = Adw.PreferencesGroup(
+            title="Inscrições",
+            description="Login, senha, código e CAPTCHA são sempre seus. Nada pago é aceito: se só houver opção paga, fica pendente.",
+        )
         for cid, nome, url, nota in CURSOS:
             atual = e.inscricoes.get(cid, {}).get("status", "pendente")
             row = Adw.ComboRow(title=nome, subtitle=nota, model=Gtk.StringList.new(list(STATUS.values())))
             row.set_subtitle_lines(3)
             row.set_selected(list(STATUS).index(atual))
             row.connect("notify::selected", lambda r, *_, c=cid: self._status(c, list(STATUS)[r.get_selected()]))
-            b = Gtk.Button(icon_name="adw-external-link-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Abrir página de inscrição")
+            b = Gtk.Button(
+                icon_name="adw-external-link-symbolic",
+                valign=Gtk.Align.CENTER,
+                tooltip_text="Abrir página de inscrição",
+            )
             b.add_css_class("flat")
             b.connect("clicked", lambda *_, u=url: ferramentas.abrir_url(u))
             row.add_suffix(b)
@@ -154,6 +203,9 @@ class DialogoCertificado(Adw.Dialog):
             if origem.resolve() != destino.resolve():
                 shutil.copy2(origem, destino)
             arq = destino.name
-        s.evento("certificado", {"nome": nome, "emissor": self.emissor.get_text().strip(), "data": dia.isoformat(), "arquivo": arq})
+        s.evento(
+            "certificado",
+            {"nome": nome, "emissor": self.emissor.get_text().strip(), "data": dia.isoformat(), "arquivo": arq},
+        )
         self.janela.mostrar_toast("Certificado registrado.")
         self.close()

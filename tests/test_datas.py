@@ -1,5 +1,5 @@
 import time
-from datetime import date
+from datetime import UTC, date
 
 import pytest
 
@@ -31,14 +31,14 @@ def test_commit_de_noite_conta_no_dia_local(recife):
 
 
 def test_foco_de_noite_conta_no_dia_local(recife, tmp_path):
-    from datetime import datetime, timezone
+    from datetime import datetime
 
-    from waytempo.core.eventos import Registro
     from waytempo.core.escala import Escala
     from waytempo.core.estado import Estado
+    from waytempo.core.eventos import Registro
 
     reg = Registro(tmp_path)
-    ts = datetime(2026, 12, 16, 1, 30, tzinfo=timezone.utc)
+    ts = datetime(2026, 12, 16, 1, 30, tzinfo=UTC)
     reg.adicionar("foco", {"inicio": ts.isoformat(), "segundos": 1800}, ts)
     reg.adicionar("commit", {"repo": "a/b", "sha": "1", "data": "2026-12-16T01:30:00Z", "mensagem": "m"}, ts)
     from pathlib import Path

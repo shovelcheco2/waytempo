@@ -26,7 +26,9 @@ def _duracao(minutos: int) -> str:
 
 def _enviar(titulo: str, corpo: str) -> None:
     if shutil.which("notify-send"):
-        subprocess.run(["notify-send", "--app-name=Waytempo", "--icon=io.github.shovelcheco2.Waytempo", titulo, corpo], timeout=10)
+        subprocess.run(
+            ["notify-send", "--app-name=Waytempo", "--icon=io.github.shovelcheco2.Waytempo", titulo, corpo], timeout=10
+        )
 
 
 def verificar(servico, agora: datetime | None = None) -> list[tuple[str, str]]:
@@ -45,20 +47,34 @@ def verificar(servico, agora: datetime | None = None) -> list[tuple[str, str]]:
     msgs: list[tuple[str, str, str]] = []
     plantao = dm.dia.tipo == TipoDia.PLANTAO
     if agora.time() >= _hora(cfg["lembrete_hora"]) and not plantao and dm.feito < dm.meta:
-        msgs.append(("meta", "Meta de hoje", f"Faltam {_duracao(dm.meta - dm.feito)}. Se não der, a semana ainda compensa."))
+        msgs.append(
+            ("meta", "Meta de hoje", f"Faltam {_duracao(dm.meta - dm.feito)}. Se não der, a semana ainda compensa.")
+        )
     pend = len(e.baralho.pendentes(e.agora))
     if pend >= int(cfg["revisoes_minimo"]) and not plantao:
         msgs.append(("revisao", "Revisões", f"{pend} cartões esperando. Uns 10 minutos resolvem."))
     if agora.weekday() == 6:
         if agora.time() >= _hora(cfg["planejamento_domingo"]):
-            msgs.append(("planejar", "Semana nova amanhã", "Dá uma olhada na agenda: plantões trocados, dias livres para comprar."))
+            msgs.append(
+                (
+                    "planejar",
+                    "Semana nova amanhã",
+                    "Dá uma olhada na agenda: plantões trocados, dias livres para comprar.",
+                )
+            )
     fase = e.fase_atual()
     repo = e.repos.get(fase)
     if repo:
         datas = [c["dia"] for c in e.commits.values() if c["repo"] == repo]
         dias = int(cfg["dias_sem_commit"])
         if datas and (agora.date() - max(datas)).days >= dias and not plantao:
-            msgs.append(("commit", "Projeto da fase", f"{dias} dias sem commit em {repo.split('/')[-1]}. Um commit pequeno já conta."))
+            msgs.append(
+                (
+                    "commit",
+                    "Projeto da fase",
+                    f"{dias} dias sem commit em {repo.split('/')[-1]}. Um commit pequeno já conta.",
+                )
+            )
     saida = []
     for chave, titulo, corpo in msgs:
         if chave in enviados:

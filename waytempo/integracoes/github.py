@@ -16,12 +16,24 @@ def usuario() -> str:
 
 
 def repos() -> list[dict]:
-    r = rodar(["gh", "repo", "list", "--limit", "200", "--json", "nameWithOwner,isPrivate,updatedAt,description"], timeout=30)
+    r = rodar(
+        ["gh", "repo", "list", "--limit", "200", "--json", "nameWithOwner,isPrivate,updatedAt,description"], timeout=30
+    )
     return json.loads(r.stdout) if r.returncode == 0 else []
 
 
 def criar(nome: str, descricao: str, pasta_pai: str, privado: bool = True) -> tuple[bool, str]:
-    cmd = ["gh", "repo", "create", nome, "--private" if privado else "--public", "--description", descricao, "--clone", "--add-readme"]
+    cmd = [
+        "gh",
+        "repo",
+        "create",
+        nome,
+        "--private" if privado else "--public",
+        "--description",
+        descricao,
+        "--clone",
+        "--add-readme",
+    ]
     r = rodar(cmd, cwd=pasta_pai, timeout=60)
     return r.returncode == 0, (r.stdout + r.stderr).strip()
 

@@ -44,7 +44,7 @@ def enviar(pasta: Path) -> str | None:
 def garantir_identidade(pasta: Path) -> None:
     if rodar(["git", "-C", str(pasta), "config", "user.email"], timeout=10).stdout.strip():
         return
-    r = rodar(["gh", "api", "user", "--jq", '.id, .login'], timeout=20) if tem("gh") else None
+    r = rodar(["gh", "api", "user", "--jq", ".id, .login"], timeout=20) if tem("gh") else None
     if r and r.returncode == 0 and len(r.stdout.split()) == 2:
         uid, login = r.stdout.split()
         rodar(["git", "-C", str(pasta), "config", "user.name", login], timeout=10)
@@ -73,6 +73,21 @@ def criar(pasta: Path, nome: str = "estudos") -> tuple[bool, str]:
             return False, (r.stderr or r.stdout).strip() or "falha no commit"
     if tem_remoto(pasta):
         return True, "Repositório já tinha remoto."
-    r = rodar(["gh", "repo", "create", nome, "--private", "--source", str(pasta), "--remote", "origin", "--push",
-               "--description", "Anotações, certificados e progresso de estudos"], timeout=120)
+    r = rodar(
+        [
+            "gh",
+            "repo",
+            "create",
+            nome,
+            "--private",
+            "--source",
+            str(pasta),
+            "--remote",
+            "origin",
+            "--push",
+            "--description",
+            "Anotações, certificados e progresso de estudos",
+        ],
+        timeout=120,
+    )
     return r.returncode == 0, (r.stdout + r.stderr).strip()

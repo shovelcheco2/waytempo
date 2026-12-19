@@ -18,21 +18,38 @@ class DialogoRepo(Adw.Dialog):
         tv = Adw.ToolbarView()
         tv.add_top_bar(Adw.HeaderBar())
         corpo = vbox(14, margin_top=6, margin_bottom=20, margin_start=18, margin_end=18)
-        corpo.append(rotulo("O Waytempo lê os commits desse repositório (XP e requisitos automáticos do chefão). "
-                            "Os repositórios dos projetos são seus: nada de crédito de IA neles.", "sutil", wrap=True))
+        corpo.append(
+            rotulo(
+                "O Waytempo lê os commits desse repositório (XP e requisitos automáticos do chefão). "
+                "Os repositórios dos projetos são seus: nada de crédito de IA neles.",
+                "sutil",
+                wrap=True,
+            )
+        )
 
         g = Adw.PreferencesGroup(title="Usar um que já existe")
         self.combo = Adw.ComboRow(title="Repositório", model=Gtk.StringList.new(["Carregando…"]), sensitive=False)
         g.add(self.combo)
-        self.pasta = Adw.EntryRow(title="Pasta local (opcional)", text=self.servico.config["projetos"].get(str(fid), ""))
+        self.pasta = Adw.EntryRow(
+            title="Pasta local (opcional)", text=self.servico.config["projetos"].get(str(fid), "")
+        )
         g.add(self.pasta)
         b = botao("Vincular", "suggested-action", ao_clicar=self._vincular)
         b.set_halign(Gtk.Align.END)
         corpo.append(g)
         corpo.append(b)
 
-        g2 = Adw.PreferencesGroup(title="Criar um novo, privado", description="Cria no GitHub com README e clona na pasta de projetos.")
-        nome_padrao = {0: "cs50-projeto-final", 1: "reescrita-ts", 2: "api", 3: "front", 4: "infra-aws", 5: "servico-go"}.get(fid, f"fase-{fid}")
+        g2 = Adw.PreferencesGroup(
+            title="Criar um novo, privado", description="Cria no GitHub com README e clona na pasta de projetos."
+        )
+        nome_padrao = {
+            0: "cs50-projeto-final",
+            1: "reescrita-ts",
+            2: "api",
+            3: "front",
+            4: "infra-aws",
+            5: "servico-go",
+        }.get(fid, f"fase-{fid}")
         self.nome = Adw.EntryRow(title="Nome", text=nome_padrao)
         g2.add(self.nome)
         corpo.append(g2)
@@ -110,10 +127,15 @@ class DialogoAgenda(Adw.Dialog):
         tv = Adw.ToolbarView()
         tv.add_top_bar(Adw.HeaderBar())
         corpo = vbox(14, margin_top=6, margin_bottom=20, margin_start=18, margin_end=18)
-        corpo.append(rotulo(
-            "O Waytempo lê só as exceções da escala (Plantão, DOM, →Nome, Nome→, $Nome, C7h, SSA) pelo endereço secreto iCal da agenda. "
-            "No Google Agenda: Configurações → sua agenda → Integrar agenda → “Endereço secreto no formato iCal”. "
-            "O endereço fica no chaveiro do GNOME, nunca em arquivo.", "sutil", wrap=True))
+        corpo.append(
+            rotulo(
+                "O Waytempo lê só as exceções da escala (Plantão, DOM, →Nome, Nome→, $Nome, C7h, SSA) pelo endereço secreto iCal da agenda. "
+                "No Google Agenda: Configurações → sua agenda → Integrar agenda → “Endereço secreto no formato iCal”. "
+                "O endereço fica no chaveiro do GNOME, nunca em arquivo.",
+                "sutil",
+                wrap=True,
+            )
+        )
         g = Adw.PreferencesGroup()
         self.ativa = Adw.SwitchRow(title="Usar a agenda", active=bool(self.servico.config["escala"]["agenda_ativa"]))
         g.add(self.ativa)

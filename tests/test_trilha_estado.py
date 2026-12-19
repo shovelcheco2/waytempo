@@ -135,10 +135,14 @@ def test_chefao_derrotado(tmp_path, curriculo):
 
 
 def test_fase_sem_rota_e_ignorada_sem_quebrar(tmp_path, curriculo):
-    e = estado(tmp_path, curriculo, [
-        ("requisito", {"fase": 0, "requisito": "teste/ra"}, local(SEG)),
-        ("repo_vinculado", {"fase": "0", "repo": "u/r"}, local(SEG)),
-    ])
+    e = estado(
+        tmp_path,
+        curriculo,
+        [
+            ("requisito", {"fase": 0, "requisito": "teste/ra"}, local(SEG)),
+            ("repo_vinculado", {"fase": "0", "repo": "u/r"}, local(SEG)),
+        ],
+    )
     assert e.requisitos.get(0, set()) == set() and e.repos == {}
 
 
@@ -171,7 +175,11 @@ def test_niveis():
 
 def test_previsao_usa_ritmo_real(tmp_path, curriculo):
     ev = [
-        ("foco", {"inicio": local(SEG + timedelta(days=i), 19).isoformat(), "segundos": 60 * 60}, local(SEG + timedelta(days=i), 20))
+        (
+            "foco",
+            {"inicio": local(SEG + timedelta(days=i), 19).isoformat(), "segundos": 60 * 60},
+            local(SEG + timedelta(days=i), 20),
+        )
         for i in range(14)
     ]
     e = estado(tmp_path, curriculo, ev, hoje=SEG + timedelta(days=13))
@@ -182,7 +190,10 @@ def test_previsao_usa_ritmo_real(tmp_path, curriculo):
 
 
 def test_conquistas_por_metrica():
-    cs = [Conquista("c", "Primeiro commit", "", "comum", "commits", 1), Conquista("e", "100", "", "epica", "exercism", 100)]
+    cs = [
+        Conquista("c", "Primeiro commit", "", "comum", "commits", 1),
+        Conquista("e", "100", "", "epica", "exercism", 100),
+    ]
     m = {"commits": 3, "exercism": 40}
     assert desbloqueadas(cs, m) == {"c"}
     assert avaliar(cs, m)["e"] == pytest.approx(0.4)

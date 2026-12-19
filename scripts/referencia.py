@@ -49,8 +49,13 @@ def instantaneo(e: Estado) -> dict:
     while d <= e.hoje + timedelta(days=DIAS_FUTUROS):
         dm = e.planejador.dia(d)
         dias[d.isoformat()] = {
-            "tipo": dm.dia.tipo.value, "codigo": dm.dia.codigo, "origem": dm.dia.origem,
-            "meta": dm.meta, "feito": dm.feito, "status": dm.status, "itens": dm.itens,
+            "tipo": dm.dia.tipo.value,
+            "codigo": dm.dia.codigo,
+            "origem": dm.dia.origem,
+            "meta": dm.meta,
+            "feito": dm.feito,
+            "status": dm.status,
+            "itens": dm.itens,
         }
         d += timedelta(days=1)
     prev = e.previsao()
@@ -73,11 +78,17 @@ def instantaneo(e: Estado) -> dict:
         "posicoes": sorted(e.posicoes),
         "metricas": {k: round(v, 6) for k, v in sorted(e.metricas().items())},
         "sequencia": {
-            "atual": seq.atual, "melhor": seq.melhor, "congelamentos": seq.congelamentos,
+            "atual": seq.atual,
+            "melhor": seq.melhor,
+            "congelamentos": seq.congelamentos,
             "congelados": [x.isoformat() for x in seq.congelados],
         },
         "semanas_cumpridas": [x.isoformat() for x in e.planejador.semanas_cumpridas()],
-        "previsao": [round(prev.horas_restantes, 6), round(prev.horas_semana, 6), prev.data.isoformat() if prev.data else None],
+        "previsao": [
+            round(prev.horas_restantes, 6),
+            round(prev.horas_semana, 6),
+            prev.data.isoformat() if prev.data else None,
+        ],
         "dias": dias,
     }
 
@@ -166,7 +177,9 @@ def conferir(pasta: Path) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Confere se o estado calculado do log importado continua igual à referência congelada.")
+    ap = argparse.ArgumentParser(
+        description="Confere se o estado calculado do log importado continua igual à referência congelada."
+    )
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("conferir")
     v.add_argument("--pasta", type=Path, default=PASTA_PADRAO)

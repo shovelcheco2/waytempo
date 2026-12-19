@@ -10,8 +10,14 @@ from .trilha import chave_fase, qualificar
 ROTA_SINAPSE = "sinapse-dev"
 
 COM_TOPICO = {
-    "topico_concluido", "topico_reaberto", "atual", "posicao", "anotacao_bonus",
-    "exercicio", "cartao_criado", "foco",
+    "topico_concluido",
+    "topico_reaberto",
+    "atual",
+    "posicao",
+    "anotacao_bonus",
+    "exercicio",
+    "cartao_criado",
+    "foco",
 }
 COM_FASE = {"requisito", "repo_vinculado"}
 

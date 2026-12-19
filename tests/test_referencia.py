@@ -1,6 +1,6 @@
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -28,7 +28,7 @@ def test_confere_sem_tocar_na_pasta(tmp_path):
 
 def test_conferir_aponta_diferenca(tmp_path):
     pasta = _copia(tmp_path)
-    Registro(pasta / "sync", "pc").adicionar("topico_reaberto", {"topico": "cs50-s0"}, datetime(2027, 3, 9, tzinfo=timezone.utc))
+    Registro(pasta / "sync", "pc").adicionar("topico_reaberto", {"topico": "cs50-s0"}, datetime(2027, 3, 9, tzinfo=UTC))
     assert referencia.conferir(pasta) == 1
 
 

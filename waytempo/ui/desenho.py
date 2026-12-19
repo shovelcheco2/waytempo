@@ -14,7 +14,6 @@ from .tema import paleta, rgba
 
 
 class Pincel:
-
     def __init__(self, widget: Gtk.Widget, snapshot: Gtk.Snapshot):
         self.widget = widget
         self.snap = snapshot
@@ -99,7 +98,9 @@ class Pincel:
 
     def texto(self, s, x, y, cor, tam=11.0, alinhar="esq", mono=True, negrito=False):
         lay = self.widget.create_pango_layout(s)
-        fd = Pango.FontDescription.from_string(("Ubuntu Sans Mono" if mono else "Ubuntu Sans") + (" Bold" if negrito else ""))
+        fd = Pango.FontDescription.from_string(
+            ("Ubuntu Sans Mono" if mono else "Ubuntu Sans") + (" Bold" if negrito else "")
+        )
         fd.set_absolute_size(tam * Pango.SCALE)
         lay.set_font_description(fd)
         w, _h = lay.get_pixel_size()
@@ -143,7 +144,6 @@ def _ao_mudar_tema(area: Gtk.Widget) -> None:
 
 
 class BarraProgresso(Tela):
-
     def __init__(self, fracao: float = 0.0, cor: str = "sucesso", altura: int = 10):
         super().__init__()
         self.fracao = fracao
@@ -251,12 +251,13 @@ def _barra_topo_arred(cr, x, y, w, h, r):
     cr.close_path()
 
 
-def _texto(cr, s: str, x: float, y: float, cor, tam: float = 11, alinhar: str = "esq", mono: bool = True, negrito: bool = False):
+def _texto(
+    cr, s: str, x: float, y: float, cor, tam: float = 11, alinhar: str = "esq", mono: bool = True, negrito: bool = False
+):
     cr.texto(s, x, y, cor, tam, alinhar, mono, negrito)
 
 
 class Barras(Tela):
-
     def __init__(self, altura: int = 200, cor: str = "atencao"):
         super().__init__()
         self.dados: list[tuple[str, float, str]] = []
@@ -328,7 +329,6 @@ class Barras(Tela):
 
 
 class MapaCalor(Tela):
-
     CEL = 12
     GAP = 3
 
@@ -445,7 +445,6 @@ class BarrasHorizontais(Tela):
 
 
 class Previsao(Tela):
-
     def __init__(self):
         super().__init__()
         self.pontos: list[tuple[date, float]] = []
@@ -499,7 +498,16 @@ class Previsao(Tela):
             cr.set_dash([])
             cr.arc(X(self.alvo), Y(1), 4, 0, 2 * math.pi)
             cr.fill()
-            _texto(cr, self.alvo.strftime("%b/%Y").lower(), min(X(self.alvo), w - 60), h - 8, rgba(p["texto"]), 11, "centro", negrito=True)
+            _texto(
+                cr,
+                self.alvo.strftime("%b/%Y").lower(),
+                min(X(self.alvo), w - 60),
+                h - 8,
+                rgba(p["texto"]),
+                11,
+                "centro",
+                negrito=True,
+            )
         if self.prazo:
             x = X(self.prazo)
             cr.set_source_rgba(*rgba(p["atencao"], 0.8))

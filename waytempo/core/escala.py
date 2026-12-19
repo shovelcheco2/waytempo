@@ -3,10 +3,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date, timedelta
-from enum import Enum
+from enum import StrEnum
 
 
-class TipoDia(str, Enum):
+class TipoDia(StrEnum):
     POSTO = "posto"
     FOLGA = "folga"
     PLANTAO = "plantao"

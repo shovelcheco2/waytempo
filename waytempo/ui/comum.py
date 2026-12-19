@@ -14,7 +14,20 @@ from ..config import DIR_RECURSOS
 
 DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 DIAS_CURTOS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
-MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+MESES = [
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
+]
 MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
@@ -43,7 +56,9 @@ def milhar(n: int) -> str:
     return f"{n:,}".replace(",", " ")
 
 
-def rotulo(texto: str = "", *classes: str, xalign: float = 0.0, wrap: bool = False, markup: bool = False, **props) -> Gtk.Label:
+def rotulo(
+    texto: str = "", *classes: str, xalign: float = 0.0, wrap: bool = False, markup: bool = False, **props
+) -> Gtk.Label:
     l = Gtk.Label(xalign=xalign, **props)
     if markup:
         l.set_markup(texto)
@@ -153,7 +168,9 @@ def confirmar(pai: Gtk.Widget, titulo: str, corpo: str, acao: str, ao_confirmar,
     d = Adw.AlertDialog(heading=titulo, body=corpo)
     d.add_response("cancelar", "Cancelar")
     d.add_response("ok", acao)
-    d.set_response_appearance("ok", Adw.ResponseAppearance.DESTRUCTIVE if destrutivo else Adw.ResponseAppearance.SUGGESTED)
+    d.set_response_appearance(
+        "ok", Adw.ResponseAppearance.DESTRUCTIVE if destrutivo else Adw.ResponseAppearance.SUGGESTED
+    )
     d.set_default_response("ok")
     d.set_close_response("cancelar")
     d.connect("response", lambda _d, r: ao_confirmar() if r == "ok" else None)

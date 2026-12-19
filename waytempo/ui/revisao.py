@@ -47,7 +47,9 @@ class PaginaRevisao(Gtk.Box):
                     b = Gtk.Button()
                     inner = vbox(2)
                     inner.append(rotulo(ROTULOS[nota], xalign=0.5))
-                    inner.append(rotulo(intervalo_legivel(e.agora, prev[nota]), "numero", "minusculo", "sutil", xalign=0.5))
+                    inner.append(
+                        rotulo(intervalo_legivel(e.agora, prev[nota]), "numero", "minusculo", "sutil", xalign=0.5)
+                    )
                     b.set_child(inner)
                     if nota == "bom":
                         b.add_css_class("suggested-action")
@@ -61,10 +63,18 @@ class PaginaRevisao(Gtk.Box):
             self.corpo.append(card)
         else:
             vazio = vbox(8, "painel", "painel-pad")
-            vazio.append(Gtk.Image(icon_name="object-select-symbolic", pixel_size=40, margin_top=12, css_classes=["sucesso"]))
+            vazio.append(
+                Gtk.Image(icon_name="object-select-symbolic", pixel_size=40, margin_top=12, css_classes=["sucesso"])
+            )
             vazio.append(rotulo("Tudo revisado", "secao", xalign=0.5))
-            desc = self._proxima(e) if e.baralho.cartoes else "Crie cartões a partir das suas anotações: selecione um trecho e use “Criar cartão da seleção”."
-            vazio.append(rotulo(desc, "sutil", xalign=0.5, wrap=True, justify=Gtk.Justification.CENTER, margin_bottom=12))
+            desc = (
+                self._proxima(e)
+                if e.baralho.cartoes
+                else "Crie cartões a partir das suas anotações: selecione um trecho e use “Criar cartão da seleção”."
+            )
+            vazio.append(
+                rotulo(desc, "sutil", xalign=0.5, wrap=True, justify=Gtk.Justification.CENTER, margin_bottom=12)
+            )
             self.corpo.append(vazio)
 
         if e.baralho.cartoes:
@@ -72,15 +82,27 @@ class PaginaRevisao(Gtk.Box):
             lista = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
             lista.add_css_class("boxed-list")
             for c in sorted(e.baralho.cartoes.values(), key=lambda c: c.vence)[:200]:
-                row = Adw.ActionRow(title=c.frente[:120], subtitle=f"vence em {intervalo_legivel(e.agora, c.vence)}" if c.vence > e.agora else "para hoje")
+                row = Adw.ActionRow(
+                    title=c.frente[:120],
+                    subtitle=f"vence em {intervalo_legivel(e.agora, c.vence)}" if c.vence > e.agora else "para hoje",
+                )
                 row.set_title_lines(2)
                 ed = Gtk.Button(icon_name="document-edit-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Editar")
                 ed.add_css_class("flat")
                 ed.connect("clicked", lambda *_, cc=c: self.janela.novo_cartao(cartao=cc))
                 rm = Gtk.Button(icon_name="user-trash-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Apagar")
                 rm.add_css_class("flat")
-                rm.connect("clicked", lambda *_, cc=c: confirmar(self, "Apagar cartão?", cc.frente[:200], "Apagar",
-                                                                lambda: self.servico.remover_cartao(cc.id), destrutivo=True))
+                rm.connect(
+                    "clicked",
+                    lambda *_, cc=c: confirmar(
+                        self,
+                        "Apagar cartão?",
+                        cc.frente[:200],
+                        "Apagar",
+                        lambda: self.servico.remover_cartao(cc.id),
+                        destrutivo=True,
+                    ),
+                )
                 row.add_suffix(ed)
                 row.add_suffix(rm)
                 lista.append(row)
@@ -120,13 +142,22 @@ class DialogoCartao(Adw.Dialog):
         corpo.append(rotulo("Resposta", "minusculo", "sutil"))
         self.verso = self._campo(cartao.verso if cartao else "")
         corpo.append(self.verso[0])
-        corpo.append(rotulo("Dica: uma ideia por cartão, com a pergunta escrita do jeito que você lembraria.", "minusculo", "sutil", wrap=True))
+        corpo.append(
+            rotulo(
+                "Dica: uma ideia por cartão, com a pergunta escrita do jeito que você lembraria.",
+                "minusculo",
+                "sutil",
+                wrap=True,
+            )
+        )
         tv.set_content(corpo)
         self.set_child(tv)
 
     def _campo(self, texto: str):
         f = Gtk.Frame()
-        tv = Gtk.TextView(wrap_mode=Gtk.WrapMode.WORD_CHAR, top_margin=8, bottom_margin=8, left_margin=10, right_margin=10)
+        tv = Gtk.TextView(
+            wrap_mode=Gtk.WrapMode.WORD_CHAR, top_margin=8, bottom_margin=8, left_margin=10, right_margin=10
+        )
         tv.set_size_request(-1, 90)
         tv.get_buffer().set_text(texto)
         f.set_child(tv)

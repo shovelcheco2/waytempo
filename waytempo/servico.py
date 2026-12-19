@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import re
 import uuid
-from datetime import date, datetime, timedelta, timezone
+from collections.abc import Callable
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from typing import Callable
 
 from .config import DIR_DADOS, DIR_RECURSOS, Config
 from .core import conquistas as mod_conquistas
@@ -26,7 +26,12 @@ def slug(texto: str) -> str:
 
 
 class Servico:
-    def __init__(self, config: Config | None = None, hoje: Callable[[], date] | None = None, agora: Callable[[], datetime] | None = None):
+    def __init__(
+        self,
+        config: Config | None = None,
+        hoje: Callable[[], date] | None = None,
+        agora: Callable[[], datetime] | None = None,
+    ):
         self.config = config or Config()
         self._hoje = hoje or date.today
         self._agora = agora or (lambda: datetime.now().astimezone())
@@ -65,7 +70,9 @@ class Servico:
         return self._hoje()
 
     def escala(self) -> Escala:
-        e = Escala(feriados_facultativos=self.config["escala"]["facultativos"], usar_feriados=self.config["escala"]["feriados"])
+        e = Escala(
+            feriados_facultativos=self.config["escala"]["facultativos"], usar_feriados=self.config["escala"]["feriados"]
+        )
         e.definir_agenda(self.agenda)
         return e
 
@@ -77,8 +84,13 @@ class Servico:
         if self._estado is None:
             hoje = self.hoje()
             self._estado = Estado(
-                self.registro, self.curriculo, self.escala(), hoje, self._agora(),
-                self.config.inicio, self.metas_tipo(),
+                self.registro,
+                self.curriculo,
+                self.escala(),
+                hoje,
+                self._agora(),
+                self.config.inicio,
+                self.metas_tipo(),
             )
         return self._estado
 
@@ -93,21 +105,34 @@ class Servico:
         self.evento("atual", {"topico": tid})
 
     def registrar_exercicio(self, eid: str, titulo: str, topico: str = "", evidencia: str = "") -> None:
-        self.evento("exercicio", {"id": eid, "fonte": "manual", "titulo": titulo, "topico": topico, "evidencia": evidencia})
+        self.evento(
+            "exercicio", {"id": eid, "fonte": "manual", "titulo": titulo, "topico": topico, "evidencia": evidencia}
+        )
 
     def desfazer_exercicio(self, eid: str) -> None:
         self.evento("exercicio_desfeito", {"id": eid})
 
     def registrar_foco(self, inicio: datetime, segundos: int, topico: str = "", tipo: str = "foco") -> None:
-        self.evento("foco", {"inicio": inicio.astimezone(timezone.utc).isoformat(), "segundos": int(segundos), "topico": topico, "tipo": tipo})
+        self.evento(
+            "foco",
+            {
+                "inicio": inicio.astimezone(UTC).isoformat(),
+                "segundos": int(segundos),
+                "topico": topico,
+                "tipo": tipo,
+            },
+        )
 
     def remover_foco(self, ev_id: str) -> None:
         self.evento("foco_removido", {"id": ev_id})
 
     def focos_do_dia(self, dia: date) -> list:
         removidos = {e.dados.get("id") for e in self.registro.todos("foco_removido")}
-        return [e for e in self.registro.todos("foco")
-                if e.id not in removidos and datetime.fromisoformat(e.dados["inicio"]).astimezone().date() == dia]
+        return [
+            e
+            for e in self.registro.todos("foco")
+            if e.id not in removidos and datetime.fromisoformat(e.dados["inicio"]).astimezone().date() == dia
+        ]
 
     def salvar_posicao(self, tid: str, video: str = "", segundos: float = 0, texto: str | None = None) -> None:
         d: dict = {"topico": tid}
@@ -283,7 +308,10 @@ class Servico:
                 if not req.auto or req.id in feitos:
                     continue
                 if self._auto_ok(req.auto, repo, e, r):
-                    self.registro.adicionar("requisito", {"fase": self.curriculo.chave_fase(f.id), "requisito": req.id, "feito": True, "auto": True})
+                    self.registro.adicionar(
+                        "requisito",
+                        {"fase": self.curriculo.chave_fase(f.id), "requisito": req.id, "feito": True, "auto": True},
+                    )
                     novidades.append(f"chefão: {req.titulo}")
         self.mudou()
         return novidades

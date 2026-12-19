@@ -9,7 +9,9 @@ from waytempo.core.importar import importar  # noqa: E402
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Converte o log do Sinapse para o formato do Waytempo, sem alterar a origem.")
+    ap = argparse.ArgumentParser(
+        description="Converte o log do Sinapse para o formato do Waytempo, sem alterar a origem."
+    )
     ap.add_argument("origem", type=Path, help="pasta sync do Sinapse")
     ap.add_argument("destino", type=Path, help="pasta sync do Waytempo")
     a = ap.parse_args()

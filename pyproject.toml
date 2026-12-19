@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+# Textos de interface longos ficam numa linha para facilitar a tradução; o formatador cuida do código.
+# gi.require_version precisa vir antes de importar de gi.repository.
+ignore = ["E501", "E402", "E741"]

@@ -4,12 +4,12 @@ import json
 import socket
 import uuid
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 
 def agora() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 @dataclass(frozen=True)
@@ -60,7 +60,6 @@ def ler_pasta(pasta: Path) -> dict[str, Evento]:
 
 
 class Registro:
-
     def __init__(self, pasta: Path, maquina: str | None = None):
         self.pasta = Path(pasta)
         self.maquina = maquina or nome_maquina()

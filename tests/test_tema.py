@@ -14,7 +14,7 @@ GRAFICO_AA = 3.0
 
 def _rgb(hexa: str) -> tuple[float, float, float]:
     h = hexa.lstrip("#")
-    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return tuple(int(h[i : i + 2], 16) / 255 for i in (0, 2, 4))
 
 
 def _hexa(rgb) -> str:
@@ -22,7 +22,7 @@ def _hexa(rgb) -> str:
 
 
 def _misturar(frente: str, fundo: str, alfa: float) -> str:
-    return _hexa(f * alfa + b * (1 - alfa) for f, b in zip(_rgb(frente), _rgb(fundo)))
+    return _hexa(f * alfa + b * (1 - alfa) for f, b in zip(_rgb(frente), _rgb(fundo), strict=True))
 
 
 def _luminancia(hexa: str) -> float:
@@ -44,8 +44,11 @@ TEMAS = {"escuro": ESCURO, "claro": CLARO}
 
 
 def _falhas(minimo: float, pares) -> list[str]:
-    return [f"{tema}: {frente} sobre {fundo} = {contraste(a, b):.2f}"
-            for tema, frente, fundo, a, b in pares if contraste(a, b) < minimo]
+    return [
+        f"{tema}: {frente} sobre {fundo} = {contraste(a, b):.2f}"
+        for tema, frente, fundo, a, b in pares
+        if contraste(a, b) < minimo
+    ]
 
 
 def test_texto_aa():
@@ -55,7 +58,11 @@ def test_texto_aa():
 
 
 def test_texto_sutil_aa():
-    pares = [(t, "sutil", sup, _misturar(p["texto"], p[sup], ALFA_SUTIL), p[sup]) for t, p in TEMAS.items() for sup in SUPERFICIES]
+    pares = [
+        (t, "sutil", sup, _misturar(p["texto"], p[sup], ALFA_SUTIL), p[sup])
+        for t, p in TEMAS.items()
+        for sup in SUPERFICIES
+    ]
     falhas = _falhas(TEXTO_AA, pares)
     assert not falhas, falhas
 
@@ -67,8 +74,12 @@ def test_grafico_aa():
 
 
 def test_texto_sobre_fundo_tingido():
-    pares = [(t, texto, f"{tinta} {alfa} sobre {sup}", p[texto], _misturar(p[tinta], p[sup], alfa))
-             for t, p in TEMAS.items() for sup in SUPERFICIES for texto, tinta, alfa in FUNDOS_TINGIDOS]
+    pares = [
+        (t, texto, f"{tinta} {alfa} sobre {sup}", p[texto], _misturar(p[tinta], p[sup], alfa))
+        for t, p in TEMAS.items()
+        for sup in SUPERFICIES
+        for texto, tinta, alfa in FUNDOS_TINGIDOS
+    ]
     falhas = _falhas(TEXTO_AA, pares)
     assert not falhas, falhas
 

@@ -10,7 +10,13 @@ from ..core.trilha import topico_disponivel
 from .comum import botao, confirmar, duracao, hbox, limpar, painel, rolavel, rotulo, titulo_secao, vbox
 from .desenho import Anel, BarraProgresso
 
-COR_FASE = {Fase.FOCO: "destaque", Fase.LIVRE: "destaque", Fase.PAUSA_CURTA: "sucesso", Fase.PAUSA_LONGA: "sucesso", Fase.PARADO: "destaque"}
+COR_FASE = {
+    Fase.FOCO: "destaque",
+    Fase.LIVRE: "destaque",
+    Fase.PAUSA_CURTA: "sucesso",
+    Fase.PAUSA_LONGA: "sucesso",
+    Fase.PARADO: "destaque",
+}
 
 
 class PaginaFoco(Gtk.Box):
@@ -85,14 +91,31 @@ class PaginaFoco(Gtk.Box):
         hoje = s.hoje()
         dm = e.planejador.dia(hoje)
         cab = hbox(10)
-        cab.append(titulo_secao("Hoje", rotulo(f"{dm.feito} / {dm.meta} min" if dm.meta else f"{dm.feito} min", "numero", "sutil")))
+        cab.append(
+            titulo_secao(
+                "Hoje", rotulo(f"{dm.feito} / {dm.meta} min" if dm.meta else f"{dm.feito} min", "numero", "sutil")
+            )
+        )
         cab.get_first_child().set_hexpand(True)
-        cab.append(botao("Registrar tempo", "flat", icone="list-add-symbolic", ao_clicar=lambda: DialogoTempo(self.janela, self._topico_escolhido()).present(self.janela)))
+        cab.append(
+            botao(
+                "Registrar tempo",
+                "flat",
+                icone="list-add-symbolic",
+                ao_clicar=lambda: DialogoTempo(self.janela, self._topico_escolhido()).present(self.janela),
+            )
+        )
         self.hoje.append(cab)
         self.hoje.append(BarraProgresso(dm.fracao if dm.meta else (1 if dm.feito else 0), "sucesso", altura=10))
         blocos = s.focos_do_dia(hoje)
         if not blocos:
-            self.hoje.append(rotulo("Nenhum bloco ainda. Um bloco de 25 min já vale 10 XP e 5 moedas. Estudou sem o cronômetro? Use Registrar tempo.", "sutil", wrap=True))
+            self.hoje.append(
+                rotulo(
+                    "Nenhum bloco ainda. Um bloco de 25 min já vale 10 XP e 5 moedas. Estudou sem o cronômetro? Use Registrar tempo.",
+                    "sutil",
+                    wrap=True,
+                )
+            )
         lista = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         lista.add_css_class("boxed-list")
         for ev in reversed(blocos[-8:]):
@@ -103,7 +126,17 @@ class PaginaFoco(Gtk.Box):
             row.add_suffix(rotulo(duracao(int(ev.dados["segundos"]) // 60), "numero"))
             apagar = botao("", "flat", icone="user-trash-symbolic", dica="Apagar este bloco")
             apagar.set_valign(Gtk.Align.CENTER)
-            apagar.connect("clicked", lambda *_, eid=ev.id: confirmar(self.janela, "Apagar este bloco?", "O tempo sai do dia, do tópico e das estatísticas.", "Apagar", lambda: self._apagar(eid), destrutivo=True))
+            apagar.connect(
+                "clicked",
+                lambda *_, eid=ev.id: confirmar(
+                    self.janela,
+                    "Apagar este bloco?",
+                    "O tempo sai do dia, do tópico e das estatísticas.",
+                    "Apagar",
+                    lambda: self._apagar(eid),
+                    destrutivo=True,
+                ),
+            )
             row.add_suffix(apagar)
             lista.append(row)
         if blocos:
@@ -138,7 +171,9 @@ class PaginaFoco(Gtk.Box):
             self.l_relogio.set_text(ses.texto_relogio())
             self.anel.definir(ses.fracao(), COR_FASE[f])
         self.l_fase.set_text(f.rotulo + (" · pausado" if ses.timer.pausado else ""))
-        self.l_ciclos.set_text(f"{ses.timer.ciclos} bloco(s) nesta sessão" if f != Fase.PARADO and not ses.timer.livre else "")
+        self.l_ciclos.set_text(
+            f"{ses.timer.ciclos} bloco(s) nesta sessão" if f != Fase.PARADO and not ses.timer.livre else ""
+        )
         estado = (f, ses.timer.pausado)
         if estado != self._fase_desenhada:
             self._fase_desenhada = estado
@@ -149,16 +184,30 @@ class PaginaFoco(Gtk.Box):
         ses = self.sessao
         if ses.timer.fase == Fase.PARADO:
             self.modo.set_sensitive(True)
-            self.botoes.append(botao("Começar", "suggested-action", "pill", icone="media-playback-start-symbolic",
-                                     ao_clicar=lambda: ses.iniciar(ses.topico, self.modo.get_active_name() == "livre")))
+            self.botoes.append(
+                botao(
+                    "Começar",
+                    "suggested-action",
+                    "pill",
+                    icone="media-playback-start-symbolic",
+                    ao_clicar=lambda: ses.iniciar(ses.topico, self.modo.get_active_name() == "livre"),
+                )
+            )
             return
         self.modo.set_sensitive(False)
-        self.botoes.append(botao("Retomar" if ses.timer.pausado else "Pausar", "pill",
-                                 icone="media-playback-start-symbolic" if ses.timer.pausado else "media-playback-pause-symbolic",
-                                 ao_clicar=ses.pausar_ou_retomar))
+        self.botoes.append(
+            botao(
+                "Retomar" if ses.timer.pausado else "Pausar",
+                "pill",
+                icone="media-playback-start-symbolic" if ses.timer.pausado else "media-playback-pause-symbolic",
+                ao_clicar=ses.pausar_ou_retomar,
+            )
+        )
         rot = "Fazer pausa" if ses.em_foco else "Voltar ao foco"
         self.botoes.append(botao(rot, "pill", icone="media-skip-forward-symbolic", ao_clicar=ses.pular))
-        self.botoes.append(botao("Encerrar", "pill", "destructive-action", icone="media-playback-stop-symbolic", ao_clicar=ses.parar))
+        self.botoes.append(
+            botao("Encerrar", "pill", "destructive-action", icone="media-playback-stop-symbolic", ao_clicar=ses.parar)
+        )
 
 
 class DialogoTempo(Adw.Dialog):
@@ -172,8 +221,13 @@ class DialogoTempo(Adw.Dialog):
         hb.pack_start(botao("Cancelar", ao_clicar=self.close))
         hb.pack_end(botao("Registrar", "suggested-action", ao_clicar=self._salvar))
         tv.add_top_bar(hb)
-        g = Adw.PreferencesGroup(margin_top=12, margin_bottom=18, margin_start=18, margin_end=18,
-                                 description="Para o tempo que o cronômetro não pegou. Vale XP e moedas como qualquer bloco.")
+        g = Adw.PreferencesGroup(
+            margin_top=12,
+            margin_bottom=18,
+            margin_start=18,
+            margin_end=18,
+            description="Para o tempo que o cronômetro não pegou. Vale XP e moedas como qualquer bloco.",
+        )
         concl = s.estado.concluidos_set()
         self.ids = [""]
         nomes = ["Sem tópico específico"]
