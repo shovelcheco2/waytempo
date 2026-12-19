@@ -1,0 +1,9 @@
+[Unit]
+Description=Lembretes do Waytempo a cada hora
+
+[Timer]
+OnCalendar=*-*-* 08..22:05:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

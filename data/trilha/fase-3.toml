@@ -1,0 +1,107 @@
+id = 3
+nome = "Front-end"
+descricao = "React pelo jeito oficial e Next.js para dar uma cara à API."
+meses = "1–2 meses"
+como_seguir = "React inteiro pelo site oficial, depois Next.js, depois o projeto."
+roteiro = [
+  "react-tutorial",
+  "react-ui",
+  "react-interativo",
+  "react-estado",
+  "react-escape",
+  "next-fund",
+  "next-dash",
+  "front-proj",
+]
+roadmap = [
+  { titulo = "React no roadmap.sh", url = "https://roadmap.sh/react" },
+  { titulo = "Next.js no roadmap.sh", url = "https://roadmap.sh/nextjs" },
+]
+opcionais = [
+  { titulo = "Full Stack Open (Universidade de Helsinque)", url = "https://fullstackopen.com/en/", nota = "Partes de React e estado: reforço da fase; certificado gratuito." },
+  { titulo = "Curso em Vídeo: HTML5 e CSS3", url = "https://www.cursoemvideo.com/curso/html5-css3-modulo1/" },
+]
+acoes = [
+  { titulo = "Abrir projeto no VS Code", tipo = "vscode" },
+  { titulo = "Rodar em modo dev", tipo = "terminal", alvo = "npm run dev" },
+  { titulo = "Subir a API da fase 2", tipo = "terminal", alvo = "docker compose up -d", dica = "Rode na pasta do projeto da API" },
+  { titulo = "Rodar testes", tipo = "terminal", alvo = "npm test" },
+]
+
+[[trilhas]]
+id = "react"
+nome = "React"
+ajuda = { titulo = "Comunidade do React", url = "https://react.dev/community" }
+
+[[trilhas.topicos]]
+id = "react-tutorial"
+titulo = "Tutorial: jogo da velha"
+horas = 4
+links = [{ titulo = "Tutorial: Tic-Tac-Toe", url = "https://react.dev/learn/tutorial-tic-tac-toe" }]
+
+[[trilhas.topicos]]
+id = "react-ui"
+titulo = "Descrevendo a interface"
+horas = 5
+links = [{ titulo = "Describing the UI", url = "https://react.dev/learn/describing-the-ui" }]
+
+[[trilhas.topicos]]
+id = "react-interativo"
+titulo = "Interatividade"
+horas = 5
+links = [{ titulo = "Adding Interactivity", url = "https://react.dev/learn/adding-interactivity" }]
+
+[[trilhas.topicos]]
+id = "react-estado"
+titulo = "Gerenciando estado"
+horas = 6
+links = [
+  { titulo = "Managing State", url = "https://react.dev/learn/managing-state" },
+  { titulo = "Thinking in React", url = "https://react.dev/learn/thinking-in-react" },
+]
+
+[[trilhas.topicos]]
+id = "react-escape"
+titulo = "Escape hatches: refs e effects"
+horas = 5
+links = [{ titulo = "Escape Hatches", url = "https://react.dev/learn/escape-hatches" }]
+
+[[trilhas]]
+id = "next"
+nome = "Next.js"
+ajuda = { titulo = "Discussões do Next.js", url = "https://github.com/vercel/next.js/discussions" }
+
+[[trilhas.topicos]]
+id = "next-fund"
+titulo = "Next.js Learn · React Foundations"
+horas = 4
+requer = ["react-ui"]
+links = [{ titulo = "React Foundations", url = "https://nextjs.org/learn/react-foundations" }]
+
+[[trilhas.topicos]]
+id = "next-dash"
+titulo = "Next.js Learn · Dashboard App"
+horas = 14
+requer = ["next-fund", "react-estado"]
+links = [
+  { titulo = "Dashboard App", url = "https://nextjs.org/learn/dashboard-app" },
+  { titulo = "Documentação: App Router", url = "https://nextjs.org/docs/app/getting-started" },
+]
+
+[[trilhas.topicos]]
+id = "front-proj"
+titulo = "Projeto: front da API"
+horas = 25
+requer = ["next-dash"]
+
+[chefao]
+nome = "Front da API"
+descricao = "Uma interface Next.js para a API da fase 2: login, telas principais e testes."
+requisitos = [
+  { id = "f3-repo", titulo = "Repositório vinculado à fase", peso = 50, auto = "repo" },
+  { id = "f3-login", titulo = "Login integrado à API", peso = 100 },
+  { id = "f3-telas", titulo = "Telas principais funcionando", peso = 125 },
+  { id = "f3-testes", titulo = "Testes de componente passando", peso = 100 },
+  { id = "f3-ci", titulo = "CI verde no GitHub", peso = 75, auto = "ci" },
+  { id = "f3-readme", titulo = "README com capturas de tela", peso = 50, auto = "readme" },
+]

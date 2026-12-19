@@ -1,0 +1,88 @@
+id = 5
+nome = "Go"
+descricao = "Uma segunda linguagem, simples e rápida, para reescrever um serviço do projeto."
+meses = "1–2 meses"
+como_seguir = "A linguagem inteira primeiro, depois o Exercism e o projeto."
+roteiro = [
+  "go-tour",
+  "go-first",
+  "go-example",
+  "go-effective",
+  "ex-go",
+  "go-proj",
+]
+roadmap = [{ titulo = "Go no roadmap.sh", url = "https://roadmap.sh/golang" }]
+acoes = [
+  { titulo = "Abrir projeto no VS Code", tipo = "vscode" },
+  { titulo = "go run", tipo = "terminal", alvo = "go run ." },
+  { titulo = "go test", tipo = "terminal", alvo = "go test ./..." },
+  { titulo = "Baixar próximo exercício do Exercism", tipo = "exercism", alvo = "go" },
+  { titulo = "Enviar exercício ao Exercism", tipo = "terminal", alvo = "exercism submit" },
+]
+
+[[trilhas]]
+id = "go-base"
+nome = "Linguagem"
+ajuda = { titulo = "Ajuda do Go", url = "https://go.dev/help" }
+
+[[trilhas.topicos]]
+id = "go-tour"
+titulo = "A Tour of Go"
+horas = 8
+links = [{ titulo = "A Tour of Go", url = "https://go.dev/tour/welcome/1" }]
+
+[[trilhas.topicos]]
+id = "go-first"
+titulo = "Primeiro módulo e serviço web"
+horas = 4
+links = [
+  { titulo = "Getting started", url = "https://go.dev/doc/tutorial/getting-started" },
+  { titulo = "Tutorial: RESTful API", url = "https://go.dev/doc/tutorial/web-service-gin" },
+]
+
+[[trilhas.topicos]]
+id = "go-example"
+titulo = "Go by Example"
+horas = 8
+links = [{ titulo = "Go by Example", url = "https://gobyexample.com/" }]
+
+[[trilhas.topicos]]
+id = "go-effective"
+titulo = "Effective Go, net/http e testing"
+horas = 6
+links = [
+  { titulo = "Effective Go", url = "https://go.dev/doc/effective_go" },
+  { titulo = "net/http", url = "https://pkg.go.dev/net/http" },
+  { titulo = "testing", url = "https://pkg.go.dev/testing" },
+]
+apoio = [{ titulo = "Learning Go, 2ª ed. (livro pago)", url = "https://www.oreilly.com/library/view/learning-go-2nd/9781098139285/" }]
+
+[[trilhas]]
+id = "exercism-go"
+nome = "Prática"
+ajuda = { titulo = "Fórum do Exercism", url = "https://forum.exercism.org/" }
+
+[[trilhas.topicos]]
+id = "ex-go"
+titulo = "Exercism Go · 25 exercícios"
+horas = 15
+requer = ["go-tour"]
+links = [{ titulo = "Trilha de Go", url = "https://exercism.org/tracks/go/exercises" }]
+
+[[trilhas.topicos]]
+id = "go-proj"
+titulo = "Projeto: reescrever um serviço em Go"
+horas = 25
+requer = ["go-effective", "ex-go"]
+
+[chefao]
+nome = "Serviço em Go"
+descricao = "Um serviço do projeto reescrito em Go, conversando com o resto do sistema."
+requisitos = [
+  { id = "f5-repo", titulo = "Repositório vinculado à fase", peso = 50, auto = "repo" },
+  { id = "f5-testes", titulo = "go test passando com boa cobertura", peso = 125 },
+  { id = "f5-docker", titulo = "Imagem Docker do serviço", peso = 75 },
+  { id = "f5-integra", titulo = "Integrado à API e ao front", peso = 125 },
+  { id = "f5-ci", titulo = "CI verde no GitHub", peso = 75, auto = "ci" },
+  { id = "f5-exercism", titulo = "25 exercícios de Go no Exercism", peso = 75, auto = "exercism:go:25" },
+]

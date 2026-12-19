@@ -1,0 +1,123 @@
+id = 4
+nome = "AWS"
+descricao = "Fundamentos de nuvem, o projeto no ar com infraestrutura como código e duas certificações."
+meses = "1–2 meses"
+como_seguir = "Primeiro o alerta de custo, sempre. Depois fundamentos e serviços, infraestrutura como código com o deploy e, por fim, as provas."
+roteiro = [
+  "aws-budget",
+  "aws-iam",
+  "aws-ccp",
+  "aws-servicos",
+  "terraform",
+  "deploy",
+  "cert-ccp",
+  "cert-dva",
+]
+roadmap = [{ titulo = "AWS no roadmap.sh", url = "https://roadmap.sh/aws" }]
+acoes = [
+  { titulo = "Abrir o console da AWS", tipo = "url", alvo = "https://console.aws.amazon.com/" },
+  { titulo = "Ver custos no AWS Budgets", tipo = "url", alvo = "https://console.aws.amazon.com/billing/home#/budgets" },
+  { titulo = "Conferir a identidade do CLI", tipo = "terminal", alvo = "aws sts get-caller-identity" },
+  { titulo = "Planejar a infraestrutura", tipo = "terminal", alvo = "terraform plan" },
+]
+
+opcionais = [
+  { titulo = "Redes de computadores: aulas do Kurose", url = "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm", nota = "Se VPC, sub-redes e DNS ficarem nebulosos, as aulas de redes explicam a base." },
+]
+
+[[trilhas]]
+id = "aws-base"
+nome = "Fundamentos"
+ajuda = { titulo = "AWS re:Post", url = "https://repost.aws/" }
+
+[[trilhas.topicos]]
+id = "aws-budget"
+titulo = "Conta nova e alerta de US$ 5 no Budgets"
+horas = 1
+resumo = "Antes de qualquer outra coisa: alerta de custo baixo e usuário sem ser o root."
+links = [
+  { titulo = "Criar um orçamento (Budgets)", url = "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html" },
+  { titulo = "Nível gratuito da AWS", url = "https://aws.amazon.com/free/" },
+]
+
+[[trilhas.topicos]]
+id = "aws-iam"
+titulo = "IAM e AWS CLI"
+horas = 3
+links = [
+  { titulo = "IAM: getting started", url = "https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started.html" },
+  { titulo = "AWS CLI: quickstart", url = "https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html" },
+]
+
+[[trilhas.topicos]]
+id = "aws-ccp"
+titulo = "Cloud Practitioner Essentials (Skill Builder)"
+horas = 8
+requer = []
+links = [
+  { titulo = "AWS Skill Builder", url = "https://skillbuilder.aws/" },
+  { titulo = "Certificação Cloud Practitioner", url = "https://aws.amazon.com/certification/certified-cloud-practitioner/" },
+]
+
+[[trilhas.topicos]]
+id = "aws-servicos"
+titulo = "EC2, S3, RDS e ECS"
+horas = 8
+requer = ["aws-iam"]
+links = [
+  { titulo = "EC2: getting started", url = "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html" },
+  { titulo = "S3: getting started", url = "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html" },
+  { titulo = "RDS: getting started", url = "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.html" },
+  { titulo = "ECS: getting started", url = "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/getting-started.html" },
+]
+
+[[trilhas]]
+id = "iac"
+nome = "Infraestrutura como código"
+ajuda = { titulo = "Fórum do Terraform", url = "https://discuss.hashicorp.com/c/terraform-core" }
+
+[[trilhas.topicos]]
+id = "terraform"
+titulo = "Terraform na AWS"
+horas = 6
+requer = ["aws-iam"]
+links = [{ titulo = "Terraform: Get Started (AWS)", url = "https://developer.hashicorp.com/terraform/tutorials/aws-get-started" }]
+apoio = [{ titulo = "AWS CDK (alternativa)", url = "https://docs.aws.amazon.com/cdk/v2/guide/home.html" }]
+
+[[trilhas.topicos]]
+id = "deploy"
+titulo = "Deploy do projeto"
+horas = 15
+requer = ["terraform", "aws-servicos"]
+resumo = "API em contêiner no ECS, banco no RDS, arquivos no S3, tudo descrito em código e destrutível com um comando."
+
+[[trilhas]]
+id = "cert"
+nome = "Certificações"
+ajuda = { titulo = "AWS re:Post", url = "https://repost.aws/" }
+
+[[trilhas.topicos]]
+id = "cert-ccp"
+titulo = "Prova Cloud Practitioner"
+horas = 10
+requer = ["aws-ccp"]
+links = [{ titulo = "Página da certificação", url = "https://aws.amazon.com/certification/certified-cloud-practitioner/" }]
+
+[[trilhas.topicos]]
+id = "cert-dva"
+titulo = "Prova Developer Associate"
+horas = 30
+requer = ["cert-ccp", "deploy"]
+links = [{ titulo = "Página da certificação", url = "https://aws.amazon.com/certification/certified-developer-associate/" }]
+
+[chefao]
+nome = "Deploy na AWS"
+descricao = "O projeto rodando na AWS com infraestrutura em código, custo sob controle e desligável."
+requisitos = [
+  { id = "f4-budget", titulo = "Alerta de US$ 5 no Budgets ativo", peso = 75 },
+  { id = "f4-iac", titulo = "Infraestrutura toda em Terraform ou CDK", peso = 125 },
+  { id = "f4-deploy", titulo = "API e front acessíveis pela internet", peso = 125 },
+  { id = "f4-rds", titulo = "Banco no RDS", peso = 75 },
+  { id = "f4-destroy", titulo = "Destruir e recriar com um comando", peso = 75 },
+  { id = "f4-ccp", titulo = "Certificação Cloud Practitioner", peso = 100 },
+]

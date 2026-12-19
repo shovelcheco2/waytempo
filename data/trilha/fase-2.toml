@@ -1,0 +1,230 @@
+id = 2
+nome = "Back-end"
+descricao = "Node por dentro, SQL puro antes do ORM, NestJS com testes e tudo rodando em contêiner."
+meses = "2–3 meses"
+como_seguir = "Um curso por vez, com duas exceções necessárias: o Docker vem antes do PostgreSQL, porque o banco roda num contêiner (no seu PC só há o cliente psql), e o Bruno entra logo depois da primeira API do NestJS, para testar as rotas."
+roteiro = [
+  "node-intro",
+  "node-async",
+  "node-io",
+  "node-bp",
+  "sqlbolt-1",
+  "sqlbolt-2",
+  "docker-base",
+  "docker-compose",
+  "pg",
+  "prisma",
+  "nest-base",
+  "bruno",
+  "nest-di",
+  "nest-valid",
+  "nest-db",
+  "nest-auth",
+  "nest-test",
+  "api-proj",
+]
+roadmap = [
+  { titulo = "Node.js no roadmap.sh", url = "https://roadmap.sh/nodejs" },
+  { titulo = "Back-end no roadmap.sh", url = "https://roadmap.sh/backend" },
+  { titulo = "PostgreSQL no roadmap.sh", url = "https://roadmap.sh/postgresql-dba" },
+  { titulo = "Docker no roadmap.sh", url = "https://roadmap.sh/docker" },
+]
+opcionais = [
+  { titulo = "Full Stack Open (Universidade de Helsinque)", url = "https://fullstackopen.com/en/", nota = "Node, Express, testes, TypeScript, CI/CD e contêineres. Reforço da fase; certificado gratuito." },
+  { titulo = "Bancos de dados: modelagem (Stanford, edX)", url = "https://www.edx.org/learn/databases/stanford-university-databases-modeling-and-theory", nota = "Aprofundamento antes do Prisma. Assista de graça pela opção de auditar; o certificado é pago e não precisa." },
+  { titulo = "Redes de computadores: aulas do Kurose", url = "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm", nota = "HTTP, DNS e TCP por dentro. Ajuda no back-end e depois na AWS." },
+  { titulo = "Full Cycle: conteúdos gratuitos", url = "https://fullcycle.com.br/" },
+]
+acoes = [
+  { titulo = "Subir o banco", tipo = "terminal", alvo = "docker compose up -d", dica = "Sobe o PostgreSQL do projeto em segundo plano" },
+  { titulo = "Ver contêineres", tipo = "terminal", alvo = "docker compose ps" },
+  { titulo = "Abrir o banco no DBeaver", tipo = "dbeaver" },
+  { titulo = "Entrar no banco pelo psql", tipo = "terminal", alvo = "psql postgresql://postgres:postgres@localhost:5432/app" },
+  { titulo = "Testar a API no Bruno", tipo = "bruno" },
+  { titulo = "Rodar testes", tipo = "terminal", alvo = "npm test" },
+  { titulo = "Rodar a coleção do Bruno", tipo = "terminal", alvo = "bru run --env local", dica = "Executa os testes da coleção da API pelo terminal" },
+]
+
+[[trilhas]]
+id = "node"
+nome = "Node.js"
+ajuda = { titulo = "Comunidade do Node.js", url = "https://nodejs.org/en/about/get-involved" }
+
+[[trilhas.topicos]]
+id = "node-intro"
+titulo = "Introdução ao Node.js"
+horas = 3
+links = [{ titulo = "Introduction to Node.js", url = "https://nodejs.org/learn/getting-started/introduction-to-nodejs" }]
+
+[[trilhas.topicos]]
+id = "node-async"
+titulo = "Trabalho assíncrono e event loop"
+horas = 5
+links = [
+  { titulo = "Asynchronous programming and callbacks", url = "https://nodejs.org/learn/asynchronous-work/javascript-asynchronous-programming-and-callbacks" },
+  { titulo = "Event loop, timers e nextTick", url = "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick" },
+]
+
+[[trilhas.topicos]]
+id = "node-io"
+titulo = "Arquivos, streams e testes nativos"
+horas = 5
+links = [
+  { titulo = "File descriptors", url = "https://nodejs.org/learn/manipulating-files/working-with-file-descriptors-in-nodejs" },
+  { titulo = "Streams", url = "https://nodejs.org/learn/modules/how-to-use-streams" },
+  { titulo = "Test runner", url = "https://nodejs.org/learn/test-runner/introduction" },
+]
+
+[[trilhas.topicos]]
+id = "node-bp"
+titulo = "Node.js Best Practices"
+horas = 6
+resumo = "Leia por partes ao longo da fase: estrutura, erros, testes e segurança."
+links = [{ titulo = "Node.js Best Practices (PT-BR)", url = "https://github.com/goldbergyoni/nodebestpractices/blob/master/README.brazilian-portuguese.md" }]
+
+[[trilhas]]
+id = "sql"
+nome = "Banco de dados"
+ajuda = { titulo = "Comunidade do PostgreSQL", url = "https://www.postgresql.org/community/" }
+
+[[trilhas.topicos]]
+id = "sqlbolt-1"
+titulo = "SQLBolt · consultas (lições 1–12)"
+horas = 4
+links = [{ titulo = "SQLBolt lição 1", url = "https://sqlbolt.com/lesson/select_queries_introduction" }]
+exercicios = [{ id = "sqlbolt-1-12", titulo = "SQLBolt: lições 1 a 12" }]
+
+[[trilhas.topicos]]
+id = "sqlbolt-2"
+titulo = "SQLBolt · alterando dados (lições 13–18)"
+horas = 2
+links = [
+  { titulo = "Inserting rows", url = "https://sqlbolt.com/lesson/inserting_rows" },
+  { titulo = "Creating tables", url = "https://sqlbolt.com/lesson/creating_tables" },
+]
+exercicios = [{ id = "sqlbolt-13-18", titulo = "SQLBolt: lições 13 a 18" }]
+
+[[trilhas.topicos]]
+id = "pg"
+titulo = "Tutorial do PostgreSQL"
+horas = 6
+resumo = "Rode tudo no PostgreSQL do Docker com o psql."
+links = [
+  { titulo = "Tutorial oficial", url = "https://www.postgresql.org/docs/current/tutorial.html" },
+  { titulo = "Recursos avançados", url = "https://www.postgresql.org/docs/current/tutorial-advanced.html" },
+]
+
+[[trilhas.topicos]]
+id = "prisma"
+titulo = "Prisma ORM"
+horas = 5
+links = [
+  { titulo = "Getting started", url = "https://www.prisma.io/docs/getting-started" },
+  { titulo = "Prisma schema", url = "https://www.prisma.io/docs/orm/v7/prisma-schema/overview" },
+]
+apoio = [{ titulo = "TypeORM (alternativa)", url = "https://typeorm.io/docs/getting-started/" }]
+
+[[trilhas]]
+id = "nest"
+nome = "NestJS"
+ajuda = { titulo = "Suporte do NestJS (Discord)", url = "https://docs.nestjs.com/support" }
+
+[[trilhas.topicos]]
+id = "nest-base"
+titulo = "Primeiros passos, controllers e providers"
+horas = 6
+requer = ["node-async"]
+links = [
+  { titulo = "First steps", url = "https://docs.nestjs.com/first-steps" },
+  { titulo = "Controllers", url = "https://docs.nestjs.com/controllers" },
+  { titulo = "Providers", url = "https://docs.nestjs.com/providers" },
+]
+
+[[trilhas.topicos]]
+id = "nest-di"
+titulo = "Módulos e injeção de dependência"
+horas = 4
+links = [
+  { titulo = "Modules", url = "https://docs.nestjs.com/modules" },
+  { titulo = "Configuration", url = "https://docs.nestjs.com/techniques/configuration" },
+]
+
+[[trilhas.topicos]]
+id = "nest-valid"
+titulo = "Pipes e validação"
+horas = 4
+links = [
+  { titulo = "Pipes", url = "https://docs.nestjs.com/pipes" },
+  { titulo = "Validation", url = "https://docs.nestjs.com/techniques/validation" },
+]
+
+[[trilhas.topicos]]
+id = "nest-db"
+titulo = "NestJS com Prisma"
+horas = 5
+requer = ["nest-di", "prisma"]
+links = [{ titulo = "Recipe: Prisma", url = "https://docs.nestjs.com/recipes/prisma" }]
+
+[[trilhas.topicos]]
+id = "nest-auth"
+titulo = "Autenticação com JWT"
+horas = 6
+requer = ["nest-db", "nest-valid"]
+links = [{ titulo = "Authentication", url = "https://docs.nestjs.com/security/authentication" }]
+
+[[trilhas.topicos]]
+id = "nest-test"
+titulo = "Testes com Jest"
+horas = 6
+links = [{ titulo = "Testing", url = "https://docs.nestjs.com/fundamentals/testing" }]
+
+[[trilhas]]
+id = "docker"
+nome = "Docker"
+ajuda = { titulo = "Fórum do Docker", url = "https://forums.docker.com/" }
+
+[[trilhas.topicos]]
+id = "docker-base"
+titulo = "Conceitos de contêiner"
+horas = 4
+links = [
+  { titulo = "Docker: Learn", url = "https://docs.docker.com/learn/" },
+  { titulo = "O que é um contêiner", url = "https://docs.docker.com/learn/content/what-is-a-container/" },
+]
+
+[[trilhas.topicos]]
+id = "docker-compose"
+titulo = "Docker Compose"
+horas = 4
+links = [{ titulo = "Compose: getting started", url = "https://docs.docker.com/compose/gettingstarted/" }]
+
+[[trilhas.topicos]]
+id = "bruno"
+titulo = "Testando APIs com o Bruno"
+horas = 2
+requer = ["nest-base"]
+links = [
+  { titulo = "Bruno: getting started", url = "https://docs.usebruno.com/introduction/getting-started" },
+  { titulo = "Bruno CLI", url = "https://docs.usebruno.com/bru-cli/overview" },
+]
+
+[[trilhas.topicos]]
+id = "api-proj"
+titulo = "Projeto: API completa"
+horas = 35
+requer = ["nest-auth", "nest-test", "docker-compose"]
+resumo = "Junta tudo da fase num projeto só, que vai ganhar front na fase 3 e ir para a AWS na fase 4."
+
+[chefao]
+nome = "API completa"
+descricao = "Uma API NestJS com autenticação, PostgreSQL, testes e Docker, pronta para ganhar um front."
+requisitos = [
+  { id = "f2-repo", titulo = "Repositório vinculado à fase", peso = 50, auto = "repo" },
+  { id = "f2-auth", titulo = "Cadastro e login com JWT", peso = 100 },
+  { id = "f2-banco", titulo = "PostgreSQL com migrações", peso = 100 },
+  { id = "f2-testes", titulo = "Testes unitários e e2e passando", peso = 125 },
+  { id = "f2-docker", titulo = "Sobe inteira com docker compose up", peso = 100 },
+  { id = "f2-bruno", titulo = "Coleção do Bruno versionada", peso = 50 },
+  { id = "f2-ci", titulo = "CI verde no GitHub", peso = 75, auto = "ci" },
+  { id = "f2-readme", titulo = "README com como rodar e endpoints", peso = 50, auto = "readme" },
+]

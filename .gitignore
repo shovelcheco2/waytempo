@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.deb
+docs/capturas/*.tmp
+CLAUDE.md
+AGENTS.md
+PRODUCT.md
+.impeccable/

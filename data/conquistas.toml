@@ -1,0 +1,215 @@
+[[conquista]]
+id = "primeiro-topico"
+nome = "Primeiro passo"
+descricao = "Concluir o primeiro tópico da trilha."
+raridade = "comum"
+metrica = "topicos"
+alvo = 1
+icone = "passo"
+
+[[conquista]]
+id = "primeiro-commit"
+nome = "Primeiro commit"
+descricao = "Fazer o primeiro commit num repositório da trilha."
+raridade = "comum"
+metrica = "commits"
+alvo = 1
+icone = "commit"
+
+[[conquista]]
+id = "primeiro-exercicio"
+nome = "Mão na massa"
+descricao = "Resolver o primeiro exercício."
+raridade = "comum"
+metrica = "exercicios"
+alvo = 1
+icone = "codigo"
+
+[[conquista]]
+id = "primeiro-cartao"
+nome = "Memória de longo prazo"
+descricao = "Criar o primeiro flashcard."
+raridade = "comum"
+metrica = "cartoes"
+alvo = 1
+icone = "cartao"
+
+[[conquista]]
+id = "foco-10h"
+nome = "Dez horas"
+descricao = "Somar 10 horas de foco."
+raridade = "comum"
+metrica = "foco_horas"
+alvo = 10
+icone = "relogio"
+
+[[conquista]]
+id = "sequencia-7"
+nome = "7 dias de foco"
+descricao = "Cumprir a meta por 7 dias seguidos (plantões e dias livres não quebram)."
+raridade = "comum"
+metrica = "sequencia"
+alvo = 7
+icone = "chama"
+
+[[conquista]]
+id = "semana-1"
+nome = "Semana fechada"
+descricao = "Cumprir a meta de uma semana inteira."
+raridade = "comum"
+metrica = "semanas_cumpridas"
+alvo = 1
+icone = "calendario"
+
+[[conquista]]
+id = "git-mestre"
+nome = "Galhos no lugar"
+descricao = "Concluir a trilha de Git da Fase 0."
+raridade = "rara"
+metrica = "trilha:git"
+alvo = 1
+icone = "branch"
+
+[[conquista]]
+id = "bandit-20"
+nome = "Bandit nível 20"
+descricao = "Concluir a trilha de terminal, com o Bandit até o nível 20."
+raridade = "rara"
+metrica = "trilha:terminal"
+alvo = 1
+icone = "terminal"
+
+[[conquista]]
+id = "foco-100h"
+nome = "Cem horas"
+descricao = "Somar 100 horas de foco."
+raridade = "rara"
+metrica = "foco_horas"
+alvo = 100
+icone = "relogio"
+
+[[conquista]]
+id = "sequencia-30"
+nome = "Um mês firme"
+descricao = "Sequência de 30 dias."
+raridade = "rara"
+metrica = "sequencia"
+alvo = 30
+icone = "chama"
+
+[[conquista]]
+id = "exercism-25"
+nome = "25 no Exercism"
+descricao = "Enviar 25 exercícios pelo Exercism."
+raridade = "rara"
+metrica = "exercism"
+alvo = 25
+icone = "codigo"
+
+[[conquista]]
+id = "commits-100"
+nome = "Cem commits"
+descricao = "Chegar a 100 commits nos repositórios da trilha."
+raridade = "rara"
+metrica = "commits"
+alvo = 100
+icone = "commit"
+
+[[conquista]]
+id = "cs50"
+nome = "CS50 concluído"
+descricao = "Concluir todas as semanas do CS50x."
+raridade = "epica"
+metrica = "trilha:cs50"
+alvo = 1
+icone = "diploma"
+
+[[conquista]]
+id = "revisoes-30"
+nome = "Revisões em dia por 30 dias"
+descricao = "Zerar as revisões do dia 30 dias seguidos."
+raridade = "epica"
+metrica = "revisoes_seguidas"
+alvo = 30
+icone = "cartao"
+
+[[conquista]]
+id = "exercism-100"
+nome = "100 exercícios no Exercism"
+descricao = "Enviar 100 exercícios pelo Exercism."
+raridade = "epica"
+metrica = "exercism"
+alvo = 100
+icone = "codigo"
+
+[[conquista]]
+id = "api-no-ar"
+nome = "Primeira API no ar"
+descricao = "A API da Fase 2 sobe inteira com docker compose up."
+raridade = "epica"
+metrica = "requisito:f2-docker"
+alvo = 1
+icone = "servidor"
+
+[[conquista]]
+id = "semanas-12"
+nome = "Doze semanas fechadas"
+descricao = "Cumprir a meta semanal em 12 semanas."
+raridade = "epica"
+metrica = "semanas_cumpridas"
+alvo = 12
+icone = "calendario"
+
+[[conquista]]
+id = "chefao-0"
+nome = "Fundamentos dominados"
+descricao = "Derrotar o chefão da Fase 0."
+raridade = "epica"
+metrica = "chefao:0"
+alvo = 1
+icone = "escudo"
+
+[[conquista]]
+id = "deploy-aws"
+nome = "Deploy na AWS"
+descricao = "Colocar o projeto no ar na AWS."
+raridade = "lendaria"
+metrica = "requisito:f4-deploy"
+alvo = 1
+icone = "nuvem"
+
+[[conquista]]
+id = "certificado-aws"
+nome = "Certificado pela AWS"
+descricao = "Passar na prova Cloud Practitioner."
+raridade = "lendaria"
+metrica = "requisito:f4-ccp"
+alvo = 1
+icone = "diploma"
+
+[[conquista]]
+id = "sequencia-100"
+nome = "Cem dias"
+descricao = "Sequência de 100 dias."
+raridade = "lendaria"
+metrica = "sequencia"
+alvo = 100
+icone = "chama"
+
+[[conquista]]
+id = "go"
+nome = "Gopher"
+descricao = "Derrotar o chefão da Fase 5."
+raridade = "lendaria"
+metrica = "chefao:5"
+alvo = 1
+icone = "escudo"
+
+[[conquista]]
+id = "trilha-completa"
+nome = "Waytempo completa"
+descricao = "Concluir a trilha inteira."
+raridade = "lendaria"
+metrica = "geral"
+alvo = 1
+icone = "estrela"

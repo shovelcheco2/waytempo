@@ -1,0 +1,33 @@
+id = 0
+nome = "Teste A"
+
+[[trilhas]]
+id = "a"
+nome = "A"
+
+[[trilhas.topicos]]
+id = "a1"
+titulo = "A1"
+horas = 2
+exercicios = [{ id = "a1-ex", titulo = "Ex A1" }]
+
+[[trilhas.topicos]]
+id = "a2"
+titulo = "A2"
+horas = 2
+
+[[trilhas]]
+id = "b"
+nome = "B"
+
+[[trilhas.topicos]]
+id = "b1"
+titulo = "B1"
+horas = 1
+
+[chefao]
+nome = "Chefão A"
+requisitos = [
+  { id = "ra", titulo = "README", peso = 50 },
+  { id = "rb", titulo = "Testes", peso = 150 },
+]

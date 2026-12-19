@@ -1,0 +1,599 @@
+from __future__ import annotations
+
+import subprocess
+import sys
+import threading
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from gi.repository import Adw, Gio, GLib, Gtk
+
+from ..config import DIR_DADOS, RAIZ_APP
+from ..integracoes import backup, coleta, exercism, ferramentas, git_estudos
+from ..sessao import Sessao, sessao_interrompida
+from .agenda import PaginaAgenda
+from .biblioteca import PaginaBiblioteca
+from .comum import botao, confirmar, hbox, painel, rotulo, titulo_secao, vbox
+from .conquistas import PaginaConquistas, PaginaLoja
+from .estatisticas import PaginaEstatisticas
+from .estudo import PaginaEstudo
+from .foco import DialogoTempo, PaginaFoco
+from .inicio import PaginaInicio
+from .revisao import DialogoCartao, PaginaRevisao
+from .trilha import DialogoTopico, PaginaTrilha
+
+PAGINAS = [
+    ("inicio", PaginaInicio), ("estudo", PaginaEstudo), ("trilha", PaginaTrilha), ("foco", PaginaFoco), ("revisao", PaginaRevisao),
+    ("agenda", PaginaAgenda), ("estatisticas", PaginaEstatisticas), ("conquistas", PaginaConquistas),
+    ("loja", PaginaLoja), ("biblioteca", PaginaBiblioteca),
+]
+SCRIPT_SETUP = RAIZ_APP / "scripts" / "setup-ambiente.sh"
+
+
+class Janela(Adw.ApplicationWindow):
+    def __init__(self, app, servico):
+        super().__init__(application=app, title="Waytempo", default_width=1320, default_height=880)
+        self.set_size_request(900, 620)
+        self.servico = servico
+        self.sessao = Sessao(servico)
+        self.cinema = False
+        self._sujas: set[str] = set()
+        self._nivel = servico.estado.nivel
+        self._sincronizando = False
+
+        self.toasts = Adw.ToastOverlay()
+        self.split = Adw.NavigationSplitView(min_sidebar_width=230, max_sidebar_width=270, sidebar_width_fraction=0.2)
+        self.toasts.set_child(self.split)
+        self.set_content(self.toasts)
+
+        self.paginas: dict[str, Gtk.Widget] = {}
+        self.pilha = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=120)
+        for nome, cls in PAGINAS:
+            p = cls(self)
+            self.paginas[nome] = p
+            self.pilha.add_named(p, nome)
+
+        self._montar_lateral()
+        self._montar_conteudo()
+        self._acoes()
+
+        servico.ouvir(self._mudou)
+        self.sessao.connect("mudou", lambda *_: self._mini_timer())
+        self.sessao.connect("fase-trocada", self._fase_trocada)
+        Adw.StyleManager.get_default().connect("notify::dark", lambda *_: self._mudou())
+        self.connect("close-request", self._fechar)
+        self.connect("notify::is-active", self._ativou)
+        self.ir("inicio")
+        GLib.timeout_add_seconds(1, self._primeira_sincronia)
+        GLib.timeout_add_seconds(15 * 60, self._sincronia_periodica)
+        GLib.timeout_add_seconds(60, self._virada_do_dia)
+        self._dia = servico.hoje()
+
+    def _montar_lateral(self) -> None:
+        tv = Adw.ToolbarView()
+        hb = Adw.HeaderBar()
+        menu = Gio.Menu()
+        menu.append("Preferências", "win.preferencias")
+        menu.append("Sincronizar agora", "win.sincronizar")
+        sec = Gio.Menu()
+        sec.append("Fazer backup agora", "win.backup")
+        sec.append("Importar backup…", "win.importar")
+        menu.append_section(None, sec)
+        sec2 = Gio.Menu()
+        sec2.append("Como usar", "win.como-usar")
+        sec2.append("Atalhos de teclado", "win.show-help-overlay")
+        sec2.append("Sobre o Waytempo", "win.sobre")
+        menu.append_section(None, sec2)
+        hb.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text="Menu principal", primary=True))
+        tv.add_top_bar(hb)
+
+        caixa = vbox(0)
+        self.lista = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE, vexpand=True)
+        self.lista.add_css_class("navigation-sidebar")
+        self.lista.add_css_class("navegacao")
+        self._linhas: dict[str, Gtk.ListBoxRow] = {}
+        self._contadores: dict[str, Gtk.Label] = {}
+        for nome, _cls in PAGINAS:
+            p = self.paginas[nome]
+            row = Gtk.ListBoxRow()
+            row.nome = nome
+            h = hbox(12, margin_top=2, margin_bottom=2)
+            h.append(Gtk.Image(icon_name=p.icone))
+            h.append(rotulo(p.titulo, hexpand=True))
+            cont = rotulo("", "contador", visible=False)
+            h.append(cont)
+            self._contadores[nome] = cont
+            row.set_child(h)
+            self.lista.append(row)
+            self._linhas[nome] = row
+        self.lista.connect("row-activated", lambda _l, r: self.ir(r.nome))
+        caixa.append(self.lista)
+
+        self.nivel_lat = vbox(4, margin_start=16, margin_end=16, margin_bottom=10)
+        caixa.append(self.nivel_lat)
+
+        self.faixa = vbox(8, "ferramentas-faixa")
+        caixa.append(self.faixa)
+        tv.set_content(caixa)
+        self.split.set_sidebar(Adw.NavigationPage(title="Waytempo", child=tv))
+        self._montar_faixa()
+
+    def _montar_faixa(self) -> None:
+        f = self.faixa
+        while (c := f.get_first_child()):
+            f.remove(c)
+        f.append(rotulo("Ferramentas", "minusculo", "sutil"))
+        fb = hbox(2, homogeneous=True)
+        for fid in self.servico.config["ferramentas"]["ordem"]:
+            ft = ferramentas.CATALOGO.get(fid)
+            if not ft:
+                continue
+            ok = ferramentas.instalada(ft)
+            b = Gtk.Button(icon_name=ft.icone)
+            b.add_css_class("flat")
+            b.add_css_class("ferramenta")
+            b.set_tooltip_text(ft.dica if ok else f"{ft.nome} não está instalado. Clique para instalar.")
+            if not ok:
+                b.set_opacity(0.4)
+            b.connect("clicked", lambda *_, x=ft: self.usar_ferramenta(x.id))
+            fb.append(b)
+        f.append(fb)
+
+    def _montar_conteudo(self) -> None:
+        tv = Adw.ToolbarView()
+        hb = Adw.HeaderBar()
+        self.titulo = Adw.WindowTitle(title="Início")
+        hb.set_title_widget(self.titulo)
+        self.b_sessao = botao("Começar sessão", "suggested-action", icone="media-playback-start-symbolic", ao_clicar=lambda: self.comecar_sessao())
+        self.b_sessao.set_tooltip_text("Abre o projeto ou o material do próximo passo e começa o timer (Ctrl+Enter)")
+        self.b_timer = Gtk.Button(visible=False, tooltip_text="Ir para o foco")
+        self.b_timer.add_css_class("flat")
+        self.b_timer.connect("clicked", lambda *_: self.ir("foco"))
+        hb.pack_end(self.b_sessao)
+        hb.pack_end(self.b_timer)
+        self.l_moedas = rotulo("", "numero", "lima", tooltip_text="Moedas", margin_start=10)
+        self.l_xp = rotulo("", "numero", "magenta", tooltip_text="Nível", margin_start=6)
+        hb.pack_start(self.l_xp)
+        hb.pack_start(self.l_moedas)
+        tv.add_top_bar(hb)
+        tv.set_content(self.pilha)
+        self.tv_conteudo = tv
+        self.pag_conteudo = Adw.NavigationPage(title="Início", child=tv)
+        self.split.set_content(self.pag_conteudo)
+
+    def _acoes(self) -> None:
+        app = self.get_application()
+        defs = {
+            "preferencias": self.preferencias, "sincronizar": self.sincronizar, "backup": self.fazer_backup,
+            "importar": self.importar_backup, "sobre": self.sobre, "sessao": lambda: self.comecar_sessao(),
+            "pausar": self._pausar, "terminal": lambda: self.usar_ferramenta("terminal"), "vscode": lambda: self.usar_ferramenta("vscode"),
+            "novo-cartao": lambda: self.novo_cartao(), "como-usar": self.como_usar,
+        }
+        for nome, f in defs.items():
+            a = Gio.SimpleAction.new(nome, None)
+            a.connect("activate", lambda *_a, ff=f: ff())
+            self.add_action(a)
+        for i, (nome, _c) in enumerate(PAGINAS):
+            a = Gio.SimpleAction.new(f"ir-{nome}", None)
+            a.connect("activate", lambda *_a, n=nome: self.ir(n))
+            self.add_action(a)
+            if i < 9:
+                app.set_accels_for_action(f"win.ir-{nome}", [f"<Ctrl>{i + 1}"])
+        atalhos = self.servico.config["atalhos"]
+        for acao, teclas in atalhos.items():
+            app.set_accels_for_action(f"win.{acao}", [teclas] if isinstance(teclas, str) else list(teclas))
+        self.set_help_overlay(self._ajuda_atalhos(atalhos))
+
+    def _ajuda_atalhos(self, atalhos) -> Gtk.ShortcutsWindow:
+        nomes = {"sessao": "Começar sessão", "pausar": "Pausar ou retomar o timer", "terminal": "Terminal no projeto",
+                 "vscode": "VS Code no projeto", "novo-cartao": "Novo cartão", "preferencias": "Preferências", "sincronizar": "Sincronizar"}
+        sec = Gtk.ShortcutsSection(section_name="geral", visible=True)
+        g = Gtk.ShortcutsGroup(title="Ações")
+        for acao, teclas in atalhos.items():
+            g.add_shortcut(Gtk.ShortcutsShortcut(title=nomes.get(acao, acao), accelerator=teclas if isinstance(teclas, str) else " ".join(teclas)))
+        sec.add_group(g)
+        g2 = Gtk.ShortcutsGroup(title="Navegação")
+        for i, (nome, _c) in enumerate(PAGINAS):
+            g2.add_shortcut(Gtk.ShortcutsShortcut(title=self.paginas[nome].titulo, accelerator=f"<Ctrl>{i + 1}"))
+        sec.add_group(g2)
+        w = Gtk.ShortcutsWindow(modal=True)
+        w.add_section(sec)
+        return w
+
+    def ir(self, nome: str, **kw) -> None:
+        anterior = self.pilha.get_visible_child_name()
+        if anterior == "estudo" and nome != "estudo":
+            self.paginas["estudo"].sair()
+        if nome == "estudo" and kw.get("topico"):
+            self.paginas["estudo"].abrir(kw["topico"])
+            self.paginas["estudo"]._montada = True
+            self._sujas.discard("estudo")
+        if nome == "trilha" and "modo" in kw:
+            self.paginas["trilha"].modo.set_active_name(kw["modo"])
+        if nome == "trilha" and "fase" in kw:
+            self.paginas["trilha"].fase_id = None
+            self.paginas["trilha"].mostrar_fase(kw["fase"])
+            self._sujas.discard("trilha")
+        self.pilha.set_visible_child_name(nome)
+        p = self.paginas[nome]
+        self.titulo.set_title(p.titulo)
+        self.pag_conteudo.set_title(p.titulo)
+        self.lista.select_row(self._linhas[nome])
+        if nome in self._sujas or not getattr(p, "_montada", False):
+            p.atualizar()
+            p._montada = True
+            self._sujas.discard(nome)
+        self.split.set_show_content(True)
+
+    def _mudou(self) -> None:
+        atual = self.pilha.get_visible_child_name()
+        self._sujas = {n for n, _ in PAGINAS}
+        self._sujas.discard(atual)
+        self.paginas[atual].atualizar()
+        self._cabecalho()
+        novas = self.servico.novas_conquistas()
+        for c in novas:
+            self.mostrar_toast(f"Conquista desbloqueada: {c.nome}", 5)
+        nivel = self.servico.estado.nivel
+        if nivel > self._nivel:
+            self._subiu_nivel(nivel)
+        self._nivel = nivel
+
+    def _cabecalho(self) -> None:
+        e = self.servico.estado
+        xp, _ini, fim = e.faixa_nivel()
+        self.l_xp.set_text(f"nível {e.nivel}")
+        self.l_xp.set_tooltip_text(f"{xp} de {fim} XP para o próximo nível")
+        self.l_moedas.set_text(f"{e.moedas} moedas")
+        pend = self.paginas["revisao"].contador()
+        c = self._contadores["revisao"]
+        c.set_text(str(pend))
+        c.set_visible(pend > 0)
+
+    def _mini_timer(self) -> None:
+        if self.cinema:
+            return
+        ativa = self.sessao.ativa
+        self.b_timer.set_visible(ativa)
+        self.b_sessao.set_visible(not ativa)
+        if ativa:
+            t = self.servico.curriculo.topico(self.sessao.topico)
+            fase = self.sessao.timer.fase.rotulo
+            self.b_timer.set_label(f"{fase} · {self.sessao.texto_relogio()}")
+            self.b_timer.set_tooltip_text(t.titulo if t else "Estudo livre")
+
+    def _fase_trocada(self, _s, antes: str, depois: str) -> None:
+        if not self.servico.config["notificacoes"]["ativas"]:
+            return
+        if depois in ("pausa_curta", "pausa_longa"):
+            self.notificar("Hora da pausa", "Bloco de foco registrado. Levanta, bebe água.")
+        elif antes in ("pausa_curta", "pausa_longa"):
+            self.notificar("Pausa acabou", "Bora para o próximo bloco quando quiser.")
+
+    def notificar(self, titulo: str, corpo: str) -> None:
+        if self.is_active():
+            self.mostrar_toast(titulo)
+            return
+        n = Gio.Notification.new(titulo)
+        n.set_body(corpo)
+        self.get_application().send_notification("waytempo-timer", n)
+
+    def mostrar_toast(self, texto: str, tempo: int = 3) -> None:
+        self.toasts.add_toast(Adw.Toast(title=GLib.markup_escape_text(texto), timeout=tempo))
+
+    def _subiu_nivel(self, nivel: int) -> None:
+        d = Adw.Dialog(content_width=340)
+        c = vbox(6, margin_top=28, margin_bottom=24, margin_start=24, margin_end=24)
+        c.append(rotulo("Subiu de nível", "sutil", xalign=0.5))
+        c.append(rotulo(str(nivel), "subida-nivel", xalign=0.5))
+        c.append(rotulo("Esforço de verdade virando habilidade.", "minusculo", "sutil", xalign=0.5))
+        b = botao("Continuar", "pill", "suggested-action", ao_clicar=d.close)
+        b.set_halign(Gtk.Align.CENTER)
+        b.set_margin_top(12)
+        c.append(b)
+        d.set_child(c)
+        d.present(self)
+
+    def abrir_topico(self, tid: str) -> None:
+        DialogoTopico(self, tid).present(self)
+
+    def novo_cartao(self, frente: str = "", topico: str = "", cartao=None, pai=None) -> None:
+        DialogoCartao(self, frente, topico, cartao).present(pai or self)
+
+    def comecar_sessao(self, tid: str | None = None) -> None:
+        s = self.servico
+        t = s.curriculo.topico(tid) if tid else s.estado.proximo()
+        pasta = s.pasta_projeto(t.fase if t else None)
+        if pasta and t and not t.videos:
+            if ferramentas.tem("code"):
+                ferramentas.vscode(pasta)
+            ferramentas.terminal(pasta)
+        if t and s.estado.atual != t.id:
+            s.registro.adicionar("atual", {"topico": t.id})
+        if not t:
+            self.sessao.iniciar("")
+            self.ir("foco")
+            return
+        if self.sessao.ativa:
+            self.sessao.trocar_topico(t.id)
+        else:
+            self.sessao.iniciar(t.id)
+        self.ir("estudo", topico=t.id)
+
+    def modo_cinema(self, ativo: bool) -> None:
+        self.cinema = ativo
+        self.tv_conteudo.set_reveal_top_bars(not ativo)
+        self.split.set_collapsed(ativo)
+        self.split.set_show_content(True)
+        if ativo:
+            self.fullscreen()
+        else:
+            self.unfullscreen()
+            self._mini_timer()
+
+    def _ativou(self, *_):
+        if self.is_active() and self.pilha.get_visible_child_name() == "estudo":
+            self.paginas["estudo"].checar_nota()
+
+    def pausar_global(self) -> None:
+        if self.sessao.ativa:
+            self.sessao.pausar_ou_retomar()
+            estado = "pausada" if self.sessao.timer.pausado else "retomada"
+            self.notificar(f"Sessão {estado}", self.sessao.texto_relogio())
+        else:
+            t = self.servico.curriculo.topico(self.paginas["estudo"].t.id) if self.paginas["estudo"].t else None
+            self.sessao.iniciar(t.id if t else (self.servico.estado.proximo().id if self.servico.estado.proximo() else ""))
+            self.notificar("Sessão iniciada", "Ctrl+Alt+P pausa de novo.")
+
+    def _pausar(self) -> None:
+        if self.sessao.ativa:
+            self.sessao.pausar_ou_retomar()
+
+    def usar_ferramenta(self, fid: str, comando: str | None = None) -> None:
+        ft = ferramentas.CATALOGO[fid]
+        if not ferramentas.instalada(ft):
+            if not ft.item_setup:
+                self.mostrar_toast(f"{ft.nome} não encontrado.")
+                return
+            confirmar(self, f"Instalar {ft.nome}?",
+                      f"Vou abrir um terminal rodando o instalador do ambiente (só fontes oficiais). Se pedir senha, é você quem digita.\n\n"
+                      f"{SCRIPT_SETUP.name} --item {ft.item_setup}", "Abrir instalador",
+                      lambda: (ferramentas.instalar(ft.item_setup, SCRIPT_SETUP), GLib.timeout_add_seconds(30, self._recheca_faixa)))
+            return
+        s = self.servico
+        fase = s.estado.fase_atual()
+        pasta = s.pasta_projeto(fase) or s.pasta_estudos
+        if fid == "terminal" and comando:
+            ferramentas.terminal(pasta, comando)
+        elif fid == "dbeaver":
+            repo = s.estado.repos.get(fase, "")
+            ferramentas.dbeaver(f"Waytempo · Fase {fase}" + (f" · {repo.split('/')[-1]}" if repo else "")) if fase >= 2 else ferramentas.abrir("dbeaver")
+        elif fid == "navegador":
+            t = s.estado.proximo()
+            ferramentas.abrir_url(t.links[0].url if t and t.links else "https://roadmap.sh")
+        else:
+            ferramentas.abrir(fid, pasta=pasta, vault=s.config.pasta("anotacoes"))
+
+    def _recheca_faixa(self) -> bool:
+        self._montar_faixa()
+        return False
+
+    def painel_ferramentas(self, fid: int) -> Gtk.Widget:
+        fase = self.servico.curriculo.fase(fid)
+        p = painel(10)
+        pasta = self.servico.pasta_projeto(fid)
+        extra = rotulo(str(pasta).replace(str(Path.home()), "~") if pasta else "sem pasta de projeto", "minusculo", "sutil", "mono")
+        p.append(titulo_secao("Ferramentas desta fase", extra))
+        fb = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=4, min_children_per_line=1, column_spacing=8, row_spacing=8,
+                         homogeneous=True)
+        for a in fase.acoes:
+            b = Gtk.Button()
+            c = vbox(2)
+            c.append(rotulo(a.titulo, xalign=0))
+            if a.tipo == "terminal" and a.alvo:
+                c.append(rotulo(f"$ {a.alvo}", "mono", "minusculo", "sutil", ellipsize=3))
+            elif a.dica:
+                c.append(rotulo(a.dica, "minusculo", "sutil", ellipsize=3))
+            b.set_child(c)
+            if a.dica:
+                b.set_tooltip_text(a.dica)
+            b.connect("clicked", lambda *_, ac=a: self._acao(fid, ac))
+            fb.append(b)
+        p.append(fb)
+        if not pasta:
+            p.append(rotulo("Vincule um repositório à fase (na Trilha, no chefão) para os comandos abrirem na pasta certa.", "minusculo", "sutil", wrap=True))
+        return p
+
+    def _acao(self, fid: int, a) -> None:
+        pasta = self.servico.pasta_projeto(fid) or self.servico.pasta_estudos
+        if a.tipo == "terminal":
+            self.usar_ferramenta("terminal", a.alvo or None) if a.alvo else ferramentas.terminal(pasta)
+        elif a.tipo == "url":
+            ferramentas.abrir_url(a.alvo)
+        elif a.tipo == "exercism":
+            self._exercism(a.alvo)
+        elif a.tipo in ferramentas.CATALOGO:
+            self.usar_ferramenta(a.tipo)
+
+    def _exercism(self, trilha: str) -> None:
+        if not ferramentas.tem("exercism"):
+            self.usar_ferramenta("terminal", "exercism version")
+            return
+        tk = exercism.token()
+        feitos = set(self.servico.estado.exercicios)
+
+        def trabalho():
+            try:
+                slug = exercism.proximo_recomendado(trilha, tk, feitos) if tk else None
+            except Exception:
+                slug = None
+            GLib.idle_add(fim, slug)
+
+        def fim(slug):
+            cmd = f"exercism download --track={trilha}" + (f" --exercise={slug}" if slug else "")
+            ferramentas.terminal(exercism.workspace() if exercism.workspace().exists() else Path.home(), cmd)
+
+        threading.Thread(target=trabalho, daemon=True).start()
+
+    def vincular_repo(self, fid: int) -> None:
+        from .dialogos import DialogoRepo
+
+        DialogoRepo(self, fid).present(self)
+
+    def configurar_agenda(self) -> None:
+        from .dialogos import DialogoAgenda
+
+        DialogoAgenda(self).present(self)
+
+    def preferencias(self) -> None:
+        from .preferencias import Preferencias
+
+        Preferencias(self).present(self)
+
+    def como_usar(self) -> None:
+        from .boas_vindas import BoasVindas
+
+        BoasVindas(self).present(self)
+
+    def _primeira_sincronia(self) -> bool:
+        self.servico.mudou()
+        perdida = sessao_interrompida()
+        if perdida:
+            self._oferecer_resgate(perdida)
+        if not self.servico.config["geral"].get("boas_vindas"):
+            self.como_usar()
+        self.sincronizar(puxar=True)
+        return False
+
+    def _oferecer_resgate(self, d: dict) -> None:
+        minutos = max(1, int(d["segundos"]) // 60)
+        fim = datetime.fromisoformat(d["fim"]).astimezone().replace(tzinfo=None)
+        t = self.servico.curriculo.topico(d.get("topico", ""))
+        nome = t.titulo if t else "estudo livre"
+        a = Adw.AlertDialog(heading="Sessão interrompida",
+                            body=f"O app fechou no meio de um bloco: cerca de {minutos} min em {nome}, até {fim:%H:%M}. Registrar esse tempo?")
+        a.add_response("nao", "Descartar")
+        a.add_response("ajustar", "Revisar antes")
+        a.add_response("sim", "Registrar")
+        a.set_response_appearance("sim", Adw.ResponseAppearance.SUGGESTED)
+        a.set_default_response("sim")
+        a.set_close_response("nao")
+
+        def resp(_a, r):
+            if r == "sim":
+                ini = fim.astimezone() - timedelta(seconds=int(d["segundos"]))
+                self.servico.registrar_foco(ini, int(d["segundos"]), d.get("topico", ""), "manual")
+                self.mostrar_toast(f"{minutos} min registrados.")
+            elif r == "ajustar":
+                DialogoTempo(self, d.get("topico", ""), minutos, fim).present(self)
+
+        a.connect("response", resp)
+        a.present(self)
+
+    def _sincronia_periodica(self) -> bool:
+        self.sincronizar()
+        return True
+
+    def _virada_do_dia(self) -> bool:
+        if self.servico.hoje() != self._dia:
+            self._dia = self.servico.hoje()
+            self.servico.mudou()
+        return True
+
+    def sincronizar(self, puxar: bool = False) -> None:
+        if self._sincronizando:
+            return
+        self._sincronizando = True
+        s = self.servico
+        estudos = s.pasta_estudos
+        repos = dict(s.estado.repos)
+        janela = s.agenda_janela()
+        usar_agenda = bool(s.config["escala"]["agenda_ativa"])
+        cfg = s.config.arquivo
+
+        def trabalho():
+            avisos = []
+            if puxar and s.config["sync"]["ativo"]:
+                erro = git_estudos.puxar(estudos)
+                if erro:
+                    avisos.append(f"Sincronização: {erro}")
+            r = coleta.coletar(DIR_DADOS / "agenda.ics", janela, repos, usar_agenda)
+            r.avisos = avisos + r.avisos
+            if s.config["sync"]["backup_semanal"] and backup.precisa_semanal(s.config.pasta("backups"), s.hoje()):
+                try:
+                    backup.criar(estudos, s.config.pasta("backups"), cfg)
+                    backup.limpar_antigos(s.config.pasta("backups"), int(s.config["sync"]["manter_backups"]))
+                except Exception as ex:
+                    r.avisos.append(f"Backup semanal falhou: {ex}")
+            GLib.idle_add(fim, r)
+
+        def fim(r):
+            self._sincronizando = False
+            s.registro.recarregar()
+            novidades = s.aplicar(r)
+            for a in r.avisos:
+                self.mostrar_toast(a, 5)
+            if novidades:
+                self.mostrar_toast("Novidades: " + ", ".join(novidades), 5)
+
+        threading.Thread(target=trabalho, daemon=True).start()
+
+    def fazer_backup(self) -> None:
+        s = self.servico
+        try:
+            arq = backup.criar(s.pasta_estudos, s.config.pasta("backups"), s.config.arquivo)
+            backup.limpar_antigos(s.config.pasta("backups"), int(s.config["sync"]["manter_backups"]))
+            self.mostrar_toast(f"Backup salvo: {arq.name}")
+        except Exception as ex:
+            self.mostrar_toast(f"Backup falhou: {ex}")
+
+    def importar_backup(self) -> None:
+        d = Gtk.FileDialog(title="Importar backup do Waytempo", initial_folder=Gio.File.new_for_path(str(self.servico.config.pasta("backups"))))
+        d.open(self, None, self._importar_escolhido)
+
+    def _importar_escolhido(self, d, res) -> None:
+        try:
+            f = d.open_finish(res)
+        except GLib.Error:
+            return
+        caminho = Path(f.get_path())
+        a = Adw.AlertDialog(heading="Importar backup?",
+                            body="Juntar mantém tudo o que existe e acrescenta o que estiver no backup. Substituir troca o progresso pelo do backup "
+                                 "(o atual vai para a pasta Backups antes).")
+        a.add_response("cancelar", "Cancelar")
+        a.add_response("substituir", "Substituir")
+        a.add_response("juntar", "Juntar")
+        a.set_response_appearance("substituir", Adw.ResponseAppearance.DESTRUCTIVE)
+        a.set_response_appearance("juntar", Adw.ResponseAppearance.SUGGESTED)
+        a.set_close_response("cancelar")
+
+        def resp(_a, r):
+            if r == "cancelar":
+                return
+            s = self.servico
+            n = backup.importar(caminho, s.pasta_estudos, substituir=r == "substituir", guarda=s.config.pasta("backups"))
+            s.registro.recarregar()
+            s.mudou()
+            self.mostrar_toast(f"{n} arquivo(s) importado(s).")
+
+        a.connect("response", resp)
+        a.present(self)
+
+    def sobre(self) -> None:
+        from .. import __version__
+
+        d = Adw.AboutDialog(application_name="Waytempo", application_icon="io.github.shovelcheco2.Waytempo", version=__version__,
+                            developer_name="shovelcheco2", license_type=Gtk.License.MIT_X11,
+                            comments="Trilha de estudos de programação gamificada, que respeita a escala de plantões.",
+                            website="https://github.com/shovelcheco2/waytempo")
+        d.present(self)
+
+    def _fechar(self, *_):
+        self.paginas["estudo"].sair()
+        if self.sessao.ativa:
+            self.sessao.parar()
+        s = self.servico
+        if s.config["sync"]["ativo"] and git_estudos.eh_repo(s.pasta_estudos):
+            subprocess.Popen([sys.executable, "-m", "waytempo", "--enviar"], cwd=str(RAIZ_APP), start_new_session=True,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return False

@@ -1,0 +1,276 @@
+from __future__ import annotations
+
+from datetime import timedelta
+
+from gi.repository import Adw, Gtk
+
+from ..core.escala import TipoDia
+from .comum import DIAS_CURTOS, botao, data_longa, duracao, hbox, limpar, milhar, painel, rolavel, rotulo, titulo_secao, vbox
+from .boas_vindas import passos_iniciais
+from .desenho import BarraVida, Marcatexto
+from .estudo import mmss
+
+CLASSE_CODIGO = {TipoDia.PLANTAO: "codigo-plantao", TipoDia.FOLGA: "codigo-folga", TipoDia.FERIAS: "codigo-folga"}
+
+
+class PaginaInicio(Gtk.Box):
+    titulo = "Início"
+    icone = "go-home-symbolic"
+
+    def __init__(self, janela):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        self.janela = janela
+        self.servico = janela.servico
+        self.corpo = vbox(18)
+        self.append(rolavel(self.corpo))
+
+    def atualizar(self) -> None:
+        limpar(self.corpo)
+        s = self.servico
+        e = s.estado
+        hoje = s.hoje()
+        dm = e.planejador.dia(hoje)
+
+        topo = hbox(24)
+        esq = vbox(4, hexpand=True)
+        esq.append(rotulo(data_longa(hoje), "titulo-dia"))
+        detalhe = dm.dia.tipo.rotulo + (f" · {dm.dia.detalhe}" if dm.dia.detalhe else "")
+        if "dia_livre" in dm.itens:
+            detalhe += " · dia livre comprado"
+        esq.append(rotulo(detalhe, "sutil"))
+        topo.append(esq)
+        meta = vbox(6, valign=Gtk.Align.CENTER, width_request=260)
+        linha = hbox(6, halign=Gtk.Align.END)
+        if dm.meta > 0:
+            linha.append(rotulo(f"{dm.feito}", "numero-grande"))
+            linha.append(rotulo(f"/ {dm.meta} min", "numero", "sutil", valign=Gtk.Align.BASELINE))
+        else:
+            linha.append(rotulo(f"{dm.feito} min" if dm.feito else "Sem meta hoje", "numero-grande" if dm.feito else "secao"))
+        meta.append(linha)
+        mt = Marcatexto(dm.fracao if dm.meta else (1.0 if dm.feito else 0), "lima", semente=hoje.toordinal(), altura=12)
+        meta.append(mt)
+        legenda = "meta feita" if dm.cumprido else ("tudo o que vier hoje é bônus" if dm.meta <= 0 else f"faltam {duracao(dm.meta - dm.feito)}")
+        meta.append(rotulo(legenda, "minusculo", "lima" if dm.cumprido else "sutil", xalign=1))
+        topo.append(meta)
+        self.corpo.append(topo)
+
+        self.corpo.append(self._proximo(e))
+        passos = self._passos()
+        if passos:
+            self.corpo.append(passos)
+
+        tiles = hbox(12, homogeneous=True)
+        xp, ini, fim = e.faixa_nivel()
+        t1 = painel(6)
+        t1.append(rotulo("Nível", "sutil", "minusculo"))
+        l = hbox(8)
+        l.append(rotulo(str(e.nivel), "numero-grande", "magenta"))
+        l.append(rotulo(f"{milhar(xp)} / {milhar(fim)} XP", "numero", "sutil", valign=Gtk.Align.CENTER))
+        t1.append(l)
+        t1.append(Marcatexto((xp - ini) / max(1, fim - ini), "magenta", semente=7, altura=8))
+        seq = e.planejador.sequencia()
+        t2 = painel(6)
+        t2.append(rotulo("Sequência", "sutil", "minusculo"))
+        l = hbox(8)
+        l.append(rotulo(f"{seq.atual}", "numero-grande"))
+        l.append(rotulo("dia" if seq.atual == 1 else "dias", "sutil", valign=Gtk.Align.CENTER))
+        t2.append(l)
+        t2.append(rotulo(f"{seq.congelamentos} congelamento(s) guardado(s) · recorde {seq.melhor}", "minusculo", "sutil"))
+        t3 = painel(6)
+        t3.append(rotulo("Moedas", "sutil", "minusculo"))
+        l = hbox(8)
+        l.append(rotulo(str(e.moedas), "numero-grande", "lima"))
+        plantao = next((hoje + timedelta(days=i) for i in range(14)
+                        if e.planejador.dia(hoje + timedelta(days=i)).dia.tipo == TipoDia.PLANTAO and e.planejador.dia(hoje + timedelta(days=i)).meta > 0), None)
+        if plantao:
+            dica = f"liberar o plantão de {DIAS_CURTOS[plantao.weekday()]} custa {e.planejador.preco('dia_livre', plantao)}"
+            l.append(rotulo(dica, "sutil", "minusculo", valign=Gtk.Align.CENTER))
+        t3.append(l)
+        t3.append(botao("Abrir loja", "flat", "minusculo", ao_clicar=lambda: self.janela.ir("loja")))
+        for t in (t1, t2, t3):
+            tiles.append(t)
+        self.corpo.append(tiles)
+
+        self.corpo.append(self._semana(e, hoje))
+
+        dupla = hbox(12, homogeneous=True)
+        dupla.append(self._chefao(e))
+        dupla.append(self._revisao(e))
+        self.corpo.append(dupla)
+
+        self.corpo.append(self.janela.painel_ferramentas(e.fase_atual()))
+
+    def _proximo(self, e) -> Gtk.Widget:
+        t = e.proximo()
+        p = painel(10)
+        if t is None:
+            p.append(rotulo("Trilha completa", "secao"))
+            p.append(rotulo("Todos os tópicos foram concluídos. Os chefões que faltam estão na Trilha.", "sutil", wrap=True))
+            return p
+        fase = self.servico.curriculo.fase(t.fase)
+        trilha = next(tr for tr in fase.trilhas if tr.id == t.trilha)
+        cab = hbox(8)
+        cab.append(rotulo("Sua prioridade agora", "secao", hexpand=True))
+        cab.append(rotulo("o próximo tópico da trilha, na ordem; concluir libera o seguinte", "minusculo", "sutil"))
+        p.append(cab)
+        linha = hbox(14)
+        no = Gtk.Box(valign=Gtk.Align.CENTER)
+        no.add_css_class("no-waytempo")
+        linha.append(no)
+        txt = vbox(2, hexpand=True)
+        txt.append(rotulo(f"Fase {fase.id} · {trilha.nome}", "ciano", "minusculo"))
+        txt.append(rotulo(t.titulo, "secao", wrap=True))
+        pos = e.posicoes.get(t.id, {})
+        parou = ""
+        if pos.get("video"):
+            v = next((x for x in t.videos if x.yt == pos["video"]), None)
+            seg = pos["videos"].get(pos["video"], 0)
+            if v and seg >= 30:
+                parou = f"Parou em {mmss(seg)} · {v.titulo}"
+        elif pos.get("texto"):
+            parou = f"Parou em: {pos['texto']}"
+        if parou:
+            txt.append(rotulo(parou, "lima", "numero", wrap=True))
+        elif t.resumo:
+            txt.append(rotulo(t.resumo, "sutil", wrap=True))
+        linha.append(txt)
+        fio = Gtk.Box(valign=Gtk.Align.CENTER, width_request=56)
+        fio.add_css_class("fio-waytempo")
+        linha.append(fio)
+        acoes = vbox(6, valign=Gtk.Align.CENTER)
+        b = botao("Retomar" if parou else "Continuar", "suggested-action", "pill", "botao-conectado", ao_clicar=lambda: self.janela.comecar_sessao(t.id))
+        b.set_tooltip_text("Abre a tela Estudando, no ponto em que você parou, e começa o timer")
+        acoes.append(b)
+        acoes.append(botao("Ver tópico", "flat", ao_clicar=lambda: self.janela.abrir_topico(t.id)))
+        linha.append(acoes)
+        p.append(linha)
+        depois = [x for x in e.proximos(5) if x.id != t.id][:3]
+        if depois:
+            p.append(Gtk.Separator(margin_top=4))
+            cab2 = hbox(8)
+            cab2.append(rotulo("Depois", "minusculo", "sutil", hexpand=True))
+            cab2.append(botao("Ver roteiro da fase", "flat", "minusculo", ao_clicar=lambda: self.janela.ir("trilha", fase=t.fase, modo="roteiro")))
+            p.append(cab2)
+            for i, x in enumerate(depois, 2):
+                b = Gtk.Button()
+                b.add_css_class("flat")
+                h = hbox(12)
+                h.append(rotulo(f"{i}", "numero", "sutil", width_chars=2))
+                tr = next(tt for tt in self.servico.curriculo.fase(x.fase).trilhas if tt.id == x.trilha)
+                h.append(rotulo(tr.nome, "etiqueta"))
+                h.append(rotulo(x.titulo, hexpand=True, ellipsize=3))
+                h.append(rotulo(f"{x.horas:g}h", "numero", "minusculo", "sutil"))
+                b.set_child(h)
+                b.connect("clicked", lambda *_, tid=x.id: self.janela.abrir_topico(tid))
+                p.append(b)
+        return p
+
+    def _passos(self) -> Gtk.Widget | None:
+        cfg = self.servico.config
+        if cfg["geral"].get("esconder_passos"):
+            return None
+        passos = passos_iniciais(self.servico)
+        feitos = sum(1 for _, ok, _ in passos if ok)
+        if feitos == len(passos):
+            return None
+        p = painel(8)
+        esconder = botao("Esconder", "flat", "minusculo", ao_clicar=lambda: (cfg.definir("geral", "esconder_passos", True), self.atualizar()))
+        p.append(titulo_secao(f"Comece por aqui · {feitos} de {len(passos)}", esconder))
+        lista = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+        lista.add_css_class("boxed-list")
+        acoes = {
+            "boas_vindas": ("Como usar", self.janela.como_usar),
+            "agenda": ("Configurar", self.janela.configurar_agenda),
+            "sessao": ("Começar", lambda: self.janela.comecar_sessao()),
+            "topico": ("Abrir tópico", lambda: self.janela.abrir_topico(self.servico.estado.proximo().id) if self.servico.estado.proximo() else None),
+            "repo": ("Preferências", self.janela.preferencias),
+        }
+        for titulo, ok, chave in passos:
+            row = Adw.ActionRow(title=titulo)
+            icone = Gtk.Image(icon_name="object-select-symbolic" if ok else "radio-symbolic")
+            if ok:
+                icone.add_css_class("lima")
+                row.add_css_class("dim-label")
+            row.add_prefix(icone)
+            if not ok:
+                nome, f = acoes[chave]
+                b = botao(nome, "flat", ao_clicar=f)
+                b.set_valign(Gtk.Align.CENTER)
+                row.add_suffix(b)
+            lista.append(row)
+        p.append(lista)
+        return p
+
+    def _semana(self, e, hoje) -> Gtk.Widget:
+        sem = e.planejador.semana(hoje)
+        p = painel(12)
+        resumo = rotulo(f"{duracao(sem.feito)} de {duracao(sem.meta)} · {sem.plantoes} plantão(ões)", "numero", "sutil")
+        p.append(titulo_secao("Esta semana", resumo))
+        grade = hbox(0, "semana-grade", homogeneous=True)
+        for i, dm in enumerate(sem.dias):
+            col = vbox(4, "dia-coluna")
+            if i == 6:
+                col.add_css_class("ultimo")
+            if dm.dia.tipo == TipoDia.PLANTAO:
+                col.add_css_class("plantao")
+            if dm.data == hoje:
+                col.add_css_class("hoje")
+            cab = hbox(4)
+            cab.append(rotulo(DIAS_CURTOS[dm.data.weekday()], "minusculo", "ciano" if dm.data == hoje else "sutil"))
+            cab.append(rotulo(str(dm.data.day), "minusculo", "numero", "sutil", hexpand=True, xalign=1))
+            col.append(cab)
+            cod = rotulo(dm.dia.codigo, "codigo-dia")
+            if dm.status == "cumprido":
+                cod.add_css_class("risco")
+            elif dm.dia.tipo in CLASSE_CODIGO:
+                cod.add_css_class(CLASSE_CODIGO[dm.dia.tipo])
+            cod.set_halign(Gtk.Align.START)
+            cod.set_tooltip_text(dm.dia.detalhe or dm.dia.tipo.rotulo)
+            col.append(cod)
+            if dm.meta > 0:
+                txt = f"{dm.feito}/{dm.meta}"
+            elif "dia_livre" in dm.itens:
+                txt = "livre"
+            else:
+                txt = f"{dm.feito}" if dm.feito else "—"
+            col.append(rotulo(txt, "numero", "minusculo", "sutil"))
+            if dm.status not in ("cumprido",) and dm.meta > 0 and dm.feito > 0:
+                col.append(Marcatexto(dm.fracao, "lima", semente=dm.data.toordinal(), altura=6))
+            if dm.status == "congelado":
+                col.append(rotulo("congelado", "minusculo", "ciano"))
+            grade.append(col)
+        p.append(grade)
+        rod = hbox(8)
+        rod.append(rotulo("Plantão é sempre opcional: a meta é pequena e tudo o que você estudar conta.", "minusculo", "sutil", hexpand=True, wrap=True))
+        rod.append(botao("Planejar semana", "flat", ao_clicar=lambda: self.janela.ir("agenda")))
+        p.append(rod)
+        return p
+
+    def _chefao(self, e) -> Gtk.Widget:
+        fid = e.fase_atual()
+        fase = self.servico.curriculo.fase(fid)
+        p = painel(8)
+        p.append(rotulo(f"Chefão da Fase {fid}", "sutil", "minusculo"))
+        p.append(rotulo(fase.chefao.nome, "secao", wrap=True))
+        feitos = e.requisitos.get(fid, set())
+        if not e.chefao_acordado(fid):
+            p.append(rotulo("Dormindo. Acorda quando a fase anterior chegar a 80%.", "sutil", wrap=True))
+        else:
+            vida = e.vida_chefao(fid)
+            p.append(BarraVida(vida))
+            p.append(rotulo(f"vida {round(vida * 100)}% · {len(feitos)} de {len(fase.chefao.requisitos)} requisitos", "numero", "minusculo", "sutil"))
+        p.append(botao("Ver requisitos", "flat", ao_clicar=lambda: self.janela.ir("trilha", fase=fid)))
+        return p
+
+    def _revisao(self, e) -> Gtk.Widget:
+        pend = len(e.baralho.pendentes(e.agora))
+        p = painel(8)
+        p.append(rotulo("Revisão espaçada", "sutil", "minusculo"))
+        linha = hbox(8)
+        linha.append(rotulo(str(pend), "numero-grande", "ciano" if pend else "sutil"))
+        linha.append(rotulo("cartão para hoje" if pend == 1 else "cartões para hoje", "sutil", valign=Gtk.Align.CENTER))
+        p.append(linha)
+        total = len(e.baralho.cartoes)
+        p.append(rotulo(f"{total} no baralho · zerar as revisões do dia rende XP", "minusculo", "sutil", wrap=True))
+        p.append(botao("Revisar agora" if pend else "Criar cartão", "flat", ao_clicar=lambda: self.janela.ir("revisao")))
+        return p

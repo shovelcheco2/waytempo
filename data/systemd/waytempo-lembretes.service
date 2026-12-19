@@ -1,0 +1,6 @@
+[Unit]
+Description=Lembretes do Waytempo
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/waytempo --lembretes

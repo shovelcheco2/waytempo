@@ -1,0 +1,311 @@
+id = 0
+nome = "Fundamentos"
+descricao = "Ciência da computação de verdade com o CS50x, Git do jeito certo e conforto no terminal."
+meses = "2–3 meses"
+como_seguir = "Um curso por vez, na ordem: CS50x inteiro, depois Git, depois Terminal. O CS50 ensina os comandos de terminal que usa, então não precisa de nada antes. A única dependência real é o Git antes do projeto final, porque o chefão pede repositório, commits e README. O bloco de Terminal prepara a Fase 1 e pode correr junto com o projeto final."
+roteiro = [
+  "cs50-s0",
+  "cs50-s1",
+  "cs50-s2",
+  "cs50-s3",
+  "cs50-s4",
+  "cs50-s5",
+  "cs50-s6",
+  "cs50-s7",
+  "cs50-s8",
+  "cs50-s9",
+  "cs50-s10",
+  "git-1",
+  "git-2",
+  "git-lgb1",
+  "git-3",
+  "git-lgb2",
+  "git-5",
+  "ms-shell",
+  "ms-scripts",
+  "bandit-1",
+  "ms-dados",
+  "bandit-2",
+  "ms-git",
+]
+roadmap = [
+  { titulo = "Computer Science no roadmap.sh", url = "https://roadmap.sh/computer-science" },
+  { titulo = "Git e GitHub no roadmap.sh", url = "https://roadmap.sh/git-github" },
+  { titulo = "Linux no roadmap.sh", url = "https://roadmap.sh/linux" },
+]
+opcionais = [
+  { titulo = "Aprendendo a aprender (Coursera, em português)", url = "https://pt.coursera.org/learn/aprender", nota = "Antes de começar ou na primeira semana: cerca de 15 h sobre memória, pomodoro e prática. Assista de graça pela opção de auditar; o certificado é pago e não precisa." },
+  { titulo = "Curso em Vídeo: Git e GitHub", url = "https://www.cursoemvideo.com/curso/curso-de-git-e-github/", nota = "O mesmo assunto do Pro Git, em vídeo e em português." },
+]
+acoes = [
+  { titulo = "Abrir o cs50.dev", tipo = "url", alvo = "https://cs50.dev/", dica = "Onde fazer o CS50: VS Code no navegador com check50 e submit50" },
+  { titulo = "Abrir terminal", tipo = "terminal", dica = "Terminal na pasta do projeto da fase" },
+  { titulo = "Abrir projeto no VS Code", tipo = "vscode" },
+  { titulo = "Learn Git Branching", tipo = "url", alvo = "https://learngitbranching.js.org/?locale=pt_BR" },
+]
+
+[[trilhas]]
+id = "cs50"
+nome = "CS50x"
+ambiente = { titulo = "cs50.dev", url = "https://cs50.dev/", nota = "Semana 0 é no Scratch, no navegador. Da Semana 1 em diante, programe e entregue tudo no cs50.dev, como o curso pede: check50 e submit50 já vêm prontos. O terminal e o VS Code do seu PC ficam para Git, Terminal e as próximas fases." }
+ajuda = { titulo = "Comunidades do CS50 (Ed, Discord, Reddit)", url = "https://cs50.harvard.edu/communities/" }
+
+[[trilhas.topicos]]
+id = "cs50-s0"
+titulo = "Semana 0 · Scratch"
+horas = 6
+resumo = "Pensamento computacional, representação de dados e o primeiro programa em blocos."
+videos = [
+  { yt = "UuIEbpQms8o", titulo = "Aula 0 (inglês)", idioma = "en" },
+  { yt = "GHZzYAy4NKA", titulo = "Aula 0 (português)", idioma = "pt" },
+]
+links = [{ titulo = "Aula, notas e slides", url = "https://cs50.harvard.edu/x/weeks/0/" }]
+exercicios = [{ id = "cs50-ps0", titulo = "Problem Set 0 · Scratch", url = "https://cs50.harvard.edu/x/psets/0/" }]
+
+[[trilhas.topicos]]
+id = "cs50-s1"
+titulo = "Semana 1 · C"
+horas = 10
+resumo = "Tipos, condicionais, laços, compilação e o primeiro contato com o terminal."
+videos = [
+  { yt = "SlqjA04_dpk", titulo = "Aula 1 (inglês)", idioma = "en" },
+  { yt = "eepzDoovmAw", titulo = "Aula 1 (português)", idioma = "pt" },
+]
+links = [{ titulo = "Aula, notas e slides", url = "https://cs50.harvard.edu/x/weeks/1/" }]
+exercicios = [{ id = "cs50-ps1", titulo = "Problem Set 1 · Mario, Cash/Credit", url = "https://cs50.harvard.edu/x/psets/1/" }]
+
+[[trilhas.topicos]]
+id = "cs50-s2"
+titulo = "Semana 2 · Arrays"
+horas = 10
+resumo = "Arrays, strings, argumentos de linha de comando e depuração."
+videos = [
+  { yt = "h5Gc1n8ZuU8", titulo = "Aula 2 (inglês)", idioma = "en" },
+  { yt = "vdCJU-1mB-A", titulo = "Aula 2 (português)", idioma = "pt" },
+]
+links = [{ titulo = "Aula, notas e slides", url = "https://cs50.harvard.edu/x/weeks/2/" }]
+exercicios = [{ id = "cs50-ps2", titulo = "Problem Set 2 · Readability, Caesar/Substitution", url = "https://cs50.harvard.edu/x/psets/2/" }]
+
+[[trilhas.topicos]]
+id = "cs50-s3"
+titulo = "Semana 3 · Algoritmos"
+horas = 10
+resumo = "Busca, ordenação, notação Big O e recursão."
+videos = [
+  { yt = "6Svu_ae5ebk", titulo = "Aula 3 (inglês)", idioma = "en" },
+  { yt = "1dV61IMUwIc", titulo = "Aula 3 (português)", idioma = "pt" },
+]
+links = [{ titulo = "Aula, notas e slides", url = "https://cs50.harvard.edu/x/weeks/3/" }]
+exercicios = [{ id = "cs50-ps3", titulo = "Problem Set 3 · Sort, Plurality, Runoff/Tideman", url = "https://cs50.harvard.edu/x/psets/3/" }]
+
+[[trilhas.topicos]]
+id = "cs50-s4"
+titulo = "Semana 4 · Memória"
+horas = 12
+resumo = "Ponteiros, alocação dinâmica, arquivos e o valgrind."
+videos = [
+  { yt = "db0H0U13YsA", titulo = "Aula 4 (inglês)", idioma = "en" },
+  { yt = "DweS4KseeDE", titulo = "Aula 4 (português)", idioma = "pt" },
+]
+links = [{ titulo = "Aula, notas e slides", url = "https://cs50.harvard.edu/x/weeks/4/" }]
+exercicios = [{ id = "cs50-ps4", titulo = "Problem Set 4 · Volume, Filter, Recover", url = "https://cs50.harvard.edu/x/psets/4/" }]
+
+[[trilhas.topicos]]
+id = "cs50-s5"
+titulo = "Semana 5 · Estruturas de dados"
+horas = 12
+resumo = "Listas ligadas, árvores, tabelas hash e tries."
+videos = [
+  { yt = "PmAI76OGE_E", titulo = "Aula 5 (inglês)", idioma = "en" },
+  { yt = "pttqNxchp9k", titulo = "Aula 5 (português)", idioma = "pt" },
+]
+links = [{ titulo = "Aula, notas e slides", url = "https://cs50.harvard.edu/x/weeks/5/" }]
+exercicios = [{ id = "cs50-ps5", titulo = "Problem Set 5 · Inheritance, Speller", url = "https://cs50.harvard.edu/x/psets/5/" }]
+
+[[trilhas.topicos]]
+id = "cs50-s6"
+titulo = "Semana 6 · Python"
+horas = 8
+resumo = "Os mesmos problemas, agora em Python: bibliotecas, dicionários e expressividade."
+videos = [
+  { yt = "Rl0ludWTLxs", titulo = "Aula 6 (inglês)", idioma = "en" },
+  { yt = "iIG8j9kWlIY", titulo = "Aula 6 (português)", idioma = "pt" },
+]
+links = [{ titulo = "Aula, notas e slides", url = "https://cs50.harvard.edu/x/weeks/6/" }]
+exercicios = [{ id = "cs50-ps6", titulo = "Problem Set 6 · Sentimental, DNA", url = "https://cs50.harvard.edu/x/psets/6/" }]
+
+[[trilhas.topicos]]
+id = "cs50-s7"
+titulo = "Semana 7 · SQL"
+horas = 8
+resumo = "Bancos relacionais, consultas, JOINs e índices."
+videos = [
+  { yt = "oqRU2So6Z2Y", titulo = "Aula 7 (inglês)", idioma = "en" },
+  { yt = "Samqz7iHwPM", titulo = "Aula 7 (português)", idioma = "pt" },
+]
+links = [{ titulo = "Aula, notas e slides", url = "https://cs50.harvard.edu/x/weeks/7/" }]
+exercicios = [{ id = "cs50-ps7", titulo = "Problem Set 7 · Songs, Movies, Fiftyville", url = "https://cs50.harvard.edu/x/psets/7/" }]
+
+[[trilhas.topicos]]
+id = "cs50-s8"
+titulo = "Semana 8 · HTML, CSS e JavaScript"
+horas = 8
+resumo = "Como a web funciona, HTTP, DOM e o primeiro JavaScript."
+videos = [
+  { yt = "yYst7puZXjw", titulo = "Aula 8 (inglês)", idioma = "en" },
+  { yt = "i_GmZgveqpw", titulo = "Aula 8 (português)", idioma = "pt" },
+]
+links = [{ titulo = "Aula, notas e slides", url = "https://cs50.harvard.edu/x/weeks/8/" }]
+exercicios = [{ id = "cs50-ps8", titulo = "Problem Set 8 · Trivia, Homepage", url = "https://cs50.harvard.edu/x/psets/8/" }]
+
+[[trilhas.topicos]]
+id = "cs50-s9"
+titulo = "Semana 9 · Flask"
+horas = 10
+resumo = "Aplicações web com back-end, sessões e banco de dados."
+videos = [
+  { yt = "am7POvSZ4GE", titulo = "Aula 9 (inglês)", idioma = "en" },
+  { yt = "Uddye35TNp4", titulo = "Aula 9 (português)", idioma = "pt" },
+]
+links = [{ titulo = "Aula, notas e slides", url = "https://cs50.harvard.edu/x/weeks/9/" }]
+exercicios = [{ id = "cs50-ps9", titulo = "Problem Set 9 · Birthdays, Finance", url = "https://cs50.harvard.edu/x/psets/9/" }]
+
+[[trilhas.topicos]]
+id = "cs50-s10"
+titulo = "Semana 10 e Inteligência Artificial"
+horas = 4
+resumo = "Encerramento do curso e a aula de IA."
+videos = [
+  { yt = "ApQTgFkf8TU", titulo = "Aula 10 (inglês)", idioma = "en" },
+]
+links = [
+  { titulo = "Semana 10", url = "https://cs50.harvard.edu/x/weeks/10/" },
+  { titulo = "Aula de Inteligência Artificial", url = "https://cs50.harvard.edu/x/weeks/ai/" },
+]
+
+[[trilhas]]
+id = "git"
+nome = "Git"
+ajuda = { titulo = "Comunidade do Git", url = "https://git-scm.com/community" }
+
+[[trilhas.topicos]]
+id = "git-1"
+titulo = "Pro Git · cap. 1 · Primeiros passos"
+horas = 2
+links = [{ titulo = "Capítulo 1 (PT-BR)", url = "https://git-scm.com/book/pt-br/v2/Primeiros-Passos-Sobre-Controle-de-Vers%c3%a3o" }]
+downloads = [
+  { titulo = "Pro Git em PDF (PT-BR)", url = "https://github.com/progit/progit2-pt-br/releases/download/2.1.50/progit.pdf", arquivo = "pro-git-pt-br.pdf", licenca = "CC BY-NC-SA 3.0" },
+  { titulo = "Pro Git em EPUB (PT-BR)", url = "https://github.com/progit/progit2-pt-br/releases/download/2.1.50/progit.epub", arquivo = "pro-git-pt-br.epub", licenca = "CC BY-NC-SA 3.0" },
+]
+
+[[trilhas.topicos]]
+id = "git-2"
+titulo = "Pro Git · cap. 2 · Fundamentos"
+horas = 4
+links = [{ titulo = "Capítulo 2 (PT-BR)", url = "https://git-scm.com/book/pt-br/v2/Fundamentos-do-Git-Obtendo-um-Reposit%c3%b3rio-Git" }]
+
+[[trilhas.topicos]]
+id = "git-lgb1"
+titulo = "Learn Git Branching · Introdução e Rampa acima"
+horas = 3
+links = [{ titulo = "Learn Git Branching", url = "https://learngitbranching.js.org/?locale=pt_BR" }]
+exercicios = [{ id = "lgb-basico", titulo = "Níveis da sequência principal: Introdução e Rampa acima" }]
+
+[[trilhas.topicos]]
+id = "git-3"
+titulo = "Pro Git · cap. 3 · Branches"
+horas = 4
+links = [{ titulo = "Capítulo 3 (PT-BR)", url = "https://git-scm.com/book/pt-br/v2/Ramifica%c3%a7%c3%a3o-Branching-no-Git-Branches-em-Poucas-Palavras" }]
+
+[[trilhas.topicos]]
+id = "git-lgb2"
+titulo = "Learn Git Branching · Movendo trabalho e Remotos"
+horas = 4
+links = [{ titulo = "Learn Git Branching", url = "https://learngitbranching.js.org/?locale=pt_BR" }]
+exercicios = [{ id = "lgb-avancado", titulo = "Níveis de rebase, cherry-pick e remotos" }]
+
+[[trilhas.topicos]]
+id = "git-5"
+titulo = "Pro Git · cap. 5 e 6 · Git distribuído e GitHub"
+horas = 4
+links = [
+  { titulo = "Capítulo 5 (PT-BR)", url = "https://git-scm.com/book/pt-br/v2/Git-Distribu%c3%addo-Fluxos-de-Trabalho-Distribu%c3%addos" },
+  { titulo = "Capítulo 6 (PT-BR)", url = "https://git-scm.com/book/pt-br/v2/GitHub-Configura%c3%a7%c3%a3o-e-Ajustes-de-Conta" },
+]
+
+[[trilhas]]
+id = "terminal"
+nome = "Terminal"
+ajuda = { titulo = "Ask Ubuntu", url = "https://askubuntu.com/" }
+
+[[trilhas.topicos]]
+id = "ms-shell"
+titulo = "Missing Semester · O shell"
+horas = 2
+videos = [
+  { yt = "Z56Jmr9Z34Q", titulo = "Aula 1: o shell", idioma = "en" },
+]
+links = [{ titulo = "Aula 1: Course overview + the shell", url = "https://missing.csail.mit.edu/2020/course-shell/" }]
+
+[[trilhas.topicos]]
+id = "ms-scripts"
+titulo = "Missing Semester · Scripts e ferramentas"
+horas = 3
+videos = [
+  { yt = "kgII-YWo3Zw", titulo = "Aula 2: ferramentas e scripts", idioma = "en" },
+]
+links = [{ titulo = "Aula 2: Shell tools and scripting", url = "https://missing.csail.mit.edu/2020/shell-tools/" }]
+
+[[trilhas.topicos]]
+id = "bandit-1"
+titulo = "Bandit · níveis 0 a 10"
+horas = 4
+requer = ["ms-shell"]
+links = [{ titulo = "OverTheWire Bandit", url = "https://overthewire.org/wargames/bandit/bandit0.html" }]
+exercicios = [{ id = "bandit-0-10", titulo = "Bandit: chegar ao nível 10" }]
+
+[[trilhas.topicos]]
+id = "ms-dados"
+titulo = "Missing Semester · Editores, dados e linha de comando"
+horas = 5
+requer = ["ms-scripts"]
+videos = [
+  { yt = "a6Q8Na575qc", titulo = "Aula 3: editores (Vim)", idioma = "en" },
+  { yt = "sz_dsktIjt4", titulo = "Aula 4: manipulação de dados", idioma = "en" },
+]
+links = [
+  { titulo = "Aula 3: Editors (Vim)", url = "https://missing.csail.mit.edu/2020/editors/" },
+  { titulo = "Aula 4: Data wrangling", url = "https://missing.csail.mit.edu/2020/data-wrangling/" },
+  { titulo = "Aula 5: Command-line environment", url = "https://missing.csail.mit.edu/2020/command-line/" },
+]
+
+[[trilhas.topicos]]
+id = "bandit-2"
+titulo = "Bandit · níveis 11 a 20"
+horas = 5
+requer = ["bandit-1", "ms-dados"]
+links = [{ titulo = "Bandit nível 11", url = "https://overthewire.org/wargames/bandit/bandit11.html" }]
+exercicios = [{ id = "bandit-11-20", titulo = "Bandit: chegar ao nível 20" }]
+
+[[trilhas.topicos]]
+id = "ms-git"
+titulo = "Missing Semester · Controle de versão"
+horas = 2
+requer = ["ms-scripts", "git-3"]
+videos = [
+  { yt = "2sjqTHE0zok", titulo = "Aula 6: controle de versão (Git)", idioma = "en" },
+]
+links = [{ titulo = "Aula 6: Version control (Git)", url = "https://missing.csail.mit.edu/2020/version-control/" }]
+
+[chefao]
+nome = "Projeto final do CS50x"
+descricao = "Um projeto seu, do zero, que encerra o curso e vira o primeiro repositório público da trilha."
+requisitos = [
+  { id = "f0-escopo", titulo = "Escopo escrito e aprovado por você", peso = 50 },
+  { id = "f0-repo", titulo = "Repositório vinculado à fase", peso = 50, auto = "repo" },
+  { id = "f0-commits", titulo = "Pelo menos 15 commits", peso = 100, auto = "commits:15" },
+  { id = "f0-readme", titulo = "README explicando o projeto", peso = 75, auto = "readme" },
+  { id = "f0-video", titulo = "Vídeo de até 3 minutos", peso = 75 },
+  { id = "f0-submit", titulo = "Entregue com submit50", peso = 100 },
+  { id = "f0-certificado", titulo = "Certificado gratuito do CS50 emitido", peso = 50 },
+]

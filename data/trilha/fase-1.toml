@@ -1,0 +1,196 @@
+id = 1
+nome = "JavaScript e TypeScript"
+descricao = "A linguagem da web por dentro e o sistema de tipos que deixa o código confiável."
+meses = "2 meses"
+como_seguir = "JavaScript inteiro, depois TypeScript inteiro (ele é JavaScript com tipos, então depende da base). Exercism e projeto no fim, com a linguagem completa na mão."
+roteiro = [
+  "js-fund",
+  "js-obj",
+  "js-tipos",
+  "js-func",
+  "js-classes",
+  "js-async",
+  "js-mod",
+  "ts-basico",
+  "ts-narrow",
+  "ts-obj",
+  "ts-generics",
+  "ts-mod",
+  "ex-ts-1",
+  "ex-ts-2",
+  "proj-1",
+  "proj-2",
+]
+roadmap = [
+  { titulo = "JavaScript no roadmap.sh", url = "https://roadmap.sh/javascript" },
+  { titulo = "TypeScript no roadmap.sh", url = "https://roadmap.sh/typescript" },
+]
+opcionais = [
+  { titulo = "Curso em Vídeo: JavaScript", url = "https://www.cursoemvideo.com/curso/javascript/" },
+  { titulo = "Rocketseat: conteúdos gratuitos", url = "https://www.rocketseat.com.br/discover" },
+]
+acoes = [
+  { titulo = "Abrir projeto no VS Code", tipo = "vscode" },
+  { titulo = "Abrir terminal", tipo = "terminal" },
+  { titulo = "Baixar próximo exercício do Exercism", tipo = "exercism", alvo = "typescript" },
+  { titulo = "Rodar testes do exercício", tipo = "terminal", alvo = "npm test", dica = "Roda os testes na pasta atual do exercício" },
+  { titulo = "Enviar exercício ao Exercism", tipo = "terminal", alvo = "exercism submit" },
+]
+
+[[trilhas]]
+id = "js"
+nome = "JavaScript"
+ajuda = { titulo = "Fórum do freeCodeCamp", url = "https://forum.freecodecamp.org/" }
+
+[[trilhas.topicos]]
+id = "js-fund"
+titulo = "Fundamentos da linguagem"
+horas = 8
+resumo = "Variáveis, tipos, operadores, laços, funções e o modo estrito."
+links = [{ titulo = "javascript.info: JavaScript Fundamentals", url = "https://javascript.info/first-steps" }]
+apoio = [{ titulo = "MDN: Guia de JavaScript (PT-BR)", url = "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide" }]
+
+[[trilhas.topicos]]
+id = "js-obj"
+titulo = "Objetos"
+horas = 6
+resumo = "Referências, métodos, this, construtores e optional chaining."
+links = [{ titulo = "javascript.info: Objects: the basics", url = "https://javascript.info/object-basics" }]
+
+[[trilhas.topicos]]
+id = "js-tipos"
+titulo = "Tipos de dados"
+horas = 6
+resumo = "Strings, arrays e seus métodos, Map, Set, desestruturação, datas e JSON."
+links = [{ titulo = "javascript.info: Data types", url = "https://javascript.info/data-types" }]
+
+[[trilhas.topicos]]
+id = "js-func"
+titulo = "Funções avançadas"
+horas = 7
+resumo = "Escopo, closures, rest/spread, bind e decoradores."
+links = [{ titulo = "javascript.info: Advanced working with functions", url = "https://javascript.info/advanced-functions" }]
+
+[[trilhas.topicos]]
+id = "js-classes"
+titulo = "Classes e erros"
+horas = 5
+links = [
+  { titulo = "javascript.info: Classes", url = "https://javascript.info/classes" },
+  { titulo = "javascript.info: Error handling", url = "https://javascript.info/error-handling" },
+]
+
+[[trilhas.topicos]]
+id = "js-async"
+titulo = "Promises e async/await"
+horas = 6
+resumo = "O coração do Node: callbacks, promises, async/await e o event loop."
+links = [{ titulo = "javascript.info: Promises, async/await", url = "https://javascript.info/async" }]
+
+[[trilhas.topicos]]
+id = "js-mod"
+titulo = "Módulos"
+horas = 2
+links = [{ titulo = "javascript.info: Modules", url = "https://javascript.info/modules" }]
+
+[[trilhas]]
+id = "ts"
+nome = "TypeScript"
+ajuda = { titulo = "Comunidade do TypeScript", url = "https://www.typescriptlang.org/community" }
+
+[[trilhas.topicos]]
+id = "ts-basico"
+titulo = "Handbook · Básico e tipos do dia a dia"
+horas = 5
+requer = ["js-fund"]
+links = [
+  { titulo = "The Basics", url = "https://www.typescriptlang.org/docs/handbook/2/basic-types.html" },
+  { titulo = "Everyday Types", url = "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html" },
+]
+apoio = [{ titulo = "Total TypeScript: Beginner's TypeScript", url = "https://www.totaltypescript.com/tutorials/beginners-typescript" }]
+
+[[trilhas.topicos]]
+id = "ts-narrow"
+titulo = "Handbook · Narrowing e funções"
+horas = 5
+links = [
+  { titulo = "Narrowing", url = "https://www.typescriptlang.org/docs/handbook/2/narrowing.html" },
+  { titulo = "More on Functions", url = "https://www.typescriptlang.org/docs/handbook/2/functions.html" },
+]
+
+[[trilhas.topicos]]
+id = "ts-obj"
+titulo = "Handbook · Tipos de objeto e classes"
+horas = 5
+requer = ["ts-narrow", "js-classes"]
+links = [
+  { titulo = "Object Types", url = "https://www.typescriptlang.org/docs/handbook/2/objects.html" },
+  { titulo = "Classes", url = "https://www.typescriptlang.org/docs/handbook/2/classes.html" },
+]
+
+[[trilhas.topicos]]
+id = "ts-generics"
+titulo = "Handbook · Generics e manipulação de tipos"
+horas = 7
+links = [
+  { titulo = "Generics", url = "https://www.typescriptlang.org/docs/handbook/2/generics.html" },
+  { titulo = "Creating Types from Types", url = "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html" },
+]
+apoio = [{ titulo = "Total TypeScript: Solving TypeScript Errors", url = "https://www.totaltypescript.com/tutorials/solving-typescript-errors" }]
+
+[[trilhas.topicos]]
+id = "ts-mod"
+titulo = "Handbook · Módulos"
+horas = 2
+requer = ["ts-generics", "js-mod"]
+links = [{ titulo = "Modules", url = "https://www.typescriptlang.org/docs/handbook/2/modules.html" }]
+
+[[trilhas]]
+id = "exercism-ts"
+nome = "Prática"
+ajuda = { titulo = "Fórum do Exercism", url = "https://forum.exercism.org/" }
+
+[[trilhas.topicos]]
+id = "ex-ts-1"
+titulo = "Exercism TypeScript · primeiros 15 exercícios"
+horas = 10
+requer = ["ts-basico"]
+resumo = "Os exercícios enviados pelo CLI contam sozinhos no Waytempo."
+links = [
+  { titulo = "Trilha de TypeScript", url = "https://exercism.org/tracks/typescript/exercises" },
+  { titulo = "Como resolver localmente", url = "https://exercism.org/docs/using/solving-exercises/working-locally" },
+]
+
+[[trilhas.topicos]]
+id = "ex-ts-2"
+titulo = "Exercism TypeScript · chegar a 30 exercícios"
+horas = 12
+requer = ["ex-ts-1", "ts-generics"]
+links = [{ titulo = "Trilha de TypeScript", url = "https://exercism.org/tracks/typescript/exercises" }]
+
+[[trilhas.topicos]]
+id = "proj-1"
+titulo = "Projeto: escolher o app e definir o escopo"
+horas = 3
+requer = ["ts-obj"]
+resumo = "Escolha um app seu feito com ajuda de IA e escreva, à mão, o que ele precisa fazer."
+
+[[trilhas.topicos]]
+id = "proj-2"
+titulo = "Projeto: reescrever sem IA gerando código"
+horas = 25
+requer = ["proj-1"]
+resumo = "TypeScript estrito, ESLint e Prettier. Documentação oficial pode; código gerado não."
+
+[chefao]
+nome = "Reescrita sem IA"
+descricao = "Um app seu refeito do zero em TypeScript, entendendo cada linha."
+requisitos = [
+  { id = "f1-repo", titulo = "Repositório vinculado à fase", peso = 50, auto = "repo" },
+  { id = "f1-strict", titulo = "tsc --strict sem erros", peso = 100 },
+  { id = "f1-testes", titulo = "Testes automatizados passando", peso = 100 },
+  { id = "f1-ci", titulo = "CI verde no GitHub", peso = 75, auto = "ci" },
+  { id = "f1-commits", titulo = "Pelo menos 30 commits", peso = 75, auto = "commits:30" },
+  { id = "f1-readme", titulo = "README com instalação e decisões técnicas", peso = 50, auto = "readme" },
+  { id = "f1-exercism", titulo = "30 exercícios de TypeScript no Exercism", peso = 100, auto = "exercism:typescript:30" },
+]

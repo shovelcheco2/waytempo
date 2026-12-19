@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+import socket
+from datetime import datetime
+from pathlib import Path
+
+from .processo import rodar, tem
+
+IGNORAR = "Materiais/\nBackups/\n*.parcial\n**/.obsidian/workspace*.json\n**/.trash/\n"
+
+
+def eh_repo(pasta: Path) -> bool:
+    return (pasta / ".git").exists()
+
+
+def tem_remoto(pasta: Path) -> bool:
+    return eh_repo(pasta) and bool(rodar(["git", "-C", str(pasta), "remote"], timeout=10).stdout.strip())
+
+
+def puxar(pasta: Path) -> str | None:
+    if not tem_remoto(pasta):
+        return None
+    r = rodar(["git", "-C", str(pasta), "pull", "--rebase", "--autostash", "-q"], timeout=60)
+    return None if r.returncode == 0 else (r.stderr.strip().splitlines() or ["falha no pull"])[-1]
+
+
+def enviar(pasta: Path) -> str | None:
+    if not eh_repo(pasta):
+        return None
+    garantir_identidade(pasta)
+    rodar(["git", "-C", str(pasta), "add", "-A"], timeout=30)
+    if rodar(["git", "-C", str(pasta), "diff", "--cached", "--quiet"], timeout=30).returncode != 0:
+        msg = f"Progresso e anotações ({socket.gethostname()}, {datetime.now():%d/%m/%Y %H:%M})"
+        r = rodar(["git", "-C", str(pasta), "commit", "-q", "-m", msg], timeout=30)
+        if r.returncode != 0:
+            return r.stderr.strip() or "falha no commit"
+    if tem_remoto(pasta):
+        r = rodar(["git", "-C", str(pasta), "push", "-q"], timeout=60)
+        if r.returncode != 0:
+            return (r.stderr.strip().splitlines() or ["falha no push"])[-1]
+    return None
+
+
+def garantir_identidade(pasta: Path) -> None:
+    if rodar(["git", "-C", str(pasta), "config", "user.email"], timeout=10).stdout.strip():
+        return
+    r = rodar(["gh", "api", "user", "--jq", '.id, .login'], timeout=20) if tem("gh") else None
+    if r and r.returncode == 0 and len(r.stdout.split()) == 2:
+        uid, login = r.stdout.split()
+        rodar(["git", "-C", str(pasta), "config", "user.name", login], timeout=10)
+        rodar(["git", "-C", str(pasta), "config", "user.email", f"{uid}+{login}@users.noreply.github.com"], timeout=10)
+
+
+def criar(pasta: Path, nome: str = "estudos") -> tuple[bool, str]:
+    if not tem("gh"):
+        return False, "GitHub CLI não encontrado."
+    pasta.mkdir(parents=True, exist_ok=True)
+    gi = pasta / ".gitignore"
+    if not gi.exists():
+        gi.write_text(IGNORAR, encoding="utf-8")
+    if not eh_repo(pasta):
+        r = rodar(["git", "-C", str(pasta), "init", "-q", "-b", "main"], timeout=20)
+        if r.returncode != 0:
+            return False, r.stderr.strip()
+    garantir_identidade(pasta)
+    gi.write_text(IGNORAR, encoding="utf-8")
+    rodar(["git", "-C", str(pasta), "rm", "-r", "-q", "--cached", "."], timeout=30)
+    rodar(["git", "-C", str(pasta), "add", "-A"], timeout=30)
+    tem_commit = rodar(["git", "-C", str(pasta), "rev-parse", "HEAD"], timeout=10).returncode == 0
+    if not tem_commit:
+        r = rodar(["git", "-C", str(pasta), "commit", "-q", "-m", "Início dos estudos"], timeout=30)
+        if r.returncode != 0:
+            return False, (r.stderr or r.stdout).strip() or "falha no commit"
+    if tem_remoto(pasta):
+        return True, "Repositório já tinha remoto."
+    r = rodar(["gh", "repo", "create", nome, "--private", "--source", str(pasta), "--remote", "origin", "--push",
+               "--description", "Anotações, certificados e progresso de estudos"], timeout=120)
+    return r.returncode == 0, (r.stdout + r.stderr).strip()

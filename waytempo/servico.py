@@ -1,0 +1,307 @@
+from __future__ import annotations
+
+import re
+import uuid
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from typing import Callable
+
+from .config import DIR_DADOS, DIR_RECURSOS, Config
+from .core import conquistas as mod_conquistas
+from .core.escala import Escala, TipoDia
+from .core.estado import Estado
+from .core.eventos import Registro, nome_maquina
+from .core.trilha import Curriculo, Topico
+
+
+def nome_de_nota(texto: str) -> str:
+    return re.sub(r'[\\/:*?"<>|#^\[\]]+', "-", texto).strip(" .-") or "nota"
+
+
+def slug(texto: str) -> str:
+    import unicodedata
+
+    s = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "nota"
+
+
+class Servico:
+    def __init__(self, config: Config | None = None, hoje: Callable[[], date] | None = None, agora: Callable[[], datetime] | None = None):
+        self.config = config or Config()
+        self._hoje = hoje or date.today
+        self._agora = agora or (lambda: datetime.now().astimezone())
+        self.curriculo = Curriculo.carregar(DIR_RECURSOS / "trilha")
+        self.conquistas = mod_conquistas.carregar(DIR_RECURSOS / "conquistas.toml")
+        maquina = self.config["geral"].get("maquina") or nome_maquina()
+        self.registro = Registro(self.pasta_sync, maquina)
+        self.agenda: list[tuple[date, str]] = []
+        self.agenda_status = "sem agenda"
+        self._ouvintes: list[Callable[[], None]] = []
+        self._estado: Estado | None = None
+        self.garantir_pastas()
+
+    @property
+    def pasta_estudos(self) -> Path:
+        return self.config.pasta("estudos")
+
+    @property
+    def pasta_sync(self) -> Path:
+        return self.pasta_estudos / "sync"
+
+    def garantir_pastas(self) -> None:
+        for p in ("estudos", "anotacoes", "materiais", "certificados", "backups", "projetos"):
+            self.config.pasta(p).mkdir(parents=True, exist_ok=True)
+        DIR_DADOS.mkdir(parents=True, exist_ok=True)
+
+    def ouvir(self, f: Callable[[], None]) -> None:
+        self._ouvintes.append(f)
+
+    def mudou(self) -> None:
+        self._estado = None
+        for f in list(self._ouvintes):
+            f()
+
+    def hoje(self) -> date:
+        return self._hoje()
+
+    def escala(self) -> Escala:
+        e = Escala(feriados_facultativos=self.config["escala"]["facultativos"], usar_feriados=self.config["escala"]["feriados"])
+        e.definir_agenda(self.agenda)
+        return e
+
+    def metas_tipo(self) -> dict[TipoDia, int]:
+        return {TipoDia(k): int(v) for k, v in self.config["metas"].items() if k in TipoDia._value2member_map_}
+
+    @property
+    def estado(self) -> Estado:
+        if self._estado is None:
+            hoje = self.hoje()
+            self._estado = Estado(
+                self.registro, self.curriculo, self.escala(), hoje, self._agora(),
+                self.config.inicio, self.metas_tipo(),
+            )
+        return self._estado
+
+    def evento(self, tipo: str, dados: dict | None = None, ts: datetime | None = None) -> None:
+        self.registro.adicionar(tipo, dados or {}, ts)
+        self.mudou()
+
+    def concluir_topico(self, tid: str, feito: bool = True) -> None:
+        self.evento("topico_concluido" if feito else "topico_reaberto", {"topico": tid})
+
+    def definir_atual(self, tid: str) -> None:
+        self.evento("atual", {"topico": tid})
+
+    def registrar_exercicio(self, eid: str, titulo: str, topico: str = "", evidencia: str = "") -> None:
+        self.evento("exercicio", {"id": eid, "fonte": "manual", "titulo": titulo, "topico": topico, "evidencia": evidencia})
+
+    def desfazer_exercicio(self, eid: str) -> None:
+        self.evento("exercicio_desfeito", {"id": eid})
+
+    def registrar_foco(self, inicio: datetime, segundos: int, topico: str = "", tipo: str = "foco") -> None:
+        self.evento("foco", {"inicio": inicio.astimezone(timezone.utc).isoformat(), "segundos": int(segundos), "topico": topico, "tipo": tipo})
+
+    def remover_foco(self, ev_id: str) -> None:
+        self.evento("foco_removido", {"id": ev_id})
+
+    def focos_do_dia(self, dia: date) -> list:
+        removidos = {e.dados.get("id") for e in self.registro.todos("foco_removido")}
+        return [e for e in self.registro.todos("foco")
+                if e.id not in removidos and datetime.fromisoformat(e.dados["inicio"]).astimezone().date() == dia]
+
+    def salvar_posicao(self, tid: str, video: str = "", segundos: float = 0, texto: str | None = None) -> None:
+        d: dict = {"topico": tid}
+        if video:
+            d["video"] = video
+            d["segundos"] = round(float(segundos), 1)
+        if texto is not None:
+            d["texto"] = texto.strip()
+        self.evento("posicao", d)
+
+    def garantir_nota(self, t: Topico) -> Path:
+        p = self.caminho_anotacao(t)
+        if not p.exists():
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(self.modelo_anotacao(t), encoding="utf-8")
+        return p
+
+    def anexar_resumo(self, t: Topico, texto: str) -> None:
+        texto = texto.strip()
+        if not texto:
+            return
+        p = self.garantir_nota(t)
+        atual = p.read_text(encoding="utf-8").rstrip()
+        self.salvar_anotacao(t, f"{atual}\n\n## Resumo de {self.hoje():%d/%m/%Y}\n\n{texto}\n")
+
+    def criar_cartao(self, frente: str, verso: str, topico: str = "") -> str:
+        cid = uuid.uuid4().hex[:12]
+        self.evento("cartao_criado", {"id": cid, "frente": frente, "verso": verso, "topico": topico})
+        return cid
+
+    def editar_cartao(self, cid: str, frente: str, verso: str) -> None:
+        self.evento("cartao_editado", {"id": cid, "frente": frente, "verso": verso})
+
+    def remover_cartao(self, cid: str) -> None:
+        self.evento("cartao_removido", {"id": cid})
+
+    def revisar(self, cid: str, nota: str) -> None:
+        self.evento("revisao", {"cartao": cid, "nota": nota})
+
+    def marcar_requisito(self, fase: int, req: str, feito: bool = True) -> None:
+        self.evento("requisito", {"fase": fase, "requisito": req, "feito": feito})
+
+    def comprar(self, item: str, dia: date, para: date | None = None) -> str | None:
+        p = self.estado.planejador
+        erro = p.pode_comprar(item, dia, para)
+        if erro:
+            return erro
+        preco = p.preco(item, dia)
+        if preco > self.estado.moedas:
+            return f"Faltam {preco - self.estado.moedas} moedas."
+        dados = {"item": item, "data": dia.isoformat(), "preco": preco}
+        if para:
+            dados["para"] = para.isoformat()
+        self.evento("compra", dados)
+        return None
+
+    def comprar_cosmetico(self, item: str, preco: int) -> str | None:
+        if item in self.estado.cosmeticos:
+            return "Você já tem esse item."
+        if preco > self.estado.moedas:
+            return f"Faltam {preco - self.estado.moedas} moedas."
+        self.evento("cosmetico", {"item": item, "preco": preco})
+        return None
+
+    def ajustar_dia(self, dia: date, tipo: TipoDia | None) -> None:
+        self.evento("escala_ajuste", {"data": dia.isoformat(), "tipo": tipo.value if tipo else None})
+
+    def vincular_repo(self, fase: int, repo: str, pasta: str = "") -> None:
+        if pasta:
+            self.config["projetos"][str(fase)] = pasta
+            self.config.salvar()
+        self.evento("repo_vinculado", {"fase": fase, "repo": repo})
+
+    def pasta_projeto(self, fase: int | None = None) -> Path | None:
+        fase = self.estado.fase_atual() if fase is None else fase
+        p = self.config["projetos"].get(str(fase))
+        if p and Path(p).expanduser().is_dir():
+            return Path(p).expanduser()
+        return None
+
+    def caminho_anotacao(self, t: Topico) -> Path:
+        fase = self.curriculo.fase(t.fase)
+        pasta = self.config.pasta("anotacoes") / f"Fase {fase.id} - {fase.nome}"
+        novo = pasta / f"{nome_de_nota(t.titulo)}.md"
+        antigo = pasta / f"{slug(t.titulo)}.md"
+        if antigo.exists() and not novo.exists():
+            texto = antigo.read_text(encoding="utf-8")
+            linhas = texto.splitlines(keepends=True)
+            if linhas and linhas[0].strip() == f"# {t.titulo}":
+                linhas = linhas[1:]
+                while linhas and not linhas[0].strip():
+                    linhas = linhas[1:]
+            novo.write_text("".join(linhas), encoding="utf-8")
+            antigo.unlink()
+        return novo
+
+    def ler_anotacao(self, t: Topico) -> str:
+        p = self.caminho_anotacao(t)
+        return p.read_text(encoding="utf-8") if p.exists() else ""
+
+    def salvar_anotacao(self, t: Topico, texto: str) -> None:
+        p = self.caminho_anotacao(t)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        if not texto.strip() and not p.exists():
+            return
+        p.write_text(texto, encoding="utf-8")
+        self.checar_nota(t, texto)
+
+    def checar_nota(self, t: Topico, texto: str | None = None) -> bool:
+        if t.id in self.estado.anotacao_bonus:
+            return False
+        if texto is None:
+            texto = self.ler_anotacao(t)
+        modelo = {l.strip() for l in self.modelo_anotacao(t).splitlines()} | {f"# {t.titulo}"}
+        linhas = [l for l in texto.splitlines() if l.strip() and l.strip() not in modelo]
+        if len(linhas) >= 5:
+            self.evento("anotacao_bonus", {"topico": t.id})
+            return True
+        return False
+
+    def modelo_anotacao(self, t: Topico) -> str:
+        links = "\n".join(f"- [{l.titulo}]({l.url})" for l in t.links)
+        return f"{links}\n\n## O que aprendi\n\n\n## Dúvidas\n\n"
+
+    def metricas_conquistas(self) -> tuple[dict[str, float], set[str]]:
+        m = self.estado.metricas()
+        return mod_conquistas.avaliar(self.conquistas, m), mod_conquistas.desbloqueadas(self.conquistas, m)
+
+    def novas_conquistas(self) -> list[mod_conquistas.Conquista]:
+        _, ganhas = self.metricas_conquistas()
+        novas = [c for c in self.conquistas if c.id in ganhas and c.id not in self.estado.conquistas]
+        for c in novas:
+            self.registro.adicionar("conquista", {"id": c.id})
+        if novas:
+            self._estado = None
+        return novas
+
+    def material(self, t: Topico, arquivo: str) -> Path:
+        return self.config.pasta("materiais") / f"Fase {t.fase}" / arquivo
+
+    def agenda_janela(self) -> tuple[date, date]:
+        h = self.hoje()
+        return h - timedelta(days=400), h + timedelta(days=120)
+
+    def aplicar(self, r) -> list[str]:
+        novidades = []
+        if r.agenda is not None:
+            self.agenda = r.agenda
+            self.agenda_status = r.agenda_status
+        e = self.estado
+        n_commits = 0
+        for c in r.commits:
+            if f"{c['repo']}@{c['sha']}" not in e.commits:
+                self.registro.adicionar("commit", {k: c[k] for k in ("repo", "sha", "data", "mensagem")})
+                n_commits += 1
+        if n_commits:
+            novidades.append(f"{n_commits} commit(s) novo(s)")
+        n_ex = 0
+        for x in r.exercicios:
+            if x["id"] not in e.exercicios:
+                self.registro.adicionar("exercicio", x)
+                n_ex += 1
+        if n_ex:
+            novidades.append(f"{n_ex} exercício(s) do Exercism")
+        self._estado = None
+        e = self.estado
+        for f in self.curriculo.fases:
+            if not e.chefao_acordado(f.id):
+                continue
+            repo = e.repos.get(f.id)
+            feitos = e.requisitos.get(f.id, set())
+            for req in f.chefao.requisitos:
+                if not req.auto or req.id in feitos:
+                    continue
+                if self._auto_ok(req.auto, repo, e, r):
+                    self.registro.adicionar("requisito", {"fase": f.id, "requisito": req.id, "feito": True, "auto": True})
+                    novidades.append(f"chefão: {req.titulo}")
+        self.mudou()
+        return novidades
+
+    @staticmethod
+    def _auto_ok(regra: str, repo, e, r) -> bool:
+        partes = regra.split(":")
+        if partes[0] == "exercism" and len(partes) == 3:
+            pref = f"exercism:{partes[1]}/"
+            return sum(1 for x in e.exercicios if x.startswith(pref)) >= int(partes[2])
+        if not repo:
+            return False
+        if partes[0] == "repo":
+            return True
+        if partes[0] == "readme":
+            return r.readme.get(repo, False)
+        if partes[0] == "ci":
+            return r.ci.get(repo, False)
+        if partes[0] == "commits" and len(partes) == 2:
+            return sum(1 for c in e.commits.values() if c["repo"] == repo) >= int(partes[1])
+        return False

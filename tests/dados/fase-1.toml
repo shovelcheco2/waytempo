@@ -1,0 +1,16 @@
+id = 1
+nome = "Teste B"
+
+[[trilhas]]
+id = "c"
+nome = "C"
+
+[[trilhas.topicos]]
+id = "c1"
+titulo = "C1"
+horas = 5
+requer = ["a2", "b1"]
+
+[chefao]
+nome = "Chefão B"
+requisitos = [{ id = "rc", titulo = "Deploy", peso = 100 }]
