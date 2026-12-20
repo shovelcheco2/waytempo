@@ -150,6 +150,13 @@ def obsidian(vault: Path, arquivo: Path | None = None) -> None:
     soltar(["xdg-open", "obsidian://open?path=" + urllib.parse.quote(str(alvo))])
 
 
+def abrir_nota(vault: Path, arquivo: Path) -> None:
+    if instalada(CATALOGO["obsidian"]):
+        obsidian(vault, arquivo)
+    else:
+        soltar(["xdg-open", str(arquivo)])
+
+
 def dbeaver(
     nome: str, banco: str = "app", usuario: str = "postgres", senha_no_compose: bool = True, porta: int = 5432
 ) -> None:

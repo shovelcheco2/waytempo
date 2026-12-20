@@ -672,7 +672,7 @@ class Janela(Adw.ApplicationWindow):
         if self.sessao.ativa:
             self.sessao.parar()
         s = self.servico
-        if s.config["sync"]["ativo"] and git_estudos.eh_repo(s.pasta_estudos):
+        if s.config["sync"]["ativo"] and git_estudos.disponivel() and git_estudos.eh_repo(s.pasta_estudos):
             subprocess.Popen(
                 [sys.executable, "-m", "waytempo", "--enviar"],
                 cwd=str(RAIZ_APP),

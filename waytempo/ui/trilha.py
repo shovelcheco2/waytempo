@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import threading
 import urllib.request
+from gettext import gettext as _
 
 from gi.repository import Adw, GLib, Gtk
 
@@ -417,7 +418,7 @@ class DialogoTopico(Adw.Dialog):
             rotulo(str(caminho).replace(str(caminho.home()), "~"), "minusculo", "sutil", hexpand=True, ellipsize=3)
         )
         rod.append(botao("Criar cartão da seleção", "flat", ao_clicar=self._cartao_da_selecao))
-        rod.append(botao("Abrir no Obsidian", "flat", ao_clicar=self._obsidian))
+        rod.append(botao(_("Abrir nota"), "flat", ao_clicar=self._abrir_nota))
         notas.append(rod)
         self.corpo.append(notas)
 
@@ -533,11 +534,11 @@ class DialogoTopico(Adw.Dialog):
         frente = buf.get_text(sel[0], sel[1], False).strip() if sel else ""
         self.janela.novo_cartao(frente=frente, topico=self.t.id, pai=self)
 
-    def _obsidian(self) -> None:
+    def _abrir_nota(self) -> None:
         self._salvar_agora()
         caminho = self.servico.caminho_anotacao(self.t)
         if not caminho.exists():
             buf = self.texto.get_buffer()
             caminho.parent.mkdir(parents=True, exist_ok=True)
             caminho.write_text(buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False), encoding="utf-8")
-        ferramentas.obsidian(self.servico.config.pasta("anotacoes"), caminho)
+        ferramentas.abrir_nota(self.servico.config.pasta("anotacoes"), caminho)

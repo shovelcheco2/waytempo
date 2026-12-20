@@ -21,8 +21,9 @@ class DialogoRepo(Adw.Dialog):
         corpo = vbox(14, margin_top=6, margin_bottom=20, margin_start=18, margin_end=18)
         corpo.append(
             rotulo(
-                "O Waytempo lê os commits desse repositório (XP e requisitos automáticos do chefão). "
-                "Os repositórios dos projetos são seus: nada de crédito de IA neles.",
+                _(
+                    "O Waytempo lê os commits desse repositório pelo GitHub CLI (XP e requisitos automáticos do chefão)."
+                ),
                 "sutil",
                 wrap=True,
             )
@@ -31,6 +32,8 @@ class DialogoRepo(Adw.Dialog):
         g = Adw.PreferencesGroup(title="Usar um que já existe")
         self.combo = Adw.ComboRow(title="Repositório", model=Gtk.StringList.new(["Carregando…"]), sensitive=False)
         g.add(self.combo)
+        self.manual = Adw.EntryRow(title=_("Repositório (dono/nome)"), visible=False)
+        g.add(self.manual)
         self.pasta = Adw.EntryRow(
             title="Pasta local (opcional)",
             text=self.servico.config["projetos"].get(self.servico.curriculo.chave_fase(fid), ""),
@@ -41,8 +44,8 @@ class DialogoRepo(Adw.Dialog):
         corpo.append(g)
         corpo.append(b)
 
-        g2 = Adw.PreferencesGroup(
-            title="Criar um novo, privado", description="Cria no GitHub com README e clona na pasta de projetos."
+        self.g_criar = g2 = Adw.PreferencesGroup(
+            title=_("Criar um novo, privado"), description=_("Cria no GitHub com README e clona na pasta de projetos.")
         )
         nome_padrao = self.servico.curriculo.repositorios.get(fid, f"fase-{fid}")
         self.nome = Adw.EntryRow(title="Nome", text=nome_padrao)
@@ -50,6 +53,7 @@ class DialogoRepo(Adw.Dialog):
         corpo.append(g2)
         self.b_criar = botao("Criar repositório privado", ao_clicar=self._criar)
         self.b_criar.set_halign(Gtk.Align.END)
+        self.b_criar.set_sensitive(False)
         corpo.append(self.b_criar)
         self.desc = f"Projeto da Fase {fid}: {fase.chefao.nome if fase.chefao else fase.nome}"
         tv.set_content(corpo)
@@ -64,9 +68,12 @@ class DialogoRepo(Adw.Dialog):
 
     def _carregou(self, ok: bool, repos: list[str]) -> None:
         if not ok:
-            self.combo.set_model(Gtk.StringList.new(["GitHub CLI sem login (rode: gh auth login)"]))
-            self.b_criar.set_sensitive(False)
+            self.combo.set_visible(False)
+            self.manual.set_visible(True)
+            self.g_criar.set_description(_("Requer o GitHub CLI (gh) com login"))
+            self.nome.set_sensitive(False)
             return
+        self.b_criar.set_sensitive(True)
         self.repos = repos
         self.combo.set_model(Gtk.StringList.new(repos or ["Nenhum repositório"]))
         self.combo.set_sensitive(bool(repos))
@@ -75,9 +82,15 @@ class DialogoRepo(Adw.Dialog):
             self.combo.set_selected(repos.index(atual))
 
     def _vincular(self) -> None:
-        if not self.repos:
+        if self.manual.get_visible():
+            repo = self.manual.get_text().strip().strip("/")
+            if repo.count("/") != 1 or "" in repo.split("/") or " " in repo:
+                self.janela.mostrar_toast(_("Escreva o repositório como dono/nome."))
+                return
+        elif self.repos:
+            repo = self.repos[self.combo.get_selected()]
+        else:
             return
-        repo = self.repos[self.combo.get_selected()]
         pasta = self.pasta.get_text().strip()
         if pasta and not Path(pasta).expanduser().is_dir():
             self.janela.mostrar_toast("Essa pasta não existe.")

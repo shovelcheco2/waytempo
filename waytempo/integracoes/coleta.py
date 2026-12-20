@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date
+from gettext import gettext as _
 
 from . import agenda, chaveiro, exercism, github
 
@@ -34,7 +35,7 @@ def coletar(cache_agenda, janela: tuple[date, date], repos: dict[int, str], usar
                 r.readme[repo] = github.tem_readme(repo)
                 r.ci[repo] = github.ci_verde(repo)
         else:
-            r.avisos.append("GitHub CLI sem login: commits não foram lidos.")
+            r.avisos.append(_("GitHub CLI (gh) ausente ou sem login: commits não foram lidos."))
     tk = exercism.token()
     if tk:
         try:

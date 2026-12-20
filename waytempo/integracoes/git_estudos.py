@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import socket
 from datetime import datetime
+from gettext import gettext as _
 from pathlib import Path
 
 from .processo import rodar, tem
@@ -9,12 +10,18 @@ from .processo import rodar, tem
 IGNORAR = "Materiais/\nBackups/\n*.parcial\n**/.obsidian/workspace*.json\n**/.trash/\n"
 
 
+def disponivel() -> bool:
+    return tem("git")
+
+
 def eh_repo(pasta: Path) -> bool:
     return (pasta / ".git").exists()
 
 
 def tem_remoto(pasta: Path) -> bool:
-    return eh_repo(pasta) and bool(rodar(["git", "-C", str(pasta), "remote"], timeout=10).stdout.strip())
+    return (
+        disponivel() and eh_repo(pasta) and bool(rodar(["git", "-C", str(pasta), "remote"], timeout=10).stdout.strip())
+    )
 
 
 def puxar(pasta: Path) -> str | None:
@@ -25,7 +32,7 @@ def puxar(pasta: Path) -> str | None:
 
 
 def enviar(pasta: Path) -> str | None:
-    if not eh_repo(pasta):
+    if not disponivel() or not eh_repo(pasta):
         return None
     garantir_identidade(pasta)
     rodar(["git", "-C", str(pasta), "add", "-A"], timeout=30)
@@ -42,7 +49,7 @@ def enviar(pasta: Path) -> str | None:
 
 
 def garantir_identidade(pasta: Path) -> None:
-    if rodar(["git", "-C", str(pasta), "config", "user.email"], timeout=10).stdout.strip():
+    if not disponivel() or rodar(["git", "-C", str(pasta), "config", "user.email"], timeout=10).stdout.strip():
         return
     r = rodar(["gh", "api", "user", "--jq", ".id, .login"], timeout=20) if tem("gh") else None
     if r and r.returncode == 0 and len(r.stdout.split()) == 2:
@@ -52,8 +59,10 @@ def garantir_identidade(pasta: Path) -> None:
 
 
 def criar(pasta: Path, nome: str = "estudos") -> tuple[bool, str]:
+    if not disponivel():
+        return False, _("Git não encontrado.")
     if not tem("gh"):
-        return False, "GitHub CLI não encontrado."
+        return False, _("GitHub CLI não encontrado.")
     pasta.mkdir(parents=True, exist_ok=True)
     gi = pasta / ".gitignore"
     if not gi.exists():

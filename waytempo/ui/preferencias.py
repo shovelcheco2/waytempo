@@ -9,7 +9,8 @@ from gi.repository import Adw, GLib, Gtk
 
 from ..config import RAIZ_APP
 from ..core import datas
-from ..integracoes import ferramentas, git_estudos
+from ..integracoes import ferramentas, git_estudos, github
+from ..integracoes.processo import tem
 from .comum import botao, confirmar
 
 SCRIPT_SETUP = RAIZ_APP / "scripts" / "setup-ambiente.sh"
@@ -128,25 +129,51 @@ class Preferencias(Adw.PreferencesDialog):
             r.connect("activated", lambda _r, c=chave: ferramentas.abrir_url(self.cfg.pasta(c).as_uri()))
             g.add(r)
         p.add(g)
+        tem_git = git_estudos.disponivel()
         g = Adw.PreferencesGroup(
-            title="Sincronização entre computadores",
-            description="A pasta Estudos vira um repositório privado no GitHub: anotações, certificados e progresso vão juntos. "
-            "Materiais e backups ficam de fora.",
+            title=_("Sincronização entre computadores"),
+            description=_(
+                "A pasta Estudos vira um repositório privado no GitHub: anotações, certificados e progresso vão juntos. "
+                "Materiais e backups ficam de fora."
+            )
+            if tem_git
+            else _("Requer o git instalado."),
         )
-        g.add(self._switch("Sincronizar", "Puxa ao abrir, envia ao fechar", "sync", "ativo"))
+        sync = self._switch(_("Sincronizar"), _("Puxa ao abrir, envia ao fechar"), "sync", "ativo")
+        sync.set_sensitive(tem_git)
+        g.add(sync)
         estudos = self.servico.pasta_estudos
         if git_estudos.tem_remoto(estudos):
-            g.add(Adw.ActionRow(title="Repositório", subtitle="configurado"))
-        else:
-            r = Adw.ActionRow(title="Criar repositório privado “estudos”", subtitle="No GitHub, pela sua conta do gh")
-            b = botao("Criar", "flat", ao_clicar=self._criar_repo)
+            g.add(Adw.ActionRow(title=_("Repositório"), subtitle=_("configurado")))
+        elif tem_git:
+            r = Adw.ActionRow(
+                title=_("Criar repositório privado “estudos”"), subtitle=_("No GitHub, pela sua conta do gh")
+            )
+            b = botao(_("Criar"), "flat", ao_clicar=self._criar_repo)
             b.set_valign(Gtk.Align.CENTER)
             r.add_suffix(b)
             g.add(r)
+            self._checar_gh(r, b)
         g.add(self._switch("Backup semanal", "Zip na pasta Backups", "sync", "backup_semanal"))
         g.add(self._spin("Manter backups", "os mais recentes", "sync", "manter_backups", 1, 52, 1))
         p.add(g)
         return p
+
+    def _checar_gh(self, linha: Adw.ActionRow, b: Gtk.Button) -> None:
+        def sem_gh():
+            b.set_sensitive(False)
+            linha.set_subtitle(_("Requer o GitHub CLI (gh) com login"))
+
+        if not tem("gh"):
+            sem_gh()
+            return
+        b.set_sensitive(False)
+
+        def trabalho():
+            ok = github.disponivel()
+            GLib.idle_add(lambda: b.set_sensitive(True) if ok else sem_gh())
+
+        threading.Thread(target=trabalho, daemon=True).start()
 
     def _criar_repo(self) -> None:
         def ok():

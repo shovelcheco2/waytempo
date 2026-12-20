@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import time
 from datetime import datetime, timedelta
+from gettext import gettext as _
 
 from gi.repository import Adw, Gdk, GLib, Gtk
 
@@ -364,11 +365,11 @@ class PaginaEstudo(Gtk.Box):
     def _barra(self, tr) -> None:
         limpar(self.barra)
         nota = botao(
-            "Nota no Obsidian",
+            _("Abrir nota"),
             "suggested-action",
             icone="accessories-text-editor-symbolic",
             ao_clicar=self._nota,
-            dica="Cria a nota desta aula, se ainda não existir, e abre no Obsidian",
+            dica=_("Cria a nota desta aula, se ainda não existir, e abre no seu editor"),
         )
         self.barra.append(nota)
         if self.t.links and self.t.videos:
@@ -400,7 +401,7 @@ class PaginaEstudo(Gtk.Box):
 
     def _nota(self) -> None:
         p = self.servico.garantir_nota(self.t)
-        ferramentas.obsidian(self.servico.config.pasta("anotacoes"), p)
+        ferramentas.abrir_nota(self.servico.config.pasta("anotacoes"), p)
 
     def _concluir(self) -> None:
         self._salvar_posicao(forcar=True)
@@ -460,7 +461,7 @@ class PaginaEstudo(Gtk.Box):
 
     def checar_nota(self) -> None:
         if self.t and self.servico.checar_nota(self.t):
-            self.janela.mostrar_toast("+15 XP · anotação no Obsidian")
+            self.janela.mostrar_toast(_("+15 XP · anotação"))
 
     def sair(self) -> None:
         self.tela_cheia(False)
