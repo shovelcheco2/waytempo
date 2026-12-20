@@ -144,7 +144,15 @@ class PaginaTrilha(Gtk.Box):
 
     def _arvore(self, fase, concl, prox) -> Gtk.Widget:
         posicao = {t.id: i for i, t in enumerate(fase.ordem(), 1)}
-        arvore = hbox(14, homogeneous=True)
+        # Rotas como o OSSU têm 8 trilhas numa fase; lado a lado elas esticariam a janela além da tela.
+        arvore = Gtk.FlowBox(
+            homogeneous=True,
+            min_children_per_line=min(len(fase.trilhas), 4),
+            max_children_per_line=min(len(fase.trilhas), 4),
+            column_spacing=14,
+            row_spacing=20,
+            selection_mode=Gtk.SelectionMode.NONE,
+        )
         for tr in fase.trilhas:
             col = vbox(8)
             n = sum(1 for t in tr.topicos if t.id in concl)
@@ -154,7 +162,7 @@ class PaginaTrilha(Gtk.Box):
             col.append(ct)
             for t in tr.topicos:
                 col.append(self._no(t, concl, prox, posicao[t.id]))
-            arvore.append(col)
+            arvore.append(Gtk.FlowBoxChild(child=col, focusable=False, valign=Gtk.Align.START))
         return arvore
 
     def _rodape(self, fase) -> None:

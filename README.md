@@ -26,7 +26,19 @@ Funciona em português e em inglês e não depende de conta, servidor nem IA.
 
 | Trilha da fase com o tópico atual | Agenda com a meta de cada dia da escala |
 | --- | --- |
-| ![Trilha da fase 2 da Universidade Livre com as disciplinas concluídas e a atual](docs/trilha.png) | ![Agenda de março com dias de trabalho, folga e plantão, cada um com a meta e os minutos feitos](docs/agenda.png) |
+| ![Trilha da fase 2 da Universidade Livre com as disciplinas concluídas e a atual, no tema escuro](docs/trilha.png) | ![Agenda de março com dias de trabalho, folga e plantão, cada um com a meta e os minutos feitos](docs/agenda.png) |
+
+| Revisão espaçada no tema claro | Foco com Pomodoro |
+| --- | --- |
+| ![Revisão no tema claro com o cartão do dia e o baralho](docs/revisao.png) | ![Foco com o timer de 25 minutos e o tempo registrado hoje](docs/foco.png) |
+
+| Tópico com material e anotação | Assistente de primeiro uso |
+| --- | --- |
+| ![Diálogo do tópico no tema claro com links do curso e a anotação em Markdown](docs/topico.png) | ![Primeiro passo do assistente, a escolha do idioma, no tema claro](docs/assistente.png) |
+
+| Estatísticas | Conquistas |
+| --- | --- |
+| ![Estatísticas no tema claro com XP por semana e mapa de calor dos minutos estudados](docs/estatisticas.png) | ![Conquistas comuns, com as ganhas destacadas e o progresso das outras](docs/conquistas.png) |
 
 ## Instalação
 

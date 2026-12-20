@@ -117,6 +117,26 @@ from waytempo.integracoes import agenda  # noqa: E402
 from waytempo.servico import Servico  # noqa: E402
 from waytempo.ui import tema as mod_tema  # noqa: E402
 
+CARTOES = [
+    ("Qual a complexidade da busca binária?", "O(log n), porque cada passo descarta metade do intervalo."),
+    ("O que uma pilha garante na ordem de saída?", "O último a entrar é o primeiro a sair (LIFO)."),
+    ("Para que serve um índice num banco de dados?", "Encontrar linhas sem ler a tabela inteira."),
+    ("Diferença entre processo e thread?", "Threads do mesmo processo dividem a memória; processos não."),
+    ("O que o `git rebase -i` permite?", "Reordenar, juntar ou editar commits antes de publicar."),
+    ("O que é uma função pura?", "Mesma entrada, mesma saída, sem efeito colateral."),
+    ("Quando usar uma tabela hash?", "Quando a busca por chave precisa ser O(1) em média."),
+]
+if os.environ.get("WAYTEMPO_IDIOMA", "").startswith("en"):
+    CARTOES = [
+        ("What is the time complexity of binary search?", "O(log n), each step discards half of the range."),
+        ("What order does a stack guarantee?", "Last in, first out (LIFO)."),
+        ("What is a database index for?", "Finding rows without reading the whole table."),
+        ("Process vs. thread?", "Threads in a process share memory; processes do not."),
+        ("What does `git rebase -i` let you do?", "Reorder, squash or edit commits before publishing."),
+        ("What is a pure function?", "Same input, same output, no side effects."),
+        ("When to use a hash table?", "When key lookup must be O(1) on average."),
+    ]
+
 
 def popular(s: Servico) -> str:
     r = random.Random(4)
@@ -148,15 +168,10 @@ def popular(s: Servico) -> str:
             {"id": ex.id, "fonte": "manual", "titulo": ex.titulo, "evidencia": "https://github.com/" if i % 2 else ""},
             ts(INICIO + timedelta(days=9 * i + 5)),
         )
-    for i in range(14):
+    for i, (frente, verso) in enumerate(CARTOES * 2):
         reg.adicionar(
             "cartao_criado",
-            {
-                "id": f"c{i}",
-                "frente": f"O que faz `git rebase -i`? ({i})",
-                "verso": "Reescreve commits.",
-                "topico": concl[-1].id,
-            },
+            {"id": f"c{i}", "frente": frente, "verso": verso, "topico": concl[-1 - i % 3].id},
             ts(HOJE - timedelta(days=3)),
         )
     fase = next((f for f in c.fases if f.chefao), None)
@@ -194,7 +209,7 @@ def popular(s: Servico) -> str:
     return atual.id
 
 
-def capturar(janela, nome: str, tentativas: int = 20) -> None:
+def capturar(janela, nome: str, depois, tentativas: int = 30) -> bool:
     w, h = janela.get_width(), janela.get_height()
     pint = Gtk.WidgetPaintable(widget=janela)
     snap = Gtk.Snapshot()
@@ -203,10 +218,15 @@ def capturar(janela, nome: str, tentativas: int = 20) -> None:
     if node is None:
         # Logo depois de trocar de página o GTK ainda não desenhou nada; espera o próximo quadro.
         if tentativas:
-            GLib.timeout_add(100, lambda: capturar(janela, nome, tentativas - 1) and False)
-        return
+            GLib.timeout_add(100, capturar, janela, nome, depois, tentativas - 1)
+        else:
+            print(f"sem imagem: {nome}", file=sys.stderr)
+            depois()
+        return False
     tex = janela.get_renderer().render_texture(node, None)
     tex.save_to_png(str(saida / f"{nome}-{tema}.png"))
+    depois()
+    return False
 
 
 def main():
@@ -217,6 +237,8 @@ def main():
     )
 
     def ativar(a):
+        # Sem animação a troca de página é imediata e a captura não pega a tela anterior no meio da transição.
+        Gtk.Settings.get_default().set_property("gtk-enable-animations", False)
         Adw.StyleManager.get_default().set_color_scheme(
             Adw.ColorScheme.FORCE_DARK if tema == "escuro" else Adw.ColorScheme.FORCE_LIGHT
         )
@@ -250,6 +272,7 @@ def main():
         def passo():
             if not fila:
                 from waytempo.ui.agenda import DialogoDia
+                from waytempo.ui.assistente import Assistente
                 from waytempo.ui.biblioteca import DialogoCertificado
                 from waytempo.ui.boas_vindas import BoasVindas
                 from waytempo.ui.dialogos import DialogoAgenda, DialogoRepo
@@ -260,6 +283,7 @@ def main():
                 from waytempo.ui.trilha import DialogoTopico
 
                 dialogos = [
+                    ("assistente", lambda: Assistente(j)),
                     ("boas-vindas", lambda: BoasVindas(j)),
                     ("topico", lambda: DialogoTopico(j, atual)),
                     ("dia", lambda: DialogoDia(j, date(2027, 3, 20))),
@@ -280,11 +304,15 @@ def main():
                     d = fazer()
                     d.present(j)
 
-                    def fim():
-                        if nome in ("topico", "dia", "boas-vindas", "tempo", "ajuste"):
-                            capturar(j, nome)
+                    def seguir():
                         d.force_close()
                         GLib.timeout_add(150, proximo_dialogo)
+
+                    def fim():
+                        if nome in ("assistente", "topico", "dia", "boas-vindas", "tempo", "ajuste"):
+                            capturar(j, nome, seguir)
+                        else:
+                            seguir()
                         return False
 
                     GLib.timeout_add(700, fim)
@@ -299,7 +327,7 @@ def main():
                 j.ir("trilha", modo="arvore")
             else:
                 j.ir(nome)
-            GLib.timeout_add(600, lambda: (capturar(j, nome), GLib.timeout_add(50, passo)) and False)
+            GLib.timeout_add(600, capturar, j, nome, lambda: GLib.timeout_add(50, passo))
             return False
 
         GLib.timeout_add(1200, passo)

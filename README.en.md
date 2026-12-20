@@ -24,9 +24,21 @@ It works in English and Portuguese and needs no account, server or AI.
 - XP, coins, achievements and phase bosses, which you can turn off
 - Sync between computers through a private git repository, plus a weekly backup
 
-| Phase path with the current topic | Schedule with each day's goal |
+| Phase tree with the current topic | Schedule with each day's goal |
 | --- | --- |
-| ![OSSU Core CS phase with the finished courses and the current one](docs/trilha-en.png) | ![March schedule with work days, days off and on-call days, each with its goal and minutes done](docs/agenda-en.png) |
+| ![OSSU Core CS phase in tree view, with tracks side by side](docs/trilha-en.png) | ![March schedule with work days, days off and on-call days, each with its goal and minutes done](docs/agenda-en.png) |
+
+| Spaced review in the light theme | Pomodoro focus |
+| --- | --- |
+| ![Review in the light theme with today's card and the deck](docs/revisao-en.png) | ![Focus with the 25-minute timer and the time logged today](docs/foco-en.png) |
+
+| Topic with material and note | First-run assistant |
+| --- | --- |
+| ![Topic dialog in the light theme with course links and support material](docs/topico-en.png) | ![First assistant step, choosing the language, in the light theme](docs/assistente-en.png) |
+
+| Statistics | Achievements |
+| --- | --- |
+| ![Statistics in the light theme with XP per week and a heat map of minutes studied](docs/estatisticas-en.png) | ![Common achievements, with the earned ones highlighted and progress on the others](docs/conquistas-en.png) |
 
 ## Installation
 
