@@ -242,6 +242,26 @@ class Janela(Adw.ApplicationWindow):
             self.ir("inicio")
         self._mudou()
 
+    def trocar_rota(self, rid: str) -> bool:
+        if self.sessao.ativa and rid != self.servico.curriculo.rota:
+            self.mostrar_toast(_("Termine a sessão antes de trocar de rota."))
+            return False
+        self.ir("inicio")
+        self.paginas["estudo"].t = None
+        self.servico.trocar_rota(rid)
+        antiga = self.paginas["trilha"]
+        nova = PaginaTrilha(self)
+        self.pilha.remove(antiga)
+        self.pilha.add_named(nova, "trilha")
+        self.paginas["trilha"] = nova
+        self._sujas.add("trilha")
+        return True
+
+    def assistente(self) -> None:
+        from .assistente import Assistente
+
+        Assistente(self).present(self)
+
     def _ajuda_atalhos(self, atalhos) -> Gtk.ShortcutsWindow:
         nomes = {
             "sessao": "Começar sessão",
@@ -568,7 +588,9 @@ class Janela(Adw.ApplicationWindow):
         perdida = sessao_interrompida()
         if perdida:
             self._oferecer_resgate(perdida)
-        if not self.servico.config["geral"].get("boas_vindas"):
+        if not self.servico.rota_escolhida:
+            self.assistente()
+        elif not self.servico.config["geral"].get("boas_vindas"):
             self.como_usar()
         self.sincronizar(puxar=True)
         return False

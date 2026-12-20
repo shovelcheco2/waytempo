@@ -140,3 +140,11 @@ def test_termino_no_ritmo_soma_as_metas_do_perfil():
     assert termino_no_ritmo(p, {"folga": 0}, 6, date(2027, 3, 1)) == date(2027, 3, 8)
     sem_meta = perfil_ciclo(PADRAO, "5x2", date(2027, 3, 1), {"trabalho": 0, "folga": 0})
     assert termino_no_ritmo(sem_meta, {}, 1, date(2027, 3, 1)) is None
+
+
+def test_legenda_da_rota_no_seletor():
+    from waytempo.ui.assistente import legenda_rota
+
+    r = next(r for r in catalogo.listar(ROTAS, "en") if r.id == "ossu-cs")
+    texto = legenda_rota(r)
+    assert texto.startswith("English") and "3 fases" in texto and "MIT" in texto

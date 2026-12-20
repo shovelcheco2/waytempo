@@ -11,6 +11,7 @@ from ..config import RAIZ_APP
 from ..core import datas
 from ..integracoes import ferramentas, git_estudos, github
 from ..integracoes.processo import tem
+from .assistente import nome_idioma
 from .comum import botao, confirmar, modo_jogo
 from .inicio import aviso_opcional
 
@@ -44,6 +45,10 @@ class Preferencias(Adw.PreferencesDialog):
 
     def _estudo(self) -> Adw.PreferencesPage:
         p = Adw.PreferencesPage(title="Estudo", icon_name="alarm-symbolic")
+        self.g_rota = Adw.PreferencesGroup(title=_("Rota"))
+        self._linhas_rota: list[Gtk.Widget] = []
+        self._montar_rota()
+        p.add(self.g_rota)
         g = Adw.PreferencesGroup(
             title="Meta diária por tipo de dia",
             description=" ".join(filter(None, [_("Em minutos."), aviso_opcional(self.servico.perfil)])),
@@ -119,6 +124,37 @@ class Preferencias(Adw.PreferencesDialog):
         )
         p.add(g)
         return p
+
+    def _montar_rota(self) -> None:
+        for linha in self._linhas_rota:
+            self.g_rota.remove(linha)
+        cur = self.servico.curriculo
+        o = cur.origem
+        r = Adw.ActionRow(title=cur.nome, subtitle=cur.descricao)
+        r.set_subtitle_lines(3)
+        b = botao(_("Trocar rota"), "flat", ao_clicar=self._trocar_rota)
+        b.set_valign(Gtk.Align.CENTER)
+        r.add_suffix(b)
+        idioma = Adw.ActionRow(title=_("Idioma e licença"), subtitle=f"{nome_idioma(o.idioma)} · {o.licenca}")
+        idioma.add_css_class("property")
+        linhas = [r, idioma]
+        fonte = Adw.ActionRow(title=_("Origem"), subtitle=o.atribuicao)
+        fonte.add_css_class("property")
+        fonte.set_subtitle_lines(0)
+        if o.fonte_url:
+            fonte.set_activatable(True)
+            fonte.set_tooltip_text(o.fonte_url)
+            fonte.add_suffix(Gtk.Image(icon_name="adw-external-link-symbolic"))
+            fonte.connect("activated", lambda *_: ferramentas.abrir_url(o.fonte_url))
+        linhas.append(fonte)
+        for linha in linhas:
+            self.g_rota.add(linha)
+        self._linhas_rota = linhas
+
+    def _trocar_rota(self) -> None:
+        from .assistente import DialogoRota
+
+        DialogoRota(self.janela, ao_trocar=self._montar_rota).present(self)
 
     def _inicio(self, w) -> None:
         try:
