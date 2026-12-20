@@ -6,7 +6,7 @@ from gettext import ngettext
 from gi.repository import Adw, Gtk
 
 from ..core import datas
-from ..integracoes import git_estudos
+from ..integracoes import agenda, git_estudos
 from ..integracoes.processo import tem
 from .comum import botao, hbox, modo_jogo, rotulo, vbox
 
@@ -127,7 +127,10 @@ class BoasVindas(Adw.Dialog):
             )
         )
         g = Adw.PreferencesGroup()
-        self.inicio = Adw.EntryRow(title=_("Início da trilha (dd/mm/aaaa)"), text=datas.br(self.servico.config.inicio))
+        self.inicio = Adw.EntryRow(
+            title=_("Início da trilha ({formato})").format(formato=datas.formato()),
+            text=datas.br(self.servico.config.inicio),
+        )
         g.add(self.inicio)
         r = Adw.ActionRow(
             use_markup=False, title=_("Agenda"), subtitle=_("Opcional: lê exceções da escala de uma agenda iCal")
@@ -156,7 +159,7 @@ class BoasVindas(Adw.Dialog):
         try:
             inicio = datas.ler(self.inicio.get_text())
         except ValueError:
-            self.janela.mostrar_toast(_("Data inválida. Use dd/mm/aaaa."))
+            self.janela.mostrar_toast(_("Data inválida. Use {formato}.").format(formato=datas.formato()))
             return
         cfg = self.servico.config
         cfg.dados["geral"]["inicio"] = inicio.isoformat()
@@ -173,7 +176,7 @@ def passos_iniciais(servico) -> list[tuple[str, bool, str]]:
         (_("Definir quando a trilha começa"), bool(cfg["geral"].get("boas_vindas")), "boas_vindas"),
         (
             _("Ligar a agenda"),
-            bool(cfg["escala"]["agenda_ativa"]) and servico.agenda_status.startswith("atualizada"),
+            bool(cfg["escala"]["agenda_ativa"]) and servico.agenda_status.startswith(agenda.atualizada()),
             "agenda",
         ),
         (_("Fazer a primeira sessão de foco"), bool(e.minutos), "sessao"),

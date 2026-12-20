@@ -15,7 +15,7 @@ def _valor(v) -> str:
         return repr(v)
     if isinstance(v, str):
         # O JSON já escapa U+0000..U+001F com as mesmas sequências do TOML; o DEL o TOML também proíbe cru.
-        if any("\ud800" <= c <= "\udfff" for c in v):
+        if any(0xD800 <= ord(c) <= 0xDFFF for c in v):
             v = v.encode("utf-8", "replace").decode("utf-8")
         return json.dumps(v, ensure_ascii=False).replace("\x7f", "\\u007f")
     if isinstance(v, dict):

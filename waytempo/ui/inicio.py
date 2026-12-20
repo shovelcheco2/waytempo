@@ -6,12 +6,11 @@ from gettext import ngettext
 
 from gi.repository import Adw, Gtk
 
+from ..core import datas
 from ..i18n import N_
 from .boas_vindas import passos_iniciais
 from .comum import (
-    DIAS_CURTOS,
     botao,
-    data_longa,
     duracao,
     hbox,
     limpar,
@@ -67,7 +66,7 @@ class PaginaInicio(Gtk.Box):
 
         topo = hbox(24)
         esq = vbox(4, hexpand=True)
-        esq.append(rotulo(data_longa(hoje), "titulo-dia"))
+        esq.append(rotulo(datas.data_longa(hoje), "titulo-dia"))
         detalhe = nome_tipo(e.escala, dm.dia.tipo) + (f" · {dm.dia.detalhe}" if dm.dia.detalhe else "")
         if "dia_livre" in dm.itens:
             gratis = any(c.gratis and c.data == hoje for c in e.compras)
@@ -185,7 +184,7 @@ class PaginaInicio(Gtk.Box):
         if hachurado:
             dica = _("liberar o dia de {tipo} de {dia} custa {preco}").format(
                 tipo=nome_tipo(e.escala, hachurado.dia.tipo).lower(),
-                dia=DIAS_CURTOS[hachurado.data.weekday()],
+                dia=datas.dias_curtos()[hachurado.data.weekday()],
                 preco=e.planejador.preco("dia_livre", hachurado.data),
             )
             l.append(rotulo(dica, "sutil", "minusculo", valign=Gtk.Align.CENTER))
@@ -342,7 +341,9 @@ class PaginaInicio(Gtk.Box):
             if dm.data == hoje:
                 col.add_css_class("hoje")
             cab = hbox(4)
-            cab.append(rotulo(DIAS_CURTOS[dm.data.weekday()], "minusculo", "destaque" if dm.data == hoje else "sutil"))
+            cab.append(
+                rotulo(datas.dias_curtos()[dm.data.weekday()], "minusculo", "destaque" if dm.data == hoje else "sutil")
+            )
             cab.append(rotulo(str(dm.data.day), "minusculo", "numero", "sutil", hexpand=True, xalign=1))
             col.append(cab)
             cod = rotulo(dm.dia.codigo, "codigo-dia")

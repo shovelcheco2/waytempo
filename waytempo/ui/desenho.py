@@ -11,8 +11,8 @@ gi.require_version("Gsk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Graphene, Gsk, Gtk, Pango
 
+from ..core import datas
 from ..core.datas import br
-from .comum import DIAS_CURTOS, MESES_CURTOS, mes_ano_curto
 from .tema import paleta, rgba
 
 
@@ -382,7 +382,7 @@ class MapaCalor(Tela):
         p = paleta()
         ini = self._inicio()
         for lin in (0, 2, 4):
-            rot = DIAS_CURTOS[lin]
+            rot = datas.dias_curtos()[lin]
             _texto(cr, rot, 0, 18 + lin * (self.CEL + self.GAP) + 10, rgba(p["texto3"]), 10)
         ultimo_mes = None
         for col in range(self.semanas):
@@ -394,7 +394,7 @@ class MapaCalor(Tela):
                 y = 18 + lin * (self.CEL + self.GAP)
                 if lin == 0 and d.month != ultimo_mes:
                     ultimo_mes = d.month
-                    _texto(cr, MESES_CURTOS[d.month - 1], x, 11, rgba(p["texto3"]), 10)
+                    _texto(cr, datas.meses_curtos()[d.month - 1], x, 11, rgba(p["texto3"]), 10)
                 _ret_arred(cr, x, y, self.CEL, self.CEL, 2.5)
                 cr.set_source_rgba(*rgba(p["calor"][self._nivel(d)]))
                 cr.fill()
@@ -504,7 +504,7 @@ class Previsao(Tela):
             cr.fill()
             _texto(
                 cr,
-                mes_ano_curto(self.alvo),
+                datas.mes_ano_curto(self.alvo),
                 min(X(self.alvo), w - 60),
                 h - 8,
                 rgba(p["texto"]),

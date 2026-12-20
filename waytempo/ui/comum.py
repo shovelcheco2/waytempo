@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
 from datetime import date
 from functools import lru_cache
 from gettext import gettext as _
@@ -13,79 +12,15 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, GLib, Gtk
 
 from ..config import DIR_RECURSOS
-from ..i18n import N_
-
-
-class _Traduzidos(Sequence):
-    # Traduz na leitura, não na importação: o idioma é escolhido depois que os módulos já foram carregados.
-    def __init__(self, *textos: str):
-        self._textos = textos
-
-    def __getitem__(self, i):
-        if isinstance(i, slice):
-            return [_(t) for t in self._textos[i]]
-        return _(self._textos[i])
-
-    def __len__(self) -> int:
-        return len(self._textos)
-
-
-DIAS = _Traduzidos(N_("segunda"), N_("terça"), N_("quarta"), N_("quinta"), N_("sexta"), N_("sábado"), N_("domingo"))
-DIAS_CURTOS = _Traduzidos(N_("seg"), N_("ter"), N_("qua"), N_("qui"), N_("sex"), N_("sáb"), N_("dom"))
-MESES = _Traduzidos(
-    N_("janeiro"),
-    N_("fevereiro"),
-    N_("março"),
-    N_("abril"),
-    N_("maio"),
-    N_("junho"),
-    N_("julho"),
-    N_("agosto"),
-    N_("setembro"),
-    N_("outubro"),
-    N_("novembro"),
-    N_("dezembro"),
-)
-MESES_CURTOS = _Traduzidos(
-    N_("jan"),
-    N_("fev"),
-    N_("mar"),
-    N_("abr"),
-    N_("mai"),
-    N_("jun"),
-    N_("jul"),
-    N_("ago"),
-    N_("set"),
-    N_("out"),
-    N_("nov"),
-    N_("dez"),
-)
+from ..core import datas
 
 
 def _maiuscula(s: str) -> str:
     return s[:1].upper() + s[1:]
 
 
-def data_longa(d: date) -> str:
-    return _("{dia_semana}, {dia} de {mes}").format(
-        dia_semana=_maiuscula(DIAS[d.weekday()]), dia=d.day, mes=MESES[d.month - 1]
-    )
-
-
-def data_curta(d: date) -> str:
-    return _("{dia} {mes}").format(dia=d.day, mes=MESES_CURTOS[d.month - 1])
-
-
-def mes_ano(d: date) -> str:
-    return _("{mes} de {ano}").format(mes=MESES[d.month - 1], ano=d.year)
-
-
-def mes_ano_curto(d: date) -> str:
-    return _("{mes}/{ano}").format(mes=MESES_CURTOS[d.month - 1], ano=d.year)
-
-
 def dia_e_numero(d: date, maiuscula: bool = False) -> str:
-    nome = DIAS[d.weekday()]
+    nome = datas.dia_semana(d)
     return _("{dia_semana} {dia}").format(dia_semana=_maiuscula(nome) if maiuscula else nome, dia=d.day)
 
 

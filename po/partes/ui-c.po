@@ -312,11 +312,11 @@ msgstr "Secret iCal address, stored in the keyring"
 msgid "Configurar"
 msgstr "Set up"
 
-msgid "Início oficial da trilha (dd/mm/aaaa)"
-msgstr "Official path start (dd/mm/yyyy)"
+msgid "Início oficial da trilha ({formato})"
+msgstr "Official path start ({formato})"
 
-msgid "Prazo (dd/mm/aaaa; vazio = no seu ritmo)"
-msgstr "Deadline (dd/mm/yyyy; empty = at your own pace)"
+msgid "Prazo ({formato}; vazio = no seu ritmo)"
+msgstr "Deadline ({formato}; empty = at your own pace)"
 
 msgid "Notificações"
 msgstr "Notifications"
@@ -364,8 +364,8 @@ msgstr "Reorganizes the imported route with the service set up under AI (optiona
 msgid "Preparar…"
 msgstr "Prepare…"
 
-msgid "Data inválida. Use dd/mm/aaaa."
-msgstr "Invalid date. Use dd/mm/yyyy."
+msgid "Data inválida. Use {formato}."
+msgstr "Invalid date. Use {formato}."
 
 msgid "O prazo já passou."
 msgstr "The deadline has passed."
@@ -883,8 +883,8 @@ msgstr "Choose the cycle and its first work day."
 msgid "Ciclo"
 msgstr "Cycle"
 
-msgid "Primeiro dia de trabalho (dd/mm/aaaa)"
-msgstr "First work day (dd/mm/yyyy)"
+msgid "Primeiro dia de trabalho ({formato})"
+msgstr "First work day ({formato})"
 
 msgid "Meta de estudo por tipo de dia"
 msgstr "Study goal by day type"
@@ -901,14 +901,14 @@ msgstr "Deadline or pace"
 msgid "Você pode mudar isso depois nas Preferências."
 msgstr "You can change this later in Preferences."
 
-msgid "Quando você começa (dd/mm/aaaa)"
-msgstr "When you start (dd/mm/yyyy)"
+msgid "Quando você começa ({formato})"
+msgstr "When you start ({formato})"
 
 msgid "Até uma data"
 msgstr "By a date"
 
-msgid "Até quando quer terminar? (dd/mm/aaaa)"
-msgstr "When do you want to finish? (dd/mm/yyyy)"
+msgid "Até quando quer terminar? ({formato})"
+msgstr "When do you want to finish? ({formato})"
 
 msgid "No meu ritmo"
 msgstr "At my own pace"
@@ -920,8 +920,8 @@ msgstr "No deadline"
 msgid "Faltam {h} horas de estudo nesta rota."
 msgstr "{h} hours of study left on this route."
 
-msgid "Digite a data no formato dd/mm/aaaa."
-msgstr "Enter the date as dd/mm/yyyy."
+msgid "Digite a data no formato {formato}."
+msgstr "Enter the date as {formato}."
 
 msgid "A data já passou."
 msgstr "That date has passed."
@@ -985,14 +985,14 @@ msgstr "Off"
 msgid "Escolha uma rota para continuar."
 msgstr "Choose a route to continue."
 
-msgid "Digite o primeiro dia de trabalho no formato dd/mm/aaaa."
-msgstr "Enter the first work day as dd/mm/yyyy."
+msgid "Digite o primeiro dia de trabalho no formato {formato}."
+msgstr "Enter the first work day as {formato}."
 
-msgid "Digite a data de início no formato dd/mm/aaaa."
-msgstr "Enter the start date as dd/mm/yyyy."
+msgid "Digite a data de início no formato {formato}."
+msgstr "Enter the start date as {formato}."
 
-msgid "Digite o prazo no formato dd/mm/aaaa ou escolha No meu ritmo."
-msgstr "Enter the deadline as dd/mm/yyyy or choose At my own pace."
+msgid "Digite o prazo no formato {formato} ou escolha No meu ritmo."
+msgstr "Enter the deadline as {formato} or choose At my own pace."
 
 msgid "O prazo já passou. Escolha uma data a partir de hoje."
 msgstr "The deadline has passed. Choose a date from today on."
@@ -1019,3 +1019,15 @@ msgstr "Finish the session before starting the route."
 
 msgid "O progresso da rota atual fica guardado: se voltar para ela, tudo estará como deixou."
 msgstr "The current route's progress is kept: if you come back to it, everything will be as you left it."
+
+msgid "Iniciar ou encerrar sessão"
+msgstr "Start or end session"
+
+msgid "Pausar ou retomar"
+msgstr "Pause or resume"
+
+msgid "Abrir terminal na pasta do projeto"
+msgstr "Open a terminal in the project folder"
+
+msgid "Abrir o editor na pasta do projeto"
+msgstr "Open the editor in the project folder"

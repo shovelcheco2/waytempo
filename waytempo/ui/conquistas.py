@@ -6,14 +6,12 @@ from gettext import ngettext
 
 from gi.repository import Adw, Gtk
 
-from ..core import regras
+from ..core import datas, regras
 from ..core.conquistas import RARIDADES
 from ..i18n import N_
 from .comum import (
     botao,
     confirmar,
-    data_curta,
-    data_longa,
     dia_e_numero,
     hbox,
     icone_svg,
@@ -81,7 +79,7 @@ class PaginaConquistas(Gtk.Box):
                 tt.append(rotulo(c.nome, "secao", wrap=True))
                 tt.append(
                     rotulo(
-                        nome_raridade(rar) + (f" · {data_curta(ganhas[c.id])}" if ok else ""),
+                        nome_raridade(rar) + (f" · {datas.data_curta(ganhas[c.id])}" if ok else ""),
                         "minusculo",
                         f"raridade-{rar}",
                     )
@@ -197,7 +195,7 @@ class PaginaLoja(Gtk.Box):
                 nome = _(NOME_ITEM[c.item]) if c.item in NOME_ITEM else c.item
                 row = Adw.ActionRow(
                     use_markup=False,
-                    title=f"{nome} · {data_curta(c.data)}" + (f" → {data_curta(c.para)}" if c.para else ""),
+                    title=f"{nome} · {datas.data_curta(c.data)}" + (f" → {datas.data_curta(c.para)}" if c.para else ""),
                 )
                 row.add_suffix(rotulo(f"−{c.preco}", "numero", "sutil"))
                 h.add(row)
@@ -216,7 +214,7 @@ class PaginaLoja(Gtk.Box):
         confirmar(
             self,
             _("{item}?").format(item=nome),
-            ngettext("{data} · {n} moeda.", "{data} · {n} moedas.", preco).format(data=data_longa(d), n=preco),
+            ngettext("{data} · {n} moeda.", "{data} · {n} moedas.", preco).format(data=datas.data_longa(d), n=preco),
             _("Comprar"),
             ok,
         )

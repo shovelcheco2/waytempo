@@ -8,14 +8,13 @@ from gettext import ngettext
 
 from gi.repository import Gtk
 
+from ..core import datas
 from ..core.escala import inicio_semana
 from ..i18n import N_
 from .comum import (
-    data_curta,
     duracao,
     hbox,
     limpar,
-    mes_ano_curto,
     milhar,
     modo_jogo,
     painel,
@@ -106,7 +105,7 @@ class PaginaEstatisticas(Gtk.Box):
                 (
                     _("{dia}/{mes}").format(dia=d.day, mes=d.month),
                     v,
-                    _("semana de {data}").format(data=data_curta(d)),
+                    _("semana de {data}").format(data=datas.data_curta(d)),
                 )
                 for d, v in semanas
             ],
@@ -166,7 +165,7 @@ class PaginaEstatisticas(Gtk.Box):
             txt = _("No ritmo atual ({ritmo} h/semana), faltam {restantes} h: termina por volta de {quando}.").format(
                 ritmo=locale.format_string("%.1f", prev.horas_semana),
                 restantes=f"{prev.horas_restantes:.0f}",
-                quando=mes_ano_curto(prev.data),
+                quando=datas.mes_ano_curto(prev.data),
             )
         else:
             txt = _("Ainda sem ritmo para calcular. Estude alguns dias e a previsão aparece.")

@@ -267,7 +267,7 @@ class DialogoTempo(Adw.Dialog):
         self.minutos = Adw.SpinRow.new_with_range(1, 300, 5)
         self.minutos.set_title(_("Minutos"))
         self.minutos.set_value(minutos)
-        self.dia = Adw.EntryRow(title=_("Dia (dd/mm/aaaa)"), text=datas.br(fim.date()))
+        self.dia = Adw.EntryRow(title=_("Dia ({formato})").format(formato=datas.formato()), text=datas.br(fim.date()))
         self.hora = Adw.EntryRow(title=_("Terminou às (hh:mm)"), text=fim.strftime("%H:%M"))
         for w in (self.topico, self.minutos, self.dia, self.hora):
             g.add(w)
@@ -280,7 +280,7 @@ class DialogoTempo(Adw.Dialog):
             h, m = (int(x) for x in self.hora.get_text().strip().replace("h", ":").split(":"))
             fim = datetime(dia.year, dia.month, dia.day, h, m).astimezone()
         except ValueError:
-            self.janela.mostrar_toast(_("Confira o dia (dd/mm/aaaa) e a hora (hh:mm)."))
+            self.janela.mostrar_toast(_("Confira o dia ({formato}) e a hora (hh:mm).").format(formato=datas.formato()))
             return
         if fim > datetime.now().astimezone() + timedelta(minutes=1):
             self.janela.mostrar_toast(_("Esse horário ainda não chegou."))

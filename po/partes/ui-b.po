@@ -482,14 +482,14 @@ msgstr ""
 msgid "Minutos"
 msgstr "Minutes"
 
-msgid "Dia (dd/mm/aaaa)"
-msgstr "Day (dd/mm/yyyy)"
+msgid "Dia ({formato})"
+msgstr "Day ({formato})"
 
 msgid "Terminou às (hh:mm)"
 msgstr "Ended at (hh:mm)"
 
-msgid "Confira o dia (dd/mm/aaaa) e a hora (hh:mm)."
-msgstr "Check the day (dd/mm/yyyy) and the time (hh:mm)."
+msgid "Confira o dia ({formato}) e a hora (hh:mm)."
+msgstr "Check the day ({formato}) and the time (hh:mm)."
 
 msgid "Esse horário ainda não chegou."
 msgstr "That time hasn't come yet."
@@ -649,8 +649,8 @@ msgstr "Course name"
 msgid "Emissor"
 msgstr "Issuer"
 
-msgid "Data (dd/mm/aaaa)"
-msgstr "Date (dd/mm/yyyy)"
+msgid "Data ({formato})"
+msgstr "Date ({formato})"
 
 msgid "Arquivo"
 msgstr "File"
@@ -667,8 +667,8 @@ msgstr "Certificate file"
 msgid "PDF e imagens"
 msgstr "PDF and images"
 
-msgid "Data inválida. Use dd/mm/aaaa."
-msgstr "Invalid date. Use dd/mm/yyyy."
+msgid "Data inválida. Use {formato}."
+msgstr "Invalid date. Use {formato}."
 
 msgid "Dê um nome ao certificado."
 msgstr "Give the certificate a name."
@@ -776,8 +776,8 @@ msgid ""
 msgstr ""
 "Days before this date have no goal, and the streak starts counting from it."
 
-msgid "Início da trilha (dd/mm/aaaa)"
-msgstr "Path start (dd/mm/yyyy)"
+msgid "Início da trilha ({formato})"
+msgstr "Path start ({formato})"
 
 msgid "Agenda"
 msgstr "Schedule"

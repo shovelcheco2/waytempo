@@ -6,19 +6,16 @@ from gettext import ngettext
 
 from gi.repository import Adw, Gdk, Gtk
 
+from ..core import datas
 from ..core.escala import inicio_semana
 from ..core.selecao import Selecao
 from ..i18n import N_
 from .comum import (
-    DIAS,
-    DIAS_CURTOS,
     botao,
     confirmar,
-    data_longa,
     duracao,
     hbox,
     limpar,
-    mes_ano,
     modo_jogo,
     painel,
     rolavel,
@@ -80,7 +77,7 @@ class PaginaAgenda(Gtk.Box):
                 dica=_("Mês anterior"),
             )
         )
-        cab.append(rotulo(mes_ano(self.mes).capitalize(), "titulo-dia"))
+        cab.append(rotulo(datas.mes_ano(self.mes).capitalize(), "titulo-dia"))
         cab.append(
             botao(
                 "",
@@ -125,7 +122,7 @@ class PaginaAgenda(Gtk.Box):
             )
 
         grade = Gtk.Grid(column_homogeneous=True, row_spacing=6, column_spacing=6)
-        for i, n in enumerate(DIAS_CURTOS):
+        for i, n in enumerate(datas.dias_curtos()):
             grade.attach(rotulo(_(n), "minusculo", "sutil", xalign=0.5), i, 0, 1, 1)
         ini = inicio_semana(self.mes)
         linhas = 6 if (self.mes.replace(day=28) + timedelta(days=4)).replace(day=1) > ini + timedelta(weeks=5) else 5
@@ -226,7 +223,7 @@ class PaginaAgenda(Gtk.Box):
         if d.month != self.mes.month:
             b.set_opacity(0.45)
         b.set_tooltip_text(f"{nome_tipo(e.escala, dm.dia.tipo)}{' · ' + dm.dia.detalhe if dm.dia.detalhe else ''}")
-        self._rotulos[d] = f"{data_longa(d)}, {nome_tipo(e.escala, dm.dia.tipo)}"
+        self._rotulos[d] = f"{datas.data_longa(d)}, {nome_tipo(e.escala, dm.dia.tipo)}"
         b.connect("clicked", lambda *_: self._clicou(d))
         return b
 
@@ -413,12 +410,12 @@ class PaginaAgenda(Gtk.Box):
 
 
 def dia_da_semana(d: date) -> str:
-    return _("{dia_semana} {dia}").format(dia_semana=_(DIAS[d.weekday()]), dia=d.day)
+    return _("{dia_semana} {dia}").format(dia_semana=datas.dia_semana(d), dia=d.day)
 
 
 class DialogoDia(Adw.Dialog):
     def __init__(self, janela, d: date):
-        super().__init__(title=data_longa(d), content_width=520)
+        super().__init__(title=datas.data_longa(d), content_width=520)
         self.janela, self.d = janela, d
         self.servico = janela.servico
         tv = Adw.ToolbarView()
@@ -533,7 +530,9 @@ class DialogoDia(Adw.Dialog):
         confirmar(
             self,
             _("{titulo}?").format(titulo=titulo),
-            ngettext("{data} · {n} moeda.", "{data} · {n} moedas.", preco).format(data=data_longa(self.d), n=preco),
+            ngettext("{data} · {n} moeda.", "{data} · {n} moedas.", preco).format(
+                data=datas.data_longa(self.d), n=preco
+            ),
             _("Comprar"),
             ok,
         )

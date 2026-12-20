@@ -158,7 +158,9 @@ class DialogoCertificado(Adw.Dialog):
         g = Adw.PreferencesGroup(margin_top=12, margin_bottom=18, margin_start=18, margin_end=18)
         self.nome = Adw.EntryRow(title=_("Nome do curso"))
         self.emissor = Adw.EntryRow(title=_("Emissor"))
-        self.data = Adw.EntryRow(title=_("Data (dd/mm/aaaa)"), text=datas.br(date.today()))
+        self.data = Adw.EntryRow(
+            title=_("Data ({formato})").format(formato=datas.formato()), text=datas.br(date.today())
+        )
         self.r_arq = Adw.ActionRow(use_markup=False, title=_("Arquivo"), subtitle=_("PDF ou imagem"))
         self.r_arq.add_suffix(botao(_("Escolher"), "flat", ao_clicar=self._escolher))
         for w in (self.nome, self.emissor, self.data, self.r_arq):
@@ -190,7 +192,7 @@ class DialogoCertificado(Adw.Dialog):
         try:
             dia = datas.ler(self.data.get_text())
         except ValueError:
-            self.janela.mostrar_toast(_("Data inválida. Use dd/mm/aaaa."))
+            self.janela.mostrar_toast(_("Data inválida. Use {formato}.").format(formato=datas.formato()))
             return
         if not nome:
             self.janela.mostrar_toast(_("Dê um nome ao certificado."))

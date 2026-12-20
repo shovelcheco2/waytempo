@@ -48,7 +48,8 @@ class SeletorRota(Adw.PreferencesGroup):
             importar = botao(_("Importar de um link…"), "flat", icone="list-add-symbolic", ao_clicar=self._importar)
             importar.set_valign(Gtk.Align.CENTER)
             self.set_header_suffix(importar)
-        self.listar(rotas, atual)
+        # Quem cria o seletor ainda está se montando; a marcação inicial não é escolha do usuário.
+        self.listar(rotas, atual, avisar=False)
 
     def _importar(self) -> None:
         from .rotas import DialogoImportar
@@ -61,7 +62,7 @@ class SeletorRota(Adw.PreferencesGroup):
             alvo = self.janela.servico.curriculo.rota
         self.listar(self.fonte(), alvo)
 
-    def listar(self, rotas: list[ResumoRota], atual: str = "") -> None:
+    def listar(self, rotas: list[ResumoRota], atual: str = "", avisar: bool = True) -> None:
         for linha in getattr(self, "_linhas", []):
             self.remove(linha)
         self._linhas = []
@@ -92,11 +93,14 @@ class SeletorRota(Adw.PreferencesGroup):
                 from .rotas import menu_rota_usuario
 
                 linha.add_suffix(menu_rota_usuario(self.janela, r.id, r.nome, self.recarregar))
-            check.connect("toggled", self._marcou, r.id)
             if r.id == atual:
                 check.set_active(True)
+                self.escolhida = r.id
+            check.connect("toggled", self._marcou, r.id)
             self.add(linha)
             self._linhas.append(linha)
+        if avisar and self.escolhida and self.ao_escolher:
+            self.ao_escolher(self.escolhida)
 
     def _marcou(self, check, rid: str) -> None:
         if check.get_active():
@@ -114,7 +118,7 @@ class Assistente(Adw.Dialog):
         self.idioma = cfg.idioma
         self.rota = cfg["geral"].get("rota", "")
         self.rotina = "irregular"
-        self.base = carregar_perfil(DIR_RECURSOS / "escala-padrao.toml")
+        self.base = carregar_perfil(DIR_RECURSOS / "escala-padrao.toml", traduzir=True)
         self._horas_rota: dict[str, float] = {}
 
         self.pilha = Gtk.Stack(transition_type=Gtk.StackTransitionType.SLIDE_LEFT_RIGHT, vhomogeneous=False)
@@ -234,7 +238,9 @@ class Assistente(Adw.Dialog):
         self.ciclo = Adw.ComboRow(title=_("Ciclo"), model=Gtk.StringList.new(list(CICLOS)))
         self.ciclo.connect("notify::selected", lambda *_: self._montar_metas())
         g.add(self.ciclo)
-        self.inicio_ciclo = Adw.EntryRow(title=_("Primeiro dia de trabalho (dd/mm/aaaa)"), text=datas.br(date.today()))
+        self.inicio_ciclo = Adw.EntryRow(
+            title=_("Primeiro dia de trabalho ({formato})").format(formato=datas.formato()), text=datas.br(date.today())
+        )
         g.add(self.inicio_ciclo)
         p.append(g)
         self.g_metas = Adw.PreferencesGroup(title=_("Meta de estudo por tipo de dia"), description=_("Em minutos."))
@@ -306,7 +312,8 @@ class Assistente(Adw.Dialog):
         p = self._pagina(_("Prazo ou ritmo"), _("Você pode mudar isso depois nas Preferências."))
         g = Adw.PreferencesGroup()
         self.inicio = Adw.EntryRow(
-            title=_("Quando você começa (dd/mm/aaaa)"), text=datas.br(self.servico.config.inicio)
+            title=_("Quando você começa ({formato})").format(formato=datas.formato()),
+            text=datas.br(self.servico.config.inicio),
         )
         g.add(self.inicio)
         p.append(g)
@@ -318,7 +325,8 @@ class Assistente(Adw.Dialog):
         linha.add_prefix(self.com_prazo)
         g.add(linha)
         self.prazo = Adw.EntryRow(
-            title=_("Até quando quer terminar? (dd/mm/aaaa)"), text=datas.br(prazo) if prazo else ""
+            title=_("Até quando quer terminar? ({formato})").format(formato=datas.formato()),
+            text=datas.br(prazo) if prazo else "",
         )
         g.add(self.prazo)
         linha = Adw.ActionRow(
@@ -371,7 +379,7 @@ class Assistente(Adw.Dialog):
         if self.com_prazo.get_active():
             fim = self._data_prazo()
             if fim is None:
-                partes.append(_("Digite a data no formato dd/mm/aaaa."))
+                partes.append(_("Digite a data no formato {formato}.").format(formato=datas.formato()))
             elif fim < hoje:
                 partes.append(_("A data já passou."))
             else:
@@ -452,14 +460,16 @@ class Assistente(Adw.Dialog):
         if nome == "rota" and not self.seletor.escolhida:
             return _("Escolha uma rota para continuar.")
         if nome == "detalhe" and self.rotina == "fixa" and self._inicio_ciclo() is None:
-            return _("Digite o primeiro dia de trabalho no formato dd/mm/aaaa.")
+            return _("Digite o primeiro dia de trabalho no formato {formato}.").format(formato=datas.formato())
         if nome == "prazo":
             if self._data_inicio() is None:
-                return _("Digite a data de início no formato dd/mm/aaaa.")
+                return _("Digite a data de início no formato {formato}.").format(formato=datas.formato())
             if self.com_prazo.get_active():
                 prazo = self._data_prazo()
                 if prazo is None:
-                    return _("Digite o prazo no formato dd/mm/aaaa ou escolha No meu ritmo.")
+                    return _("Digite o prazo no formato {formato} ou escolha No meu ritmo.").format(
+                        formato=datas.formato()
+                    )
                 if prazo < date.today():
                     return _("O prazo já passou. Escolha uma data a partir de hoje.")
         return ""

@@ -1,0 +1,3938 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Waytempo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 18:58-0300\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: waytempo/app.py:46
+msgid "O Waytempo não está aberto."
+msgstr "Waytempo is not running."
+
+#: waytempo/core/catalogo.py:76
+#, python-brace-format
+msgid "id de rota inválido: {id}"
+msgstr "invalid route id: {id}"
+
+#: waytempo/core/conquistas.py:11 waytempo/ui/conquistas.py:28
+msgid "Comum"
+msgstr "Common"
+
+#: waytempo/core/conquistas.py:11 waytempo/ui/conquistas.py:28
+msgid "Rara"
+msgstr "Rare"
+
+#: waytempo/core/conquistas.py:11 waytempo/ui/conquistas.py:28
+msgid "Épica"
+msgstr "Epic"
+
+#: waytempo/core/conquistas.py:11 waytempo/ui/conquistas.py:28
+msgid "Lendária"
+msgstr "Legendary"
+
+#: waytempo/core/conquistas.py:30
+#, python-brace-format
+msgid "raridade inválida em {id}"
+msgstr "invalid rarity in {id}"
+
+#: waytempo/core/conquistas.py:62
+#, python-brace-format
+msgid "conquista repetida: {id}"
+msgstr "duplicate achievement: {id}"
+
+#: waytempo/core/escala.py:103
+#, python-brace-format
+msgid "{onde}: '{chave}' tem de ser texto"
+msgstr "{onde}: '{chave}' must be text"
+
+#: waytempo/core/escala.py:105
+#, python-brace-format
+msgid "{onde}: falta '{chave}'"
+msgstr "{onde}: missing '{chave}'"
+
+#: waytempo/core/escala.py:112
+#, python-brace-format
+msgid "{onde}: '{chave}' tem de ser true ou false"
+msgstr "{onde}: '{chave}' must be true or false"
+
+#: waytempo/core/escala.py:119
+#, python-brace-format
+msgid "{onde}: tipo '{tipo}' não existe em [[tipos]]"
+msgstr "{onde}: type '{tipo}' does not exist in [[tipos]]"
+
+#: waytempo/core/escala.py:126
+#, python-brace-format
+msgid "'{chave}' tem de ser uma lista de tabelas [[{chave}]]"
+msgstr "'{chave}' must be a list of [[{chave}]] tables"
+
+#: waytempo/core/escala.py:128
+#, python-brace-format
+msgid "o perfil precisa de pelo menos um [[{chave}]]"
+msgstr "the profile needs at least one [[{chave}]]"
+
+#: waytempo/core/escala.py:131
+#, python-brace-format
+msgid "{chave} #{i}: tem de ser uma tabela [[{chave}]]"
+msgstr "{chave} #{i}: must be a [[{chave}]] table"
+
+#: waytempo/core/escala.py:141
+#, python-brace-format
+msgid "{onde}: id '{id}' só pode ter a-z, 0-9, _ e -"
+msgstr "{onde}: id '{id}' may only contain a-z, 0-9, _ and -"
+
+#: waytempo/core/escala.py:143
+#, python-brace-format
+msgid "{onde}: id '{id}' repetido"
+msgstr "{onde}: duplicate id '{id}'"
+
+#: waytempo/core/escala.py:147
+#, python-brace-format
+msgid "{onde}: 'meta' tem de ser um inteiro >= 0"
+msgstr "{onde}: 'meta' must be an integer >= 0"
+
+#: waytempo/core/escala.py:152
+#, python-brace-format
+msgid "{onde}: cor '{cor}' inválida (use {validas})"
+msgstr "{onde}: invalid color '{cor}' (use {validas})"
+
+#: waytempo/core/escala.py:168
+#, python-brace-format
+msgid "tipos #{i}: feriado_vira '{tipo}' não existe em [[tipos]]"
+msgstr "tipos #{i}: feriado_vira '{tipo}' does not exist in [[tipos]]"
+
+#: waytempo/core/escala.py:176
+#, python-brace-format
+msgid "{onde}: use exatamente uma de {formas}"
+msgstr "{onde}: use exactly one of {formas}"
+
+#: waytempo/core/escala.py:184
+#, python-brace-format
+msgid "{onde}: regex inválida ({erro})"
+msgstr "{onde}: invalid regex ({erro})"
+
+#: waytempo/core/escala.py:198
+#, python-brace-format
+msgid "{onde}: codigo ou detalhe usa um grupo que a regex não tem"
+msgstr "{onde}: codigo or detalhe uses a group the regex does not have"
+
+#: waytempo/core/escala.py:219
+#, python-brace-format
+msgid "ciclo_inicio '{valor}' não é uma data AAAA-MM-DD"
+msgstr "ciclo_inicio '{valor}' is not a YYYY-MM-DD date"
+
+#: waytempo/core/escala.py:221
+msgid "ciclo_inicio tem de ser uma data AAAA-MM-DD"
+msgstr "ciclo_inicio must be a YYYY-MM-DD date"
+
+#: waytempo/core/escala.py:275
+msgid "Pós-trabalho"
+msgstr "After work"
+
+#: waytempo/core/escala.py:316
+msgid "Confraternização Universal"
+msgstr "New Year's Day"
+
+#: waytempo/core/escala.py:317
+msgid "Sexta-feira Santa"
+msgstr "Good Friday"
+
+#: waytempo/core/escala.py:318
+msgid "Tiradentes"
+msgstr "Tiradentes Day"
+
+#: waytempo/core/escala.py:319
+msgid "Dia do Trabalho"
+msgstr "Labour Day"
+
+#: waytempo/core/escala.py:320
+msgid "Independência"
+msgstr "Independence Day"
+
+#: waytempo/core/escala.py:321
+msgid "Nossa Senhora Aparecida"
+msgstr "Our Lady of Aparecida"
+
+#: waytempo/core/escala.py:322
+msgid "Finados"
+msgstr "All Souls' Day"
+
+#: waytempo/core/escala.py:323
+msgid "Proclamação da República"
+msgstr "Republic Day"
+
+#: waytempo/core/escala.py:324
+msgid "Consciência Negra"
+msgstr "Black Consciousness Day"
+
+#: waytempo/core/escala.py:325
+msgid "Natal"
+msgstr "Christmas"
+
+#: waytempo/core/escala.py:328 waytempo/core/escala.py:329
+msgid "Carnaval"
+msgstr "Carnival"
+
+#: waytempo/core/escala.py:330
+msgid "Corpus Christi"
+msgstr "Corpus Christi"
+
+#: waytempo/core/escala.py:367 waytempo/ui/agenda.py:436
+msgid "ajuste manual"
+msgstr "manual change"
+
+#: waytempo/core/escala.py:376
+msgid "FERIADO"
+msgstr "HOLIDAY"
+
+#: waytempo/core/importar.py:57
+#, python-brace-format
+msgid "destino inválido: {arquivo}"
+msgstr "invalid destination: {arquivo}"
+
+#: waytempo/core/importar.py:64
+msgid "o destino não pode ser a origem nem ficar dentro dela"
+msgstr "the destination cannot be the source or be inside it"
+
+#: waytempo/core/metas.py:202
+msgid "Só dá para comprar para hoje ou dias futuros."
+msgstr "You can only buy for today or future days."
+
+#: waytempo/core/metas.py:205 waytempo/servico.py:311 waytempo/ui/agenda.py:556
+msgid "Esse dia já não tem meta."
+msgstr "This day has no goal anymore."
+
+#: waytempo/core/metas.py:207
+msgid "Esse dia já é livre."
+msgstr "This day is already a day off."
+
+#: waytempo/core/metas.py:209
+msgid "Esse dia já está com meia meta."
+msgstr "This day already has a half goal."
+
+#: waytempo/core/metas.py:212
+msgid "A troca precisa ser para outro dia da mesma semana."
+msgstr "The swap has to be with another day of the same week."
+
+#: waytempo/core/metas.py:214
+msgid "Não dá para mandar meta para um dia que já passou."
+msgstr "You can't move a goal to a day that has passed."
+
+#: waytempo/core/pacote_rota.py:152
+msgid "rota sem versão anterior"
+msgstr "route has no previous version"
+
+#: waytempo/core/pomodoro.py:10 waytempo/ui/foco.py:47
+msgid "Pronto"
+msgstr "Ready"
+
+#: waytempo/core/pomodoro.py:11 waytempo/ui/estudo.py:449
+#: waytempo/ui/foco.py:26 waytempo/ui/preferencias.py:86
+msgid "Foco"
+msgstr "Focus"
+
+#: waytempo/core/pomodoro.py:12 waytempo/ui/preferencias.py:87
+msgid "Pausa curta"
+msgstr "Short break"
+
+#: waytempo/core/pomodoro.py:13 waytempo/ui/estudo.py:452
+#: waytempo/ui/preferencias.py:88
+msgid "Pausa longa"
+msgstr "Long break"
+
+#: waytempo/core/pomodoro.py:14 waytempo/ui/estudo.py:450
+msgid "Foco livre"
+msgstr "Free focus"
+
+#: waytempo/core/preparar.py:127
+#, python-brace-format
+msgid "{onde}: esperava uma lista de textos."
+msgstr "{onde}: expected a list of strings."
+
+#: waytempo/core/preparar.py:159
+msgid "A resposta não trouxe fases."
+msgstr "The response has no phases."
+
+#: waytempo/core/preparar.py:164
+msgid "“topicos” deveria ser um objeto com um item por id."
+msgstr "“topicos” should be an object with one item per id."
+
+#: waytempo/core/preparar.py:167 waytempo/core/preparar.py:182
+#, python-brace-format
+msgid "A resposta cita um tópico que não está no rascunho: {id}"
+msgstr "The response mentions a topic that is not in the draft: {id}"
+
+#: waytempo/core/preparar.py:173
+#, python-brace-format
+msgid "A fase {n} da resposta está sem nome."
+msgstr "Phase {n} in the response has no name."
+
+#: waytempo/core/preparar.py:176
+#, python-brace-format
+msgid "A fase {n} da resposta está sem trilhas."
+msgstr "Phase {n} in the response has no tracks."
+
+#: waytempo/core/preparar.py:179
+#, python-brace-format
+msgid "A fase {n} tem uma trilha inválida."
+msgstr "Phase {n} has an invalid track."
+
+#: waytempo/core/preparar.py:180
+#, python-brace-format
+msgid "trilha “{t}”"
+msgstr "track “{t}”"
+
+#: waytempo/core/preparar.py:184
+#, python-brace-format
+msgid "O tópico {id} aparece mais de uma vez."
+msgstr "Topic {id} appears more than once."
+
+#: waytempo/core/preparar.py:187
+#, python-brace-format
+msgid "A fase {n} da resposta está sem tópicos."
+msgstr "Phase {n} in the response has no topics."
+
+#: waytempo/core/preparar.py:193
+#, python-brace-format
+msgid "A resposta deixou de fora {n} tópico: {ids}"
+msgid_plural "A resposta deixou de fora {n} tópicos: {ids}"
+msgstr[0] "The response left out {n} topic: {ids}"
+msgstr[1] "The response left out {n} topics: {ids}"
+
+#: waytempo/core/preparar.py:203
+#, python-brace-format
+msgid "Dados inválidos para o tópico {id}."
+msgstr "Invalid data for topic {id}."
+
+#: waytempo/core/preparar.py:207
+#, python-brace-format
+msgid "{id} requer um tópico que não está no rascunho: {r}"
+msgstr "{id} requires a topic that is not in the draft: {r}"
+
+#: waytempo/core/preparar.py:209
+#, python-brace-format
+msgid "{id} requer {r}, que ficou numa fase posterior."
+msgstr "{id} requires {r}, which ended up in a later phase."
+
+#: waytempo/core/preparar.py:212
+#, python-brace-format
+msgid "A resposta cita um link que não está no rascunho: {url}"
+msgstr "The response mentions a link that is not in the draft: {url}"
+
+#: waytempo/core/preparar.py:215
+#, python-brace-format
+msgid "Horas inválidas para {id}: {h}"
+msgstr "Invalid hours for {id}: {h}"
+
+#: waytempo/core/preparar.py:219
+#, python-brace-format
+msgid "Os pré-requisitos formam um ciclo: {c}"
+msgstr "The prerequisites form a cycle: {c}"
+
+#: waytempo/core/preparar.py:230 waytempo/core/rascunho.py:277
+#: waytempo/ui/rotas.py:344
+msgid "Horas estimadas"
+msgstr "Estimated hours"
+
+#: waytempo/core/preparar.py:252
+#, python-brace-format
+msgid "roteiro da fase {n}"
+msgstr "phase {n} outline"
+
+#: waytempo/core/preparar.py:269
+#, python-brace-format
+msgid "O projeto final da fase {n} está sem nome."
+msgstr "The final project of phase {n} has no name."
+
+#: waytempo/core/preparar.py:272
+#, python-brace-format
+msgid "O projeto final da fase {n} está sem requisitos."
+msgstr "The final project of phase {n} has no requirements."
+
+#: waytempo/core/preparar.py:276
+#, python-brace-format
+msgid "Requisito {m} do projeto final da fase {n} está sem título."
+msgstr "Requirement {m} of the phase {n} final project has no title."
+
+#: waytempo/core/preparar.py:279
+#, python-brace-format
+msgid "Regra automática desconhecida: {auto}"
+msgstr "Unknown automatic rule: {auto}"
+
+#: waytempo/core/rascunho.py:73 waytempo/integracoes/baixar.py:32
+msgid "Use um endereço http ou https."
+msgstr "Use an http or https address."
+
+#: waytempo/core/rascunho.py:89
+msgid "Este endereço do GitHub não aponta para um arquivo Markdown."
+msgstr "This GitHub address does not point to a Markdown file."
+
+#: waytempo/core/rascunho.py:145
+msgid "Rota importada"
+msgstr "Imported route"
+
+#: waytempo/core/rascunho.py:230
+msgid "Fase"
+msgstr "Phase"
+
+#: waytempo/core/rascunho.py:294
+msgid "Rascunho importado de um link. As horas são estimadas."
+msgstr "Draft imported from a link. Hours are estimates."
+
+#: waytempo/core/rascunho.py:295
+msgid "fonte importada: confira a licença"
+msgstr "imported source: check the license"
+
+#: waytempo/core/rascunho.py:296
+#, python-brace-format
+msgid "Importada de {url}"
+msgstr "Imported from {url}"
+
+#: waytempo/core/revisao.py:18
+msgid "De novo"
+msgstr "Again"
+
+#: waytempo/core/revisao.py:18
+msgid "Difícil"
+msgstr "Hard"
+
+#: waytempo/core/revisao.py:18
+msgid "Bom"
+msgstr "Good"
+
+#: waytempo/core/revisao.py:18
+msgid "Fácil"
+msgstr "Easy"
+
+#: waytempo/core/revisao.py:84 waytempo/ui/agenda.py:212
+#: waytempo/ui/inicio.py:84
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} min"
+
+#: waytempo/core/revisao.py:86
+#, python-brace-format
+msgid "{n} h"
+msgstr "{n} h"
+
+#: waytempo/core/revisao.py:89
+#, python-brace-format
+msgid "{n} d"
+msgstr "{n} d"
+
+#: waytempo/core/revisao.py:92
+#, python-brace-format
+msgid "{n} mês"
+msgid_plural "{n} meses"
+msgstr[0] "{n} month"
+msgstr[1] "{n} months"
+
+#: waytempo/core/revisao.py:93
+#, python-brace-format
+msgid "{n} anos"
+msgstr "{n} years"
+
+#: waytempo/core/trilha.py:153
+#, python-brace-format
+msgid "id com barra: {id}"
+msgstr "id with a slash: {id}"
+
+#: waytempo/core/trilha.py:290
+msgid "rota sem fases"
+msgstr "route has no phases"
+
+#: waytempo/core/trilha.py:293
+#, python-brace-format
+msgid "banco_desde_fase cita fase inexistente: {fase}"
+msgstr "banco_desde_fase refers to a missing phase: {fase}"
+
+#: waytempo/core/trilha.py:296
+#, python-brace-format
+msgid "repositório para fase inexistente: {fase}"
+msgstr "repository for a missing phase: {fase}"
+
+#: waytempo/core/trilha.py:298
+msgid "curso com id duplicado"
+msgstr "course with duplicate id"
+
+#: waytempo/core/trilha.py:300
+msgid "conquista da rota com id duplicado"
+msgstr "route achievement with duplicate id"
+
+#: waytempo/core/trilha.py:304
+#, python-brace-format
+msgid "tópico duplicado: {id}"
+msgstr "duplicate topic: {id}"
+
+#: waytempo/core/trilha.py:309
+#, python-brace-format
+msgid "{id} requer tópico inexistente: {r}"
+msgstr "{id} requires a missing topic: {r}"
+
+#: waytempo/core/trilha.py:314
+#, python-brace-format
+msgid "exercício duplicado: {id}"
+msgstr "duplicate exercise: {id}"
+
+#: waytempo/core/trilha.py:320
+#, python-brace-format
+msgid "roteiro da fase {fase} repete tópico"
+msgstr "phase {fase} outline repeats a topic"
+
+#: waytempo/core/trilha.py:323
+#, python-brace-format
+msgid "roteiro da fase {fase} cita tópico de fora: {id}"
+msgstr "phase {fase} outline mentions an outside topic: {id}"
+
+#: waytempo/core/trilha.py:329
+#, python-brace-format
+msgid "no roteiro, {id} vem antes de {r}, que é pré-requisito"
+msgstr "in the outline, {id} comes before its prerequisite {r}"
+
+#: waytempo/integracoes/agenda.py:41
+msgid "Esse é o endereço público. Use o “Endereço secreto no formato iCal”, logo abaixo dele."
+msgstr "That is the public address. Use the “Secret address in iCal format” just below it."
+
+#: waytempo/integracoes/agenda.py:43
+msgid "Isso não parece um endereço iCal (.ics)."
+msgstr "This doesn't look like an iCal (.ics) address."
+
+#: waytempo/integracoes/agenda.py:48
+msgid "atualizada"
+msgstr "up to date"
+
+#: waytempo/integracoes/agenda.py:58
+msgid "endereço não encontrado (404)"
+msgstr "address not found (404)"
+
+#: waytempo/integracoes/agenda.py:60
+#, python-brace-format
+msgid "erro {codigo}"
+msgstr "error {codigo}"
+
+#: waytempo/integracoes/agenda.py:62
+msgid "sem conexão"
+msgstr "offline"
+
+#: waytempo/integracoes/agenda.py:66
+#, python-brace-format
+msgid "cópia local ({motivo})"
+msgstr "local copy ({motivo})"
+
+#: waytempo/integracoes/agenda.py:66
+msgid "cópia local"
+msgstr "local copy"
+
+#: waytempo/integracoes/agenda.py:69 waytempo/servico.py:58
+msgid "sem agenda"
+msgstr "no calendar"
+
+#: waytempo/integracoes/baixar.py:40 waytempo/integracoes/baixar.py:47
+msgid "O endereço redirecionou para um lugar inseguro ou que não é http ou https."
+msgstr "The address redirected to an insecure location or one that is not http or https."
+
+#: waytempo/integracoes/baixar.py:42
+#, python-brace-format
+msgid "O arquivo passa de {mb} MB."
+msgstr "The file is larger than {mb} MB."
+
+#: waytempo/integracoes/baixar.py:44
+msgid "O download veio incompleto. Tente de novo."
+msgstr "The download was incomplete. Try again."
+
+#: waytempo/integracoes/baixar.py:49
+msgid "Arquivo não encontrado (HTTP 404). Confira o endereço."
+msgstr "File not found (HTTP 404). Check the address."
+
+#: waytempo/integracoes/baixar.py:50
+#, python-brace-format
+msgid "O servidor recusou o pedido (HTTP {codigo})."
+msgstr "The server refused the request (HTTP {codigo})."
+
+#: waytempo/integracoes/baixar.py:52 waytempo/integracoes/baixar.py:55
+msgid "O servidor demorou demais para responder."
+msgstr "The server took too long to respond."
+
+#: waytempo/integracoes/baixar.py:56 waytempo/integracoes/ia.py:109
+#, python-brace-format
+msgid "Não foi possível conectar a {host}."
+msgstr "Could not connect to {host}."
+
+#: waytempo/integracoes/baixar.py:58 waytempo/integracoes/ia.py:111
+#, python-brace-format
+msgid "A conexão com {host} caiu. Tente de novo."
+msgstr "The connection to {host} dropped. Try again."
+
+#: waytempo/integracoes/baixar.py:65
+msgid "O endereço devolveu uma página da web, não um arquivo Markdown."
+msgstr "The address returned a web page, not a Markdown file."
+
+#: waytempo/integracoes/chaveiro.py:19
+#, python-brace-format
+msgid "Waytempo: chave do serviço de IA ({servico})"
+msgstr "Waytempo: AI service key ({servico})"
+
+#: waytempo/integracoes/chaveiro.py:20
+msgid "Waytempo: endereço secreto da agenda"
+msgstr "Waytempo: secret calendar address"
+
+#: waytempo/integracoes/chaveiro.py:20
+msgid "Waytempo: token do Exercism"
+msgstr "Waytempo: Exercism token"
+
+#: waytempo/integracoes/coleta.py:27
+#, python-brace-format
+msgid "Agenda: {status}"
+msgstr "Calendar: {status}"
+
+#: waytempo/integracoes/coleta.py:29
+msgid "desligada"
+msgstr "off"
+
+#: waytempo/integracoes/coleta.py:38
+msgid "GitHub CLI (gh) ausente ou sem login: commits não foram lidos."
+msgstr "GitHub CLI (gh) missing or not logged in: commits were not read."
+
+#: waytempo/integracoes/coleta.py:53
+msgid "Exercism fora do ar: tento de novo mais tarde."
+msgstr "Exercism is down: will try again later."
+
+#: waytempo/integracoes/ferramentas.py:43
+msgid "Editor de código: abre a pasta do projeto atual"
+msgstr "Code editor: opens the current project folder"
+
+#: waytempo/integracoes/ferramentas.py:52
+msgid "Terminal (Ptyxis) na pasta do projeto atual"
+msgstr "Terminal (Ptyxis) in the current project folder"
+
+#: waytempo/integracoes/ferramentas.py:60
+msgid "Cliente de banco de dados: abre a conexão do projeto"
+msgstr "Database client: opens the project connection"
+
+#: waytempo/integracoes/ferramentas.py:69
+msgid "Cliente de API para testar as rotas do projeto"
+msgstr "API client to test the project endpoints"
+
+#: waytempo/integracoes/ferramentas.py:78
+msgid "Suas anotações, no mesmo vault do Waytempo"
+msgstr "Your notes, in the same vault as Waytempo"
+
+#: waytempo/integracoes/ferramentas.py:85
+msgid "Navegador"
+msgstr "Browser"
+
+#: waytempo/integracoes/ferramentas.py:87
+msgid "Abre o material do tópico atual no navegador padrão"
+msgstr "Opens the current topic's material in the default browser"
+
+#: waytempo/integracoes/ferramentas.py:94
+msgid "Contêineres do projeto (docker compose ps)"
+msgstr "Project containers (docker compose ps)"
+
+#: waytempo/integracoes/git_estudos.py:32
+msgid "falha no pull"
+msgstr "pull failed"
+
+#: waytempo/integracoes/git_estudos.py:42
+#, python-brace-format
+msgid "Progresso e anotações ({maquina}, {quando})"
+msgstr "Progress and notes ({maquina}, {quando})"
+
+#: waytempo/integracoes/git_estudos.py:45
+#: waytempo/integracoes/git_estudos.py:84
+msgid "falha no commit"
+msgstr "commit failed"
+
+#: waytempo/integracoes/git_estudos.py:49
+msgid "falha no push"
+msgstr "push failed"
+
+#: waytempo/integracoes/git_estudos.py:65
+msgid "Git não encontrado."
+msgstr "Git not found."
+
+#: waytempo/integracoes/git_estudos.py:67
+msgid "GitHub CLI não encontrado."
+msgstr "GitHub CLI not found."
+
+#: waytempo/integracoes/git_estudos.py:82
+msgid "Início dos estudos"
+msgstr "Start of studies"
+
+#: waytempo/integracoes/git_estudos.py:86
+msgid "Repositório já tinha remoto."
+msgstr "Repository already had a remote."
+
+#: waytempo/integracoes/git_estudos.py:100
+msgid "Anotações, certificados e progresso de estudos"
+msgstr "Notes, certificates and study progress"
+
+#: waytempo/integracoes/ia.py:31
+msgid "Ollama (local)"
+msgstr "Ollama (local)"
+
+#: waytempo/integracoes/ia.py:32
+msgid "LM Studio (local)"
+msgstr "LM Studio (local)"
+
+#: waytempo/integracoes/ia.py:34
+msgid "Outro"
+msgstr "Other"
+
+#: waytempo/integracoes/ia.py:51
+#, python-brace-format
+msgid "A chave foi recusada (HTTP {codigo})."
+msgstr "The key was rejected (HTTP {codigo})."
+
+#: waytempo/integracoes/ia.py:53
+#, python-brace-format
+msgid "Endereço ou modelo não encontrado (HTTP {codigo})."
+msgstr "Address or model not found (HTTP {codigo})."
+
+#: waytempo/integracoes/ia.py:55
+#, python-brace-format
+msgid "Limite de uso atingido. Tente mais tarde (HTTP {codigo})."
+msgstr "Usage limit reached. Try again later (HTTP {codigo})."
+
+#: waytempo/integracoes/ia.py:57
+#, python-brace-format
+msgid "O serviço falhou (HTTP {codigo}). Tente mais tarde."
+msgstr "The service failed (HTTP {codigo}). Try again later."
+
+#: waytempo/integracoes/ia.py:59
+#, python-brace-format
+msgid "O serviço recusou o pedido (HTTP {codigo})."
+msgstr "The service refused the request (HTTP {codigo})."
+
+#: waytempo/integracoes/ia.py:82
+msgid "Configure um endereço base http ou https."
+msgstr "Set an http or https base address."
+
+#: waytempo/integracoes/ia.py:84 waytempo/ui/rotas.py:547
+msgid "A chave só é enviada por https, ou por http para um serviço local."
+msgstr "The key is only sent over https, or over http to a local service."
+
+#: waytempo/integracoes/ia.py:86
+msgid "Configure o modelo."
+msgstr "Set the model."
+
+#: waytempo/integracoes/ia.py:97
+msgid "A resposta do serviço é grande demais."
+msgstr "The service response is too large."
+
+#: waytempo/integracoes/ia.py:99
+msgid "A resposta do serviço veio incompleta. Tente de novo."
+msgstr "The service response was incomplete. Try again."
+
+#: waytempo/integracoes/ia.py:102
+msgid "O serviço respondeu com redirecionamento; confira o endereço base."
+msgstr "The service replied with a redirect; check the base address."
+
+#: waytempo/integracoes/ia.py:105 waytempo/integracoes/ia.py:108
+msgid "O serviço demorou demais para responder."
+msgstr "The service took too long to respond."
+
+#: waytempo/integracoes/ia.py:115
+msgid "Resposta inesperada do serviço."
+msgstr "Unexpected response from the service."
+
+#: waytempo/integracoes/ia.py:121
+msgid "O serviço respondeu vazio."
+msgstr "The service returned an empty response."
+
+#: waytempo/integracoes/ia.py:153
+msgid "A resposta não trouxe um objeto JSON válido."
+msgstr "The response did not contain a valid JSON object."
+
+#: waytempo/integracoes/rede.py:29
+msgid "o servidor"
+msgstr "the server"
+
+#: waytempo/lembretes.py:25 waytempo/ui/comum.py:33
+#, python-brace-format
+msgid "{m} min"
+msgstr "{m} min"
+
+#: waytempo/lembretes.py:55
+msgid "Meta de hoje"
+msgstr "Today's goal"
+
+#: waytempo/lembretes.py:56
+#, python-brace-format
+msgid "Faltam {tempo}. Se não der, a semana ainda compensa."
+msgstr "{tempo} to go. If today doesn't work out, the rest of the week can make up for it."
+
+#: waytempo/lembretes.py:62
+#, python-brace-format
+msgid "{n} cartão esperando. Uns 10 minutos resolvem."
+msgid_plural "{n} cartões esperando. Uns 10 minutos resolvem."
+msgstr[0] "{n} card waiting. About 10 minutes will clear it."
+msgstr[1] "{n} cards waiting. About 10 minutes will clear them."
+
+#: waytempo/lembretes.py:64
+msgid "Revisões"
+msgstr "Reviews"
+
+#: waytempo/lembretes.py:70
+msgid "Semana nova amanhã"
+msgstr "New week tomorrow"
+
+#: waytempo/lembretes.py:71
+msgid "Dá uma olhada na agenda: trocas na escala, dias livres para comprar."
+msgstr "Take a look at the schedule: shift changes, days off to buy."
+
+#: waytempo/lembretes.py:83 waytempo/ui/trilha.py:237
+msgid "Projeto da fase"
+msgstr "Phase project"
+
+#: waytempo/lembretes.py:85
+#, python-brace-format
+msgid "{n} dia sem commit em {repo}. Um commit pequeno já conta."
+msgid_plural "{n} dias sem commit em {repo}. Um commit pequeno já conta."
+msgstr[0] "{n} day without a commit in {repo}. A small commit already counts."
+msgstr[1] "{n} days without a commit in {repo}. A small commit already counts."
+
+#: waytempo/servico.py:97
+#, python-brace-format
+msgid "Rota desconhecida: {id}"
+msgstr "Unknown route: {id}"
+
+#: waytempo/servico.py:110
+msgid "Só rotas importadas podem ser removidas."
+msgstr "Only imported routes can be removed."
+
+#: waytempo/servico.py:112 waytempo/ui/rotas.py:434
+msgid "Esta é a rota atual. Troque de rota antes de removê-la."
+msgstr "This is the current route. Switch to another route before removing it."
+
+#: waytempo/servico.py:120
+msgid "Só rotas importadas podem ser preparadas."
+msgstr "Only imported routes can be prepared."
+
+#: waytempo/servico.py:260
+#, python-brace-format
+msgid "Resumo de {data}"
+msgstr "Summary of {data}"
+
+#: waytempo/servico.py:296
+#, python-brace-format
+msgid "Falta {n} moeda."
+msgid_plural "Faltam {n} moedas."
+msgstr[0] "You need {n} more coin."
+msgstr[1] "You need {n} more coins."
+
+#: waytempo/servico.py:300
+msgid "Você já tem esse item."
+msgstr "You already have this item."
+
+#: waytempo/servico.py:308
+msgid "Só dá para mudar hoje ou dias futuros."
+msgstr "Only today or future days can be changed."
+
+#: waytempo/servico.py:387
+msgid "O que aprendi"
+msgstr "What I learned"
+
+#: waytempo/servico.py:387
+msgid "Dúvidas"
+msgstr "Questions"
+
+#: waytempo/servico.py:421
+#, python-brace-format
+msgid "{n} commit novo"
+msgid_plural "{n} commits novos"
+msgstr[0] "{n} new commit"
+msgstr[1] "{n} new commits"
+
+#: waytempo/servico.py:428
+#, python-brace-format
+msgid "{n} exercício do Exercism"
+msgid_plural "{n} exercícios do Exercism"
+msgstr[0] "{n} Exercism exercise"
+msgstr[1] "{n} Exercism exercises"
+
+#: waytempo/servico.py:444
+#, python-brace-format
+msgid "requisito do projeto: {titulo}"
+msgstr "project requirement: {titulo}"
+
+#: waytempo/ui/agenda.py:30 waytempo/ui/inicio.py:92
+msgid "meta feita"
+msgstr "goal met"
+
+#: waytempo/ui/agenda.py:31 waytempo/ui/conquistas.py:134
+#: waytempo/ui/desenho.py:527
+msgid "hoje"
+msgstr "today"
+
+#: waytempo/ui/agenda.py:32
+msgid "dá para compensar na semana"
+msgstr "can still be made up this week"
+
+#: waytempo/ui/agenda.py:33
+msgid "a semana compensou"
+msgstr "made up by the week"
+
+#: waytempo/ui/agenda.py:34
+msgid "ficou para trás"
+msgstr "fell behind"
+
+#: waytempo/ui/agenda.py:35
+msgid "congelamento usado"
+msgstr "freeze used"
+
+#: waytempo/ui/agenda.py:36 waytempo/ui/inicio.py:73
+msgid "dia livre"
+msgstr "day off"
+
+#: waytempo/ui/agenda.py:37
+msgid "sem meta"
+msgstr "no goal"
+
+#: waytempo/ui/agenda.py:43 waytempo/ui/boas_vindas.py:136
+#: waytempo/ui/dialogos.py:137 waytempo/ui/preferencias.py:103
+msgid "Agenda"
+msgstr "Schedule"
+
+#: waytempo/ui/agenda.py:77
+msgid "Mês anterior"
+msgstr "Previous month"
+
+#: waytempo/ui/agenda.py:88
+msgid "Próximo mês"
+msgstr "Next month"
+
+#: waytempo/ui/agenda.py:91 waytempo/ui/foco.py:99
+msgid "Hoje"
+msgstr "Today"
+
+#: waytempo/ui/agenda.py:95
+#, python-brace-format
+msgid "Agenda: {estado}"
+msgstr "Calendar: {estado}"
+
+#: waytempo/ui/agenda.py:98
+msgid "_Pintar"
+msgstr "_Paint"
+
+#: waytempo/ui/agenda.py:100
+msgid "Marcar o tipo de vários dias de uma vez"
+msgstr "Set the type of several days at once"
+
+#: waytempo/ui/agenda.py:106
+msgid "Atualizar"
+msgstr "Refresh"
+
+#: waytempo/ui/agenda.py:107
+msgid "Configurar agenda"
+msgstr "Set up calendar"
+
+#: waytempo/ui/agenda.py:113
+msgid "Modo pintar: clique ou arraste sobre os dias do mês para selecionar; Shift+clique pega um intervalo. No teclado, as setas andam, Espaço marca o dia e Enter vai para os tipos. Depois escolha o tipo na barra de baixo. Dias passados também podem ser corrigidos."
+msgstr "Paint mode: click or drag over the days of the month to select them; Shift+click selects a range. On the keyboard, the arrow keys move, Space marks the day and Enter goes to the types. Then pick the type in the bar below. Past days can be corrected too."
+
+#: waytempo/ui/agenda.py:145
+msgid "Semana atual"
+msgstr "This week"
+
+#: waytempo/ui/agenda.py:147 waytempo/ui/inicio.py:325
+#, python-brace-format
+msgid "{feito} de {meta}"
+msgstr "{feito} of {meta}"
+
+#: waytempo/ui/agenda.py:154
+msgid "Se a semana fechar a meta, os dias que ficaram para trás são compensados e a sequência não quebra."
+msgstr "If the week reaches its goal, the days that fell behind are made up and the streak doesn't break."
+
+#: waytempo/ui/agenda.py:165
+msgid "Códigos da agenda"
+msgstr "Calendar codes"
+
+#: waytempo/ui/agenda.py:167
+msgid "Clique num dia para comprar folga ou corrigir a escala."
+msgstr "Click a day to buy a rest day or correct the shift pattern."
+
+#: waytempo/ui/agenda.py:169
+msgid "Clique num dia para tirar o dia livre ou corrigir a escala."
+msgstr "Click a day to take it off or correct the shift pattern."
+
+#: waytempo/ui/agenda.py:173
+#, python-brace-format
+msgid "{codigos}. {ajuda}"
+msgstr "{codigos}. {ajuda}"
+
+#: waytempo/ui/agenda.py:198 waytempo/ui/conquistas.py:144
+#: waytempo/ui/inicio.py:360
+msgid "livre"
+msgstr "free"
+
+#: waytempo/ui/agenda.py:219
+#, python-brace-format
+msgid "meta {n}"
+msgstr "goal {n}"
+
+#: waytempo/ui/agenda.py:318
+msgid "Selecione pelo menos um dia."
+msgstr "Select at least one day."
+
+#: waytempo/ui/agenda.py:329
+msgid "selecionado"
+msgstr "selected"
+
+#: waytempo/ui/agenda.py:359
+#, python-brace-format
+msgid "Marcar os dias selecionados como {tipo}"
+msgstr "Mark the selected days as {tipo}"
+
+#: waytempo/ui/agenda.py:366
+msgid "Limpar ajuste"
+msgstr "Clear adjustment"
+
+#: waytempo/ui/agenda.py:369
+msgid "Volta os dias selecionados para a agenda e o ciclo da escala"
+msgstr "Returns the selected days to the calendar and the shift cycle"
+
+#: waytempo/ui/agenda.py:374 waytempo/ui/assistente.py:567
+#: waytempo/ui/biblioteca.py:155 waytempo/ui/comum.py:154
+#: waytempo/ui/estudo.py:559 waytempo/ui/foco.py:245 waytempo/ui/janela.py:717
+#: waytempo/ui/revisao.py:146 waytempo/ui/rotas.py:103 waytempo/ui/rotas.py:286
+#: waytempo/ui/trilha.py:544
+msgid "Cancelar"
+msgstr "Cancel"
+
+#: waytempo/ui/agenda.py:379
+#, python-brace-format
+msgid "{n} dia selecionado"
+msgid_plural "{n} dias selecionados"
+msgstr[0] "{n} day selected"
+msgstr[1] "{n} days selected"
+
+#: waytempo/ui/agenda.py:388
+msgid "Esses dias já estavam assim"
+msgstr "Those days were already set that way"
+
+#: waytempo/ui/agenda.py:390
+#, python-brace-format
+msgid "{n} dia voltou para a escala"
+msgid_plural "{n} dias voltaram para a escala"
+msgstr[0] "{n} day returned to the shift pattern"
+msgstr[1] "{n} days returned to the shift pattern"
+
+#: waytempo/ui/agenda.py:392
+#, python-brace-format
+msgid "{n} dia marcado como {tipo}"
+msgid_plural "{n} dias marcados como {tipo}"
+msgstr[0] "{n} day marked as {tipo}"
+msgstr[1] "{n} days marked as {tipo}"
+
+#: waytempo/ui/agenda.py:413 waytempo/ui/comum.py:24
+#, python-brace-format
+msgid "{dia_semana} {dia}"
+msgstr "{dia_semana} {dia}"
+
+#: waytempo/ui/agenda.py:435
+msgid "pela agenda"
+msgstr "from the calendar"
+
+#: waytempo/ui/agenda.py:437
+msgid "feriado"
+msgstr "holiday"
+
+#: waytempo/ui/agenda.py:438
+msgid "escala fixa"
+msgstr "fixed shift pattern"
+
+#: waytempo/ui/agenda.py:449
+msgid "Meta"
+msgstr "Goal"
+
+#: waytempo/ui/agenda.py:452 waytempo/ui/foco.py:101
+#, python-brace-format
+msgid "{feito} / {meta} min"
+msgstr "{feito} / {meta} min"
+
+#: waytempo/ui/agenda.py:454
+#, python-brace-format
+msgid "{feito} min · sem meta"
+msgstr "{feito} min · no goal"
+
+#: waytempo/ui/agenda.py:468 waytempo/ui/conquistas.py:97
+#: waytempo/ui/conquistas.py:114
+msgid "Loja"
+msgstr "Shop"
+
+#: waytempo/ui/agenda.py:469
+#, python-brace-format
+msgid "Você tem {n} moeda."
+msgid_plural "Você tem {n} moedas."
+msgstr[0] "You have {n} coin."
+msgstr[1] "You have {n} coins."
+
+#: waytempo/ui/agenda.py:474
+msgid "Comprar dia livre"
+msgstr "Buy a day off"
+
+#: waytempo/ui/agenda.py:475
+msgid "Zera a meta do dia. Do 4º na mesma semana em diante custa 50% a mais."
+msgstr "Clears the day's goal. From the 4th in the same week on, it costs 50% more."
+
+#: waytempo/ui/agenda.py:477 waytempo/ui/conquistas.py:29
+#: waytempo/ui/conquistas.py:174
+msgid "Meia meta"
+msgstr "Half goal"
+
+#: waytempo/ui/agenda.py:477
+msgid "Corta a meta do dia pela metade."
+msgstr "Cuts the day's goal in half."
+
+#: waytempo/ui/agenda.py:482 waytempo/ui/conquistas.py:115
+#: waytempo/ui/janela.py:349
+#, python-brace-format
+msgid "{n} moeda"
+msgid_plural "{n} moedas"
+msgstr[0] "{n} coin"
+msgstr[1] "{n} coins"
+
+#: waytempo/ui/agenda.py:493
+msgid "Trocar a meta para outro dia"
+msgstr "Move the goal to another day"
+
+#: waytempo/ui/agenda.py:495
+#, python-brace-format
+msgid "Leva a meta inteira para outro dia da semana · {n} moeda"
+msgid_plural "Leva a meta inteira para outro dia da semana · {n} moedas"
+msgstr[0] "Moves the whole goal to another day of the week · {n} coin"
+msgstr[1] "Moves the whole goal to another day of the week · {n} coins"
+
+#: waytempo/ui/agenda.py:501 waytempo/ui/assistente.py:568
+msgid "Trocar"
+msgstr "Move"
+
+#: waytempo/ui/agenda.py:509
+msgid "Corrigir a escala"
+msgstr "Correct the shift pattern"
+
+#: waytempo/ui/agenda.py:510
+msgid "Use quando a agenda não tiver o código certo. A correção vale só para este dia."
+msgstr "Use this when the calendar doesn't have the right code. The correction applies to this day only."
+
+#: waytempo/ui/agenda.py:514
+msgid "Automático (agenda e escala)"
+msgstr "Automatic (calendar and shift pattern)"
+
+#: waytempo/ui/agenda.py:515
+msgid "Tipo do dia"
+msgstr "Day type"
+
+#: waytempo/ui/agenda.py:526
+#, python-brace-format
+msgid "{titulo}: −{n} moeda"
+msgid_plural "{titulo}: −{n} moedas"
+msgstr[0] "{titulo}: −{n} coin"
+msgstr[1] "{titulo}: −{n} coins"
+
+#: waytempo/ui/agenda.py:532
+#, python-brace-format
+msgid "{titulo}?"
+msgstr "{titulo}?"
+
+#: waytempo/ui/agenda.py:533 waytempo/ui/conquistas.py:217
+#, python-brace-format
+msgid "{data} · {n} moeda."
+msgid_plural "{data} · {n} moedas."
+msgstr[0] "{data} · {n} coin."
+msgstr[1] "{data} · {n} coins."
+
+#: waytempo/ui/agenda.py:536 waytempo/ui/conquistas.py:218
+msgid "Comprar"
+msgstr "Buy"
+
+#: waytempo/ui/agenda.py:542
+#, python-brace-format
+msgid "Meta levada para {dia}"
+msgstr "Goal moved to {dia}"
+
+#: waytempo/ui/agenda.py:546 waytempo/ui/agenda.py:548
+#: waytempo/ui/conquistas.py:29 waytempo/ui/conquistas.py:146
+#: waytempo/ui/conquistas.py:169
+msgid "Dia livre"
+msgstr "Day off"
+
+#: waytempo/ui/agenda.py:548
+msgid "A meta deste dia está zerada."
+msgstr "This day's goal is cleared."
+
+#: waytempo/ui/agenda.py:549
+msgid "Desfazer"
+msgstr "Undo"
+
+#: waytempo/ui/agenda.py:553
+msgid "Tirar o dia livre"
+msgstr "Take the day off"
+
+#: waytempo/ui/agenda.py:553
+msgid "Zera a meta do dia, sem custo."
+msgstr "Clears the day's goal, at no cost."
+
+#: waytempo/ui/agenda.py:555
+msgid "Liberar"
+msgstr "Take off"
+
+#: waytempo/ui/assistente.py:31
+msgid "Importada"
+msgstr "Imported"
+
+#: waytempo/ui/assistente.py:32
+#, python-brace-format
+msgid "{h} hora"
+msgid_plural "{h} horas"
+msgstr[0] "{h} hour"
+msgstr[1] "{h} hours"
+
+#: waytempo/ui/assistente.py:33 waytempo/ui/rotas.py:158
+#, python-brace-format
+msgid "{n} fase"
+msgid_plural "{n} fases"
+msgstr[0] "{n} phase"
+msgstr[1] "{n} phases"
+
+#: waytempo/ui/assistente.py:48
+msgid "Importar de um link…"
+msgstr "Import from a link…"
+
+#: waytempo/ui/assistente.py:83
+msgid "Sobre a rota"
+msgstr "About the route"
+
+#: waytempo/ui/assistente.py:110
+msgid "Primeiros passos"
+msgstr "Getting started"
+
+#: waytempo/ui/assistente.py:140 waytempo/ui/boas_vindas.py:99
+msgid "Voltar"
+msgstr "Back"
+
+#: waytempo/ui/assistente.py:145 waytempo/ui/assistente.py:497
+#: waytempo/ui/boas_vindas.py:102 waytempo/ui/boas_vindas.py:156
+msgid "Próximo"
+msgstr "Next"
+
+#: waytempo/ui/assistente.py:160
+msgid "Em que idioma você prefere estudar?"
+msgstr "Which language do you prefer to study in?"
+
+#: waytempo/ui/assistente.py:161
+msgid "As rotas nesse idioma aparecem primeiro. Dá para trocar depois nas Preferências."
+msgstr "Routes in that language appear first. You can change this later in Preferences."
+
+#: waytempo/ui/assistente.py:188
+msgid "Escolha uma rota"
+msgstr "Choose a route"
+
+#: waytempo/ui/assistente.py:189
+msgid "Cada rota é um currículo aberto, dividido em fases. O progresso de cada uma fica guardado."
+msgstr "Each route is an open curriculum, divided into phases. The progress of each one is kept."
+
+#: waytempo/ui/assistente.py:203
+msgid "Como é a sua rotina?"
+msgstr "What is your routine like?"
+
+#: waytempo/ui/assistente.py:204
+msgid "A meta de estudo de cada dia depende do tipo de dia: trabalho, folga, férias."
+msgstr "Each day's study goal depends on the type of day: work, rest day, vacation."
+
+#: waytempo/ui/assistente.py:208 waytempo/ui/assistente.py:232
+msgid "Escala fixa"
+msgstr "Fixed shift pattern"
+
+#: waytempo/ui/assistente.py:208
+msgid "Os mesmos dias se repetem: 5x2, 6x1, 12x36 ou 24x48"
+msgstr "The same days repeat: 5x2, 6x1, 12x36 or 24x48"
+
+#: waytempo/ui/assistente.py:209 waytempo/ui/assistente.py:249
+msgid "Escala irregular"
+msgstr "Irregular shift pattern"
+
+#: waytempo/ui/assistente.py:209
+msgid "Cada mês é diferente: você pinta os dias no calendário"
+msgstr "Each month is different: you paint the days on the calendar"
+
+#: waytempo/ui/assistente.py:210 waytempo/ui/assistente.py:258
+msgid "Agenda online"
+msgstr "Online calendar"
+
+#: waytempo/ui/assistente.py:210
+msgid "Os plantões já estão numa agenda (Google Agenda, iCal)"
+msgstr "Your shifts are already in a calendar (Google Calendar, iCal)"
+
+#: waytempo/ui/assistente.py:232
+msgid "Escolha o ciclo e o primeiro dia de trabalho dele."
+msgstr "Choose the cycle and its first work day."
+
+#: waytempo/ui/assistente.py:234
+msgid "Ciclo"
+msgstr "Cycle"
+
+#: waytempo/ui/assistente.py:238
+#, python-brace-format
+msgid "Primeiro dia de trabalho ({formato})"
+msgstr "First work day ({formato})"
+
+#: waytempo/ui/assistente.py:242
+msgid "Meta de estudo por tipo de dia"
+msgstr "Study goal by day type"
+
+#: waytempo/ui/assistente.py:242 waytempo/ui/preferencias.py:69
+msgid "Em minutos."
+msgstr "In minutes."
+
+#: waytempo/ui/assistente.py:251
+msgid "Ao terminar, a Agenda abre no modo de pintar o mês: escolha um tipo de dia e toque nos dias. Os dias que você não pintar seguem a semana padrão, de segunda a sexta."
+msgstr "When you finish, the Schedule opens in paint mode: choose a day type and tap the days. Days you don't paint follow the standard week, Monday to Friday."
+
+#: waytempo/ui/assistente.py:260
+msgid "Ao terminar, abre a configuração da agenda. Cole o endereço secreto iCal e o Waytempo lê os plantões de lá; os dias sem evento seguem a semana padrão."
+msgstr "When you finish, the calendar setup opens. Paste the secret iCal address and Waytempo reads your shifts from there; days without events follow the standard week."
+
+#: waytempo/ui/assistente.py:308
+msgid "Prazo ou ritmo"
+msgstr "Deadline or pace"
+
+#: waytempo/ui/assistente.py:308
+msgid "Você pode mudar isso depois nas Preferências."
+msgstr "You can change this later in Preferences."
+
+#: waytempo/ui/assistente.py:311
+#, python-brace-format
+msgid "Quando você começa ({formato})"
+msgstr "When you start ({formato})"
+
+#: waytempo/ui/assistente.py:320
+msgid "Até uma data"
+msgstr "By a date"
+
+#: waytempo/ui/assistente.py:324
+#, python-brace-format
+msgid "Até quando quer terminar? ({formato})"
+msgstr "When do you want to finish? ({formato})"
+
+#: waytempo/ui/assistente.py:329 waytempo/ui/assistente.py:444
+msgid "No meu ritmo"
+msgstr "At my own pace"
+
+#: waytempo/ui/assistente.py:329
+msgid "Sem prazo"
+msgstr "No deadline"
+
+#: waytempo/ui/assistente.py:374
+#, python-brace-format
+msgid "Faltam {h} horas de estudo nesta rota."
+msgstr "{h} hours of study left on this route."
+
+#: waytempo/ui/assistente.py:378
+#, python-brace-format
+msgid "Digite a data no formato {formato}."
+msgstr "Enter the date as {formato}."
+
+#: waytempo/ui/assistente.py:380
+msgid "A data já passou."
+msgstr "That date has passed."
+
+#: waytempo/ui/assistente.py:384
+msgid "Até lá não há nenhum dia com meta de estudo."
+msgstr "There are no days with a study goal before then."
+
+#: waytempo/ui/assistente.py:388
+#, python-brace-format
+msgid "É {dias} dia com meta até lá: precisa de {min} nesse dia."
+msgid_plural "São {dias} dias com meta até lá: precisa de {min} por dia de estudo."
+msgstr[0] "There is {dias} day with a goal until then: you need {min} on that day."
+msgstr[1] "There are {dias} days with a goal until then: you need {min} per study day."
+
+#: waytempo/ui/assistente.py:394
+msgid "Isso passa das metas que você definiu; aumente as metas ou o prazo."
+msgstr "That exceeds the goals you set; raise the goals or extend the deadline."
+
+#: waytempo/ui/assistente.py:398
+msgid "Com as metas atuais a rota não termina; defina metas maiores que zero."
+msgstr "With the current goals the route never ends; set goals above zero."
+
+#: waytempo/ui/assistente.py:400
+#, python-brace-format
+msgid "Cumprindo as metas, você termina por volta de {data}."
+msgstr "Meeting your goals, you finish around {data}."
+
+#: waytempo/ui/assistente.py:405 waytempo/ui/assistente.py:413
+#: waytempo/ui/assistente.py:445 waytempo/ui/preferencias.py:76
+msgid "Modo jogo"
+msgstr "Game mode"
+
+#: waytempo/ui/assistente.py:407
+msgid "Com o modo jogo, cada sessão rende XP e moedas, cada fase termina num chefão e há conquistas e uma loja. Sem ele, o app mostra só o progresso, as metas e as revisões."
+msgstr "With game mode, each session earns XP and coins, each phase ends with a boss, and there are achievements and a shop. Without it, the app shows only progress, goals and reviews."
+
+#: waytempo/ui/assistente.py:414 waytempo/ui/preferencias.py:77
+msgid "XP, moedas, loja, chefões e conquistas"
+msgstr "XP, coins, shop, bosses and achievements"
+
+#: waytempo/ui/assistente.py:422
+msgid "Tudo pronto"
+msgstr "All set"
+
+#: waytempo/ui/assistente.py:422
+msgid "Confira e toque em Começar."
+msgstr "Check and tap Start."
+
+#: waytempo/ui/assistente.py:434
+#, python-brace-format
+msgid "Escala fixa {ciclo}"
+msgstr "Fixed shift pattern {ciclo}"
+
+#: waytempo/ui/assistente.py:435
+msgid "Escala irregular: pintar o mês na Agenda"
+msgstr "Irregular shift pattern: paint the month in the Schedule"
+
+#: waytempo/ui/assistente.py:436
+msgid "Agenda online: configurar a seguir"
+msgstr "Online calendar: set up next"
+
+#: waytempo/ui/assistente.py:440
+msgid "Idioma"
+msgstr "Language"
+
+#: waytempo/ui/assistente.py:441 waytempo/ui/preferencias.py:62
+msgid "Rota"
+msgstr "Route"
+
+#: waytempo/ui/assistente.py:442
+msgid "Rotina"
+msgstr "Routine"
+
+#: waytempo/ui/assistente.py:443 waytempo/ui/inicio.py:49
+#: waytempo/ui/janela.py:177 waytempo/ui/janela.py:198
+msgid "Início"
+msgstr "Home"
+
+#: waytempo/ui/assistente.py:444
+msgid "Prazo"
+msgstr "Deadline"
+
+#: waytempo/ui/assistente.py:445
+msgid "Ligado"
+msgstr "On"
+
+#: waytempo/ui/assistente.py:445
+msgid "Desligado"
+msgstr "Off"
+
+#: waytempo/ui/assistente.py:457
+msgid "Escolha uma rota para continuar."
+msgstr "Choose a route to continue."
+
+#: waytempo/ui/assistente.py:459
+#, python-brace-format
+msgid "Digite o primeiro dia de trabalho no formato {formato}."
+msgstr "Enter the first work day as {formato}."
+
+#: waytempo/ui/assistente.py:462
+#, python-brace-format
+msgid "Digite a data de início no formato {formato}."
+msgstr "Enter the start date as {formato}."
+
+#: waytempo/ui/assistente.py:466
+#, python-brace-format
+msgid "Digite o prazo no formato {formato} ou escolha No meu ritmo."
+msgstr "Enter the deadline as {formato} or choose At my own pace."
+
+#: waytempo/ui/assistente.py:470
+msgid "O prazo já passou. Escolha uma data a partir de hoje."
+msgstr "The deadline has passed. Choose a date from today on."
+
+#: waytempo/ui/assistente.py:497 waytempo/ui/boas_vindas.py:156
+#: waytempo/ui/estudo.py:97 waytempo/ui/estudo.py:444 waytempo/ui/foco.py:211
+#: waytempo/ui/inicio.py:295
+msgid "Começar"
+msgstr "Start"
+
+#: waytempo/ui/assistente.py:498
+#, python-brace-format
+msgid "Passo {n} de {total}"
+msgstr "Step {n} of {total}"
+
+#: waytempo/ui/assistente.py:504
+msgid "Substituir a escala?"
+msgstr "Replace the shift pattern?"
+
+#: waytempo/ui/assistente.py:505
+#, python-brace-format
+msgid "Já existe um arquivo de escala ({arq}). Ele será trocado pelo ciclo escolhido."
+msgstr "A shift pattern file already exists ({arq}). It will be replaced by the chosen cycle."
+
+#: waytempo/ui/assistente.py:508 waytempo/ui/janela.py:718
+msgid "Substituir"
+msgstr "Replace"
+
+#: waytempo/ui/assistente.py:524
+msgid "Termine a sessão antes de começar a rota."
+msgstr "Finish the session before starting the route."
+
+#: waytempo/ui/assistente.py:561 waytempo/ui/preferencias.py:165
+msgid "Trocar rota"
+msgstr "Change route"
+
+#: waytempo/ui/assistente.py:575
+msgid "O progresso da rota atual fica guardado: se voltar para ela, tudo estará como deixou."
+msgstr "The current route's progress is kept: if you come back to it, everything will be as you left it."
+
+#: waytempo/ui/biblioteca.py:15
+msgid "Feita"
+msgstr "Done"
+
+#: waytempo/ui/biblioteca.py:15
+msgid "Pendente"
+msgstr "Pending"
+
+#: waytempo/ui/biblioteca.py:15
+msgid "Terminar manualmente"
+msgstr "Finish manually"
+
+#: waytempo/ui/biblioteca.py:19 waytempo/ui/biblioteca.py:34
+msgid "Biblioteca"
+msgstr "Library"
+
+#: waytempo/ui/biblioteca.py:37
+msgid "Abrir pasta de estudos"
+msgstr "Open study folder"
+
+#: waytempo/ui/biblioteca.py:46
+msgid "Materiais para ler offline"
+msgstr "Materials to read offline"
+
+#: waytempo/ui/biblioteca.py:47
+msgid "Só downloads gratuitos e legais, com a licença indicada."
+msgstr "Only free and legal downloads, with the license shown."
+
+#: waytempo/ui/biblioteca.py:55
+#, python-brace-format
+msgid "Fase {fase} · {licenca}"
+msgstr "Phase {fase} · {licenca}"
+
+#: waytempo/ui/biblioteca.py:58 waytempo/ui/trilha.py:499
+msgid "Abrir"
+msgstr "Open"
+
+#: waytempo/ui/biblioteca.py:60
+msgid "Ver no tópico"
+msgstr "View in topic"
+
+#: waytempo/ui/biblioteca.py:66 waytempo/ui/preferencias.py:241
+msgid "Certificados"
+msgstr "Certificates"
+
+#: waytempo/ui/biblioteca.py:67
+msgid "Adicionar"
+msgstr "Add"
+
+#: waytempo/ui/biblioteca.py:73
+msgid "Nenhum certificado ainda"
+msgstr "No certificates yet"
+
+#: waytempo/ui/biblioteca.py:74
+msgid "Adicione os certificados dos cursos que concluir."
+msgstr "Add the certificates of the courses you complete."
+
+#: waytempo/ui/biblioteca.py:85
+msgid "Abrir arquivo"
+msgstr "Open file"
+
+#: waytempo/ui/biblioteca.py:94
+msgid "Remover do registro"
+msgstr "Remove from records"
+
+#: waytempo/ui/biblioteca.py:101
+msgid "Remover certificado?"
+msgstr "Remove certificate?"
+
+#: waytempo/ui/biblioteca.py:102
+msgid "O arquivo continua na pasta Certificados."
+msgstr "The file stays in the Certificates folder."
+
+#: waytempo/ui/biblioteca.py:103 waytempo/ui/rotas.py:446
+msgid "Remover"
+msgstr "Remove"
+
+#: waytempo/ui/biblioteca.py:115
+msgid "Inscrições"
+msgstr "Enrollments"
+
+#: waytempo/ui/biblioteca.py:117
+msgid "Login, senha, código e CAPTCHA são sempre seus. Nada pago é aceito: se só houver opção paga, fica pendente."
+msgstr "Login, password, code and CAPTCHA are always up to you. Nothing paid is accepted: if there is only a paid option, it stays pending."
+
+#: waytempo/ui/biblioteca.py:132
+msgid "Abrir página de inscrição"
+msgstr "Open enrollment page"
+
+#: waytempo/ui/biblioteca.py:150
+msgid "Novo certificado"
+msgstr "New certificate"
+
+#: waytempo/ui/biblioteca.py:156 waytempo/ui/dialogos.py:164
+#: waytempo/ui/estudo.py:560 waytempo/ui/revisao.py:147
+msgid "Salvar"
+msgstr "Save"
+
+#: waytempo/ui/biblioteca.py:159
+msgid "Nome do curso"
+msgstr "Course name"
+
+#: waytempo/ui/biblioteca.py:160
+msgid "Emissor"
+msgstr "Issuer"
+
+#: waytempo/ui/biblioteca.py:162
+#, python-brace-format
+msgid "Data ({formato})"
+msgstr "Date ({formato})"
+
+#: waytempo/ui/biblioteca.py:164
+msgid "Arquivo"
+msgstr "File"
+
+#: waytempo/ui/biblioteca.py:164
+msgid "PDF ou imagem"
+msgstr "PDF or image"
+
+#: waytempo/ui/biblioteca.py:165
+msgid "Escolher"
+msgstr "Choose"
+
+#: waytempo/ui/biblioteca.py:172
+msgid "Arquivo do certificado"
+msgstr "Certificate file"
+
+#: waytempo/ui/biblioteca.py:173
+msgid "PDF e imagens"
+msgstr "PDF and images"
+
+#: waytempo/ui/biblioteca.py:195 waytempo/ui/boas_vindas.py:162
+#: waytempo/ui/preferencias.py:213 waytempo/ui/preferencias.py:226
+#, python-brace-format
+msgid "Data inválida. Use {formato}."
+msgstr "Invalid date. Use {formato}."
+
+#: waytempo/ui/biblioteca.py:198
+msgid "Dê um nome ao certificado."
+msgstr "Give the certificate a name."
+
+#: waytempo/ui/biblioteca.py:213
+msgid "Certificado registrado."
+msgstr "Certificate saved."
+
+#: waytempo/ui/boas_vindas.py:19
+#, python-brace-format
+msgid "A rota tem uma fase: {nome}."
+msgstr "The route has one phase: {nome}."
+
+#: waytempo/ui/boas_vindas.py:22
+#, python-brace-format
+msgid "São {n} fase, de {primeira} até {ultima}."
+msgid_plural "São {n} fases, de {primeira} até {ultima}."
+msgstr[0] "There is {n} phase, from {primeira} to {ultima}."
+msgstr[1] "There are {n} phases, from {primeira} to {ultima}."
+
+#: waytempo/ui/boas_vindas.py:30
+msgid "Uma fase pode terminar num projeto seu, o chefão."
+msgstr "A phase may end with a project of your own, the boss."
+
+#: waytempo/ui/boas_vindas.py:32
+msgid "Uma fase pode terminar num projeto seu."
+msgstr "A phase may end with a project of your own."
+
+#: waytempo/ui/boas_vindas.py:35
+#, python-brace-format
+msgid "Você não precisa decidir o que estudar: o Início sempre mostra a sua prioridade, o próximo tópico da trilha na ordem certa. Agora é: {proximo}."
+msgstr "You don't need to decide what to study: Home always shows your priority, the next topic on the path in the right order. Right now it's: {proximo}."
+
+#: waytempo/ui/boas_vindas.py:43
+#, python-brace-format
+msgid "Cada dia tem uma meta em minutos: {lista}."
+msgstr "Each day has a goal in minutes: {lista}."
+
+#: waytempo/ui/boas_vindas.py:47
+#, python-brace-format
+msgid "{tipo} nunca bloqueia: se o dia for tranquilo, tudo o que você estudar conta."
+msgstr "{tipo} never blocks: if the day is quiet, everything you study counts."
+
+#: waytempo/ui/boas_vindas.py:50
+msgid "Se um dia não render, a semana compensa. As moedas compram dias livres quando precisar."
+msgstr "If a day doesn't go well, the week makes up for it. Coins buy days off when you need them."
+
+#: waytempo/ui/boas_vindas.py:52
+msgid "Se um dia não render, a semana compensa. Na Agenda dá para tirar um dia livre quando precisar."
+msgstr "If a day doesn't go well, the week makes up for it. You can take a day off in the Schedule when you need it."
+
+#: waytempo/ui/boas_vindas.py:60
+msgid ""
+"1. Clique em Continuar: abre a aula no navegador e liga o timer.\n"
+"2. Anote no tópico o que aprendeu (5 linhas suas valem XP).\n"
+"3. Faça o exercício e marque como feito.\n"
+"4. Clique em Concluir tópico. O próximo passo avança sozinho.\n"
+"\n"
+"Uma vez por dia, passe na Revisão para os cartões que vencerem."
+msgstr ""
+"1. Click Continue: it opens the lesson in the browser and starts the timer.\n"
+"2. Write down in the topic what you learned (5 lines of your own earn XP).\n"
+"3. Do the exercise and mark it as done.\n"
+"4. Click Complete topic. The next step moves forward on its own.\n"
+"\n"
+"Once a day, stop by Review for the cards that are due."
+
+#: waytempo/ui/boas_vindas.py:67
+msgid ""
+"1. Clique em Continuar: abre a aula no navegador e liga o timer.\n"
+"2. Anote no tópico o que aprendeu.\n"
+"3. Faça o exercício e marque como feito.\n"
+"4. Clique em Concluir tópico. O próximo passo avança sozinho.\n"
+"\n"
+"Uma vez por dia, passe na Revisão para os cartões que vencerem."
+msgstr ""
+"1. Click Continue: it opens the lesson in the browser and starts the timer.\n"
+"2. Write down in the topic what you learned.\n"
+"3. Do the exercise and mark it as done.\n"
+"4. Click Complete topic. The next step moves forward on its own.\n"
+"\n"
+"Once a day, stop by Review for the cards that are due."
+
+#: waytempo/ui/boas_vindas.py:77
+msgid "Como usar o Waytempo"
+msgstr "How to use Waytempo"
+
+#: waytempo/ui/boas_vindas.py:85
+msgid "a trilha está completa"
+msgstr "the path is complete"
+
+#: waytempo/ui/boas_vindas.py:88
+msgid "Uma trilha, um passo por vez"
+msgstr "One path, one step at a time"
+
+#: waytempo/ui/boas_vindas.py:89
+msgid "A meta segue a sua escala"
+msgstr "The goal follows your shift pattern"
+
+#: waytempo/ui/boas_vindas.py:90
+msgid "Como estudar"
+msgstr "How to study"
+
+#: waytempo/ui/boas_vindas.py:121
+msgid "Quando você começa?"
+msgstr "When do you start?"
+
+#: waytempo/ui/boas_vindas.py:124
+msgid "Antes desta data os dias não têm meta, e a sequência começa a contar a partir dela."
+msgstr "Days before this date have no goal, and the streak starts counting from it."
+
+#: waytempo/ui/boas_vindas.py:131
+#, python-brace-format
+msgid "Início da trilha ({formato})"
+msgstr "Path start ({formato})"
+
+#: waytempo/ui/boas_vindas.py:136
+msgid "Opcional: lê exceções da escala de uma agenda iCal"
+msgstr "Optional: reads shift pattern exceptions from an iCal calendar"
+
+#: waytempo/ui/boas_vindas.py:138 waytempo/ui/inicio.py:294
+#: waytempo/ui/preferencias.py:105
+msgid "Configurar"
+msgstr "Set up"
+
+#: waytempo/ui/boas_vindas.py:176
+msgid "Definir quando a trilha começa"
+msgstr "Set when the path starts"
+
+#: waytempo/ui/boas_vindas.py:178
+msgid "Ligar a agenda"
+msgstr "Connect the calendar"
+
+#: waytempo/ui/boas_vindas.py:182
+msgid "Fazer a primeira sessão de foco"
+msgstr "Do the first focus session"
+
+#: waytempo/ui/boas_vindas.py:183
+msgid "Concluir o primeiro tópico"
+msgstr "Complete the first topic"
+
+#: waytempo/ui/boas_vindas.py:188
+msgid "Criar o repositório de estudos (sincroniza entre PCs)"
+msgstr "Create the study repository (syncs between computers)"
+
+#: waytempo/ui/comum.py:30
+#, python-brace-format
+msgid "{h}h{m:02d}"
+msgstr "{h}h{m:02d}"
+
+#: waytempo/ui/comum.py:32 waytempo/ui/inicio.py:268
+#, python-brace-format
+msgid "{h}h"
+msgstr "{h}h"
+
+#: waytempo/ui/conquistas.py:29
+msgid "Troca de dia"
+msgstr "Day swap"
+
+#: waytempo/ui/conquistas.py:37 waytempo/ui/conquistas.py:54
+msgid "Conquistas"
+msgstr "Achievements"
+
+#: waytempo/ui/conquistas.py:55
+#, python-brace-format
+msgid "{n} de {total}"
+msgstr "{n} of {total}"
+
+#: waytempo/ui/conquistas.py:120
+msgid "Moedas só compram tempo de estudo: folgas, metas menores e trocas de dia. Blocos de foco, exercícios, revisões, commits e semanas cumpridas rendem moedas."
+msgstr "Coins only buy study time: days off, smaller goals and day swaps. Focus blocks, exercises, reviews, commits and completed weeks earn coins."
+
+#: waytempo/ui/conquistas.py:128
+msgid "Próximos dias"
+msgstr "Next days"
+
+#: waytempo/ui/conquistas.py:141
+#, python-brace-format
+msgid "meta {n} min"
+msgstr "goal {n} min"
+
+#: waytempo/ui/conquistas.py:146
+msgid "½ meta"
+msgstr "½ goal"
+
+#: waytempo/ui/conquistas.py:158
+#, python-brace-format
+msgid "Falta {n} moeda"
+msgid_plural "Faltam {n} moedas"
+msgstr[0] "{n} coin short"
+msgstr[1] "{n} coins short"
+
+#: waytempo/ui/conquistas.py:166
+msgid "Como funciona"
+msgstr "How it works"
+
+#: waytempo/ui/conquistas.py:170
+#, python-brace-format
+msgid "Custa um terço da meta do dia. Do {n}º na mesma semana em diante, +50%."
+msgstr "Costs a third of the day's goal. From the {n}th in the same week on, +50%."
+
+#: waytempo/ui/conquistas.py:174
+msgid "Metade do preço do dia livre."
+msgstr "Half the price of a day off."
+
+#: waytempo/ui/conquistas.py:176
+msgid "Trocar dia"
+msgstr "Swap day"
+
+#: waytempo/ui/conquistas.py:177
+#, python-brace-format
+msgid "{n} moedas: leva a meta para outro dia da mesma semana (pela Agenda)."
+msgstr "{n} coins: moves the goal to another day in the same week (from Schedule)."
+
+#: waytempo/ui/conquistas.py:182
+msgid "Congelamento"
+msgstr "Freeze"
+
+#: waytempo/ui/conquistas.py:183
+#, python-brace-format
+msgid "A cada {dias} dias cumpridos você ganha um, até {maximo}. Ele protege a sequência sozinho."
+msgstr "Every {dias} completed days you earn one, up to {maximo}. It protects your streak on its own."
+
+#: waytempo/ui/conquistas.py:193
+msgid "Compras"
+msgstr "Purchases"
+
+#: waytempo/ui/conquistas.py:209
+#, python-brace-format
+msgid "{item} em {dia}: −{n} moeda"
+msgid_plural "{item} em {dia}: −{n} moedas"
+msgstr[0] "{item} on {dia}: −{n} coin"
+msgstr[1] "{item} on {dia}: −{n} coins"
+
+#: waytempo/ui/conquistas.py:216
+#, python-brace-format
+msgid "{item}?"
+msgstr "{item}?"
+
+#: waytempo/ui/desenho.py:378
+#, python-brace-format
+msgid "{data}: {n} min"
+msgstr "{data}: {n} min"
+
+#: waytempo/ui/desenho.py:523
+msgid "prazo"
+msgstr "deadline"
+
+#: waytempo/ui/dialogos.py:15
+#, python-brace-format
+msgid "Repositório da Fase {n}"
+msgstr "Phase {n} repository"
+
+#: waytempo/ui/dialogos.py:24
+msgid "O Waytempo lê os commits desse repositório pelo GitHub CLI (XP e requisitos automáticos do chefão)."
+msgstr "Waytempo reads this repository's commits through GitHub CLI (XP and automatic boss requirements)."
+
+#: waytempo/ui/dialogos.py:27
+msgid "O Waytempo lê os commits desse repositório pelo GitHub CLI (requisitos automáticos do projeto)."
+msgstr "Waytempo reads this repository's commits through GitHub CLI (automatic project requirements)."
+
+#: waytempo/ui/dialogos.py:34
+msgid "Usar um que já existe"
+msgstr "Use an existing one"
+
+#: waytempo/ui/dialogos.py:35 waytempo/ui/preferencias.py:264
+msgid "Repositório"
+msgstr "Repository"
+
+#: waytempo/ui/dialogos.py:35
+msgid "Carregando…"
+msgstr "Loading…"
+
+#: waytempo/ui/dialogos.py:37
+msgid "Repositório (dono/nome)"
+msgstr "Repository (owner/name)"
+
+#: waytempo/ui/dialogos.py:40
+msgid "Pasta local (opcional)"
+msgstr "Local folder (optional)"
+
+#: waytempo/ui/dialogos.py:44
+msgid "Vincular"
+msgstr "Link"
+
+#: waytempo/ui/dialogos.py:50
+msgid "Criar um novo, privado"
+msgstr "Create a new private one"
+
+#: waytempo/ui/dialogos.py:50
+msgid "Cria no GitHub com README e clona na pasta de projetos."
+msgstr "Creates it on GitHub with a README and clones it into the projects folder."
+
+#: waytempo/ui/dialogos.py:53
+msgid "Nome"
+msgstr "Name"
+
+#: waytempo/ui/dialogos.py:56 waytempo/ui/dialogos.py:126
+msgid "Criar repositório privado"
+msgstr "Create private repository"
+
+#: waytempo/ui/dialogos.py:60
+#, python-brace-format
+msgid "Projeto da Fase {n}: {nome}"
+msgstr "Phase {n} project: {nome}"
+
+#: waytempo/ui/dialogos.py:76 waytempo/ui/preferencias.py:284
+msgid "Requer o GitHub CLI (gh) com login"
+msgstr "Requires GitHub CLI (gh) signed in"
+
+#: waytempo/ui/dialogos.py:81
+msgid "Nenhum repositório"
+msgstr "No repositories"
+
+#: waytempo/ui/dialogos.py:91
+msgid "Escreva o repositório como dono/nome."
+msgstr "Write the repository as owner/name."
+
+#: waytempo/ui/dialogos.py:99
+msgid "Essa pasta não existe."
+msgstr "That folder doesn't exist."
+
+#: waytempo/ui/dialogos.py:102
+#, python-brace-format
+msgid "Fase {n} vinculada a {repo}"
+msgstr "Phase {n} linked to {repo}"
+
+#: waytempo/ui/dialogos.py:111
+msgid "Criando…"
+msgstr "Creating…"
+
+#: waytempo/ui/dialogos.py:123 waytempo/ui/preferencias.py:306
+#, python-brace-format
+msgid "Não deu: {erro}"
+msgstr "Failed: {erro}"
+
+#: waytempo/ui/dialogos.py:123
+msgid "erro"
+msgstr "error"
+
+#: waytempo/ui/dialogos.py:129
+#, python-brace-format
+msgid "Criado e clonado em {pasta}"
+msgstr "Created and cloned into {pasta}"
+
+#: waytempo/ui/dialogos.py:146
+msgid "O Waytempo lê só as exceções da escala (os códigos do seu perfil) pelo endereço secreto iCal da agenda. No Google Agenda: Configurações → sua agenda → Integrar agenda → “Endereço secreto no formato iCal”. O endereço fica no chaveiro do GNOME, nunca em arquivo."
+msgstr "Waytempo reads only the exceptions to the shift pattern (your profile's codes) through the calendar's secret iCal address. In Google Calendar: Settings → your calendar → Integrate calendar → “Secret address in iCal format”. The address is kept in the GNOME keyring, never in a file."
+
+#: waytempo/ui/dialogos.py:155
+msgid "Usar a agenda"
+msgstr "Use the calendar"
+
+#: waytempo/ui/dialogos.py:157
+msgid "Endereço secreto iCal"
+msgstr "Secret iCal address"
+
+#: waytempo/ui/dialogos.py:159
+msgid "Endereço secreto iCal (já guardado; cole outro para trocar)"
+msgstr "Secret iCal address (already saved; paste another to replace it)"
+
+#: waytempo/ui/dialogos.py:163
+msgid "Esquecer endereço"
+msgstr "Forget address"
+
+#: waytempo/ui/dialogos.py:177 waytempo/ui/rotas.py:550
+msgid "Não consegui gravar no chaveiro do GNOME."
+msgstr "Couldn't save to the GNOME keyring."
+
+#: waytempo/ui/dialogos.py:181
+msgid "Agenda configurada. Lendo eventos…"
+msgstr "Calendar set up. Reading events…"
+
+#: waytempo/ui/dialogos.py:187
+msgid "Endereço apagado do chaveiro."
+msgstr "Address removed from the keyring."
+
+#: waytempo/ui/estatisticas.py:40 waytempo/ui/estatisticas.py:55
+msgid "Estatísticas"
+msgstr "Statistics"
+
+#: waytempo/ui/estatisticas.py:63
+msgid "XP total"
+msgstr "Total XP"
+
+#: waytempo/ui/estatisticas.py:63 waytempo/ui/janela.py:347
+#, python-brace-format
+msgid "nível {n}"
+msgstr "level {n}"
+
+#: waytempo/ui/estatisticas.py:65 waytempo/ui/inicio.py:163
+msgid "Tempo de foco"
+msgstr "Focus time"
+
+#: waytempo/ui/estatisticas.py:67 waytempo/ui/inicio.py:167
+#, python-brace-format
+msgid "{n} dia com estudo"
+msgid_plural "{n} dias com estudo"
+msgstr[0] "{n} day with study"
+msgstr[1] "{n} days with study"
+
+#: waytempo/ui/estatisticas.py:71
+msgid "Melhor sequência"
+msgstr "Best streak"
+
+#: waytempo/ui/estatisticas.py:73
+#, python-brace-format
+msgid "atual {n} dia"
+msgid_plural "atual {n} dias"
+msgstr[0] "current {n} day"
+msgstr[1] "current {n} days"
+
+#: waytempo/ui/estatisticas.py:77 waytempo/ui/trilha.py:18
+msgid "Trilha"
+msgstr "Path"
+
+#: waytempo/ui/estatisticas.py:79 waytempo/ui/rotas.py:159
+#: waytempo/ui/rotas.py:192 waytempo/ui/rotas.py:352
+#, python-brace-format
+msgid "{n} tópico"
+msgid_plural "{n} tópicos"
+msgstr[0] "{n} topic"
+msgstr[1] "{n} topics"
+
+#: waytempo/ui/estatisticas.py:93
+msgid "XP por semana"
+msgstr "XP per week"
+
+#: waytempo/ui/estatisticas.py:93
+msgid "XP"
+msgstr "XP"
+
+#: waytempo/ui/estatisticas.py:96 waytempo/ui/rotas.py:262
+msgid "Horas por semana"
+msgstr "Hours per week"
+
+#: waytempo/ui/estatisticas.py:96
+msgid "h"
+msgstr "h"
+
+#: waytempo/ui/estatisticas.py:100
+msgid "últimas 12 semanas"
+msgstr "last 12 weeks"
+
+#: waytempo/ui/estatisticas.py:106
+#, python-brace-format
+msgid "{dia}/{mes}"
+msgstr "{mes}/{dia}"
+
+#: waytempo/ui/estatisticas.py:108
+#, python-brace-format
+msgid "semana de {data}"
+msgstr "week of {data}"
+
+#: waytempo/ui/estatisticas.py:113
+#, python-brace-format
+msgid "média {n}"
+msgstr "average {n}"
+
+#: waytempo/ui/estatisticas.py:113
+#, python-brace-format
+msgid "média {n} h"
+msgstr "average {n} h"
+
+#: waytempo/ui/estatisticas.py:123
+#, python-brace-format
+msgid "hachurado = {tipo}"
+msgstr "hatched = {tipo}"
+
+#: waytempo/ui/estatisticas.py:124
+msgid "Minutos estudados"
+msgstr "Minutes studied"
+
+#: waytempo/ui/estatisticas.py:140
+msgid "Cor mais forte = mais perto da meta do dia (ou além dela)."
+msgstr "Stronger color = closer to the day's goal (or past it)."
+
+#: waytempo/ui/estatisticas.py:145
+msgid "Tempo por fase"
+msgstr "Time per phase"
+
+#: waytempo/ui/estatisticas.py:154
+msgid "Outras rotas"
+msgstr "Other routes"
+
+#: waytempo/ui/estatisticas.py:156
+msgid "Sem tópico"
+msgstr "No topic"
+
+#: waytempo/ui/estatisticas.py:163
+msgid "Previsão de conclusão"
+msgstr "Completion forecast"
+
+#: waytempo/ui/estatisticas.py:165
+#, python-brace-format
+msgid "No ritmo atual ({ritmo} h/semana), faltam {restantes} h: termina por volta de {quando}."
+msgstr "At the current pace ({ritmo} h/week), {restantes} h to go: finishes around {quando}."
+
+#: waytempo/ui/estatisticas.py:171
+msgid "Ainda sem ritmo para calcular. Estude alguns dias e a previsão aparece."
+msgstr "Not enough pace to calculate yet. Study for a few days and the forecast will appear."
+
+#: waytempo/ui/estatisticas.py:180
+msgid "Passa do seu prazo. Nada de culpa: ajuste metas ou corte opcionais quando fizer sentido."
+msgstr "Past your deadline. No guilt: adjust goals or cut optional items when it makes sense."
+
+#: waytempo/ui/estudo.py:52
+msgid "Estudando"
+msgstr "Studying"
+
+#: waytempo/ui/estudo.py:101 waytempo/ui/estudo.py:490
+msgid "Parar por hoje"
+msgstr "Stop for today"
+
+#: waytempo/ui/estudo.py:104
+msgid "Salva onde você parou e encerra a sessão"
+msgstr "Saves where you stopped and ends the session"
+
+#: waytempo/ui/estudo.py:114
+msgid "Registrar tempo que o cronômetro não pegou"
+msgstr "Log time the timer didn't catch"
+
+#: waytempo/ui/estudo.py:150 waytempo/ui/inicio.py:218
+#, python-brace-format
+msgid "Fase {n} · {trilha}"
+msgstr "Phase {n} · {trilha}"
+
+#: waytempo/ui/estudo.py:190
+msgid "Tela cheia"
+msgstr "Fullscreen"
+
+#: waytempo/ui/estudo.py:194
+msgid "Vídeo na tela toda (Esc para sair)"
+msgstr "Video fills the screen (Esc to exit)"
+
+#: waytempo/ui/estudo.py:199
+msgid "Abrir no navegador"
+msgstr "Open in browser"
+
+#: waytempo/ui/estudo.py:203
+msgid "Abre no YouTube no minuto em que você está"
+msgstr "Opens YouTube at the minute you’re on"
+
+#: waytempo/ui/estudo.py:212
+msgid "O player embutido precisa do pacote gir1.2-webkit-6.0."
+msgstr "The built-in player needs the gir1.2-webkit-6.0 package."
+
+#: waytempo/ui/estudo.py:217
+msgid "Este tópico é leitura ou prática no site do curso."
+msgstr "This topic is reading or practice on the course website."
+
+#: waytempo/ui/estudo.py:227
+msgid "Onde parei (ex.: cap. 2.3, nível 7)"
+msgstr "Where I stopped (e.g. ch. 2.3, level 7)"
+
+#: waytempo/ui/estudo.py:243
+#, python-brace-format
+msgid "Assistir no navegador a partir de {tempo}"
+msgstr "Watch in browser from {tempo}"
+
+#: waytempo/ui/estudo.py:325
+msgid "O YouTube não deixou tocar este vídeo aqui dentro."
+msgstr "YouTube didn't allow this video to play here."
+
+#: waytempo/ui/estudo.py:372 waytempo/ui/trilha.py:494
+msgid "Abrir nota"
+msgstr "Open note"
+
+#: waytempo/ui/estudo.py:376
+msgid "Cria a nota desta aula, se ainda não existir, e abre no seu editor"
+msgstr "Creates this lesson's note if it doesn't exist yet and opens it in your editor"
+
+#: waytempo/ui/estudo.py:382
+msgid "Material da aula"
+msgstr "Lesson material"
+
+#: waytempo/ui/estudo.py:391 waytempo/ui/trilha.py:387
+#, python-brace-format
+msgid "Abrir o {ambiente}"
+msgstr "Open {ambiente}"
+
+#: waytempo/ui/estudo.py:399
+msgid "Ctrl+Alt+P pausa a sessão de qualquer janela"
+msgstr "Ctrl+Alt+P pauses the session from any window"
+
+#: waytempo/ui/estudo.py:401 waytempo/ui/inicio.py:243
+msgid "Ver tópico"
+msgstr "View topic"
+
+#: waytempo/ui/estudo.py:405
+msgid "Concluir aula"
+msgstr "Complete lesson"
+
+#: waytempo/ui/estudo.py:415
+#, python-brace-format
+msgid "{titulo} concluído."
+msgstr "{titulo} completed."
+
+#: waytempo/ui/estudo.py:442
+msgid "Sessão parada"
+msgstr "Session stopped"
+
+#: waytempo/ui/estudo.py:451
+msgid "Pausa"
+msgstr "Break"
+
+#: waytempo/ui/estudo.py:454 waytempo/ui/foco.py:192
+#, python-brace-format
+msgid "{fase} · pausado"
+msgstr "{fase} · paused"
+
+#: waytempo/ui/estudo.py:456 waytempo/ui/foco.py:222 waytempo/ui/inicio.py:236
+msgid "Retomar"
+msgstr "Resume"
+
+#: waytempo/ui/estudo.py:456 waytempo/ui/foco.py:222
+msgid "Pausar"
+msgstr "Pause"
+
+#: waytempo/ui/estudo.py:470 waytempo/ui/trilha.py:620
+msgid "+15 XP · anotação"
+msgstr "+15 XP · note"
+
+#: waytempo/ui/estudo.py:495
+msgid "Pular"
+msgstr "Skip"
+
+#: waytempo/ui/estudo.py:496
+msgid "Salvar na nota"
+msgstr "Save to note"
+
+#: waytempo/ui/estudo.py:502
+#, python-brace-format
+msgid "Você parou em {tempo}. O Início vai mostrar Retomar."
+msgstr "You stopped at {tempo}. Home will show Resume."
+
+#: waytempo/ui/estudo.py:506
+#, python-brace-format
+msgid "Você parou em: {lugar}. O Início vai mostrar Retomar."
+msgstr "You stopped at: {lugar}. Home will show Resume."
+
+#: waytempo/ui/estudo.py:511
+msgid "Resumo rápido (opcional). Vai para o fim da nota desta aula, com a data de hoje."
+msgstr "Quick summary (optional). It goes to the end of this lesson's note, with today's date."
+
+#: waytempo/ui/estudo.py:530
+msgid "Resumo salvo na nota."
+msgstr "Summary saved to the note."
+
+#: waytempo/ui/estudo.py:549
+msgid "Ajustar tempo e posição"
+msgstr "Adjust time and position"
+
+#: waytempo/ui/estudo.py:564
+msgid "Tempo de estudo"
+msgstr "Study time"
+
+#: waytempo/ui/estudo.py:567
+msgid "Se o cronômetro perdeu tempo, aumente o total; a diferença entra como tempo registrado à mão. Para tirar tempo, apague o bloco na tela Foco."
+msgstr "If the timer missed time, raise the total; the difference is logged as manual time. To remove time, delete the block on the Focus screen."
+
+#: waytempo/ui/estudo.py:571
+#, python-brace-format
+msgid "O bloco que está rodando agora ({tempo}) entra quando fechar."
+msgstr "The block running now ({tempo}) is added when it ends."
+
+#: waytempo/ui/estudo.py:575 waytempo/ui/foco.py:264
+msgid "Tópico"
+msgstr "Topic"
+
+#: waytempo/ui/estudo.py:577
+msgid "Estudado hoje nesta aula (min)"
+msgstr "Studied today in this lesson (min)"
+
+#: waytempo/ui/estudo.py:585
+msgid "Vídeo"
+msgstr "Video"
+
+#: waytempo/ui/estudo.py:586
+msgid "Onde a aula está. Mude se o ponto de retomada se perdeu; o player pula para lá."
+msgstr "Where the lesson is. Change it if the resume point got lost; the player jumps there."
+
+#: waytempo/ui/estudo.py:589
+#, python-brace-format
+msgid "Posição em {video} (mm:ss)"
+msgstr "Position in {video} (mm:ss)"
+
+#: waytempo/ui/estudo.py:603
+msgid "Posição inválida. Use mm:ss, por exemplo 32:13 ou 1:05:00."
+msgstr "Invalid position. Use mm:ss, for example 32:13 or 1:05:00."
+
+#: waytempo/ui/estudo.py:613
+#, python-brace-format
+msgid "+{n} min registrados."
+msgstr "+{n} min logged."
+
+#: waytempo/ui/foco.py:38 waytempo/ui/preferencias.py:84
+msgid "Pomodoro"
+msgstr "Pomodoro"
+
+#: waytempo/ui/foco.py:39
+msgid "Livre"
+msgstr "Free"
+
+#: waytempo/ui/foco.py:81 waytempo/ui/foco.py:259
+msgid "Sem tópico específico"
+msgstr "No specific topic"
+
+#: waytempo/ui/foco.py:85 waytempo/ui/foco.py:263
+#, python-brace-format
+msgid "F{fase} · {titulo}"
+msgstr "P{fase} · {titulo}"
+
+#: waytempo/ui/foco.py:103
+#, python-brace-format
+msgid "{feito} min"
+msgstr "{feito} min"
+
+#: waytempo/ui/foco.py:112 waytempo/ui/foco.py:239
+msgid "Registrar tempo"
+msgstr "Log time"
+
+#: waytempo/ui/foco.py:125
+msgid "Nenhum bloco ainda. Um bloco de 25 min já vale 10 XP e 5 moedas. Estudou sem o cronômetro? Use Registrar tempo."
+msgstr "No blocks yet. A 25 min block is worth 10 XP and 5 coins. Studied without the timer? Use Log time."
+
+#: waytempo/ui/foco.py:129
+msgid "Nenhum bloco ainda. Estudou sem o cronômetro? Use Registrar tempo."
+msgstr "No blocks yet. Studied without the timer? Use Log time."
+
+#: waytempo/ui/foco.py:142 waytempo/ui/janela.py:365
+msgid "Estudo livre"
+msgstr "Free study"
+
+#: waytempo/ui/foco.py:143
+#, python-brace-format
+msgid "{hora} · registrado à mão"
+msgstr "{hora} · logged manually"
+
+#: waytempo/ui/foco.py:146
+msgid "Apagar este bloco"
+msgstr "Delete this block"
+
+#: waytempo/ui/foco.py:152
+msgid "Apagar este bloco?"
+msgstr "Delete this block?"
+
+#: waytempo/ui/foco.py:153
+msgid "O tempo sai do dia, do tópico e das estatísticas."
+msgstr "The time is removed from the day, the topic and the statistics."
+
+#: waytempo/ui/foco.py:154 waytempo/ui/revisao.py:104
+#: waytempo/ui/revisao.py:112
+msgid "Apagar"
+msgstr "Delete"
+
+#: waytempo/ui/foco.py:195
+#, python-brace-format
+msgid "{n} bloco nesta sessão"
+msgid_plural "{n} blocos nesta sessão"
+msgstr[0] "{n} block in this session"
+msgstr[1] "{n} blocks in this session"
+
+#: waytempo/ui/foco.py:228
+msgid "Fazer pausa"
+msgstr "Take a break"
+
+#: waytempo/ui/foco.py:228
+msgid "Voltar ao foco"
+msgstr "Back to focus"
+
+#: waytempo/ui/foco.py:232
+msgid "Encerrar"
+msgstr "End"
+
+#: waytempo/ui/foco.py:246 waytempo/ui/janela.py:624 waytempo/ui/trilha.py:546
+msgid "Registrar"
+msgstr "Log"
+
+#: waytempo/ui/foco.py:253
+msgid "Para o tempo que o cronômetro não pegou. Vale XP e moedas como qualquer bloco."
+msgstr "For time the timer didn't catch. Earns XP and coins like any block."
+
+#: waytempo/ui/foco.py:255
+msgid "Para o tempo que o cronômetro não pegou. Conta na meta como qualquer bloco."
+msgstr "For time the timer didn't catch. Counts toward the goal like any block."
+
+#: waytempo/ui/foco.py:268
+msgid "Minutos"
+msgstr "Minutes"
+
+#: waytempo/ui/foco.py:270
+#, python-brace-format
+msgid "Dia ({formato})"
+msgstr "Day ({formato})"
+
+#: waytempo/ui/foco.py:271
+msgid "Terminou às (hh:mm)"
+msgstr "Ended at (hh:mm)"
+
+#: waytempo/ui/foco.py:283
+#, python-brace-format
+msgid "Confira o dia ({formato}) e a hora (hh:mm)."
+msgstr "Check the day ({formato}) and the time (hh:mm)."
+
+#: waytempo/ui/foco.py:286
+msgid "Esse horário ainda não chegou."
+msgstr "That time hasn't come yet."
+
+#: waytempo/ui/foco.py:292 waytempo/ui/janela.py:633
+#, python-brace-format
+msgid "{n} min registrados."
+msgstr "{n} min logged."
+
+#: waytempo/ui/inicio.py:45
+#, python-brace-format
+msgid "{tipos}: meta pequena e nada bloqueia, tudo o que você estudar conta."
+msgstr "{tipos}: small goal and nothing blocks, everything you study counts."
+
+#: waytempo/ui/inicio.py:73
+msgid "dia livre comprado"
+msgstr "day off bought"
+
+#: waytempo/ui/inicio.py:80
+#, python-brace-format
+msgid "/ {n} min"
+msgstr "/ {n} min"
+
+#: waytempo/ui/inicio.py:84
+msgid "Sem meta hoje"
+msgstr "No goal today"
+
+#: waytempo/ui/inicio.py:95
+msgid "tudo o que vier hoje é bônus"
+msgstr "anything today is a bonus"
+
+#: waytempo/ui/inicio.py:97
+#, python-brace-format
+msgid "faltam {tempo}"
+msgstr "{tempo} to go"
+
+#: waytempo/ui/inicio.py:112
+msgid "Sequência"
+msgstr "Streak"
+
+#: waytempo/ui/inicio.py:115
+msgid "dia"
+msgid_plural "dias"
+msgstr[0] "day"
+msgstr[1] "days"
+
+#: waytempo/ui/inicio.py:120
+#, python-brace-format
+msgid "{n} congelamento guardado · recorde {melhor}"
+msgid_plural "{n} congelamentos guardados · recorde {melhor}"
+msgstr[0] "{n} freeze saved · best {melhor}"
+msgstr[1] "{n} freezes saved · best {melhor}"
+
+#: waytempo/ui/inicio.py:149 waytempo/ui/janela.py:192 waytempo/ui/rotas.py:259
+msgid "Nível"
+msgstr "Level"
+
+#: waytempo/ui/inicio.py:154
+#, python-brace-format
+msgid "{xp} / {fim} XP"
+msgstr "{xp} / {fim} XP"
+
+#: waytempo/ui/inicio.py:173 waytempo/ui/janela.py:191
+msgid "Moedas"
+msgstr "Coins"
+
+#: waytempo/ui/inicio.py:185
+#, python-brace-format
+msgid "liberar o dia de {tipo} de {dia} custa {preco}"
+msgstr "freeing the {tipo} day on {dia} costs {preco}"
+
+#: waytempo/ui/inicio.py:192
+msgid "Abrir loja"
+msgstr "Open shop"
+
+#: waytempo/ui/inicio.py:199
+msgid "Trilha completa"
+msgstr "Path complete"
+
+#: waytempo/ui/inicio.py:201
+msgid "Todos os tópicos foram concluídos. Os chefões que faltam estão na Trilha."
+msgstr "All topics are done. The remaining bosses are in Path."
+
+#: waytempo/ui/inicio.py:203
+msgid "Todos os tópicos foram concluídos. Os projetos de fase que faltam estão na Trilha."
+msgstr "All topics are done. The remaining phase projects are in Path."
+
+#: waytempo/ui/inicio.py:210
+msgid "Sua prioridade agora"
+msgstr "Your priority now"
+
+#: waytempo/ui/inicio.py:211
+msgid "o próximo tópico da trilha, na ordem; concluir libera o seguinte"
+msgstr "the next topic in the path, in order; finishing it unlocks the next one"
+
+#: waytempo/ui/inicio.py:226
+#, python-brace-format
+msgid "Parou em {posicao} · {video}"
+msgstr "Stopped at {posicao} · {video}"
+
+#: waytempo/ui/inicio.py:228
+#, python-brace-format
+msgid "Parou em: {texto}"
+msgstr "Stopped at: {texto}"
+
+#: waytempo/ui/inicio.py:236 waytempo/ui/janela.py:392
+msgid "Continuar"
+msgstr "Continue"
+
+#: waytempo/ui/inicio.py:241
+msgid "Abre a tela Estudando, no ponto em que você parou, e começa o timer"
+msgstr "Opens the Studying screen where you left off and starts the timer"
+
+#: waytempo/ui/inicio.py:250
+msgid "Depois"
+msgstr "Next"
+
+#: waytempo/ui/inicio.py:253
+msgid "Ver roteiro da fase"
+msgstr "View phase outline"
+
+#: waytempo/ui/inicio.py:284
+msgid "Esconder"
+msgstr "Hide"
+
+#: waytempo/ui/inicio.py:289
+#, python-brace-format
+msgid "Comece por aqui · {n} de {total}"
+msgstr "Start here · {n} of {total}"
+
+#: waytempo/ui/inicio.py:293 waytempo/ui/janela.py:109
+msgid "Como usar"
+msgstr "How to use"
+
+#: waytempo/ui/inicio.py:297
+msgid "Abrir tópico"
+msgstr "Open topic"
+
+#: waytempo/ui/inicio.py:304 waytempo/ui/janela.py:102
+#: waytempo/ui/janela.py:278 waytempo/ui/preferencias.py:28
+#: waytempo/ui/preferencias.py:37
+msgid "Preferências"
+msgstr "Preferences"
+
+#: waytempo/ui/inicio.py:329
+#, python-brace-format
+msgid "{n} dia de {tipo}"
+msgid_plural "{n} dias de {tipo}"
+msgstr[0] "{n} {tipo} day"
+msgstr[1] "{n} {tipo} days"
+
+#: waytempo/ui/inicio.py:333
+msgid "Esta semana"
+msgstr "This week"
+
+#: waytempo/ui/inicio.py:367
+msgid "congelado"
+msgstr "frozen"
+
+#: waytempo/ui/inicio.py:372
+msgid "Planejar semana"
+msgstr "Plan week"
+
+#: waytempo/ui/inicio.py:380
+#, python-brace-format
+msgid "Chefão da Fase {n}"
+msgstr "Phase {n} boss"
+
+#: waytempo/ui/inicio.py:384
+msgid "Dormindo. Acorda quando a fase anterior chegar a 80%."
+msgstr "Asleep. Wakes up when the previous phase reaches 80%."
+
+#: waytempo/ui/inicio.py:390
+#, python-brace-format
+msgid "vida {pct}% · {n} de {total} requisitos"
+msgstr "health {pct}% · {n} of {total} requirements"
+
+#: waytempo/ui/inicio.py:398 waytempo/ui/inicio.py:420
+msgid "Ver requisitos"
+msgstr "View requirements"
+
+#: waytempo/ui/inicio.py:407
+#, python-brace-format
+msgid "Projeto da Fase {n}"
+msgstr "Phase {n} project"
+
+#: waytempo/ui/inicio.py:411 waytempo/ui/trilha.py:250
+#, python-brace-format
+msgid "{n} de {total} requisitos"
+msgstr "{n} of {total} requirements"
+
+#: waytempo/ui/inicio.py:426 waytempo/ui/revisao.py:34
+msgid "Revisão espaçada"
+msgstr "Spaced review"
+
+#: waytempo/ui/inicio.py:429
+msgid "cartão para hoje"
+msgid_plural "cartões para hoje"
+msgstr[0] "card due today"
+msgstr[1] "cards due today"
+
+#: waytempo/ui/inicio.py:433
+#, python-brace-format
+msgid "{n} no baralho · zerar as revisões do dia rende XP"
+msgstr "{n} in the deck · clearing today's reviews earns XP"
+
+#: waytempo/ui/inicio.py:435
+#, python-brace-format
+msgid "{n} no baralho"
+msgstr "{n} in the deck"
+
+#: waytempo/ui/inicio.py:440
+msgid "Revisar agora"
+msgstr "Review now"
+
+#: waytempo/ui/inicio.py:440
+msgid "Criar cartão"
+msgstr "Create card"
+
+#: waytempo/ui/janela.py:91
+#, python-brace-format
+msgid "O arquivo da escala tem um erro e foi ignorado: {erro}"
+msgstr "The shift pattern file has an error and was ignored: {erro}"
+
+#: waytempo/ui/janela.py:103
+msgid "Sincronizar agora"
+msgstr "Sync now"
+
+#: waytempo/ui/janela.py:105
+msgid "Fazer backup agora"
+msgstr "Back up now"
+
+#: waytempo/ui/janela.py:106
+msgid "Importar backup…"
+msgstr "Import backup…"
+
+#: waytempo/ui/janela.py:110
+msgid "Atalhos de teclado"
+msgstr "Keyboard shortcuts"
+
+#: waytempo/ui/janela.py:111
+msgid "Sobre o Waytempo"
+msgstr "About Waytempo"
+
+#: waytempo/ui/janela.py:115
+msgid "Menu principal"
+msgstr "Main menu"
+
+#: waytempo/ui/janela.py:155 waytempo/ui/preferencias.py:320
+msgid "Ferramentas"
+msgstr "Tools"
+
+#: waytempo/ui/janela.py:166
+#, python-brace-format
+msgid "{nome} não está instalado. Clique para instalar."
+msgstr "{nome} is not installed. Click to install."
+
+#: waytempo/ui/janela.py:180 waytempo/ui/janela.py:273
+msgid "Começar sessão"
+msgstr "Start session"
+
+#: waytempo/ui/janela.py:185
+msgid "Abre o projeto ou o material do próximo passo e começa o timer (Ctrl+Enter)"
+msgstr "Opens the project or material for the next step and starts the timer (Ctrl+Enter)"
+
+#: waytempo/ui/janela.py:186
+msgid "Ir para o foco"
+msgstr "Go to focus"
+
+#: waytempo/ui/janela.py:252
+msgid "Termine a sessão antes de trocar de rota."
+msgstr "Finish the session before switching routes."
+
+#: waytempo/ui/janela.py:274
+msgid "Pausar ou retomar o timer"
+msgstr "Pause or resume the timer"
+
+#: waytempo/ui/janela.py:275
+msgid "Terminal no projeto"
+msgstr "Terminal in the project"
+
+#: waytempo/ui/janela.py:276
+msgid "VS Code no projeto"
+msgstr "VS Code in the project"
+
+#: waytempo/ui/janela.py:277 waytempo/ui/preferencias.py:27
+#: waytempo/ui/revisao.py:36 waytempo/ui/revisao.py:142
+msgid "Novo cartão"
+msgstr "New card"
+
+#: waytempo/ui/janela.py:279 waytempo/ui/preferencias.py:29
+#: waytempo/ui/preferencias.py:261
+msgid "Sincronizar"
+msgstr "Sync"
+
+#: waytempo/ui/janela.py:282
+msgid "Ações"
+msgstr "Actions"
+
+#: waytempo/ui/janela.py:290
+msgid "Navegação"
+msgstr "Navigation"
+
+#: waytempo/ui/janela.py:338
+#, python-brace-format
+msgid "Conquista desbloqueada: {nome}"
+msgstr "Achievement unlocked: {nome}"
+
+#: waytempo/ui/janela.py:348
+#, python-brace-format
+msgid "{xp} de {fim} XP para o próximo nível"
+msgstr "{xp} of {fim} XP to the next level"
+
+#: waytempo/ui/janela.py:364
+#, python-brace-format
+msgid "{fase} · {relogio}"
+msgstr "{fase} · {relogio}"
+
+#: waytempo/ui/janela.py:371
+msgid "Hora da pausa"
+msgstr "Time for a break"
+
+#: waytempo/ui/janela.py:371
+msgid "Bloco de foco registrado. Levanta, bebe água."
+msgstr "Focus block logged. Stand up, drink some water."
+
+#: waytempo/ui/janela.py:373
+msgid "Pausa acabou"
+msgstr "Break is over"
+
+#: waytempo/ui/janela.py:373
+msgid "Bora para o próximo bloco quando quiser."
+msgstr "Start the next block whenever you're ready."
+
+#: waytempo/ui/janela.py:389
+msgid "Subiu de nível"
+msgstr "Level up"
+
+#: waytempo/ui/janela.py:391
+msgid "Esforço de verdade virando habilidade."
+msgstr "Real effort turning into skill."
+
+#: waytempo/ui/janela.py:443
+msgid "Sessão pausada"
+msgstr "Session paused"
+
+#: waytempo/ui/janela.py:443
+msgid "Sessão retomada"
+msgstr "Session resumed"
+
+#: waytempo/ui/janela.py:450
+msgid "Sessão iniciada"
+msgstr "Session started"
+
+#: waytempo/ui/janela.py:450
+msgid "Ctrl+Alt+P pausa de novo."
+msgstr "Ctrl+Alt+P pauses again."
+
+#: waytempo/ui/janela.py:460
+#, python-brace-format
+msgid "{nome} não encontrado."
+msgstr "{nome} not found."
+
+#: waytempo/ui/janela.py:464
+#, python-brace-format
+msgid "Instalar {nome}?"
+msgstr "Install {nome}?"
+
+#: waytempo/ui/janela.py:466
+msgid "Vou abrir um terminal rodando o instalador do ambiente (só fontes oficiais). Se pedir senha, é você quem digita."
+msgstr "A terminal will open running the environment installer (official sources only). If it asks for a password, you type it."
+
+#: waytempo/ui/janela.py:470
+msgid "Abrir instalador"
+msgstr "Open installer"
+
+#: waytempo/ui/janela.py:486
+#, python-brace-format
+msgid "Waytempo · Fase {n}"
+msgstr "Waytempo · Phase {n}"
+
+#: waytempo/ui/janela.py:505
+msgid "sem pasta de projeto"
+msgstr "no project folder"
+
+#: waytempo/ui/janela.py:510
+msgid "Ferramentas desta fase"
+msgstr "Tools for this phase"
+
+#: waytempo/ui/janela.py:536
+msgid "Vincule um repositório à fase (na Trilha, no chefão) para os comandos abrirem na pasta certa."
+msgstr "Link a repository to the phase (in Path, on the boss) so commands open in the right folder."
+
+#: waytempo/ui/janela.py:539
+msgid "Vincule um repositório à fase (na Trilha, no projeto) para os comandos abrirem na pasta certa."
+msgstr "Link a repository to the phase (in Path, on the project) so commands open in the right folder."
+
+#: waytempo/ui/janela.py:615
+msgid "estudo livre"
+msgstr "free study"
+
+#: waytempo/ui/janela.py:617
+msgid "Sessão interrompida"
+msgstr "Session interrupted"
+
+#: waytempo/ui/janela.py:619
+#, python-brace-format
+msgid "O app fechou no meio de um bloco: cerca de {min} min em {nome}, até {hora}. Registrar esse tempo?"
+msgstr "The app closed in the middle of a block: about {min} min on {nome}, until {hora}. Log this time?"
+
+#: waytempo/ui/janela.py:622
+msgid "Descartar"
+msgstr "Discard"
+
+#: waytempo/ui/janela.py:623
+msgid "Revisar antes"
+msgstr "Review first"
+
+#: waytempo/ui/janela.py:666
+#, python-brace-format
+msgid "Sincronização: {erro}"
+msgstr "Sync: {erro}"
+
+#: waytempo/ui/janela.py:674
+#, python-brace-format
+msgid "Backup semanal falhou: {erro}"
+msgstr "Weekly backup failed: {erro}"
+
+#: waytempo/ui/janela.py:684
+#, python-brace-format
+msgid "Novidades: {lista}"
+msgstr "New: {lista}"
+
+#: waytempo/ui/janela.py:693
+#, python-brace-format
+msgid "Backup salvo: {arquivo}"
+msgstr "Backup saved: {arquivo}"
+
+#: waytempo/ui/janela.py:695
+#, python-brace-format
+msgid "Backup falhou: {erro}"
+msgstr "Backup failed: {erro}"
+
+#: waytempo/ui/janela.py:699
+msgid "Importar backup do Waytempo"
+msgstr "Import Waytempo backup"
+
+#: waytempo/ui/janela.py:711
+msgid "Importar backup?"
+msgstr "Import backup?"
+
+#: waytempo/ui/janela.py:713
+msgid "Juntar mantém tudo o que existe e acrescenta o que estiver no backup. Substituir troca o progresso pelo do backup (o atual vai para a pasta Backups antes)."
+msgstr "Merge keeps everything that exists and adds what is in the backup. Replace swaps your progress for the backup's (the current one goes to the Backups folder first)."
+
+#: waytempo/ui/janela.py:719
+msgid "Juntar"
+msgstr "Merge"
+
+#: waytempo/ui/janela.py:733
+#, python-brace-format
+msgid "{n} arquivo importado."
+msgid_plural "{n} arquivos importados."
+msgstr[0] "{n} file imported."
+msgstr[1] "{n} files imported."
+
+#: waytempo/ui/janela.py:747
+msgid "Rotas de estudo com metas que se ajustam à sua rotina de trabalho."
+msgstr "Study routes with goals that adapt to your work routine."
+
+#: waytempo/ui/preferencias.py:23
+msgid "Iniciar ou encerrar sessão"
+msgstr "Start or end session"
+
+#: waytempo/ui/preferencias.py:24
+msgid "Pausar ou retomar"
+msgstr "Pause or resume"
+
+#: waytempo/ui/preferencias.py:25
+msgid "Abrir terminal na pasta do projeto"
+msgstr "Open a terminal in the project folder"
+
+#: waytempo/ui/preferencias.py:26
+msgid "Abrir o editor na pasta do projeto"
+msgstr "Open the editor in the project folder"
+
+#: waytempo/ui/preferencias.py:61
+msgid "Estudo"
+msgstr "Study"
+
+#: waytempo/ui/preferencias.py:68
+msgid "Meta diária por tipo de dia"
+msgstr "Daily goal by day type"
+
+#: waytempo/ui/preferencias.py:84
+msgid "O modo livre conta o tempo e sugere uma pausa de 1/5 do bloco."
+msgstr "Free mode counts the time and suggests a break of 1/5 of the block."
+
+#: waytempo/ui/preferencias.py:86 waytempo/ui/preferencias.py:87
+#: waytempo/ui/preferencias.py:88
+msgid "minutos"
+msgstr "minutes"
+
+#: waytempo/ui/preferencias.py:89
+msgid "Blocos até a pausa longa"
+msgstr "Blocks before the long break"
+
+#: waytempo/ui/preferencias.py:91
+msgid "Escala"
+msgstr "Shift pattern"
+
+#: waytempo/ui/preferencias.py:94
+msgid "Feriados nacionais"
+msgstr "National holidays"
+
+#: waytempo/ui/preferencias.py:94
+msgid "Dias de trabalho viram folga nos feriados nacionais"
+msgstr "Work days become rest days on national holidays"
+
+#: waytempo/ui/preferencias.py:99
+msgid "Carnaval e Corpus Christi"
+msgstr "Carnival and Corpus Christi"
+
+#: waytempo/ui/preferencias.py:99
+msgid "Pontos facultativos também viram folga"
+msgstr "Optional holidays also become rest days"
+
+#: waytempo/ui/preferencias.py:103
+msgid "Endereço secreto iCal, guardado no chaveiro"
+msgstr "Secret iCal address, stored in the keyring"
+
+#: waytempo/ui/preferencias.py:110
+#, python-brace-format
+msgid "Início oficial da trilha ({formato})"
+msgstr "Official path start ({formato})"
+
+#: waytempo/ui/preferencias.py:117
+#, python-brace-format
+msgid "Prazo ({formato}; vazio = no seu ritmo)"
+msgstr "Deadline ({formato}; empty = at your own pace)"
+
+#: waytempo/ui/preferencias.py:126 waytempo/ui/preferencias.py:132
+msgid "Notificações"
+msgstr "Notifications"
+
+#: waytempo/ui/preferencias.py:127
+#, python-brace-format
+msgid "Lembretes gentis. Nenhum em dia de {tipos}."
+msgstr "Gentle reminders. None on {tipos} days."
+
+#: waytempo/ui/preferencias.py:129
+msgid "Lembretes gentis."
+msgstr "Gentle reminders."
+
+#: waytempo/ui/preferencias.py:132
+msgid "Fim de bloco, lembrete da noite e revisões"
+msgstr "End of block, evening reminder and reviews"
+
+#: waytempo/ui/preferencias.py:135
+msgid "Lembrete da meta (HH:MM)"
+msgstr "Goal reminder (HH:MM)"
+
+#: waytempo/ui/preferencias.py:141
+msgid "Avisar revisões a partir de"
+msgstr "Notify about reviews from"
+
+#: waytempo/ui/preferencias.py:141
+msgid "cartões pendentes"
+msgstr "pending cards"
+
+#: waytempo/ui/preferencias.py:146
+msgid "Lembrar de commit depois de"
+msgstr "Remind to commit after"
+
+#: waytempo/ui/preferencias.py:147
+msgid "dias sem commit no projeto da fase"
+msgstr "days without a commit in the phase project"
+
+#: waytempo/ui/preferencias.py:169
+msgid "Idioma e licença"
+msgstr "Language and license"
+
+#: waytempo/ui/preferencias.py:173 waytempo/ui/rotas.py:164
+msgid "Origem"
+msgstr "Source"
+
+#: waytempo/ui/preferencias.py:187 waytempo/ui/rotas.py:236
+#: waytempo/ui/rotas.py:286
+msgid "Preparar rota"
+msgstr "Prepare route"
+
+#: waytempo/ui/preferencias.py:188
+msgid "Reorganiza a rota importada com o serviço configurado em IA (opcional)."
+msgstr "Reorganizes the imported route with the service set up under AI (optional)."
+
+#: waytempo/ui/preferencias.py:192
+msgid "Preparar…"
+msgstr "Prepare…"
+
+#: waytempo/ui/preferencias.py:229
+msgid "O prazo já passou."
+msgstr "The deadline has passed."
+
+#: waytempo/ui/preferencias.py:235
+msgid "Dados"
+msgstr "Data"
+
+#: waytempo/ui/preferencias.py:236
+msgid "Pastas"
+msgstr "Folders"
+
+#: waytempo/ui/preferencias.py:238
+msgid "Estudos"
+msgstr "Studies"
+
+#: waytempo/ui/preferencias.py:239
+msgid "Anotações"
+msgstr "Notes"
+
+#: waytempo/ui/preferencias.py:240
+msgid "Materiais"
+msgstr "Materials"
+
+#: waytempo/ui/preferencias.py:242
+msgid "Backups"
+msgstr "Backups"
+
+#: waytempo/ui/preferencias.py:243
+msgid "Projetos da trilha"
+msgstr "Path projects"
+
+#: waytempo/ui/preferencias.py:252
+msgid "Sincronização entre computadores"
+msgstr "Sync between computers"
+
+#: waytempo/ui/preferencias.py:254
+msgid "A pasta Estudos vira um repositório privado no GitHub: anotações, certificados e progresso vão juntos. Materiais e backups ficam de fora."
+msgstr "The Studies folder becomes a private GitHub repository: notes, certificates and progress go along. Materials and backups are left out."
+
+#: waytempo/ui/preferencias.py:258
+msgid "Para sincronizar entre computadores, instale o git."
+msgstr "To sync between computers, install git."
+
+#: waytempo/ui/preferencias.py:261
+msgid "Puxa ao abrir, envia ao fechar"
+msgstr "Pulls on open, pushes on close"
+
+#: waytempo/ui/preferencias.py:264
+msgid "configurado"
+msgstr "set up"
+
+#: waytempo/ui/preferencias.py:268
+msgid "Criar repositório privado “estudos”"
+msgstr "Create private repository “estudos”"
+
+#: waytempo/ui/preferencias.py:269
+msgid "No GitHub, pela sua conta do gh"
+msgstr "On GitHub, through your gh account"
+
+#: waytempo/ui/preferencias.py:271 waytempo/ui/preferencias.py:315
+msgid "Criar"
+msgstr "Create"
+
+#: waytempo/ui/preferencias.py:276
+msgid "Backup semanal"
+msgstr "Weekly backup"
+
+#: waytempo/ui/preferencias.py:276
+msgid "Zip na pasta Backups"
+msgstr "Zip in the Backups folder"
+
+#: waytempo/ui/preferencias.py:277
+msgid "Manter backups"
+msgstr "Keep backups"
+
+#: waytempo/ui/preferencias.py:277
+msgid "os mais recentes"
+msgstr "the most recent ones"
+
+#: waytempo/ui/preferencias.py:306
+#, python-brace-format
+msgid "Pronto: {msg}"
+msgstr "Done: {msg}"
+
+#: waytempo/ui/preferencias.py:313
+msgid "Criar repositório privado?"
+msgstr "Create private repository?"
+
+#: waytempo/ui/preferencias.py:314
+msgid "Cria “estudos” (privado) na sua conta do GitHub e envia a pasta Estudos, sem Materiais e Backups."
+msgstr "Creates “estudos” (private) on your GitHub account and pushes the Studies folder, without Materials and Backups."
+
+#: waytempo/ui/preferencias.py:322
+msgid "Instaladas"
+msgstr "Installed"
+
+#: waytempo/ui/preferencias.py:323
+msgid "Faltou algo? O instalador abre num terminal visível e a senha é você quem digita."
+msgstr "Missing something? The installer opens in a visible terminal and you type the password yourself."
+
+#: waytempo/ui/preferencias.py:340
+msgid "não encontrado"
+msgstr "not found"
+
+#: waytempo/ui/preferencias.py:342
+msgid "Instalar"
+msgstr "Install"
+
+#: waytempo/ui/preferencias.py:352
+msgid "Atalhos"
+msgstr "Shortcuts"
+
+#: waytempo/ui/preferencias.py:353
+msgid "Edite em ~/.config/waytempo/config.toml, seção [atalhos]. Ctrl+1 a Ctrl+9 trocam de tela."
+msgstr "Edit in ~/.config/waytempo/config.toml, section [atalhos]. Ctrl+1 to Ctrl+9 switch screens."
+
+#: waytempo/ui/revisao.py:14
+msgid "Revisão"
+msgstr "Review"
+
+#: waytempo/ui/revisao.py:41
+#, python-brace-format
+msgid "{n} para hoje"
+msgstr "{n} due today"
+
+#: waytempo/ui/revisao.py:66
+msgid "Mostrar resposta"
+msgstr "Show answer"
+
+#: waytempo/ui/revisao.py:75
+msgid "Tudo revisado"
+msgstr "All reviewed"
+
+#: waytempo/ui/revisao.py:79
+msgid "Crie cartões a partir das suas anotações: selecione um trecho e use “Criar cartão da seleção”."
+msgstr "Create cards from your notes: select some text and use “Create card from selection”."
+
+#: waytempo/ui/revisao.py:88
+#, python-brace-format
+msgid "{n} cartão"
+msgid_plural "{n} cartões"
+msgstr[0] "{n} card"
+msgstr[1] "{n} cards"
+
+#: waytempo/ui/revisao.py:89
+msgid "Baralho"
+msgstr "Deck"
+
+#: waytempo/ui/revisao.py:96
+#, python-brace-format
+msgid "vence em {intervalo}"
+msgstr "due in {intervalo}"
+
+#: waytempo/ui/revisao.py:98
+msgid "para hoje"
+msgstr "due today"
+
+#: waytempo/ui/revisao.py:101
+msgid "Editar"
+msgstr "Edit"
+
+#: waytempo/ui/revisao.py:110
+msgid "Apagar cartão?"
+msgstr "Delete card?"
+
+#: waytempo/ui/revisao.py:124
+#, python-brace-format
+msgid "Próximo cartão em {intervalo}."
+msgstr "Next card in {intervalo}."
+
+#: waytempo/ui/revisao.py:136
+msgid "Revisões do dia zeradas · +20 XP"
+msgstr "Today's reviews cleared · +20 XP"
+
+#: waytempo/ui/revisao.py:136
+msgid "Revisões do dia zeradas"
+msgstr "Today's reviews cleared"
+
+#: waytempo/ui/revisao.py:142
+msgid "Editar cartão"
+msgstr "Edit card"
+
+#: waytempo/ui/revisao.py:152
+msgid "Pergunta"
+msgstr "Question"
+
+#: waytempo/ui/revisao.py:155
+msgid "Resposta"
+msgstr "Answer"
+
+#: waytempo/ui/revisao.py:160
+msgid "Dica: uma ideia por cartão, com a pergunta escrita do jeito que você lembraria."
+msgstr "Tip: one idea per card, with the question written the way you'd remember it."
+
+#: waytempo/ui/revisao.py:186
+msgid "Preencha pergunta e resposta."
+msgstr "Fill in the question and the answer."
+
+#: waytempo/ui/revisao.py:193
+msgid "Cartão criado. Aparece na revisão de hoje."
+msgstr "Card created. It shows up in today's review."
+
+#: waytempo/ui/rotas.py:18
+msgid "Opcional. Melhora a ordem, as fases e o projeto final. O app funciona igual sem isso. O conteúdo da rota é enviado ao serviço que você configurar."
+msgstr "Optional. Improves the order, the phases and the final project. The app works the same without it. The route's content is sent to the service you set up."
+
+#: waytempo/ui/rotas.py:22
+msgid "Iniciante"
+msgstr "Beginner"
+
+#: waytempo/ui/rotas.py:23
+msgid "Intermediário"
+msgstr "Intermediate"
+
+#: waytempo/ui/rotas.py:24
+msgid "Avançado"
+msgstr "Advanced"
+
+#: waytempo/ui/rotas.py:29
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} h"
+
+#: waytempo/ui/rotas.py:67 waytempo/ui/rotas.py:103
+msgid "Importar de um link"
+msgstr "Import from a link"
+
+#: waytempo/ui/rotas.py:82
+msgid "Cole o endereço de um guia em Markdown, como o README de um repositório no GitHub. Os títulos viram fases e os itens com link viram tópicos. Nada é gravado antes da prévia."
+msgstr "Paste the address of a Markdown guide, such as the README of a GitHub repository. Headings become phases and linked items become topics. Nothing is saved before the preview."
+
+#: waytempo/ui/rotas.py:90
+msgid "Endereço"
+msgstr "Address"
+
+#: waytempo/ui/rotas.py:94
+msgid "Exemplo: github.com/usuario/repositorio"
+msgstr "Example: github.com/user/repository"
+
+#: waytempo/ui/rotas.py:97 waytempo/ui/trilha.py:572
+msgid "Baixando…"
+msgstr "Downloading…"
+
+#: waytempo/ui/rotas.py:101
+msgid "Ver prévia"
+msgstr "Preview"
+
+#: waytempo/ui/rotas.py:127
+msgid "Nenhum item com link foi encontrado nesse arquivo."
+msgstr "No linked items were found in that file."
+
+#: waytempo/ui/rotas.py:131
+msgid "Não deu para importar esse endereço."
+msgstr "Couldn't import that address."
+
+#: waytempo/ui/rotas.py:154
+msgid "Nome da rota"
+msgstr "Route name"
+
+#: waytempo/ui/rotas.py:160
+#, python-brace-format
+msgid "{h} horas estimadas"
+msgstr "{h} estimated hours"
+
+#: waytempo/ui/rotas.py:163
+msgid "Conteúdo"
+msgstr "Content"
+
+#: waytempo/ui/rotas.py:167
+#, python-brace-format
+msgid "Rascunho cru: as fases seguem os títulos do arquivo e cada tópico ganhou {h} horas estimadas."
+msgstr "Raw draft: phases follow the file's headings and each topic got {h} estimated hours."
+
+#: waytempo/ui/rotas.py:171
+msgid "Com a IA configurada nas Preferências (opcional), “Preparar rota” reorganiza as fases, a ordem, os pré-requisitos e as horas."
+msgstr "With AI set up in Preferences (optional), “Prepare route” reorganizes the phases, the order, the prerequisites and the hours."
+
+#: waytempo/ui/rotas.py:174
+msgid "Confira a licença da fonte antes de compartilhar a rota."
+msgstr "Check the source's license before sharing the route."
+
+#: waytempo/ui/rotas.py:177
+#, python-brace-format
+msgid "O arquivo é grande: só os primeiros {n} tópicos entraram."
+msgstr "The file is large: only the first {n} topics were included."
+
+#: waytempo/ui/rotas.py:179
+#, python-brace-format
+msgid "Seções ignoradas: {s}."
+msgstr "Ignored sections: {s}."
+
+#: waytempo/ui/rotas.py:180
+msgid "Antes de gravar"
+msgstr "Before saving"
+
+#: waytempo/ui/rotas.py:186 waytempo/ui/rotas.py:337
+msgid "Fases"
+msgstr "Phases"
+
+#: waytempo/ui/rotas.py:199
+msgid "Gravar rota"
+msgstr "Save route"
+
+#: waytempo/ui/rotas.py:200
+msgid "Prévia"
+msgstr "Preview"
+
+#: waytempo/ui/rotas.py:208 waytempo/ui/rotas.py:404
+#, python-brace-format
+msgid "Não deu para gravar: {e}"
+msgstr "Couldn't save: {e}"
+
+#: waytempo/ui/rotas.py:211
+#, python-brace-format
+msgid "Rota “{nome}” gravada."
+msgstr "Route “{nome}” saved."
+
+#: waytempo/ui/rotas.py:257
+msgid "Objetivo (ex.: primeiro emprego como desenvolvedor)"
+msgstr "Objective (e.g. first job as a developer)"
+
+#: waytempo/ui/rotas.py:269 waytempo/ui/rotas.py:273 waytempo/ui/rotas.py:473
+msgid "Serviço"
+msgstr "Service"
+
+#: waytempo/ui/rotas.py:273
+msgid "Não configurado. Abra Preferências › Estudo › IA (opcional)."
+msgstr "Not set up. Open Preferences › Study › AI (optional)."
+
+#: waytempo/ui/rotas.py:279
+msgid "Esperando a resposta do serviço. Pode levar alguns minutos."
+msgstr "Waiting for the service's response. This can take a few minutes."
+
+#: waytempo/ui/rotas.py:283
+msgid "Enviar"
+msgstr "Send"
+
+#: waytempo/ui/rotas.py:310
+#, python-brace-format
+msgid "A resposta foi recusada: {e}"
+msgstr "The response was rejected: {e}"
+
+#: waytempo/ui/rotas.py:312
+msgid "Não deu para preparar a rota com essa resposta."
+msgstr "Couldn't prepare the route with that response."
+
+#: waytempo/ui/rotas.py:338 waytempo/ui/rotas.py:345
+#, python-brace-format
+msgid "{antes} → {depois}"
+msgstr "{antes} → {depois}"
+
+#: waytempo/ui/rotas.py:350
+msgid "Fases novas"
+msgstr "New phases"
+
+#: waytempo/ui/rotas.py:357
+msgid "Tópicos que mudaram de fase"
+msgstr "Topics that changed phase"
+
+#: waytempo/ui/rotas.py:362
+msgid "Pré-requisitos novos"
+msgstr "New prerequisites"
+
+#: waytempo/ui/rotas.py:363
+#, python-brace-format
+msgid "depois de: {r}"
+msgstr "after: {r}"
+
+#: waytempo/ui/rotas.py:367
+msgid "Horas"
+msgstr "Hours"
+
+#: waytempo/ui/rotas.py:372
+msgid "Projetos finais"
+msgstr "Final projects"
+
+#: waytempo/ui/rotas.py:374
+#, python-brace-format
+msgid "Fase {f} · {n} requisito"
+msgid_plural "Fase {f} · {n} requisitos"
+msgstr[0] "Phase {f} · {n} requirement"
+msgstr[1] "Phase {f} · {n} requirements"
+
+#: waytempo/ui/rotas.py:380
+msgid "Ao aceitar, a versão atual fica guardada e pode ser restaurada no seletor de rotas."
+msgstr "When you accept, the current version is kept and can be restored from the route picker."
+
+#: waytempo/ui/rotas.py:385
+msgid "Aceitar"
+msgstr "Accept"
+
+#: waytempo/ui/rotas.py:386
+msgid "O que muda"
+msgstr "What changes"
+
+#: waytempo/ui/rotas.py:396
+#, python-brace-format
+msgid "e mais {n}"
+msgstr "and {n} more"
+
+#: waytempo/ui/rotas.py:407
+msgid "Rota preparada."
+msgstr "Route prepared."
+
+#: waytempo/ui/rotas.py:422
+msgid "Preparar rota…"
+msgstr "Prepare route…"
+
+#: waytempo/ui/rotas.py:427
+msgid "Versão anterior restaurada."
+msgstr "Previous version restored."
+
+#: waytempo/ui/rotas.py:430
+msgid "Restaurar versão anterior"
+msgstr "Restore previous version"
+
+#: waytempo/ui/rotas.py:439
+msgid "Rota removida."
+msgstr "Route removed."
+
+#: waytempo/ui/rotas.py:444
+#, python-brace-format
+msgid "Remover “{nome}”?"
+msgstr "Remove “{nome}”?"
+
+#: waytempo/ui/rotas.py:445
+msgid "A rota importada sai da lista. O histórico de estudo dela continua no registro."
+msgstr "The imported route leaves the list. Its study history stays in the log."
+
+#: waytempo/ui/rotas.py:451
+msgid "Remover…"
+msgstr "Remove…"
+
+#: waytempo/ui/rotas.py:454
+msgid "Mais ações"
+msgstr "More actions"
+
+#: waytempo/ui/rotas.py:462
+msgid "IA (opcional)"
+msgstr "AI (optional)"
+
+#: waytempo/ui/rotas.py:474
+msgid "Nenhum"
+msgstr "None"
+
+#: waytempo/ui/rotas.py:479
+msgid "Endereço base"
+msgstr "Base address"
+
+#: waytempo/ui/rotas.py:482
+msgid "Modelo"
+msgstr "Model"
+
+#: waytempo/ui/rotas.py:485 waytempo/ui/rotas.py:535
+msgid "Chave"
+msgstr "Key"
+
+#: waytempo/ui/rotas.py:488
+msgid "Apagar a chave do chaveiro"
+msgstr "Delete the key from the keyring"
+
+#: waytempo/ui/rotas.py:495
+msgid "Testar conexão"
+msgstr "Test connection"
+
+#: waytempo/ui/rotas.py:495
+msgid "Faz uma chamada mínima ao serviço."
+msgstr "Makes a minimal call to the service."
+
+#: waytempo/ui/rotas.py:498
+msgid "Testar"
+msgstr "Test"
+
+#: waytempo/ui/rotas.py:535
+msgid "Chave (guardada no chaveiro)"
+msgstr "Key (stored in the keyring)"
+
+#: waytempo/ui/rotas.py:544
+msgid "Configure o endereço base antes da chave."
+msgstr "Set the base address before the key."
+
+#: waytempo/ui/rotas.py:562
+msgid "Testando…"
+msgstr "Testing…"
+
+#: waytempo/ui/rotas.py:568
+msgid "Funcionou."
+msgstr "It worked."
+
+#: waytempo/ui/rotas.py:572
+msgid "O teste falhou."
+msgstr "The test failed."
+
+#: waytempo/ui/trilha.py:33
+msgid "Roteiro"
+msgstr "Route"
+
+#: waytempo/ui/trilha.py:34
+msgid "Árvore"
+msgstr "Tree"
+
+#: waytempo/ui/trilha.py:71
+#, python-brace-format
+msgid "Fase {n} · {nome}"
+msgstr "Phase {n} · {nome}"
+
+#: waytempo/ui/trilha.py:92
+#, python-brace-format
+msgid "{feitas:.0f} de {total:.0f} h · {meses}"
+msgstr "{feitas:.0f} of {total:.0f} h · {meses}"
+
+#: waytempo/ui/trilha.py:115
+msgid "Como seguir esta fase"
+msgstr "How to follow this phase"
+
+#: waytempo/ui/trilha.py:126
+#, python-brace-format
+msgid "{trilha} · {horas:g} h"
+msgstr "{trilha} · {horas:g} h"
+
+#: waytempo/ui/trilha.py:138
+msgid "agora"
+msgstr "now"
+
+#: waytempo/ui/trilha.py:165
+msgid "Extras"
+msgstr "Extras"
+
+#: waytempo/ui/trilha.py:167
+msgid "opcional · não conta na trilha, na meta nem no chefão"
+msgstr "optional · doesn't count toward the path, the goal or the boss"
+
+#: waytempo/ui/trilha.py:169
+msgid "opcional · não conta na trilha, na meta nem no projeto"
+msgstr "optional · doesn't count toward the path, the goal or the project"
+
+#: waytempo/ui/trilha.py:214
+#, python-brace-format
+msgid "{n}º no roteiro"
+msgstr "#{n} on the route"
+
+#: waytempo/ui/trilha.py:222
+#, python-brace-format
+msgid "{horas:g}h"
+msgstr "{horas:g}h"
+
+#: waytempo/ui/trilha.py:227
+#, python-brace-format
+msgid "Depois de: {topicos}"
+msgstr "After: {topicos}"
+
+#: waytempo/ui/trilha.py:237
+msgid "Chefão"
+msgstr "Boss"
+
+#: waytempo/ui/trilha.py:254
+msgid "libera com a fase anterior em 80%"
+msgstr "unlocks when the previous phase reaches 80%"
+
+#: waytempo/ui/trilha.py:258
+msgid "derrotado"
+msgstr "defeated"
+
+#: waytempo/ui/trilha.py:258
+#, python-brace-format
+msgid "vida {n}%"
+msgstr "health {n}%"
+
+#: waytempo/ui/trilha.py:266
+msgid "dormindo"
+msgstr "asleep"
+
+#: waytempo/ui/trilha.py:267
+msgid "acorda com a fase anterior em 80%"
+msgstr "wakes up when the previous phase reaches 80%"
+
+#: waytempo/ui/trilha.py:275
+#, python-brace-format
+msgid "−{n} de vida"
+msgstr "−{n} health"
+
+#: waytempo/ui/trilha.py:278
+#, python-brace-format
+msgid "confere sozinho em {repo}"
+msgstr "checked automatically in {repo}"
+
+#: waytempo/ui/trilha.py:280
+msgid "confere sozinho quando houver repositório vinculado"
+msgstr "checked automatically once a repository is linked"
+
+#: waytempo/ui/trilha.py:293
+#, python-brace-format
+msgid "Repositório: {repo}"
+msgstr "Repository: {repo}"
+
+#: waytempo/ui/trilha.py:293
+msgid "Sem repositório vinculado a esta fase."
+msgstr "No repository linked to this phase."
+
+#: waytempo/ui/trilha.py:299
+msgid "Vincular repositório"
+msgstr "Link repository"
+
+#: waytempo/ui/trilha.py:332
+#, python-brace-format
+msgid "Fase {n} · {trilha} · {horas:g} h estimadas"
+msgstr "Phase {n} · {trilha} · {horas:g} h estimated"
+
+#: waytempo/ui/trilha.py:344
+#, python-brace-format
+msgid "{tempo} de foco registrados neste tópico"
+msgstr "{tempo} of focus logged on this topic"
+
+#: waytempo/ui/trilha.py:352
+msgid "Estudar agora"
+msgstr "Study now"
+
+#: waytempo/ui/trilha.py:360
+msgid "Reabrir"
+msgstr "Reopen"
+
+#: waytempo/ui/trilha.py:364
+msgid "Concluir tópico"
+msgstr "Complete topic"
+
+#: waytempo/ui/trilha.py:368
+msgid "Fazer deste o próximo passo"
+msgstr "Make this the next step"
+
+#: waytempo/ui/trilha.py:373
+#, python-brace-format
+msgid "Sugestão de ordem: antes vem {topicos}. Nada impede de começar já."
+msgstr "Suggested order: {topicos} comes first. Nothing stops you from starting now."
+
+#: waytempo/ui/trilha.py:382
+msgid "Material"
+msgstr "Material"
+
+#: waytempo/ui/trilha.py:384
+msgid "Onde programar"
+msgstr "Where to code"
+
+#: waytempo/ui/trilha.py:397
+msgid "Travou?"
+msgstr "Stuck?"
+
+#: waytempo/ui/trilha.py:398
+msgid "Empacar faz parte. Pergunte a quem já passou por isso, mostrando o que tentou."
+msgstr "Getting stuck is part of it. Ask people who've been there, and show what you tried."
+
+#: waytempo/ui/trilha.py:401
+#, python-brace-format
+msgid "Pedir ajuda: {lugar}"
+msgstr "Ask for help: {lugar}"
+
+#: waytempo/ui/trilha.py:409
+msgid "Apoio"
+msgstr "Support"
+
+#: waytempo/ui/trilha.py:411
+msgid "Downloads gratuitos"
+msgstr "Free downloads"
+
+#: waytempo/ui/trilha.py:417
+#, python-brace-format
+msgid "Licença {licenca}"
+msgstr "License {licenca}"
+
+#: waytempo/ui/trilha.py:422
+msgid "Baixar"
+msgstr "Download"
+
+#: waytempo/ui/trilha.py:431
+msgid "Exercícios"
+msgstr "Exercises"
+
+#: waytempo/ui/trilha.py:432
+#, python-format
+msgid "Evidência (link do commit, print, gist) é opcional e dá +50% de XP."
+msgstr "Evidence (commit link, screenshot, gist) is optional and gives +50% XP."
+
+#: waytempo/ui/trilha.py:434
+msgid "Evidência (link do commit, print, gist) é opcional."
+msgstr "Evidence (commit link, screenshot, gist) is optional."
+
+#: waytempo/ui/trilha.py:440
+msgid "feito · com evidência"
+msgstr "done · with evidence"
+
+#: waytempo/ui/trilha.py:442
+msgid "feito"
+msgstr "done"
+
+#: waytempo/ui/trilha.py:450
+msgid "Abrir enunciado"
+msgstr "Open instructions"
+
+#: waytempo/ui/trilha.py:463
+msgid "Anotação"
+msgstr "Note"
+
+#: waytempo/ui/trilha.py:465
+msgid "XP de anotação recebido"
+msgstr "Note XP earned"
+
+#: waytempo/ui/trilha.py:465
+msgid "5 linhas suas rendem +15 XP"
+msgstr "5 lines of your own earn +15 XP"
+
+#: waytempo/ui/trilha.py:493
+msgid "Criar cartão da seleção"
+msgstr "Create card from selection"
+
+#: waytempo/ui/trilha.py:521
+#, python-brace-format
+msgid "+10 XP · {titulo}"
+msgstr "+10 XP · {titulo}"
+
+#: waytempo/ui/trilha.py:523
+#, python-brace-format
+msgid "Tópico concluído · {titulo}"
+msgstr "Topic completed · {titulo}"
+
+#: waytempo/ui/trilha.py:537
+msgid "Exercício feito"
+msgstr "Exercise done"
+
+#: waytempo/ui/trilha.py:538
+#, python-format
+msgid "Quer anexar uma evidência? É opcional e vale +50% de XP."
+msgstr "Attach evidence? It’s optional and worth +50% XP."
+
+#: waytempo/ui/trilha.py:540
+msgid "Quer anexar uma evidência? É opcional."
+msgstr "Attach evidence? It’s optional."
+
+#: waytempo/ui/trilha.py:542
+msgid "Link do commit, gist ou caminho do print"
+msgstr "Commit link, gist or screenshot path"
+
+#: waytempo/ui/trilha.py:545
+msgid "Sem evidência"
+msgstr "No evidence"
+
+#: waytempo/ui/trilha.py:559
+#, python-brace-format
+msgid "+{xp} XP · {titulo}"
+msgstr "+{xp} XP · {titulo}"
+
+#: waytempo/ui/trilha.py:563
+#, python-brace-format
+msgid "Exercício registrado · {titulo}"
+msgstr "Exercise logged · {titulo}"
+
+#: waytempo/ui/trilha.py:590
+#, python-brace-format
+msgid "Não deu para baixar: {erro}"
+msgstr "Couldn't download: {erro}"
+
+#: waytempo/ui/trilha.py:592
+#, python-brace-format
+msgid "Salvo em Materiais: {arquivo}"
+msgstr "Saved to Materials: {arquivo}"
+
+#: data/conquistas.toml
+msgid "Primeiro passo"
+msgstr "First step"
+
+#: data/conquistas.toml
+msgid "Concluir o primeiro tópico da trilha."
+msgstr "Finish the first topic of the path."
+
+#: data/conquistas.toml
+msgid "Primeiro commit"
+msgstr "First commit"
+
+#: data/conquistas.toml
+msgid "Fazer o primeiro commit num repositório da trilha."
+msgstr "Make the first commit in a path repository."
+
+#: data/conquistas.toml
+msgid "Mão na massa"
+msgstr "Hands on"
+
+#: data/conquistas.toml
+msgid "Resolver o primeiro exercício."
+msgstr "Solve the first exercise."
+
+#: data/conquistas.toml
+msgid "Memória de longo prazo"
+msgstr "Long-term memory"
+
+#: data/conquistas.toml
+msgid "Criar o primeiro flashcard."
+msgstr "Create the first flashcard."
+
+#: data/conquistas.toml
+msgid "Dez horas"
+msgstr "Ten hours"
+
+#: data/conquistas.toml
+msgid "Somar 10 horas de foco."
+msgstr "Reach 10 hours of focus."
+
+#: data/conquistas.toml
+msgid "7 dias de foco"
+msgstr "7 days of focus"
+
+#: data/conquistas.toml
+msgid "Cumprir a meta por 7 dias seguidos (dias sem meta não quebram)."
+msgstr "Meet the goal 7 days in a row (days without a goal don't break it)."
+
+#: data/conquistas.toml
+msgid "Semana fechada"
+msgstr "Week complete"
+
+#: data/conquistas.toml
+msgid "Cumprir a meta de uma semana inteira."
+msgstr "Meet the goal for a whole week."
+
+#: data/conquistas.toml
+msgid "Cem horas"
+msgstr "One hundred hours"
+
+#: data/conquistas.toml
+msgid "Somar 100 horas de foco."
+msgstr "Reach 100 hours of focus."
+
+#: data/conquistas.toml
+msgid "Um mês firme"
+msgstr "A solid month"
+
+#: data/conquistas.toml
+msgid "Sequência de 30 dias."
+msgstr "30-day streak."
+
+#: data/conquistas.toml
+msgid "25 no Exercism"
+msgstr "25 on Exercism"
+
+#: data/conquistas.toml
+msgid "Enviar 25 exercícios pelo Exercism."
+msgstr "Submit 25 exercises on Exercism."
+
+#: data/conquistas.toml
+msgid "Cem commits"
+msgstr "One hundred commits"
+
+#: data/conquistas.toml
+msgid "Chegar a 100 commits nos repositórios da trilha."
+msgstr "Reach 100 commits in the path repositories."
+
+#: data/conquistas.toml
+msgid "Revisões em dia por 30 dias"
+msgstr "Reviews up to date for 30 days"
+
+#: data/conquistas.toml
+msgid "Zerar as revisões do dia 30 dias seguidos."
+msgstr "Clear the day's reviews 30 days in a row."
+
+#: data/conquistas.toml
+msgid "100 exercícios no Exercism"
+msgstr "100 exercises on Exercism"
+
+#: data/conquistas.toml
+msgid "Enviar 100 exercícios pelo Exercism."
+msgstr "Submit 100 exercises on Exercism."
+
+#: data/conquistas.toml
+msgid "Doze semanas fechadas"
+msgstr "Twelve weeks complete"
+
+#: data/conquistas.toml
+msgid "Cumprir a meta semanal em 12 semanas."
+msgstr "Meet the weekly goal in 12 weeks."
+
+#: data/conquistas.toml
+msgid "Cem dias"
+msgstr "One hundred days"
+
+#: data/conquistas.toml
+msgid "Sequência de 100 dias."
+msgstr "100-day streak."
+
+#: data/conquistas.toml
+msgid "Waytempo completa"
+msgstr "Waytempo complete"
+
+#: data/conquistas.toml
+msgid "Concluir a trilha inteira."
+msgstr "Finish the whole path."
+
+#: data/escala-padrao.toml
+msgid "Indisponível"
+msgstr "Unavailable"
+
+#: data/escala-padrao.toml
+msgid "Férias"
+msgstr "Vacation"
+
+#: data/escala-padrao.toml
+msgid "Folga"
+msgstr "Rest day"
+
+#: data/escala-padrao.toml
+msgid "Trabalho"
+msgstr "Work"

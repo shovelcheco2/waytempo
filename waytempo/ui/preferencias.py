@@ -11,12 +11,23 @@ from gi.repository import Adw, GLib, Gtk
 from ..config import RAIZ_APP
 from ..core import datas
 from ..core.catalogo import e_do_usuario
+from ..i18n import N_
 from ..integracoes import ferramentas, git_estudos, github
 from ..integracoes.processo import tem
 from .assistente import nome_idioma
 from .comum import botao, confirmar, modo_jogo
 from .inicio import aviso_opcional
 from .rotas import GrupoIA
+
+_NOMES_ATALHOS = {
+    "sessao": N_("Iniciar ou encerrar sessão"),
+    "pausar": N_("Pausar ou retomar"),
+    "terminal": N_("Abrir terminal na pasta do projeto"),
+    "vscode": N_("Abrir o editor na pasta do projeto"),
+    "novo-cartao": N_("Novo cartão"),
+    "preferencias": N_("Preferências"),
+    "sincronizar": N_("Sincronizar"),
+}
 
 SCRIPT_SETUP = RAIZ_APP / "scripts" / "setup-ambiente.sh"
 
@@ -96,12 +107,14 @@ class Preferencias(Adw.PreferencesDialog):
         r.add_suffix(b)
         g.add(r)
         inicio = Adw.EntryRow(
-            title=_("Início oficial da trilha (dd/mm/aaaa)"), text=datas.br(self.cfg.inicio), show_apply_button=True
+            title=_("Início oficial da trilha ({formato})").format(formato=datas.formato()),
+            text=datas.br(self.cfg.inicio),
+            show_apply_button=True,
         )
         inicio.connect("apply", self._inicio)
         g.add(inicio)
         prazo = Adw.EntryRow(
-            title=_("Prazo (dd/mm/aaaa; vazio = no seu ritmo)"),
+            title=_("Prazo ({formato}; vazio = no seu ritmo)").format(formato=datas.formato()),
             text=datas.br(self.cfg.prazo) if self.cfg.prazo else "",
             show_apply_button=True,
         )
@@ -197,7 +210,7 @@ class Preferencias(Adw.PreferencesDialog):
         try:
             d = datas.ler(w.get_text())
         except ValueError:
-            self.add_toast(Adw.Toast(title=_("Data inválida. Use dd/mm/aaaa.")))
+            self.add_toast(Adw.Toast(title=_("Data inválida. Use {formato}.").format(formato=datas.formato())))
             return
         self.cfg.definir("geral", "inicio", d.isoformat())
         w.set_text(datas.br(d))
@@ -210,7 +223,7 @@ class Preferencias(Adw.PreferencesDialog):
         try:
             d = datas.ler(texto)
         except ValueError:
-            self.add_toast(Adw.Toast(title=_("Data inválida. Use dd/mm/aaaa.")))
+            self.add_toast(Adw.Toast(title=_("Data inválida. Use {formato}.").format(formato=datas.formato())))
             return
         if d < date.today():
             self.add_toast(Adw.Toast(title=_("O prazo já passou.")))
@@ -343,7 +356,9 @@ class Preferencias(Adw.PreferencesDialog):
             ok, chave, mods = Gtk.accelerator_parse(teclas)
             g2.add(
                 Adw.ActionRow(
-                    use_markup=False, title=acao, subtitle=Gtk.accelerator_get_label(chave, mods) if ok else teclas
+                    use_markup=False,
+                    title=_(_NOMES_ATALHOS[acao]) if acao in _NOMES_ATALHOS else acao,
+                    subtitle=Gtk.accelerator_get_label(chave, mods) if ok else teclas,
                 )
             )
         p.add(g2)
