@@ -1,0 +1,1021 @@
+msgid "meta feita"
+msgstr "goal met"
+
+msgid "hoje"
+msgstr "today"
+
+msgid "dá para compensar na semana"
+msgstr "can still be made up this week"
+
+msgid "a semana compensou"
+msgstr "made up by the week"
+
+msgid "ficou para trás"
+msgstr "fell behind"
+
+msgid "congelamento usado"
+msgstr "freeze used"
+
+msgid "dia livre"
+msgstr "day off"
+
+msgid "sem meta"
+msgstr "no goal"
+
+msgid "Agenda"
+msgstr "Schedule"
+
+msgid "Mês anterior"
+msgstr "Previous month"
+
+msgid "Próximo mês"
+msgstr "Next month"
+
+msgid "Hoje"
+msgstr "Today"
+
+#, python-brace-format
+msgid "Agenda: {estado}"
+msgstr "Calendar: {estado}"
+
+msgid "_Pintar"
+msgstr "_Paint"
+
+msgid "Marcar o tipo de vários dias de uma vez"
+msgstr "Set the type of several days at once"
+
+msgid "Atualizar"
+msgstr "Refresh"
+
+msgid "Configurar agenda"
+msgstr "Set up calendar"
+
+msgid "Modo pintar: clique ou arraste sobre os dias do mês para selecionar; Shift+clique pega um intervalo. No teclado, as setas andam, Espaço marca o dia e Enter vai para os tipos. Depois escolha o tipo na barra de baixo. Dias passados também podem ser corrigidos."
+msgstr "Paint mode: click or drag over the days of the month to select them; Shift+click selects a range. On the keyboard, the arrow keys move, Space marks the day and Enter goes to the types. Then pick the type in the bar below. Past days can be corrected too."
+
+msgid "Semana atual"
+msgstr "This week"
+
+#, python-brace-format
+msgid "{feito} de {meta}"
+msgstr "{feito} of {meta}"
+
+msgid "Se a semana fechar a meta, os dias que ficaram para trás são compensados e a sequência não quebra."
+msgstr "If the week reaches its goal, the days that fell behind are made up and the streak doesn't break."
+
+msgid "Códigos da agenda"
+msgstr "Calendar codes"
+
+msgid "Clique num dia para comprar folga ou corrigir a escala."
+msgstr "Click a day to buy a rest day or correct the shift pattern."
+
+msgid "Clique num dia para tirar o dia livre ou corrigir a escala."
+msgstr "Click a day to take it off or correct the shift pattern."
+
+#, python-brace-format
+msgid "{codigos}. {ajuda}"
+msgstr "{codigos}. {ajuda}"
+
+msgid "livre"
+msgstr "off"
+
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} min"
+
+#, python-brace-format
+msgid "meta {n}"
+msgstr "goal {n}"
+
+msgid "Selecione pelo menos um dia."
+msgstr "Select at least one day."
+
+msgid "selecionado"
+msgstr "selected"
+
+#, python-brace-format
+msgid "Marcar os dias selecionados como {tipo}"
+msgstr "Mark the selected days as {tipo}"
+
+msgid "Limpar ajuste"
+msgstr "Clear adjustment"
+
+msgid "Volta os dias selecionados para a agenda e o ciclo da escala"
+msgstr "Returns the selected days to the calendar and the shift cycle"
+
+msgid "Cancelar"
+msgstr "Cancel"
+
+#, python-brace-format
+msgid "{n} dia selecionado"
+msgid_plural "{n} dias selecionados"
+msgstr[0] "{n} day selected"
+msgstr[1] "{n} days selected"
+
+msgid "Esses dias já estavam assim"
+msgstr "Those days were already set that way"
+
+#, python-brace-format
+msgid "{n} dia voltou para a escala"
+msgid_plural "{n} dias voltaram para a escala"
+msgstr[0] "{n} day returned to the shift pattern"
+msgstr[1] "{n} days returned to the shift pattern"
+
+#, python-brace-format
+msgid "{n} dia marcado como {tipo}"
+msgid_plural "{n} dias marcados como {tipo}"
+msgstr[0] "{n} day marked as {tipo}"
+msgstr[1] "{n} days marked as {tipo}"
+
+#, python-brace-format
+msgid "{dia_semana} {dia}"
+msgstr "{dia_semana} {dia}"
+
+msgid "pela agenda"
+msgstr "from the calendar"
+
+msgid "ajuste manual"
+msgstr "manual adjustment"
+
+msgid "feriado"
+msgstr "holiday"
+
+msgid "escala fixa"
+msgstr "fixed shift pattern"
+
+msgid "Meta"
+msgstr "Goal"
+
+#, python-brace-format
+msgid "{feito} / {meta} min"
+msgstr "{feito} / {meta} min"
+
+#, python-brace-format
+msgid "{feito} min · sem meta"
+msgstr "{feito} min · no goal"
+
+msgid "Loja"
+msgstr "Shop"
+
+#, python-brace-format
+msgid "Você tem {n} moeda."
+msgid_plural "Você tem {n} moedas."
+msgstr[0] "You have {n} coin."
+msgstr[1] "You have {n} coins."
+
+msgid "Comprar dia livre"
+msgstr "Buy a day off"
+
+msgid "Zera a meta do dia. Do 4º na mesma semana em diante custa 50% a mais."
+msgstr "Clears the day's goal. From the 4th in the same week on, it costs 50% more."
+
+msgid "Meia meta"
+msgstr "Half goal"
+
+msgid "Corta a meta do dia pela metade."
+msgstr "Cuts the day's goal in half."
+
+#, python-brace-format
+msgid "{n} moeda"
+msgid_plural "{n} moedas"
+msgstr[0] "{n} coin"
+msgstr[1] "{n} coins"
+
+msgid "Trocar a meta para outro dia"
+msgstr "Move the goal to another day"
+
+#, python-brace-format
+msgid "Leva a meta inteira para outro dia da semana · {n} moeda"
+msgid_plural "Leva a meta inteira para outro dia da semana · {n} moedas"
+msgstr[0] "Moves the whole goal to another day of the week · {n} coin"
+msgstr[1] "Moves the whole goal to another day of the week · {n} coins"
+
+msgid "Trocar"
+msgstr "Move"
+
+msgid "Corrigir a escala"
+msgstr "Correct the shift pattern"
+
+msgid "Use quando a agenda não tiver o código certo. A correção vale só para este dia."
+msgstr "Use this when the calendar doesn't have the right code. The correction applies to this day only."
+
+msgid "Automático (agenda e escala)"
+msgstr "Automatic (calendar and shift pattern)"
+
+msgid "Tipo do dia"
+msgstr "Day type"
+
+#, python-brace-format
+msgid "{titulo}: −{n} moeda"
+msgid_plural "{titulo}: −{n} moedas"
+msgstr[0] "{titulo}: −{n} coin"
+msgstr[1] "{titulo}: −{n} coins"
+
+#, python-brace-format
+msgid "{titulo}?"
+msgstr "{titulo}?"
+
+#, python-brace-format
+msgid "{data} · {n} moeda."
+msgid_plural "{data} · {n} moedas."
+msgstr[0] "{data} · {n} coin."
+msgstr[1] "{data} · {n} coins."
+
+msgid "Comprar"
+msgstr "Buy"
+
+#, python-brace-format
+msgid "Meta levada para {dia}"
+msgstr "Goal moved to {dia}"
+
+msgid "Dia livre"
+msgstr "Day off"
+
+msgid "A meta deste dia está zerada."
+msgstr "This day's goal is cleared."
+
+msgid "Desfazer"
+msgstr "Undo"
+
+msgid "Tirar o dia livre"
+msgstr "Take the day off"
+
+msgid "Zera a meta do dia, sem custo."
+msgstr "Clears the day's goal, at no cost."
+
+msgid "Liberar"
+msgstr "Take off"
+
+msgid "Esse dia já não tem meta."
+msgstr "This day has no goal."
+
+msgid "Preferências"
+msgstr "Preferences"
+
+msgid "Estudo"
+msgstr "Study"
+
+msgid "Rota"
+msgstr "Route"
+
+msgid "Meta diária por tipo de dia"
+msgstr "Daily goal by day type"
+
+msgid "Em minutos."
+msgstr "In minutes."
+
+msgid "Modo jogo"
+msgstr "Game mode"
+
+msgid "XP, moedas, loja, chefões e conquistas"
+msgstr "XP, coins, shop, bosses and achievements"
+
+msgid "Pomodoro"
+msgstr "Pomodoro"
+
+msgid "O modo livre conta o tempo e sugere uma pausa de 1/5 do bloco."
+msgstr "Free mode counts the time and suggests a break of 1/5 of the block."
+
+msgid "Foco"
+msgstr "Focus"
+
+msgid "minutos"
+msgstr "minutes"
+
+msgid "Pausa curta"
+msgstr "Short break"
+
+msgid "Pausa longa"
+msgstr "Long break"
+
+msgid "Blocos até a pausa longa"
+msgstr "Blocks before the long break"
+
+msgid "Escala"
+msgstr "Shift pattern"
+
+msgid "Feriados nacionais"
+msgstr "National holidays"
+
+msgid "Dias de trabalho viram folga nos feriados nacionais"
+msgstr "Work days become rest days on national holidays"
+
+msgid "Carnaval e Corpus Christi"
+msgstr "Carnival and Corpus Christi"
+
+msgid "Pontos facultativos também viram folga"
+msgstr "Optional holidays also become rest days"
+
+msgid "Endereço secreto iCal, guardado no chaveiro"
+msgstr "Secret iCal address, stored in the keyring"
+
+msgid "Configurar"
+msgstr "Set up"
+
+msgid "Início oficial da trilha (dd/mm/aaaa)"
+msgstr "Official path start (dd/mm/yyyy)"
+
+msgid "Prazo (dd/mm/aaaa; vazio = no seu ritmo)"
+msgstr "Deadline (dd/mm/yyyy; empty = at your own pace)"
+
+msgid "Notificações"
+msgstr "Notifications"
+
+#, python-brace-format
+msgid "Lembretes gentis. Nenhum em dia de {tipos}."
+msgstr "Gentle reminders. None on {tipos} days."
+
+msgid "Lembretes gentis."
+msgstr "Gentle reminders."
+
+msgid "Fim de bloco, lembrete da noite e revisões"
+msgstr "End of block, evening reminder and reviews"
+
+msgid "Lembrete da meta (HH:MM)"
+msgstr "Goal reminder (HH:MM)"
+
+msgid "Avisar revisões a partir de"
+msgstr "Notify about reviews from"
+
+msgid "cartões pendentes"
+msgstr "pending cards"
+
+msgid "Lembrar de commit depois de"
+msgstr "Remind to commit after"
+
+msgid "dias sem commit no projeto da fase"
+msgstr "days without a commit in the phase project"
+
+msgid "Trocar rota"
+msgstr "Change route"
+
+msgid "Idioma e licença"
+msgstr "Language and license"
+
+msgid "Origem"
+msgstr "Source"
+
+msgid "Preparar rota"
+msgstr "Prepare route"
+
+msgid "Reorganiza a rota importada com o serviço configurado em IA (opcional)."
+msgstr "Reorganizes the imported route with the service set up under AI (optional)."
+
+msgid "Preparar…"
+msgstr "Prepare…"
+
+msgid "Data inválida. Use dd/mm/aaaa."
+msgstr "Invalid date. Use dd/mm/yyyy."
+
+msgid "O prazo já passou."
+msgstr "The deadline has passed."
+
+msgid "Dados"
+msgstr "Data"
+
+msgid "Pastas"
+msgstr "Folders"
+
+msgid "Estudos"
+msgstr "Studies"
+
+msgid "Anotações"
+msgstr "Notes"
+
+msgid "Materiais"
+msgstr "Materials"
+
+msgid "Certificados"
+msgstr "Certificates"
+
+msgid "Backups"
+msgstr "Backups"
+
+msgid "Projetos da trilha"
+msgstr "Path projects"
+
+msgid "Sincronização entre computadores"
+msgstr "Sync between computers"
+
+msgid "A pasta Estudos vira um repositório privado no GitHub: anotações, certificados e progresso vão juntos. Materiais e backups ficam de fora."
+msgstr "The Studies folder becomes a private GitHub repository: notes, certificates and progress go along. Materials and backups are left out."
+
+msgid "Para sincronizar entre computadores, instale o git."
+msgstr "To sync between computers, install git."
+
+msgid "Sincronizar"
+msgstr "Sync"
+
+msgid "Puxa ao abrir, envia ao fechar"
+msgstr "Pulls on open, pushes on close"
+
+msgid "Repositório"
+msgstr "Repository"
+
+msgid "configurado"
+msgstr "set up"
+
+msgid "Criar repositório privado “estudos”"
+msgstr "Create private repository “estudos”"
+
+msgid "No GitHub, pela sua conta do gh"
+msgstr "On GitHub, through your gh account"
+
+msgid "Criar"
+msgstr "Create"
+
+msgid "Backup semanal"
+msgstr "Weekly backup"
+
+msgid "Zip na pasta Backups"
+msgstr "Zip in the Backups folder"
+
+msgid "Manter backups"
+msgstr "Keep backups"
+
+msgid "os mais recentes"
+msgstr "the most recent ones"
+
+msgid "Requer o GitHub CLI (gh) com login"
+msgstr "Requires GitHub CLI (gh) signed in"
+
+#, python-brace-format
+msgid "Pronto: {msg}"
+msgstr "Done: {msg}"
+
+#, python-brace-format
+msgid "Não deu: {erro}"
+msgstr "Failed: {erro}"
+
+msgid "Criar repositório privado?"
+msgstr "Create private repository?"
+
+msgid "Cria “estudos” (privado) na sua conta do GitHub e envia a pasta Estudos, sem Materiais e Backups."
+msgstr "Creates “estudos” (private) on your GitHub account and pushes the Studies folder, without Materials and Backups."
+
+msgid "Ferramentas"
+msgstr "Tools"
+
+msgid "Instaladas"
+msgstr "Installed"
+
+msgid "Faltou algo? O instalador abre num terminal visível e a senha é você quem digita."
+msgstr "Missing something? The installer opens in a visible terminal and you type the password yourself."
+
+msgid "não encontrado"
+msgstr "not found"
+
+msgid "Instalar"
+msgstr "Install"
+
+msgid "Atalhos"
+msgstr "Shortcuts"
+
+msgid "Edite em ~/.config/waytempo/config.toml, seção [atalhos]. Ctrl+1 a Ctrl+9 trocam de tela."
+msgstr "Edit in ~/.config/waytempo/config.toml, section [atalhos]. Ctrl+1 to Ctrl+9 switch screens."
+
+#, python-brace-format
+msgid "Repositório da Fase {n}"
+msgstr "Phase {n} repository"
+
+msgid "O Waytempo lê os commits desse repositório pelo GitHub CLI (XP e requisitos automáticos do chefão)."
+msgstr "Waytempo reads this repository's commits through GitHub CLI (XP and automatic boss requirements)."
+
+msgid "O Waytempo lê os commits desse repositório pelo GitHub CLI (requisitos automáticos do projeto)."
+msgstr "Waytempo reads this repository's commits through GitHub CLI (automatic project requirements)."
+
+msgid "Usar um que já existe"
+msgstr "Use an existing one"
+
+msgid "Carregando…"
+msgstr "Loading…"
+
+msgid "Repositório (dono/nome)"
+msgstr "Repository (owner/name)"
+
+msgid "Pasta local (opcional)"
+msgstr "Local folder (optional)"
+
+msgid "Vincular"
+msgstr "Link"
+
+msgid "Criar um novo, privado"
+msgstr "Create a new private one"
+
+msgid "Cria no GitHub com README e clona na pasta de projetos."
+msgstr "Creates it on GitHub with a README and clones it into the projects folder."
+
+msgid "Nome"
+msgstr "Name"
+
+msgid "Criar repositório privado"
+msgstr "Create private repository"
+
+#, python-brace-format
+msgid "Projeto da Fase {n}: {nome}"
+msgstr "Phase {n} project: {nome}"
+
+msgid "Nenhum repositório"
+msgstr "No repositories"
+
+msgid "Escreva o repositório como dono/nome."
+msgstr "Write the repository as owner/name."
+
+msgid "Essa pasta não existe."
+msgstr "That folder doesn't exist."
+
+#, python-brace-format
+msgid "Fase {n} vinculada a {repo}"
+msgstr "Phase {n} linked to {repo}"
+
+msgid "Criando…"
+msgstr "Creating…"
+
+msgid "erro"
+msgstr "error"
+
+#, python-brace-format
+msgid "Criado e clonado em {pasta}"
+msgstr "Created and cloned into {pasta}"
+
+msgid "O Waytempo lê só as exceções da escala (os códigos do seu perfil) pelo endereço secreto iCal da agenda. No Google Agenda: Configurações → sua agenda → Integrar agenda → “Endereço secreto no formato iCal”. O endereço fica no chaveiro do GNOME, nunca em arquivo."
+msgstr "Waytempo reads only the exceptions to the shift pattern (your profile's codes) through the calendar's secret iCal address. In Google Calendar: Settings → your calendar → Integrate calendar → “Secret address in iCal format”. The address is kept in the GNOME keyring, never in a file."
+
+msgid "Usar a agenda"
+msgstr "Use the calendar"
+
+msgid "Endereço secreto iCal"
+msgstr "Secret iCal address"
+
+msgid "Endereço secreto iCal (já guardado; cole outro para trocar)"
+msgstr "Secret iCal address (already saved; paste another to replace it)"
+
+msgid "Esquecer endereço"
+msgstr "Forget address"
+
+msgid "Salvar"
+msgstr "Save"
+
+msgid "Não consegui gravar no chaveiro do GNOME."
+msgstr "Couldn't save to the GNOME keyring."
+
+msgid "Agenda configurada. Lendo eventos…"
+msgstr "Calendar set up. Reading events…"
+
+msgid "Endereço apagado do chaveiro."
+msgstr "Address removed from the keyring."
+
+msgid "Opcional. Melhora a ordem, as fases e o projeto final. O app funciona igual sem isso. O conteúdo da rota é enviado ao serviço que você configurar."
+msgstr "Optional. Improves the order, the phases and the final project. The app works the same without it. The route's content is sent to the service you set up."
+
+msgid "Iniciante"
+msgstr "Beginner"
+
+msgid "Intermediário"
+msgstr "Intermediate"
+
+msgid "Avançado"
+msgstr "Advanced"
+
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} h"
+
+msgid "Importar de um link"
+msgstr "Import from a link"
+
+msgid "Cole o endereço de um guia em Markdown, como o README de um repositório no GitHub. Os títulos viram fases e os itens com link viram tópicos. Nada é gravado antes da prévia."
+msgstr "Paste the address of a Markdown guide, such as the README of a GitHub repository. Headings become phases and linked items become topics. Nothing is saved before the preview."
+
+msgid "Endereço"
+msgstr "Address"
+
+msgid "Exemplo: github.com/usuario/repositorio"
+msgstr "Example: github.com/user/repository"
+
+msgid "Baixando…"
+msgstr "Downloading…"
+
+msgid "Ver prévia"
+msgstr "Preview"
+
+msgid "Nenhum item com link foi encontrado nesse arquivo."
+msgstr "No linked items were found in that file."
+
+msgid "Não deu para importar esse endereço."
+msgstr "Couldn't import that address."
+
+msgid "Nome da rota"
+msgstr "Route name"
+
+#, python-brace-format
+msgid "{n} fase"
+msgid_plural "{n} fases"
+msgstr[0] "{n} phase"
+msgstr[1] "{n} phases"
+
+#, python-brace-format
+msgid "{n} tópico"
+msgid_plural "{n} tópicos"
+msgstr[0] "{n} topic"
+msgstr[1] "{n} topics"
+
+#, python-brace-format
+msgid "{h} horas estimadas"
+msgstr "{h} estimated hours"
+
+msgid "Conteúdo"
+msgstr "Content"
+
+#, python-brace-format
+msgid "Rascunho cru: as fases seguem os títulos do arquivo e cada tópico ganhou {h} horas estimadas."
+msgstr "Raw draft: phases follow the file's headings and each topic got {h} estimated hours."
+
+msgid "Com a IA configurada nas Preferências (opcional), “Preparar rota” reorganiza as fases, a ordem, os pré-requisitos e as horas."
+msgstr "With AI set up in Preferences (optional), “Prepare route” reorganizes the phases, the order, the prerequisites and the hours."
+
+msgid "Confira a licença da fonte antes de compartilhar a rota."
+msgstr "Check the source's license before sharing the route."
+
+#, python-brace-format
+msgid "O arquivo é grande: só os primeiros {n} tópicos entraram."
+msgstr "The file is large: only the first {n} topics were included."
+
+#, python-brace-format
+msgid "Seções ignoradas: {s}."
+msgstr "Ignored sections: {s}."
+
+msgid "Antes de gravar"
+msgstr "Before saving"
+
+msgid "Fases"
+msgstr "Phases"
+
+msgid "Gravar rota"
+msgstr "Save route"
+
+msgid "Prévia"
+msgstr "Preview"
+
+#, python-brace-format
+msgid "Não deu para gravar: {e}"
+msgstr "Couldn't save: {e}"
+
+#, python-brace-format
+msgid "Rota “{nome}” gravada."
+msgstr "Route “{nome}” saved."
+
+msgid "Objetivo (ex.: primeiro emprego como desenvolvedor)"
+msgstr "Objective (e.g. first job as a developer)"
+
+msgid "Nível"
+msgstr "Level"
+
+msgid "Horas por semana"
+msgstr "Hours per week"
+
+msgid "Serviço"
+msgstr "Service"
+
+msgid "Não configurado. Abra Preferências › Estudo › IA (opcional)."
+msgstr "Not set up. Open Preferences › Study › AI (optional)."
+
+msgid "Esperando a resposta do serviço. Pode levar alguns minutos."
+msgstr "Waiting for the service's response. This can take a few minutes."
+
+msgid "Enviar"
+msgstr "Send"
+
+#, python-brace-format
+msgid "A resposta foi recusada: {e}"
+msgstr "The response was rejected: {e}"
+
+msgid "Não deu para preparar a rota com essa resposta."
+msgstr "Couldn't prepare the route with that response."
+
+#, python-brace-format
+msgid "{antes} → {depois}"
+msgstr "{antes} → {depois}"
+
+msgid "Horas estimadas"
+msgstr "Estimated hours"
+
+msgid "Fases novas"
+msgstr "New phases"
+
+msgid "Tópicos que mudaram de fase"
+msgstr "Topics that changed phase"
+
+msgid "Pré-requisitos novos"
+msgstr "New prerequisites"
+
+#, python-brace-format
+msgid "depois de: {r}"
+msgstr "after: {r}"
+
+msgid "Horas"
+msgstr "Hours"
+
+msgid "Projetos finais"
+msgstr "Final projects"
+
+#, python-brace-format
+msgid "Fase {f} · {n} requisito"
+msgid_plural "Fase {f} · {n} requisitos"
+msgstr[0] "Phase {f} · {n} requirement"
+msgstr[1] "Phase {f} · {n} requirements"
+
+msgid "Ao aceitar, a versão atual fica guardada e pode ser restaurada no seletor de rotas."
+msgstr "When you accept, the current version is kept and can be restored from the route picker."
+
+msgid "Aceitar"
+msgstr "Accept"
+
+msgid "O que muda"
+msgstr "What changes"
+
+#, python-brace-format
+msgid "e mais {n}"
+msgstr "and {n} more"
+
+msgid "Rota preparada."
+msgstr "Route prepared."
+
+msgid "Preparar rota…"
+msgstr "Prepare route…"
+
+msgid "Versão anterior restaurada."
+msgstr "Previous version restored."
+
+msgid "Restaurar versão anterior"
+msgstr "Restore previous version"
+
+msgid "Esta é a rota atual. Troque de rota antes de removê-la."
+msgstr "This is the current route. Switch routes before removing it."
+
+msgid "Rota removida."
+msgstr "Route removed."
+
+#, python-brace-format
+msgid "Remover “{nome}”?"
+msgstr "Remove “{nome}”?"
+
+msgid "A rota importada sai da lista. O histórico de estudo dela continua no registro."
+msgstr "The imported route leaves the list. Its study history stays in the log."
+
+msgid "Remover"
+msgstr "Remove"
+
+msgid "Remover…"
+msgstr "Remove…"
+
+msgid "Mais ações"
+msgstr "More actions"
+
+msgid "IA (opcional)"
+msgstr "AI (optional)"
+
+msgid "Nenhum"
+msgstr "None"
+
+msgid "Endereço base"
+msgstr "Base address"
+
+msgid "Modelo"
+msgstr "Model"
+
+msgid "Chave"
+msgstr "Key"
+
+msgid "Apagar a chave do chaveiro"
+msgstr "Delete the key from the keyring"
+
+msgid "Testar conexão"
+msgstr "Test connection"
+
+msgid "Faz uma chamada mínima ao serviço."
+msgstr "Makes a minimal call to the service."
+
+msgid "Testar"
+msgstr "Test"
+
+msgid "Chave (guardada no chaveiro)"
+msgstr "Key (stored in the keyring)"
+
+msgid "Configure o endereço base antes da chave."
+msgstr "Set the base address before the key."
+
+msgid "A chave só é enviada por https, ou por http para um serviço local."
+msgstr "The key is only sent over https, or over http to a local service."
+
+msgid "Testando…"
+msgstr "Testing…"
+
+msgid "Funcionou."
+msgstr "It worked."
+
+msgid "O teste falhou."
+msgstr "The test failed."
+
+msgid "Importada"
+msgstr "Imported"
+
+#, python-brace-format
+msgid "{h} hora"
+msgid_plural "{h} horas"
+msgstr[0] "{h} hour"
+msgstr[1] "{h} hours"
+
+msgid "Importar de um link…"
+msgstr "Import from a link…"
+
+msgid "Sobre a rota"
+msgstr "About the route"
+
+msgid "Primeiros passos"
+msgstr "Getting started"
+
+msgid "Voltar"
+msgstr "Back"
+
+msgid "Próximo"
+msgstr "Next"
+
+msgid "Em que idioma você prefere estudar?"
+msgstr "Which language do you prefer to study in?"
+
+msgid "As rotas nesse idioma aparecem primeiro. Dá para trocar depois nas Preferências."
+msgstr "Routes in that language appear first. You can change this later in Preferences."
+
+msgid "Escolha uma rota"
+msgstr "Choose a route"
+
+msgid "Cada rota é um currículo aberto, dividido em fases. O progresso de cada uma fica guardado."
+msgstr "Each route is an open curriculum, divided into phases. The progress of each one is kept."
+
+msgid "Como é a sua rotina?"
+msgstr "What is your routine like?"
+
+msgid "A meta de estudo de cada dia depende do tipo de dia: trabalho, folga, férias."
+msgstr "Each day's study goal depends on the type of day: work, rest day, vacation."
+
+msgid "Escala fixa"
+msgstr "Fixed shift pattern"
+
+msgid "Os mesmos dias se repetem: 5x2, 6x1, 12x36 ou 24x48"
+msgstr "The same days repeat: 5x2, 6x1, 12x36 or 24x48"
+
+msgid "Escala irregular"
+msgstr "Irregular shift pattern"
+
+msgid "Cada mês é diferente: você pinta os dias no calendário"
+msgstr "Each month is different: you paint the days on the calendar"
+
+msgid "Agenda online"
+msgstr "Online calendar"
+
+msgid "Os plantões já estão numa agenda (Google Agenda, iCal)"
+msgstr "Your shifts are already in a calendar (Google Calendar, iCal)"
+
+msgid "Escolha o ciclo e o primeiro dia de trabalho dele."
+msgstr "Choose the cycle and its first work day."
+
+msgid "Ciclo"
+msgstr "Cycle"
+
+msgid "Primeiro dia de trabalho (dd/mm/aaaa)"
+msgstr "First work day (dd/mm/yyyy)"
+
+msgid "Meta de estudo por tipo de dia"
+msgstr "Study goal by day type"
+
+msgid "Ao terminar, a Agenda abre no modo de pintar o mês: escolha um tipo de dia e toque nos dias. Os dias que você não pintar seguem a semana padrão, de segunda a sexta."
+msgstr "When you finish, the Schedule opens in paint mode: choose a day type and tap the days. Days you don't paint follow the standard week, Monday to Friday."
+
+msgid "Ao terminar, abre a configuração da agenda. Cole o endereço secreto iCal e o Waytempo lê os plantões de lá; os dias sem evento seguem a semana padrão."
+msgstr "When you finish, the calendar setup opens. Paste the secret iCal address and Waytempo reads your shifts from there; days without events follow the standard week."
+
+msgid "Prazo ou ritmo"
+msgstr "Deadline or pace"
+
+msgid "Você pode mudar isso depois nas Preferências."
+msgstr "You can change this later in Preferences."
+
+msgid "Quando você começa (dd/mm/aaaa)"
+msgstr "When you start (dd/mm/yyyy)"
+
+msgid "Até uma data"
+msgstr "By a date"
+
+msgid "Até quando quer terminar? (dd/mm/aaaa)"
+msgstr "When do you want to finish? (dd/mm/yyyy)"
+
+msgid "No meu ritmo"
+msgstr "At my own pace"
+
+msgid "Sem prazo"
+msgstr "No deadline"
+
+#, python-brace-format
+msgid "Faltam {h} horas de estudo nesta rota."
+msgstr "{h} hours of study left on this route."
+
+msgid "Digite a data no formato dd/mm/aaaa."
+msgstr "Enter the date as dd/mm/yyyy."
+
+msgid "A data já passou."
+msgstr "That date has passed."
+
+msgid "Até lá não há nenhum dia com meta de estudo."
+msgstr "There are no days with a study goal before then."
+
+#, python-brace-format
+msgid "É {dias} dia com meta até lá: precisa de {min} nesse dia."
+msgid_plural "São {dias} dias com meta até lá: precisa de {min} por dia de estudo."
+msgstr[0] "There is {dias} day with a goal until then: you need {min} on that day."
+msgstr[1] "There are {dias} days with a goal until then: you need {min} per study day."
+
+msgid "Isso passa das metas que você definiu; aumente as metas ou o prazo."
+msgstr "That exceeds the goals you set; raise the goals or extend the deadline."
+
+msgid "Com as metas atuais a rota não termina; defina metas maiores que zero."
+msgstr "With the current goals the route never ends; set goals above zero."
+
+#, python-brace-format
+msgid "Cumprindo as metas, você termina por volta de {data}."
+msgstr "Meeting your goals, you finish around {data}."
+
+msgid "Com o modo jogo, cada sessão rende XP e moedas, cada fase termina num chefão e há conquistas e uma loja. Sem ele, o app mostra só o progresso, as metas e as revisões."
+msgstr "With game mode, each session earns XP and coins, each phase ends with a boss, and there are achievements and a shop. Without it, the app shows only progress, goals and reviews."
+
+msgid "Tudo pronto"
+msgstr "All set"
+
+msgid "Confira e toque em Começar."
+msgstr "Check and tap Start."
+
+#, python-brace-format
+msgid "Escala fixa {ciclo}"
+msgstr "Fixed shift pattern {ciclo}"
+
+msgid "Escala irregular: pintar o mês na Agenda"
+msgstr "Irregular shift pattern: paint the month in the Schedule"
+
+msgid "Agenda online: configurar a seguir"
+msgstr "Online calendar: set up next"
+
+msgid "Idioma"
+msgstr "Language"
+
+msgid "Rotina"
+msgstr "Routine"
+
+msgid "Início"
+msgstr "Start"
+
+msgid "Prazo"
+msgstr "Deadline"
+
+msgid "Ligado"
+msgstr "On"
+
+msgid "Desligado"
+msgstr "Off"
+
+msgid "Escolha uma rota para continuar."
+msgstr "Choose a route to continue."
+
+msgid "Digite o primeiro dia de trabalho no formato dd/mm/aaaa."
+msgstr "Enter the first work day as dd/mm/yyyy."
+
+msgid "Digite a data de início no formato dd/mm/aaaa."
+msgstr "Enter the start date as dd/mm/yyyy."
+
+msgid "Digite o prazo no formato dd/mm/aaaa ou escolha No meu ritmo."
+msgstr "Enter the deadline as dd/mm/yyyy or choose At my own pace."
+
+msgid "O prazo já passou. Escolha uma data a partir de hoje."
+msgstr "The deadline has passed. Choose a date from today on."
+
+msgid "Começar"
+msgstr "Start"
+
+#, python-brace-format
+msgid "Passo {n} de {total}"
+msgstr "Step {n} of {total}"
+
+msgid "Substituir a escala?"
+msgstr "Replace the shift pattern?"
+
+#, python-brace-format
+msgid "Já existe um arquivo de escala ({arq}). Ele será trocado pelo ciclo escolhido."
+msgstr "A shift pattern file already exists ({arq}). It will be replaced by the chosen cycle."
+
+msgid "Substituir"
+msgstr "Replace"
+
+msgid "Termine a sessão antes de começar a rota."
+msgstr "Finish the session before starting the route."
+
+msgid "O progresso da rota atual fica guardado: se voltar para ela, tudo estará como deixou."
+msgstr "The current route's progress is kept: if you come back to it, everything will be as you left it."
