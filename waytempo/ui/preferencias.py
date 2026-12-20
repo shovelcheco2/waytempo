@@ -144,11 +144,10 @@ class Preferencias(Adw.PreferencesDialog):
                 "Materiais e backups ficam de fora."
             )
             if tem_git
-            else _("Requer o git instalado."),
+            else _("Para sincronizar entre computadores, instale o git."),
         )
-        sync = self._switch(_("Sincronizar"), _("Puxa ao abrir, envia ao fechar"), "sync", "ativo")
-        sync.set_sensitive(tem_git)
-        g.add(sync)
+        if tem_git:
+            g.add(self._switch(_("Sincronizar"), _("Puxa ao abrir, envia ao fechar"), "sync", "ativo"))
         estudos = self.servico.pasta_estudos
         if git_estudos.tem_remoto(estudos):
             g.add(Adw.ActionRow(title=_("Repositório"), subtitle=_("configurado")))
@@ -188,6 +187,8 @@ class Preferencias(Adw.PreferencesDialog):
 
             def trabalho():
                 res = git_estudos.criar(pasta)
+                if res[0]:
+                    GLib.idle_add(self.cfg.definir, "sync", "ativo", True)
                 GLib.idle_add(
                     lambda: self.add_toast(
                         Adw.Toast(

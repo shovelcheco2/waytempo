@@ -129,7 +129,7 @@ class DialogoRepo(Adw.Dialog):
 
 class DialogoAgenda(Adw.Dialog):
     def __init__(self, janela):
-        super().__init__(title="Agenda do Google", content_width=560)
+        super().__init__(title=_("Agenda"), content_width=560)
         self.janela = janela
         self.servico = janela.servico
         tv = Adw.ToolbarView()

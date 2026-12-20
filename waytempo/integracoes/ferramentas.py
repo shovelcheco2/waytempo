@@ -6,6 +6,8 @@ import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 
+from gi.repository import Gio
+
 from .processo import soltar, tem
 
 
@@ -150,8 +152,13 @@ def obsidian(vault: Path, arquivo: Path | None = None) -> None:
     soltar(["xdg-open", "obsidian://open?path=" + urllib.parse.quote(str(alvo))])
 
 
+def abre_obsidian() -> bool:
+    # O Flatpak do Obsidian não põe o binário no PATH, só registra o esquema obsidian://.
+    return tem("obsidian") or Gio.AppInfo.get_default_for_uri_scheme("obsidian") is not None
+
+
 def abrir_nota(vault: Path, arquivo: Path) -> None:
-    if instalada(CATALOGO["obsidian"]):
+    if abre_obsidian():
         obsidian(vault, arquivo)
     else:
         soltar(["xdg-open", str(arquivo)])

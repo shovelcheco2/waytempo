@@ -7,6 +7,7 @@ from gi.repository import Adw, Gtk
 
 from ..core import datas
 from ..integracoes import git_estudos
+from ..integracoes.processo import tem
 from .comum import botao, hbox, rotulo, vbox
 
 
@@ -148,7 +149,7 @@ class BoasVindas(Adw.Dialog):
 def passos_iniciais(servico) -> list[tuple[str, bool, str]]:
     e = servico.estado
     cfg = servico.config
-    return [
+    passos = [
         ("Definir quando a trilha começa", bool(cfg["geral"].get("boas_vindas")), "boas_vindas"),
         (
             _("Ligar a agenda"),
@@ -157,9 +158,13 @@ def passos_iniciais(servico) -> list[tuple[str, bool, str]]:
         ),
         ("Fazer a primeira sessão de foco", bool(e.minutos), "sessao"),
         ("Concluir o primeiro tópico", bool(e.concluidos), "topico"),
-        (
-            "Criar o repositório de estudos (sincroniza entre PCs)",
-            git_estudos.tem_remoto(servico.pasta_estudos),
-            "repo",
-        ),
     ]
+    if git_estudos.disponivel() and tem("gh"):
+        passos.append(
+            (
+                _("Criar o repositório de estudos (sincroniza entre PCs)"),
+                git_estudos.tem_remoto(servico.pasta_estudos),
+                "repo",
+            )
+        )
+    return passos

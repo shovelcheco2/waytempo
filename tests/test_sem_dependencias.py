@@ -73,7 +73,7 @@ def test_abrir_nota_usa_obsidian_so_se_instalado(tmp_path, monkeypatch, tem_obsi
     from waytempo.integracoes import ferramentas
 
     soltos = []
-    monkeypatch.setattr(ferramentas, "tem", lambda b: tem_obsidian if b == "obsidian" else True)
+    monkeypatch.setattr(ferramentas, "abre_obsidian", lambda: tem_obsidian)
     monkeypatch.setattr(ferramentas, "soltar", lambda cmd, *a, **k: soltos.append(cmd))
     nota = tmp_path / "Anotações" / "aula.md"
     ferramentas.abrir_nota(tmp_path / "Anotações", nota)
@@ -82,3 +82,19 @@ def test_abrir_nota_usa_obsidian_so_se_instalado(tmp_path, monkeypatch, tem_obsi
         assert soltos[0][1].startswith("obsidian://open?path=")
     else:
         assert soltos[0][1] == str(nota)
+
+
+@pytest.mark.parametrize("faltando", ["git", "gh"])
+def test_passo_do_repositorio_some_sem_git_ou_gh(tmp_path, monkeypatch, faltando):
+    from waytempo.ui import boas_vindas
+
+    monkeypatch.setattr(git_estudos, "tem", lambda b: b != faltando)
+    monkeypatch.setattr(boas_vindas, "tem", lambda b: b != faltando)
+
+    class Servico:
+        estado = type("E", (), {"minutos": {}, "concluidos": set()})()
+        config = {"geral": {}, "escala": {"agenda_ativa": False}}
+        agenda_status = ""
+        pasta_estudos = tmp_path
+
+    assert "repo" not in [p[2] for p in boas_vindas.passos_iniciais(Servico())]

@@ -46,7 +46,7 @@ icone = "relogio"
 [[conquista]]
 id = "sequencia-7"
 nome = "7 dias de foco"
-descricao = "Cumprir a meta por 7 dias seguidos (plantões e dias livres não quebram)."
+descricao = "Cumprir a meta por 7 dias seguidos (dias sem meta não quebram)."
 raridade = "comum"
 metrica = "sequencia"
 alvo = 7
