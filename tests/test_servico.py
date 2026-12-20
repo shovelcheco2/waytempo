@@ -314,3 +314,20 @@ def test_pasta_do_projeto_usa_chave_da_fase_na_config(servico, tmp_path):
     assert Config(servico.config.arquivo)["projetos"] == {"sinapse-dev/fase-2": str(proj)}
     assert '"sinapse-dev/fase-2"' in dump_toml(servico.config.dados)
     assert servico.pasta_projeto(2) == proj and servico.pasta_projeto(1) is None
+
+
+def test_ajuste_em_lote_grava_um_evento_por_dia_e_avisa_uma_vez(servico):
+    avisos = []
+    servico.ouvir(lambda: avisos.append(1))
+    dias = [date(2027, 3, 10), date(2027, 3, 18), date(2027, 3, 19)]
+    antes = len(servico.registro.todos("escala_ajuste"))
+    assert servico.ajustar_dias(dias, "ferias") == 3
+    assert len(servico.registro.todos("escala_ajuste")) == antes + 3
+    assert len(avisos) == 1
+    assert [servico.estado.escala.dia(d).tipo for d in dias] == ["ferias"] * 3
+    assert servico.ajustar_dias(dias, "ferias") == 0
+    assert len(avisos) == 1
+    assert servico.ajustar_dias(dias[:2], None) == 2
+    assert servico.estado.escala.dia(dias[0]).tipo != "ferias"
+    assert servico.estado.escala.dia(dias[2]).tipo == "ferias"
+    assert dias[0] not in servico.estado.escala.ajustes

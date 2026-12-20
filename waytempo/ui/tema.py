@@ -98,6 +98,11 @@ CSS = """
 .dia-coluna.ultimo { border-right: none; }
 .dia-coluna.plantao { background: repeating-linear-gradient(135deg, transparent 0, transparent 9px, var(--hachura) 9px, var(--hachura) 10px); }
 .dia-coluna.hoje { background-color: alpha(@tinta_destaque, 0.07); box-shadow: inset 0 2px 0 @tinta_destaque; }
+.dia-coluna.selecionado { background-color: color-mix(in srgb, var(--accent-bg-color) 16%, transparent); box-shadow: inset 0 0 0 2px var(--accent-bg-color); }
+.amostra-tipo { min-width: 14px; min-height: 14px; border-radius: 4px; border: 1px solid alpha(currentColor, 0.3); }
+.amostra-tipo.codigo-plantao { background-color: alpha(@tinta_atencao, 0.45); }
+.amostra-tipo.codigo-folga { background-color: alpha(@tinta_destaque, 0.5); }
+.amostra-tipo.hachura { background-image: repeating-linear-gradient(135deg, transparent 0, transparent 3px, alpha(@tinta_atencao, 0.8) 3px, alpha(@tinta_atencao, 0.8) 4px); }
 .semana-grade { border: 1px solid alpha(currentColor, 0.09); border-radius: 8px; }
 
 .no-waytempo { min-width: 10px; min-height: 10px; border-radius: 99px; background: @tinta_destaque;

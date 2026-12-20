@@ -285,6 +285,10 @@ class Janela(Adw.ApplicationWindow):
             self.paginas["trilha"].fase_id = None
             self.paginas["trilha"].mostrar_fase(kw["fase"])
             self._sujas.discard("trilha")
+        if nome == "agenda" and "pintar" in kw:
+            self.paginas["agenda"].pintar = bool(kw["pintar"])
+            self.paginas["agenda"].selecao.limpar()
+            self._sujas.add("agenda")
         self.pilha.set_visible_child_name(nome)
         p = self.paginas[nome]
         self.titulo.set_title(p.titulo)

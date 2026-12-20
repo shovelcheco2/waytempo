@@ -225,6 +225,15 @@ class Servico:
     def ajustar_dia(self, dia: date, tipo: str | None) -> None:
         self.evento("escala_ajuste", {"data": dia.isoformat(), "tipo": tipo})
 
+    def ajustar_dias(self, dias, tipo: str | None) -> int:
+        ajustes = self.estado.escala.ajustes
+        novos = [d for d in sorted(set(dias)) if ajustes.get(d) != tipo]
+        for d in novos:
+            self.registro.adicionar("escala_ajuste", {"data": d.isoformat(), "tipo": tipo})
+        if novos:
+            self.mudou()
+        return len(novos)
+
     def vincular_repo(self, fase: int, repo: str, pasta: str = "") -> None:
         if pasta:
             self.config["projetos"][self.curriculo.chave_fase(fase)] = pasta

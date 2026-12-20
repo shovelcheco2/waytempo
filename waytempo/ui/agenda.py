@@ -2,10 +2,12 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from gettext import gettext as _
+from gettext import ngettext
 
-from gi.repository import Adw, Gtk
+from gi.repository import Adw, Gdk, Gtk
 
 from ..core.escala import inicio_semana
+from ..core.selecao import Selecao
 from .comum import (
     DIAS,
     DIAS_CURTOS,
@@ -24,7 +26,7 @@ from .comum import (
     vbox,
 )
 from .desenho import BarraProgresso
-from .inicio import classe_codigo, nome_tipo
+from .inicio import CLASSE_CODIGO, classe_codigo, nome_tipo
 
 STATUS = {
     "cumprido": "meta feita",
@@ -48,8 +50,17 @@ class PaginaAgenda(Gtk.Box):
         self.janela = janela
         self.servico = janela.servico
         self.mes = self.servico.hoje().replace(day=1)
+        self.pintar = False
+        self.selecao = Selecao(())
+        self._celulas: dict[date, Gtk.Button] = {}
+        self._dia_de: dict[Gtk.Widget, date] = {}
+        self._rotulos: dict[date, str] = {}
+        self._tipos: list[Gtk.Button] = []
+        self._origem: tuple[float, float] | None = None
         self.corpo = vbox(16)
         self.append(rolavel(self.corpo, 1100))
+        self.barra = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_UP)
+        self.append(self.barra)
 
     def atualizar(self) -> None:
         limpar(self.corpo)
@@ -78,18 +89,48 @@ class PaginaAgenda(Gtk.Box):
         esp = Gtk.Box(hexpand=True)
         cab.append(esp)
         cab.append(rotulo(f"Agenda: {s.agenda_status}", "minusculo", "sutil", valign=Gtk.Align.CENTER))
+        pintar = Gtk.ToggleButton(
+            child=Adw.ButtonContent(label=_("_Pintar"), icon_name="document-edit-symbolic", use_underline=True),
+            active=self.pintar,
+            tooltip_text=_("Marcar o tipo de vários dias de uma vez"),
+        )
+        pintar.add_css_class("flat")
+        pintar.connect("toggled", lambda b: self.definir_pintar(b.get_active()))
+        cab.append(pintar)
+        self._botao_pintar = pintar
         cab.append(botao("Atualizar", "flat", icone="view-refresh-symbolic", ao_clicar=self.janela.sincronizar))
         cab.append(botao("Configurar agenda", "flat", ao_clicar=self.janela.configurar_agenda))
         self.corpo.append(cab)
+        if self.pintar:
+            self.corpo.append(
+                rotulo(
+                    _(
+                        "Modo pintar: clique ou arraste sobre os dias do mês para selecionar; Shift+clique pega um "
+                        "intervalo. No teclado, as setas andam, Espaço marca o dia e Enter vai para os tipos. Depois "
+                        "escolha o tipo na barra de baixo. Dias passados também podem ser corrigidos."
+                    ),
+                    "minusculo",
+                    "sutil",
+                    wrap=True,
+                    xalign=0,
+                )
+            )
 
         grade = Gtk.Grid(column_homogeneous=True, row_spacing=6, column_spacing=6)
         for i, n in enumerate(DIAS_CURTOS):
             grade.attach(rotulo(n, "minusculo", "sutil", xalign=0.5), i, 0, 1, 1)
         ini = inicio_semana(self.mes)
         linhas = 6 if (self.mes.replace(day=28) + timedelta(days=4)).replace(day=1) > ini + timedelta(weeks=5) else 5
-        for k in range(linhas * 7):
-            d = ini + timedelta(days=k)
-            grade.attach(self._celula(d, hoje), k % 7, 1 + k // 7, 1, 1)
+        dias = [ini + timedelta(days=k) for k in range(linhas * 7)]
+        do_mes = {d for d in dias if d.month == self.mes.month}
+        if self.selecao.permitidos != do_mes:
+            self.selecao = Selecao(do_mes)
+        self._celulas, self._dia_de, self._rotulos = {}, {}, {}
+        for k, d in enumerate(dias):
+            b = self._celula(d, hoje)
+            self._celulas[d], self._dia_de[b] = b, d
+            grade.attach(b, k % 7, 1 + k // 7, 1, 1)
+        self._preparar_grade(grade)
         self.corpo.append(grade)
 
         sem = e.planejador.semana(hoje)
@@ -158,16 +199,188 @@ class PaginaAgenda(Gtk.Box):
         if d.month != self.mes.month:
             b.set_opacity(0.45)
         b.set_tooltip_text(f"{nome_tipo(e.escala, dm.dia.tipo)}{' · ' + dm.dia.detalhe if dm.dia.detalhe else ''}")
-        b.connect("clicked", lambda *_: DialogoDia(self.janela, d).present(self.janela))
+        self._rotulos[d] = f"{data_longa(d)}, {nome_tipo(e.escala, dm.dia.tipo)}"
+        b.connect("clicked", lambda *_: self._clicou(d))
         return b
+
+    def _clicou(self, d: date) -> None:
+        if self.pintar:
+            self.selecao.alternar(d)
+            self._refrescar()
+        else:
+            DialogoDia(self.janela, d).present(self.janela)
+
+    def definir_pintar(self, ligado: bool) -> None:
+        if ligado == self.pintar:
+            return
+        self.pintar = ligado
+        self.selecao.limpar()
+        self.atualizar()
+        alvo = self._celulas.get(self.mes) if ligado else self._botao_pintar
+        if alvo is not None:
+            alvo.grab_focus()
+
+    def _preparar_grade(self, grade: Gtk.Grid) -> None:
+        arrasto = Gtk.GestureDrag(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        arrasto.connect("drag-begin", self._arrasto_inicio)
+        arrasto.connect("drag-update", self._arrasto_meio)
+        grade.add_controller(arrasto)
+        teclas = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        teclas.connect("key-pressed", self._tecla)
+        grade.add_controller(teclas)
+        if self.pintar:
+            grade.set_cursor_from_name("cell")
+        self._grade = grade
+        self._montar_barra()
+        self._refrescar()
+
+    def _dia_em(self, x: float, y: float) -> date | None:
+        w = self._grade.pick(x, y, Gtk.PickFlags.DEFAULT)
+        while w is not None and w not in self._dia_de:
+            w = w.get_parent()
+        return self._dia_de.get(w) if w is not None else None
+
+    def _arrasto_inicio(self, g: Gtk.GestureDrag, x: float, y: float) -> None:
+        d = self._dia_em(x, y) if self.pintar else None
+        self._origem = None
+        if d is None or d not in self.selecao.permitidos:
+            g.set_state(Gtk.EventSequenceState.DENIED)
+            return
+        g.set_state(Gtk.EventSequenceState.CLAIMED)
+        intervalo = bool(g.get_current_event_state() & Gdk.ModifierType.SHIFT_MASK)
+        self._origem = None if intervalo else (x, y)
+        self.selecao.comecar(d, intervalo=intervalo)
+        self._celulas[d].grab_focus()
+        self._refrescar()
+
+    def _arrasto_meio(self, g: Gtk.GestureDrag, dx: float, dy: float) -> None:
+        if not self.pintar or self._origem is None:
+            return
+        d = self._dia_em(self._origem[0] + dx, self._origem[1] + dy)
+        if d is not None:
+            self.selecao.estender(d)
+            self._refrescar()
+
+    def _tecla(self, _c, tecla: int, _cod: int, estado: Gdk.ModifierType) -> bool:
+        if not self.pintar:
+            return False
+        foco = self._focado()
+        passos = {Gdk.KEY_Left: -1, Gdk.KEY_Right: 1, Gdk.KEY_Up: -7, Gdk.KEY_Down: 7}
+        if tecla in passos and foco is not None:
+            alvo = self._celulas.get(foco + timedelta(days=passos[tecla]))
+            if alvo is not None:
+                alvo.grab_focus()
+            return True
+        if tecla in (Gdk.KEY_space, Gdk.KEY_KP_Space) and foco is not None:
+            self.selecao.comecar(foco, intervalo=bool(estado & Gdk.ModifierType.SHIFT_MASK))
+            self._refrescar()
+            return True
+        if tecla in (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_ISO_Enter):
+            self._escolher_tipo()
+            return True
+        if tecla == Gdk.KEY_Escape:
+            self.definir_pintar(False)
+            return True
+        return False
+
+    def _focado(self) -> date | None:
+        w = self.get_root().get_focus() if self.get_root() else None
+        while w is not None and w not in self._dia_de:
+            w = w.get_parent()
+        return self._dia_de.get(w) if w is not None else None
+
+    def _escolher_tipo(self) -> None:
+        if not len(self.selecao):
+            self.janela.mostrar_toast(_("Selecione pelo menos um dia."))
+        elif self._tipos:
+            self._tipos[0].grab_focus()
+
+    def _refrescar(self) -> None:
+        for d, b in self._celulas.items():
+            marcado = self.pintar and d in self.selecao
+            if marcado:
+                b.add_css_class("selecionado")
+            else:
+                b.remove_css_class("selecionado")
+            texto = self._rotulos[d] + (", " + _("selecionado") if marcado else "")
+            b.update_property([Gtk.AccessibleProperty.LABEL], [texto])
+        if self.pintar:
+            n = len(self.selecao)
+            self._contador.set_text(self._texto_contador(n))
+            for b in self._tipos:
+                b.set_sensitive(n > 0)
+
+    def _montar_barra(self) -> None:
+        self.barra.set_reveal_child(self.pintar)
+        self._tipos = []
+        if not self.pintar:
+            self.barra.set_child(None)
+            return
+        ab = Gtk.ActionBar()
+        self._contador = rotulo("", "numero")
+        ab.pack_start(self._contador)
+        tipos = hbox(6)
+        self._tipos = []
+        for t in self.servico.perfil.tipos:
+            amostra = Gtk.Box(valign=Gtk.Align.CENTER)
+            amostra.add_css_class("amostra-tipo")
+            if c := CLASSE_CODIGO.get(t.cor):
+                amostra.add_css_class(c)
+            if t.hachura:
+                amostra.add_css_class("hachura")
+            conteudo = hbox(6)
+            conteudo.append(amostra)
+            conteudo.append(Gtk.Label(label=t.nome))
+            b = Gtk.Button(
+                child=conteudo, tooltip_text=_("Marcar os dias selecionados como {tipo}").format(tipo=t.nome)
+            )
+            b.update_property([Gtk.AccessibleProperty.LABEL], [t.nome])
+            b.connect("clicked", lambda _b, tid=t.id: self._aplicar(tid))
+            tipos.append(b)
+            self._tipos.append(b)
+        limpar_aj = botao(
+            _("Limpar ajuste"),
+            "flat",
+            ao_clicar=lambda: self._aplicar(None),
+            dica=_("Volta os dias selecionados para a agenda e o ciclo da escala"),
+        )
+        tipos.append(limpar_aj)
+        self._tipos.append(limpar_aj)
+        ab.set_center_widget(tipos)
+        ab.pack_end(botao(_("Cancelar"), ao_clicar=lambda: self.definir_pintar(False)))
+        self.barra.set_child(ab)
+
+    @staticmethod
+    def _texto_contador(n: int) -> str:
+        return ngettext("{n} dia selecionado", "{n} dias selecionados", n).format(n=n)
+
+    def _aplicar(self, tipo: str | None) -> None:
+        dias = self.selecao.ordenados()
+        if not dias:
+            return
+        self.selecao.limpar()
+        self.servico.ajustar_dias(dias, tipo)
+        n = len(dias)
+        if tipo is None:
+            texto = ngettext("{n} dia voltou para a escala", "{n} dias voltaram para a escala", n).format(n=n)
+        else:
+            texto = ngettext("{n} dia marcado como {tipo}", "{n} dias marcados como {tipo}", n).format(
+                n=n, tipo=self.servico.perfil.tipo(tipo).nome
+            )
+        self._refrescar()
+        self.janela.mostrar_toast(texto)
+        if b := self._celulas.get(dias[0]):
+            b.grab_focus()
 
     def _mudar(self, n: int) -> None:
         m = self.mes.month - 1 + n
         self.mes = date(self.mes.year + m // 12, m % 12 + 1, 1)
+        self.selecao.limpar()
         self.atualizar()
 
     def _hoje(self) -> None:
         self.mes = self.servico.hoje().replace(day=1)
+        self.selecao.limpar()
         self.atualizar()
 
 
