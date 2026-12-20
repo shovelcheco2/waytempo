@@ -43,8 +43,18 @@ def test_toml_volta_igual():
 
 
 def test_gravar_valida_com_o_carregador(tmp_path):
-    pasta = gravar(ROTA, [FASE], tmp_path / "exemplo")
-    assert sorted(p.name for p in pasta.iterdir()) == ["fase-0.toml", "rota.toml"]
+    pasta = gravar(ROTA, [FASE], tmp_path / "exemplo", "Copyright (c) 2020 Fonte")
+    assert sorted(p.name for p in pasta.iterdir()) == ["LICENSE", "fase-0.toml", "rota.toml"]
+
+
+def test_pasta_da_rota_leva_a_licenca_da_fonte(tmp_path):
+    texto = (gravar(ROTA, [FASE], tmp_path / "mit", "Copyright (c) 2020 Fonte") / "LICENSE").read_text()
+    assert "Copyright (c) 2020 Fonte" in texto and ROTA["fonte"]["url"] in texto
+    with pytest.raises(ValueError):
+        gravar(ROTA, [FASE], tmp_path / "sem")
+    cc = {**ROTA, "licenca": "CC-BY-SA-4.0"}
+    texto = (gravar(cc, [FASE], tmp_path / "cc") / "LICENSE").read_text()
+    assert "by-sa/4.0" in texto and cc["atribuicao"] in texto
 
 
 def _rota_minima(nome: str, requer: list[str] | None = None) -> tuple[dict, list[dict]]:

@@ -469,7 +469,7 @@ class Janela(Adw.ApplicationWindow):
                 + f"\n\n{SCRIPT_SETUP.name} --item {ft.item_setup}",
                 _("Abrir instalador"),
                 lambda: (
-                    ferramentas.instalar(ft.item_setup, SCRIPT_SETUP),
+                    ferramentas.instalar(ft.item_setup, SCRIPT_SETUP, self.servico.config.pasta("anotacoes")),
                     GLib.timeout_add_seconds(30, self._recheca_faixa),
                 ),
             )

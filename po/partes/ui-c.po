@@ -397,8 +397,8 @@ msgstr "Path projects"
 msgid "Sincronização entre computadores"
 msgstr "Sync between computers"
 
-msgid "A pasta Estudos vira um repositório privado no GitHub: anotações, certificados e progresso vão juntos. Materiais e backups ficam de fora."
-msgstr "The Studies folder becomes a private GitHub repository: notes, certificates and progress go along. Materials and backups are left out."
+msgid "A pasta Waytempo vira um repositório privado no GitHub: anotações, certificados e progresso vão juntos. Materiais e backups ficam de fora."
+msgstr "The Waytempo folder becomes a private GitHub repository: notes, certificates and progress go along. Materials and backups are left out."
 
 msgid "Para sincronizar entre computadores, instale o git."
 msgstr "To sync between computers, install git."
@@ -450,8 +450,8 @@ msgstr "Failed: {erro}"
 msgid "Criar repositório privado?"
 msgstr "Create private repository?"
 
-msgid "Cria “estudos” (privado) na sua conta do GitHub e envia a pasta Estudos, sem Materiais e Backups."
-msgstr "Creates “estudos” (private) on your GitHub account and pushes the Studies folder, without Materials and Backups."
+msgid "Cria “estudos” (privado) na sua conta do GitHub e envia a pasta Waytempo, sem Materiais e Backups."
+msgstr "Creates “estudos” (private) on your GitHub account and pushes the Waytempo folder, without Materials and Backups."
 
 msgid "Ferramentas"
 msgstr "Tools"

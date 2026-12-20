@@ -152,7 +152,7 @@ class Servico:
         return self.pasta_estudos / "sync"
 
     def garantir_pastas(self) -> None:
-        for p in ("estudos", "anotacoes", "materiais", "certificados", "backups", "projetos"):
+        for p in ("estudos", "anotacoes", "materiais", "certificados", "backups"):
             self.config.pasta(p).mkdir(parents=True, exist_ok=True)
         DIR_DADOS.mkdir(parents=True, exist_ok=True)
 

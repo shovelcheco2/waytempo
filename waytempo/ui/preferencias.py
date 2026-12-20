@@ -251,7 +251,7 @@ class Preferencias(Adw.PreferencesDialog):
         g = Adw.PreferencesGroup(
             title=_("Sincronização entre computadores"),
             description=_(
-                "A pasta Estudos vira um repositório privado no GitHub: anotações, certificados e progresso vão juntos. "
+                "A pasta Waytempo vira um repositório privado no GitHub: anotações, certificados e progresso vão juntos. "
                 "Materiais e backups ficam de fora."
             )
             if tem_git
@@ -311,7 +311,7 @@ class Preferencias(Adw.PreferencesDialog):
         confirmar(
             self,
             _("Criar repositório privado?"),
-            _("Cria “estudos” (privado) na sua conta do GitHub e envia a pasta Estudos, sem Materiais e Backups."),
+            _("Cria “estudos” (privado) na sua conta do GitHub e envia a pasta Waytempo, sem Materiais e Backups."),
             _("Criar"),
             ok,
         )
@@ -339,7 +339,11 @@ class Preferencias(Adw.PreferencesDialog):
             for nome, v, item in out:
                 r = Adw.ActionRow(use_markup=False, title=nome, subtitle=v or _("não encontrado"))
                 if not v:
-                    b = botao(_("Instalar"), "flat", ao_clicar=lambda it=item: ferramentas.instalar(it, SCRIPT_SETUP))
+                    b = botao(
+                        _("Instalar"),
+                        "flat",
+                        ao_clicar=lambda it=item: ferramentas.instalar(it, SCRIPT_SETUP, self.cfg.pasta("anotacoes")),
+                    )
                     b.set_valign(Gtk.Align.CENTER)
                     r.add_suffix(b)
                 else:

@@ -2,7 +2,8 @@
 set -euo pipefail
 
 APP_ID="io.github.shovelcheco2.Waytempo"
-ORIGEM="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ORIGEM="$(cd "$(dirname "${BASH_SOURCE[0]:-.}")" && pwd)"
+REPO="shovelcheco2/waytempo"
 DESTINO="${XDG_DATA_HOME:-$HOME/.local/share}/waytempo/app"
 BIN="$HOME/.local/bin"
 APPS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
@@ -44,12 +45,23 @@ remover() {
     rm -f "$ICONES/scalable/apps/$APP_ID.svg" "$ICONES/symbolic/apps/$APP_ID-symbolic.svg"
     update-desktop-database "$APPS" 2>/dev/null || true
     atalho_global desligar || true
-    azul "Waytempo removido. Seus dados continuam em ~/.local/share/waytempo, ~/.config/waytempo e na pasta Estudos."
+    azul "Waytempo removido. Seus dados continuam em ~/.local/share/waytempo, ~/.config/waytempo e na pasta Waytempo dos documentos."
 }
 
 if [[ "${1:-}" == "--remover" ]]; then
     remover
     exit 0
+fi
+
+if [[ ! -d "$ORIGEM/waytempo" ]]; then
+    TMP="$(mktemp -d)"
+    trap 'rm -rf "$TMP"' EXIT
+    TAG="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])' 2>/dev/null || true)"
+    azul "Baixando o Waytempo ${TAG:-(main)}…"
+    REF="refs/heads/main"
+    [[ -n "$TAG" ]] && REF="refs/tags/$TAG"
+    curl -fsSL "https://github.com/$REPO/archive/$REF.tar.gz" | tar -xz -C "$TMP" --strip-components=1
+    ORIGEM="$TMP"
 fi
 
 azul "Conferindo dependências do sistema…"

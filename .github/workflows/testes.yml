@@ -1,0 +1,36 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    # libadwaita 1.7 ou mais nova não existe nos runners do Ubuntu 24.04.
+    container: ubuntu:26.04
+    steps:
+      - name: Pacotes do sistema
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            git ca-certificates python3 python3-venv python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 \
+            gir1.2-secret-1 gettext appstream desktop-file-utils
+      - uses: actions/checkout@v4
+      - name: Ambiente Python
+        run: |
+          python3 -m venv --system-site-packages .venv
+          .venv/bin/pip install -q -r requirements.txt pytest ruff==0.17.8
+      - name: Lint
+        run: |
+          .venv/bin/ruff check .
+          .venv/bin/ruff format --check .
+      - name: Testes
+        run: .venv/bin/python -m pytest -q -p no:cacheprovider
+      - name: Metadados
+        run: |
+          appstreamcli validate --no-net data/io.github.shovelcheco2.Waytempo.metainfo.xml
+          desktop-file-validate data/io.github.shovelcheco2.Waytempo.desktop
+      - name: Traduções
+        run: python3 scripts/po.py checar --estrito

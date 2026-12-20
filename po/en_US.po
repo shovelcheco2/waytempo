@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Waytempo\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 18:58-0300\n"
+"POT-Creation-Date: 2026-12-20 19:10-0300\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -995,7 +995,7 @@ msgstr "Clear adjustment"
 msgid "Volta os dias selecionados para a agenda e o ciclo da escala"
 msgstr "Returns the selected days to the calendar and the shift cycle"
 
-#: waytempo/ui/agenda.py:374 waytempo/ui/assistente.py:567
+#: waytempo/ui/agenda.py:374 waytempo/ui/assistente.py:571
 #: waytempo/ui/biblioteca.py:155 waytempo/ui/comum.py:154
 #: waytempo/ui/estudo.py:559 waytempo/ui/foco.py:245 waytempo/ui/janela.py:717
 #: waytempo/ui/revisao.py:146 waytempo/ui/rotas.py:103 waytempo/ui/rotas.py:286
@@ -1107,7 +1107,7 @@ msgid_plural "Leva a meta inteira para outro dia da semana · {n} moedas"
 msgstr[0] "Moves the whole goal to another day of the week · {n} coin"
 msgstr[1] "Moves the whole goal to another day of the week · {n} coins"
 
-#: waytempo/ui/agenda.py:501 waytempo/ui/assistente.py:568
+#: waytempo/ui/agenda.py:501 waytempo/ui/assistente.py:572
 msgid "Trocar"
 msgstr "Move"
 
@@ -1203,287 +1203,287 @@ msgstr[1] "{n} phases"
 msgid "Importar de um link…"
 msgstr "Import from a link…"
 
-#: waytempo/ui/assistente.py:83
+#: waytempo/ui/assistente.py:84
 msgid "Sobre a rota"
 msgstr "About the route"
 
-#: waytempo/ui/assistente.py:110
+#: waytempo/ui/assistente.py:114
 msgid "Primeiros passos"
 msgstr "Getting started"
 
-#: waytempo/ui/assistente.py:140 waytempo/ui/boas_vindas.py:99
+#: waytempo/ui/assistente.py:144 waytempo/ui/boas_vindas.py:99
 msgid "Voltar"
 msgstr "Back"
 
-#: waytempo/ui/assistente.py:145 waytempo/ui/assistente.py:497
+#: waytempo/ui/assistente.py:149 waytempo/ui/assistente.py:501
 #: waytempo/ui/boas_vindas.py:102 waytempo/ui/boas_vindas.py:156
 msgid "Próximo"
 msgstr "Next"
 
-#: waytempo/ui/assistente.py:160
+#: waytempo/ui/assistente.py:164
 msgid "Em que idioma você prefere estudar?"
 msgstr "Which language do you prefer to study in?"
 
-#: waytempo/ui/assistente.py:161
+#: waytempo/ui/assistente.py:165
 msgid "As rotas nesse idioma aparecem primeiro. Dá para trocar depois nas Preferências."
 msgstr "Routes in that language appear first. You can change this later in Preferences."
 
-#: waytempo/ui/assistente.py:188
+#: waytempo/ui/assistente.py:192
 msgid "Escolha uma rota"
 msgstr "Choose a route"
 
-#: waytempo/ui/assistente.py:189
+#: waytempo/ui/assistente.py:193
 msgid "Cada rota é um currículo aberto, dividido em fases. O progresso de cada uma fica guardado."
 msgstr "Each route is an open curriculum, divided into phases. The progress of each one is kept."
 
-#: waytempo/ui/assistente.py:203
+#: waytempo/ui/assistente.py:207
 msgid "Como é a sua rotina?"
 msgstr "What is your routine like?"
 
-#: waytempo/ui/assistente.py:204
+#: waytempo/ui/assistente.py:208
 msgid "A meta de estudo de cada dia depende do tipo de dia: trabalho, folga, férias."
 msgstr "Each day's study goal depends on the type of day: work, rest day, vacation."
 
-#: waytempo/ui/assistente.py:208 waytempo/ui/assistente.py:232
+#: waytempo/ui/assistente.py:212 waytempo/ui/assistente.py:236
 msgid "Escala fixa"
 msgstr "Fixed shift pattern"
 
-#: waytempo/ui/assistente.py:208
+#: waytempo/ui/assistente.py:212
 msgid "Os mesmos dias se repetem: 5x2, 6x1, 12x36 ou 24x48"
 msgstr "The same days repeat: 5x2, 6x1, 12x36 or 24x48"
 
-#: waytempo/ui/assistente.py:209 waytempo/ui/assistente.py:249
+#: waytempo/ui/assistente.py:213 waytempo/ui/assistente.py:253
 msgid "Escala irregular"
 msgstr "Irregular shift pattern"
 
-#: waytempo/ui/assistente.py:209
+#: waytempo/ui/assistente.py:213
 msgid "Cada mês é diferente: você pinta os dias no calendário"
 msgstr "Each month is different: you paint the days on the calendar"
 
-#: waytempo/ui/assistente.py:210 waytempo/ui/assistente.py:258
+#: waytempo/ui/assistente.py:214 waytempo/ui/assistente.py:262
 msgid "Agenda online"
 msgstr "Online calendar"
 
-#: waytempo/ui/assistente.py:210
+#: waytempo/ui/assistente.py:214
 msgid "Os plantões já estão numa agenda (Google Agenda, iCal)"
 msgstr "Your shifts are already in a calendar (Google Calendar, iCal)"
 
-#: waytempo/ui/assistente.py:232
+#: waytempo/ui/assistente.py:236
 msgid "Escolha o ciclo e o primeiro dia de trabalho dele."
 msgstr "Choose the cycle and its first work day."
 
-#: waytempo/ui/assistente.py:234
+#: waytempo/ui/assistente.py:238
 msgid "Ciclo"
 msgstr "Cycle"
 
-#: waytempo/ui/assistente.py:238
+#: waytempo/ui/assistente.py:242
 #, python-brace-format
 msgid "Primeiro dia de trabalho ({formato})"
 msgstr "First work day ({formato})"
 
-#: waytempo/ui/assistente.py:242
+#: waytempo/ui/assistente.py:246
 msgid "Meta de estudo por tipo de dia"
 msgstr "Study goal by day type"
 
-#: waytempo/ui/assistente.py:242 waytempo/ui/preferencias.py:69
+#: waytempo/ui/assistente.py:246 waytempo/ui/preferencias.py:69
 msgid "Em minutos."
 msgstr "In minutes."
 
-#: waytempo/ui/assistente.py:251
+#: waytempo/ui/assistente.py:255
 msgid "Ao terminar, a Agenda abre no modo de pintar o mês: escolha um tipo de dia e toque nos dias. Os dias que você não pintar seguem a semana padrão, de segunda a sexta."
 msgstr "When you finish, the Schedule opens in paint mode: choose a day type and tap the days. Days you don't paint follow the standard week, Monday to Friday."
 
-#: waytempo/ui/assistente.py:260
+#: waytempo/ui/assistente.py:264
 msgid "Ao terminar, abre a configuração da agenda. Cole o endereço secreto iCal e o Waytempo lê os plantões de lá; os dias sem evento seguem a semana padrão."
 msgstr "When you finish, the calendar setup opens. Paste the secret iCal address and Waytempo reads your shifts from there; days without events follow the standard week."
 
-#: waytempo/ui/assistente.py:308
+#: waytempo/ui/assistente.py:312
 msgid "Prazo ou ritmo"
 msgstr "Deadline or pace"
 
-#: waytempo/ui/assistente.py:308
+#: waytempo/ui/assistente.py:312
 msgid "Você pode mudar isso depois nas Preferências."
 msgstr "You can change this later in Preferences."
 
-#: waytempo/ui/assistente.py:311
+#: waytempo/ui/assistente.py:315
 #, python-brace-format
 msgid "Quando você começa ({formato})"
 msgstr "When you start ({formato})"
 
-#: waytempo/ui/assistente.py:320
+#: waytempo/ui/assistente.py:324
 msgid "Até uma data"
 msgstr "By a date"
 
-#: waytempo/ui/assistente.py:324
+#: waytempo/ui/assistente.py:328
 #, python-brace-format
 msgid "Até quando quer terminar? ({formato})"
 msgstr "When do you want to finish? ({formato})"
 
-#: waytempo/ui/assistente.py:329 waytempo/ui/assistente.py:444
+#: waytempo/ui/assistente.py:333 waytempo/ui/assistente.py:448
 msgid "No meu ritmo"
 msgstr "At my own pace"
 
-#: waytempo/ui/assistente.py:329
+#: waytempo/ui/assistente.py:333
 msgid "Sem prazo"
 msgstr "No deadline"
 
-#: waytempo/ui/assistente.py:374
+#: waytempo/ui/assistente.py:378
 #, python-brace-format
 msgid "Faltam {h} horas de estudo nesta rota."
 msgstr "{h} hours of study left on this route."
 
-#: waytempo/ui/assistente.py:378
+#: waytempo/ui/assistente.py:382
 #, python-brace-format
 msgid "Digite a data no formato {formato}."
 msgstr "Enter the date as {formato}."
 
-#: waytempo/ui/assistente.py:380
+#: waytempo/ui/assistente.py:384
 msgid "A data já passou."
 msgstr "That date has passed."
 
-#: waytempo/ui/assistente.py:384
+#: waytempo/ui/assistente.py:388
 msgid "Até lá não há nenhum dia com meta de estudo."
 msgstr "There are no days with a study goal before then."
 
-#: waytempo/ui/assistente.py:388
+#: waytempo/ui/assistente.py:392
 #, python-brace-format
 msgid "É {dias} dia com meta até lá: precisa de {min} nesse dia."
 msgid_plural "São {dias} dias com meta até lá: precisa de {min} por dia de estudo."
 msgstr[0] "There is {dias} day with a goal until then: you need {min} on that day."
 msgstr[1] "There are {dias} days with a goal until then: you need {min} per study day."
 
-#: waytempo/ui/assistente.py:394
+#: waytempo/ui/assistente.py:398
 msgid "Isso passa das metas que você definiu; aumente as metas ou o prazo."
 msgstr "That exceeds the goals you set; raise the goals or extend the deadline."
 
-#: waytempo/ui/assistente.py:398
+#: waytempo/ui/assistente.py:402
 msgid "Com as metas atuais a rota não termina; defina metas maiores que zero."
 msgstr "With the current goals the route never ends; set goals above zero."
 
-#: waytempo/ui/assistente.py:400
+#: waytempo/ui/assistente.py:404
 #, python-brace-format
 msgid "Cumprindo as metas, você termina por volta de {data}."
 msgstr "Meeting your goals, you finish around {data}."
 
-#: waytempo/ui/assistente.py:405 waytempo/ui/assistente.py:413
-#: waytempo/ui/assistente.py:445 waytempo/ui/preferencias.py:76
+#: waytempo/ui/assistente.py:409 waytempo/ui/assistente.py:417
+#: waytempo/ui/assistente.py:449 waytempo/ui/preferencias.py:76
 msgid "Modo jogo"
 msgstr "Game mode"
 
-#: waytempo/ui/assistente.py:407
+#: waytempo/ui/assistente.py:411
 msgid "Com o modo jogo, cada sessão rende XP e moedas, cada fase termina num chefão e há conquistas e uma loja. Sem ele, o app mostra só o progresso, as metas e as revisões."
 msgstr "With game mode, each session earns XP and coins, each phase ends with a boss, and there are achievements and a shop. Without it, the app shows only progress, goals and reviews."
 
-#: waytempo/ui/assistente.py:414 waytempo/ui/preferencias.py:77
+#: waytempo/ui/assistente.py:418 waytempo/ui/preferencias.py:77
 msgid "XP, moedas, loja, chefões e conquistas"
 msgstr "XP, coins, shop, bosses and achievements"
 
-#: waytempo/ui/assistente.py:422
+#: waytempo/ui/assistente.py:426
 msgid "Tudo pronto"
 msgstr "All set"
 
-#: waytempo/ui/assistente.py:422
+#: waytempo/ui/assistente.py:426
 msgid "Confira e toque em Começar."
 msgstr "Check and tap Start."
 
-#: waytempo/ui/assistente.py:434
+#: waytempo/ui/assistente.py:438
 #, python-brace-format
 msgid "Escala fixa {ciclo}"
 msgstr "Fixed shift pattern {ciclo}"
 
-#: waytempo/ui/assistente.py:435
+#: waytempo/ui/assistente.py:439
 msgid "Escala irregular: pintar o mês na Agenda"
 msgstr "Irregular shift pattern: paint the month in the Schedule"
 
-#: waytempo/ui/assistente.py:436
+#: waytempo/ui/assistente.py:440
 msgid "Agenda online: configurar a seguir"
 msgstr "Online calendar: set up next"
 
-#: waytempo/ui/assistente.py:440
+#: waytempo/ui/assistente.py:444
 msgid "Idioma"
 msgstr "Language"
 
-#: waytempo/ui/assistente.py:441 waytempo/ui/preferencias.py:62
+#: waytempo/ui/assistente.py:445 waytempo/ui/preferencias.py:62
 msgid "Rota"
 msgstr "Route"
 
-#: waytempo/ui/assistente.py:442
+#: waytempo/ui/assistente.py:446
 msgid "Rotina"
 msgstr "Routine"
 
-#: waytempo/ui/assistente.py:443 waytempo/ui/inicio.py:49
+#: waytempo/ui/assistente.py:447 waytempo/ui/inicio.py:49
 #: waytempo/ui/janela.py:177 waytempo/ui/janela.py:198
 msgid "Início"
 msgstr "Home"
 
-#: waytempo/ui/assistente.py:444
+#: waytempo/ui/assistente.py:448
 msgid "Prazo"
 msgstr "Deadline"
 
-#: waytempo/ui/assistente.py:445
+#: waytempo/ui/assistente.py:449
 msgid "Ligado"
 msgstr "On"
 
-#: waytempo/ui/assistente.py:445
+#: waytempo/ui/assistente.py:449
 msgid "Desligado"
 msgstr "Off"
 
-#: waytempo/ui/assistente.py:457
+#: waytempo/ui/assistente.py:461
 msgid "Escolha uma rota para continuar."
 msgstr "Choose a route to continue."
 
-#: waytempo/ui/assistente.py:459
+#: waytempo/ui/assistente.py:463
 #, python-brace-format
 msgid "Digite o primeiro dia de trabalho no formato {formato}."
 msgstr "Enter the first work day as {formato}."
 
-#: waytempo/ui/assistente.py:462
+#: waytempo/ui/assistente.py:466
 #, python-brace-format
 msgid "Digite a data de início no formato {formato}."
 msgstr "Enter the start date as {formato}."
 
-#: waytempo/ui/assistente.py:466
+#: waytempo/ui/assistente.py:470
 #, python-brace-format
 msgid "Digite o prazo no formato {formato} ou escolha No meu ritmo."
 msgstr "Enter the deadline as {formato} or choose At my own pace."
 
-#: waytempo/ui/assistente.py:470
+#: waytempo/ui/assistente.py:474
 msgid "O prazo já passou. Escolha uma data a partir de hoje."
 msgstr "The deadline has passed. Choose a date from today on."
 
-#: waytempo/ui/assistente.py:497 waytempo/ui/boas_vindas.py:156
+#: waytempo/ui/assistente.py:501 waytempo/ui/boas_vindas.py:156
 #: waytempo/ui/estudo.py:97 waytempo/ui/estudo.py:444 waytempo/ui/foco.py:211
 #: waytempo/ui/inicio.py:295
 msgid "Começar"
 msgstr "Start"
 
-#: waytempo/ui/assistente.py:498
+#: waytempo/ui/assistente.py:502
 #, python-brace-format
 msgid "Passo {n} de {total}"
 msgstr "Step {n} of {total}"
 
-#: waytempo/ui/assistente.py:504
+#: waytempo/ui/assistente.py:508
 msgid "Substituir a escala?"
 msgstr "Replace the shift pattern?"
 
-#: waytempo/ui/assistente.py:505
+#: waytempo/ui/assistente.py:509
 #, python-brace-format
 msgid "Já existe um arquivo de escala ({arq}). Ele será trocado pelo ciclo escolhido."
 msgstr "A shift pattern file already exists ({arq}). It will be replaced by the chosen cycle."
 
-#: waytempo/ui/assistente.py:508 waytempo/ui/janela.py:718
+#: waytempo/ui/assistente.py:512 waytempo/ui/janela.py:718
 msgid "Substituir"
 msgstr "Replace"
 
-#: waytempo/ui/assistente.py:524
+#: waytempo/ui/assistente.py:528
 msgid "Termine a sessão antes de começar a rota."
 msgstr "Finish the session before starting the route."
 
-#: waytempo/ui/assistente.py:561 waytempo/ui/preferencias.py:165
+#: waytempo/ui/assistente.py:565 waytempo/ui/preferencias.py:165
 msgid "Trocar rota"
 msgstr "Change route"
 
-#: waytempo/ui/assistente.py:575
+#: waytempo/ui/assistente.py:579
 msgid "O progresso da rota atual fica guardado: se voltar para ela, tudo estará como deixou."
 msgstr "The current route's progress is kept: if you come back to it, everything will be as you left it."
 
@@ -3065,8 +3065,8 @@ msgid "Sincronização entre computadores"
 msgstr "Sync between computers"
 
 #: waytempo/ui/preferencias.py:254
-msgid "A pasta Estudos vira um repositório privado no GitHub: anotações, certificados e progresso vão juntos. Materiais e backups ficam de fora."
-msgstr "The Studies folder becomes a private GitHub repository: notes, certificates and progress go along. Materials and backups are left out."
+msgid "A pasta Waytempo vira um repositório privado no GitHub: anotações, certificados e progresso vão juntos. Materiais e backups ficam de fora."
+msgstr "The Waytempo folder becomes a private GitHub repository: notes, certificates and progress go along. Materials and backups are left out."
 
 #: waytempo/ui/preferencias.py:258
 msgid "Para sincronizar entre computadores, instale o git."
@@ -3118,8 +3118,8 @@ msgid "Criar repositório privado?"
 msgstr "Create private repository?"
 
 #: waytempo/ui/preferencias.py:314
-msgid "Cria “estudos” (privado) na sua conta do GitHub e envia a pasta Estudos, sem Materiais e Backups."
-msgstr "Creates “estudos” (private) on your GitHub account and pushes the Studies folder, without Materials and Backups."
+msgid "Cria “estudos” (privado) na sua conta do GitHub e envia a pasta Waytempo, sem Materiais e Backups."
+msgstr "Creates “estudos” (private) on your GitHub account and pushes the Waytempo folder, without Materials and Backups."
 
 #: waytempo/ui/preferencias.py:322
 msgid "Instaladas"
@@ -3133,15 +3133,15 @@ msgstr "Missing something? The installer opens in a visible terminal and you typ
 msgid "não encontrado"
 msgstr "not found"
 
-#: waytempo/ui/preferencias.py:342
+#: waytempo/ui/preferencias.py:343
 msgid "Instalar"
 msgstr "Install"
 
-#: waytempo/ui/preferencias.py:352
+#: waytempo/ui/preferencias.py:356
 msgid "Atalhos"
 msgstr "Shortcuts"
 
-#: waytempo/ui/preferencias.py:353
+#: waytempo/ui/preferencias.py:357
 msgid "Edite em ~/.config/waytempo/config.toml, seção [atalhos]. Ctrl+1 a Ctrl+9 trocam de tela."
 msgstr "Edit in ~/.config/waytempo/config.toml, section [atalhos]. Ctrl+1 to Ctrl+9 switch screens."
 

@@ -202,5 +202,6 @@ def abrir(fid: str, pasta: Path | None = None, url: str | None = None, vault: Pa
         terminal(pasta, "docker compose ps")
 
 
-def instalar(item: str, script: Path) -> None:
-    terminal(script.parent.parent, f"{shlex.quote(str(script))} --item {shlex.quote(item)}", nova_janela=True)
+def instalar(item: str, script: Path, anotacoes: Path) -> None:
+    comando = f"WAYTEMPO_ANOTACOES={shlex.quote(str(anotacoes))} {shlex.quote(str(script))} --item {shlex.quote(item)}"
+    terminal(script.parent.parent, comando, nova_janela=True)

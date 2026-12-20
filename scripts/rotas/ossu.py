@@ -11,6 +11,7 @@ from scripts.rotas.pacote import commit_da_fonte, gravar
 
 ID = "ossu-cs"
 FONTE_URL = "https://github.com/ossu/computer-science"
+COPYRIGHT = "Copyright (c) 2015-2023 Open Source Society University"
 BLOB = FONTE_URL + "/blob/master/"
 VAZIAS = frozenset({"a", "an", "the", "of", "to", "from", "and", "for", "in", "with", "using", "your", "on"})
 
@@ -293,7 +294,7 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     texto = (a.fonte / "README.md").read_text(encoding="utf-8")
     rota = {**ROTA, "fonte": {"url": FONTE_URL, "commit": commit_da_fonte(a.fonte)}}
-    print(gravar(rota, fases(texto), a.destino))
+    print(gravar(rota, fases(texto), a.destino, copyright=COPYRIGHT))
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ BIN="$HOME/.local/bin"
 TMP="$(mktemp -d)"
 chmod 755 "$TMP"
 trap 'rm -rf "$TMP"' EXIT
-VAULT="${WAYTEMPO_ANOTACOES:-$HOME/Documentos/Estudos/Anotações}"
+VAULT="${WAYTEMPO_ANOTACOES:-$(xdg-user-dir DOCUMENTS 2>/dev/null || echo "$HOME/Documentos")/Waytempo/Anotações}"
 MARCA="# waytempo: ambiente"
 
 c_ok=$'\e[32m'; c_falta=$'\e[33m'; c_cmd=$'\e[36m'; c_fim=$'\e[0m'

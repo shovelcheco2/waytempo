@@ -13,6 +13,7 @@ from scripts.rotas.pacote import RAIZ, commit_da_fonte, gravar
 
 ID = "universidade-livre"
 FONTE_URL = "https://github.com/Universidade-Livre/ciencia-da-computacao"
+COPYRIGHT = "Copyright (c) 2021 Universidade Brasileira Livre"
 BLOB = FONTE_URL + "/blob/main/"
 OSSU_BR = "https://github.com/ossu/computer-science-br"
 CACHE = RAIZ / "scripts" / "rotas" / "cache" / "universidade-livre-horas.json"
@@ -233,7 +234,7 @@ def main(argv: list[str] | None = None) -> None:
     texto = (a.fonte / "README.md").read_text(encoding="utf-8")
     duracoes = atualizar_cache(texto, a.cache_horas, not a.sem_rede)
     rota = {**ROTA, "fonte": {"url": FONTE_URL, "commit": commit_da_fonte(a.fonte)}}
-    print(gravar(rota, fases(texto, duracoes), a.destino))
+    print(gravar(rota, fases(texto, duracoes), a.destino, copyright=COPYRIGHT))
 
 
 if __name__ == "__main__":

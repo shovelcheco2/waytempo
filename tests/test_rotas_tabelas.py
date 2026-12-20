@@ -95,7 +95,7 @@ def test_ossu_avancado_e_projeto_viram_opcionais():
 
 def test_ossu_grava_e_carrega(tmp_path):
     rota = {**ossu.ROTA, "fonte": {"url": ossu.FONTE_URL, "commit": "0" * 40}}
-    pasta = gravar(rota, ossu.fases(OSSU), tmp_path / "ossu-cs")
+    pasta = gravar(rota, ossu.fases(OSSU), tmp_path / "ossu-cs", ossu.COPYRIGHT)
     c = Curriculo.carregar(pasta)
     assert c.fase(2).chefao is not None
     assert all(t.horas > 0 for t in c.topicos())
@@ -144,7 +144,7 @@ def test_ul_eletivas_comentadas_ficam_fora():
 
 def test_ul_grava_e_carrega(tmp_path):
     rota = {**ul.ROTA, "fonte": {"url": ul.FONTE_URL, "commit": "0" * 40}}
-    pasta = gravar(rota, ul.fases(UL, {}), tmp_path / "ul")
+    pasta = gravar(rota, ul.fases(UL, {}), tmp_path / "ul", ul.COPYRIGHT)
     assert len(Curriculo.carregar(pasta).fases) == 2
 
 
