@@ -341,6 +341,7 @@ def rota(commit: str) -> dict:
     return {
         "id": ROTA_ID,
         "nome": "Coding Interview University",
+        "descricao": "A multi-month self-study plan for computer science fundamentals: data structures, algorithms, complexity and systems.",
         "versao": "1",
         "idioma": "en",
         "licenca": "CC-BY-SA-4.0",

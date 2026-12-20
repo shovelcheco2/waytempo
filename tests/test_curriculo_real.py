@@ -7,14 +7,14 @@ DADOS = Path(__file__).resolve().parent.parent / "data"
 
 
 def test_curriculo_real_carrega_e_valida():
-    c = Curriculo.carregar(DADOS / "trilha")
+    c = Curriculo.carregar(DADOS / "rotas" / "sinapse-dev")
     assert [f.id for f in c.fases] == [0, 1, 2, 3, 4, 5]
     assert all(f.chefao.requisitos for f in c.fases)
     assert sum(t.horas for t in c.topicos()) > 400
 
 
 def test_links_sao_https_e_downloads_tem_licenca():
-    c = Curriculo.carregar(DADOS / "trilha")
+    c = Curriculo.carregar(DADOS / "rotas" / "sinapse-dev")
     for t in c.topicos():
         for l in (*t.links, *t.apoio):
             assert l.url.startswith("https://"), l.url
@@ -23,7 +23,7 @@ def test_links_sao_https_e_downloads_tem_licenca():
 
 
 def test_conquistas_usam_metricas_existentes():
-    c = Curriculo.carregar(DADOS / "trilha")
+    c = Curriculo.carregar(DADOS / "rotas" / "sinapse-dev")
     ids_trilhas = {f"trilha:{tr.id}" for f in c.fases for tr in f.trilhas}
     ids_req = {f"requisito:{r.id}" for f in c.fases for r in f.chefao.requisitos}
     fixas = {
@@ -53,7 +53,7 @@ def test_conquistas_usam_metricas_existentes():
 
 
 def test_roteiro_cobre_todos_os_topicos_na_ordem_dos_requisitos():
-    c = Curriculo.carregar(DADOS / "trilha")
+    c = Curriculo.carregar(DADOS / "rotas" / "sinapse-dev")
     for f in c.fases:
         assert sorted(f.roteiro) == sorted(t.id for t in f.topicos), f.id
         assert f.como_seguir
@@ -75,7 +75,7 @@ def test_roteiro_fora_de_ordem_e_recusado(tmp_path):
 def test_proximos_seguem_o_roteiro():
     from waytempo.core.trilha import proximo_topico, proximos_topicos
 
-    c = Curriculo.carregar(DADOS / "trilha")
+    c = Curriculo.carregar(DADOS / "rotas" / "sinapse-dev")
     assert [t.id for t in proximos_topicos(c, set(), None, 3)] == [
         "sinapse-dev/cs50-s0",
         "sinapse-dev/cs50-s1",
@@ -90,14 +90,14 @@ def test_proximos_seguem_o_roteiro():
 
 
 def test_toda_trilha_tem_onde_pedir_ajuda():
-    c = Curriculo.carregar(DADOS / "trilha")
+    c = Curriculo.carregar(DADOS / "rotas" / "sinapse-dev")
     for f in c.fases:
         for tr in f.trilhas:
             assert tr.ajuda and tr.ajuda.url.startswith("https://"), tr.id
 
 
 def test_aulas_do_cs50_tem_video_em_ingles_e_portugues():
-    c = Curriculo.carregar(DADOS / "trilha")
+    c = Curriculo.carregar(DADOS / "rotas" / "sinapse-dev")
     for n in range(10):
         idiomas = {v.idioma for v in c.topico(f"sinapse-dev/cs50-s{n}").videos}
         assert idiomas == {"en", "pt"}, n

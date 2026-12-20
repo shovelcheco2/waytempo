@@ -11,7 +11,7 @@ from waytempo.core.trilha import Curriculo
 
 PERFIL = carregar_perfil(Path(__file__).parent / "dados" / "escala.toml")
 
-REAL = Path(__file__).resolve().parent.parent / "data" / "trilha"
+REAL = Path(__file__).resolve().parent.parent / "data" / "rotas" / "sinapse-dev"
 FASE = 'id = {id}\nnome = "F{id}"\n[[trilhas]]\nid = "t{id}"\nnome = "T"\n[[trilhas.topicos]]\nid = "x{id}"\ntitulo = "X"\nhoras = 1\n'
 CHEFAO = '[chefao]\nnome = "C"\nrequisitos = [{ id = "r1", titulo = "R" }]\n'
 
@@ -85,7 +85,7 @@ def test_valores_migrados_da_trilha_pessoal():
 
 
 def test_conquista_da_rota_com_id_generico_e_recusada():
-    genericas = conquistas.carregar(REAL.parent / "conquistas.toml")
+    genericas = conquistas.carregar(REAL.parent.parent / "conquistas.toml")
     da_rota = Curriculo.carregar(REAL).conquistas
     with pytest.raises(ValueError, match="conquista repetida"):
         conquistas.juntar(genericas, da_rota + [genericas[0]])
@@ -141,6 +141,8 @@ def test_rotas_do_catalogo_carregam_com_origem(arquivo):
     c = Curriculo.carregar(arquivo.parent)
     assert c.rota == arquivo.parent.name
     o = c.origem
-    assert o.licenca and o.atribuicao and o.fonte_url and o.fonte_commit and o.gerada_por and o.idioma
-    assert (arquivo.parent.parent.parent.parent / o.gerada_por).is_file()
+    assert o.licenca and o.atribuicao and o.idioma
+    if o.gerada_por or o.fonte_url:
+        assert o.fonte_url and o.fonte_commit and o.gerada_por
+        assert (arquivo.parent.parent.parent.parent / o.gerada_por).is_file()
     assert all(t.horas > 0 for t in c.topicos())

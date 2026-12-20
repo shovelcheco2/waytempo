@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -219,6 +219,64 @@ def carregar_perfil(caminho: Path) -> Perfil:
         return perfil_de_dados(tomllib.loads(caminho.read_text(encoding="utf-8")))
     except ValueError as e:
         raise ValueError(f"{caminho}: {e}") from None
+
+
+def _str(v: str) -> str:
+    return '"' + v.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
+
+
+def perfil_para_toml(p: Perfil) -> str:
+    linhas = [f"ciclo_inicio = {_str(p.ciclo_inicio.isoformat())}"]
+    for t in p.tipos:
+        linhas += ["", "[[tipos]]", f"id = {_str(t.id)}", f"nome = {_str(t.nome)}", f"meta = {t.meta}"]
+        if t.cor:
+            linhas.append(f"cor = {_str(t.cor)}")
+        if t.hachura:
+            linhas.append("hachura = true")
+        if t.silencioso:
+            linhas.append("silencioso = true")
+        if t.feriado_vira:
+            linhas.append(f"feriado_vira = {_str(t.feriado_vira)}")
+    for c in p.ciclo:
+        linhas += ["", "[[ciclo]]", f"tipo = {_str(c.tipo)}", f"codigo = {_str(c.codigo)}"]
+        if c.detalhe:
+            linhas.append(f"detalhe = {_str(c.detalhe)}")
+    for r in p.regras:
+        linhas += [
+            "",
+            "[[regras]]",
+            f"{r.forma} = {_str(r.texto)}",
+            f"tipo = {_str(r.tipo)}",
+            f"codigo = {_str(r.codigo)}",
+        ]
+        if r.detalhe:
+            linhas.append(f"detalhe = {_str(r.detalhe)}")
+        if r.dia_seguinte:
+            linhas.append("dia_seguinte = true")
+    return "\n".join(linhas) + "\n"
+
+
+POS_TRABALHO = TipoEscala("pos", "Pós-trabalho", 45)
+
+# O dia depois de um turno de 24 horas é de descanso, não de folga inteira.
+CICLOS: dict[str, tuple[str, ...]] = {
+    "5x2": ("trabalho",) * 5 + ("folga",) * 2,
+    "6x1": ("trabalho",) * 6 + ("folga",),
+    "12x36": ("trabalho", "folga"),
+    "24x48": ("trabalho", "pos", "folga"),
+}
+
+
+def perfil_ciclo(base: Perfil, ciclo: str, inicio: date, metas: dict[str, int] | None = None) -> Perfil:
+    sequencia = CICLOS[ciclo]
+    tipos = list(base.tipos)
+    ids = {t.id for t in tipos}
+    if "pos" in sequencia and "pos" not in ids:
+        tipos.insert(next((i for i, t in enumerate(tipos) if t.id == "trabalho"), len(tipos)), POS_TRABALHO)
+    tipos = [replace(t, meta=int(metas[t.id])) if metas and t.id in metas else t for t in tipos]
+    por_id = {t.id: t for t in tipos}
+    entradas = tuple(EntradaCiclo(tid, por_id[tid].nome.upper()) for tid in sequencia)
+    return Perfil(tuple(tipos), entradas, inicio, base.regras)
 
 
 def pascoa(ano: int) -> date:

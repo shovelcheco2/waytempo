@@ -244,6 +244,7 @@ class Curriculo:
     fases: list[Fase] = field(default_factory=list)
     nome: str = ""
     pasta: str = ""
+    descricao: str = ""
     banco_desde_fase: int | None = None
     repositorios: dict[int, str] = field(default_factory=dict)
     cursos: tuple[Curso, ...] = ()
@@ -262,6 +263,7 @@ class Curriculo:
             fases,
             nome=d.get("nome", rota),
             pasta=d.get("pasta", rota),
+            descricao=d.get("descricao", ""),
             banco_desde_fase=int(banco) if banco is not None else None,
             repositorios={int(k): v for k, v in d.get("repositorios", {}).items()},
             cursos=tuple(Curso(c["id"], c["nome"], c["url"], c.get("nota", "")) for c in d.get("cursos", [])),

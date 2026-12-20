@@ -36,6 +36,17 @@ def _documentos() -> Path:
 
 
 ESTUDOS = _documentos() / "Waytempo"
+# Quem já usava o app antes da escolha de rota seguia a rota pessoal, a única que existia.
+ROTA_ANTIGA = "sinapse-dev"
+
+
+def idioma_do_sistema() -> str:
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        valor = os.environ.get(var, "")
+        if valor and valor not in ("C", "POSIX") and not valor.startswith("C."):
+            return "pt-BR" if valor.lower().startswith("pt") else "en"
+    return "en"
+
 
 PADRAO = {
     "geral": {
@@ -46,6 +57,8 @@ PADRAO = {
         "modo_trilha": "roteiro",
         "modo_jogo": True,
         "prazo": "",
+        "rota": "",
+        "idioma": "",
     },
     "pastas": {
         "estudos": str(ESTUDOS),
@@ -130,6 +143,8 @@ class Config:
                 dados = tomllib.loads(self.arquivo.read_text(encoding="utf-8"))
             except tomllib.TOMLDecodeError:
                 self.arquivo.rename(self.arquivo.with_suffix(".toml.invalido"))
+        if dados and "rota" not in dados.get("geral", {}):
+            dados.setdefault("geral", {})["rota"] = ROTA_ANTIGA
         self.dados = _mesclar(PADRAO, dados)
         if not self.dados["geral"]["inicio"]:
             self.dados["geral"]["inicio"] = date.today().isoformat()
@@ -149,6 +164,10 @@ class Config:
     def prazo(self) -> date | None:
         texto = self.dados["geral"].get("prazo", "")
         return date.fromisoformat(texto) if texto else None
+
+    @property
+    def idioma(self) -> str:
+        return self.dados["geral"].get("idioma") or idioma_do_sistema()
 
     def definir(self, secao: str, chave: str, valor) -> None:
         self.dados.setdefault(secao, {})[chave] = valor

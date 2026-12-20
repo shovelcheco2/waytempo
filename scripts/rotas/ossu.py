@@ -24,6 +24,7 @@ APELIDOS = {"from nand to tetris part i": "Build a Modern Computer from First Pr
 ROTA = {
     "id": ID,
     "nome": "OSSU Computer Science",
+    "descricao": "A complete computer science education with free online courses, equivalent to an undergraduate degree.",
     "versao": "1",
     "idioma": "en",
     "licenca": "MIT",

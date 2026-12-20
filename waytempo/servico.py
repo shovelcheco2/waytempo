@@ -9,6 +9,8 @@ from pathlib import Path
 
 from .config import ARQ_ESCALA, DIR_DADOS, DIR_RECURSOS, Config
 from .core import conquistas as mod_conquistas
+from .core.catalogo import ResumoRota, rota_padrao
+from .core.catalogo import listar as listar_catalogo
 from .core.escala import Escala, Perfil, carregar_perfil
 from .core.estado import Estado
 from .core.eventos import Registro, nome_maquina
@@ -36,10 +38,7 @@ class Servico:
         self.config = config or Config()
         self._hoje = hoje or date.today
         self._agora = agora or (lambda: datetime.now().astimezone())
-        self.curriculo = Curriculo.carregar(DIR_RECURSOS / "trilha")
-        self.conquistas = mod_conquistas.juntar(
-            mod_conquistas.carregar(DIR_RECURSOS / "conquistas.toml"), self.curriculo.conquistas
-        )
+        self._carregar_rota()
         maquina = self.config["geral"].get("maquina") or nome_maquina()
         self.registro = Registro(self.pasta_sync, maquina)
         self.erro_escala: str | None = None
@@ -49,6 +48,38 @@ class Servico:
         self._ouvintes: list[Callable[[], None]] = []
         self._estado: Estado | None = None
         self.garantir_pastas()
+
+    @property
+    def rota_id(self) -> str:
+        return self.config["geral"].get("rota") or rota_padrao(self.config.idioma)
+
+    @property
+    def rota_escolhida(self) -> bool:
+        return bool(self.config["geral"].get("rota"))
+
+    def _carregar_rota(self) -> None:
+        pasta = DIR_RECURSOS / "rotas" / self.rota_id
+        if not (pasta / "rota.toml").is_file():
+            pasta = DIR_RECURSOS / "rotas" / rota_padrao(self.config.idioma)
+        self.curriculo = Curriculo.carregar(pasta)
+        self.conquistas = mod_conquistas.juntar(
+            mod_conquistas.carregar(DIR_RECURSOS / "conquistas.toml"), self.curriculo.conquistas
+        )
+
+    def catalogo(self) -> list[ResumoRota]:
+        return listar_catalogo(DIR_RECURSOS / "rotas", self.config.idioma)
+
+    def trocar_rota(self, rid: str) -> None:
+        if not (DIR_RECURSOS / "rotas" / rid / "rota.toml").is_file():
+            raise ValueError(f"rota desconhecida: {rid}")
+        self.config.definir("geral", "rota", rid)
+        self._carregar_rota()
+        self.mudou()
+
+    def recarregar_escala(self) -> None:
+        self.erro_escala = None
+        self.perfil = self._carregar_perfil()
+        self.mudou()
 
     def _carregar_perfil(self) -> Perfil:
         if ARQ_ESCALA.exists():

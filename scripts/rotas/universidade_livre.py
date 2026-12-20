@@ -24,6 +24,7 @@ HORAS_ESTIMADAS = 30.0
 ROTA = {
     "id": ID,
     "nome": "Ciência da Computação (Universidade Livre)",
+    "descricao": "Graduação em Ciência da Computação com cursos gratuitos, a maioria em português.",
     "versao": "1",
     "idioma": "pt-BR",
     "licenca": "MIT",

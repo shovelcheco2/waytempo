@@ -184,6 +184,7 @@ def rota(commit: str, commit_app: str) -> dict:
     return {
         "id": ROTA_ID,
         "nome": "The Odin Project: Foundations and Full Stack JavaScript",
+        "descricao": "Web development from zero: HTML, CSS, JavaScript, Node.js and React, built around projects.",
         "versao": "1",
         "idioma": "en",
         "licenca": "CC-BY-NC-SA-4.0",

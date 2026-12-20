@@ -35,7 +35,7 @@ def estado_congelado(pasta: Path, sync: Path) -> Estado:
     metas = {k: int(v) for k, v in p["metas"].items()}
     return Estado(
         Registro(sync, "referencia"),
-        Curriculo.carregar(DIR_RECURSOS / "trilha"),
+        Curriculo.carregar(DIR_RECURSOS / "rotas" / "sinapse-dev"),
         escala,
         hoje,
         datetime.combine(hoje, time(23, 59)).astimezone(),
@@ -133,7 +133,7 @@ def sem_rota(inst: dict) -> dict:
 # O instantâneo do commit 5db5d28 não tem estes campos; saem do log bruto e dos minutos por tópico já congelados.
 def completar(esperado: dict, pasta: Path) -> dict:
     eventos = ler_pasta(pasta / "sync").values()
-    cur = Curriculo.carregar(DIR_RECURSOS / "trilha")
+    cur = Curriculo.carregar(DIR_RECURSOS / "rotas" / "sinapse-dev")
     fases: dict[str, int] = {}
     for tid, m in esperado["minutos_topico"].items():
         t = cur.topico(PREFIXO + tid)

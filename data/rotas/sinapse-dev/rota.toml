@@ -1,6 +1,10 @@
 id = "sinapse-dev"
 nome = "Desenvolvimento web (Sinapse)"
+descricao = "Desenvolvimento web do zero ao deploy: fundamentos, JavaScript e TypeScript, back-end, front-end, nuvem e Go, com um projeto por fase."
 pasta = ""
+idioma = "pt-BR"
+licenca = "MIT"
+atribuicao = "Rota do Waytempo, montada à mão com links para cursos abertos e documentação oficial"
 banco_desde_fase = 2
 
 [repositorios]
