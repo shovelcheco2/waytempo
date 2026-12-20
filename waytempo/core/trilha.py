@@ -154,7 +154,10 @@ def _id_local(ident: str) -> str:
 
 
 def carregar_fase(caminho: Path, rota: str) -> Fase:
-    d = tomllib.loads(Path(caminho).read_text(encoding="utf-8"))
+    return fase_de_dict(tomllib.loads(Path(caminho).read_text(encoding="utf-8")), rota)
+
+
+def fase_de_dict(d: dict, rota: str) -> Fase:
     fid = int(d["id"])
 
     def q(ident: str) -> str:
