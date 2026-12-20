@@ -360,7 +360,7 @@ class Janela(Adw.ApplicationWindow):
         self.b_sessao.set_visible(not ativa)
         if ativa:
             t = self.servico.curriculo.topico(self.sessao.topico)
-            fase = self.sessao.timer.fase.rotulo
+            fase = _(self.sessao.timer.fase.rotulo)
             self.b_timer.set_label(_("{fase} · {relogio}").format(fase=fase, relogio=self.sessao.texto_relogio()))
             self.b_timer.set_tooltip_text(t.titulo if t else _("Estudo livre"))
 
