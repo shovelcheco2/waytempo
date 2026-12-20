@@ -1,0 +1,216 @@
+id = 1
+nome = "Intermediate HTML and CSS"
+
+[[trilhas]]
+id = "intermediate-html-concepts"
+nome = "Intermediate HTML Concepts"
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-introduction"
+titulo = "Introduction"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-introduction" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-svg"
+titulo = "SVG"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "SVG", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-svg" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-tables"
+titulo = "Tables"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Tables", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-tables" },
+]
+
+[[trilhas]]
+id = "intermediate-css-concepts"
+nome = "Intermediate CSS Concepts"
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-default-styles"
+titulo = "Default Styles"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Default Styles", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-default-styles" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-css-units"
+titulo = "CSS Units"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "CSS Units", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-css-units" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-more-text-styles"
+titulo = "More Text Styles"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "More Text Styles", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-more-text-styles" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-more-css-properties"
+titulo = "More CSS Properties"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "More CSS Properties", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-more-css-properties" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-advanced-selectors"
+titulo = "Advanced Selectors"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Advanced Selectors", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-advanced-selectors" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-positioning"
+titulo = "Positioning"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Positioning", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-positioning" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-css-functions"
+titulo = "CSS Functions"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "CSS Functions", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-css-functions" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-custom-properties"
+titulo = "Custom Properties"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Custom Properties", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-custom-properties" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-browser-compatibility"
+titulo = "Browser Compatibility"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Browser Compatibility", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-browser-compatibility" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-frameworks-and-preprocessors"
+titulo = "Frameworks and Preprocessors"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Frameworks and Preprocessors", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-frameworks-and-preprocessors" },
+]
+
+[[trilhas]]
+id = "forms"
+nome = "Forms"
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-form-basics"
+titulo = "Form Basics"
+horas = 2.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Form Basics", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-form-basics" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-form-validation"
+titulo = "Form Validation"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Form Validation", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-form-validation" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-sign-up-form"
+titulo = "Project: Sign-up Form"
+horas = 6.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Sign-up Form", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-sign-up-form" },
+]
+
+[[trilhas]]
+id = "grid"
+nome = "Grid"
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-introduction-to-grid"
+titulo = "Introduction to Grid"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction to Grid", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-introduction-to-grid" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-creating-a-grid"
+titulo = "Creating a Grid"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Creating a Grid", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-creating-a-grid" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-positioning-grid-elements"
+titulo = "Positioning Grid Elements"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Positioning Grid Elements", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-positioning-grid-elements" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-advanced-grid-properties"
+titulo = "Advanced Grid Properties"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Advanced Grid Properties", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-advanced-grid-properties" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-using-flexbox-and-grid"
+titulo = "Using Flexbox and Grid"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Using Flexbox and Grid", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-using-flexbox-and-grid" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-intermediate-html-and-css-admin-dashboard"
+titulo = "Project: Admin Dashboard"
+horas = 7.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Admin Dashboard", url = "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-admin-dashboard" },
+]

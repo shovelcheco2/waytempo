@@ -1,0 +1,259 @@
+id = 4
+nome = "React"
+
+[[trilhas]]
+id = "introduction"
+nome = "Introduction"
+
+[[trilhas.topicos]]
+id = "node-path-react-new-how-this-course-will-work"
+titulo = "How This Course Will Work"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "How This Course Will Work", url = "https://www.theodinproject.com/lessons/node-path-react-new-how-this-course-will-work" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-introduction-to-react"
+titulo = "Introduction To React"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction To React", url = "https://www.theodinproject.com/lessons/node-path-react-new-introduction-to-react" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-setting-up-a-react-environment"
+titulo = "Setting Up A React Environment"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Setting Up A React Environment", url = "https://www.theodinproject.com/lessons/node-path-react-new-setting-up-a-react-environment" },
+]
+
+[[trilhas]]
+id = "getting-started-with-react"
+nome = "Getting Started With React"
+
+[[trilhas.topicos]]
+id = "node-path-react-new-react-components"
+titulo = "React Components"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "React Components", url = "https://www.theodinproject.com/lessons/node-path-react-new-react-components" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-what-is-jsx"
+titulo = "What Is JSX?"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "What Is JSX?", url = "https://www.theodinproject.com/lessons/node-path-react-new-what-is-jsx" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-passing-data-between-components"
+titulo = "Passing Data Between Components"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Passing Data Between Components", url = "https://www.theodinproject.com/lessons/node-path-react-new-passing-data-between-components" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-rendering-techniques"
+titulo = "Rendering Techniques"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Rendering Techniques", url = "https://www.theodinproject.com/lessons/node-path-react-new-rendering-techniques" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-keys-in-react"
+titulo = "Keys In React"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Keys In React", url = "https://www.theodinproject.com/lessons/node-path-react-new-keys-in-react" },
+]
+
+[[trilhas]]
+id = "states-and-effects"
+nome = "States And Effects"
+
+[[trilhas.topicos]]
+id = "node-path-react-new-introduction-to-state"
+titulo = "Introduction To State"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction To State", url = "https://www.theodinproject.com/lessons/node-path-react-new-introduction-to-state" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-more-on-state"
+titulo = "More On State"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "More On State", url = "https://www.theodinproject.com/lessons/node-path-react-new-more-on-state" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-cv-application"
+titulo = "Project: CV Application"
+horas = 9.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "CV Application", url = "https://www.theodinproject.com/lessons/node-path-react-new-cv-application" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-how-to-deal-with-side-effects"
+titulo = "How To Deal With Side Effects"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "How To Deal With Side Effects", url = "https://www.theodinproject.com/lessons/node-path-react-new-how-to-deal-with-side-effects" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-memory-card"
+titulo = "Project: Memory Card"
+horas = 5.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Memory Card", url = "https://www.theodinproject.com/lessons/node-path-react-new-memory-card" },
+]
+
+[[trilhas]]
+id = "class-components"
+nome = "Class Components"
+
+[[trilhas.topicos]]
+id = "node-path-react-new-class-based-components"
+titulo = "Class Based Components"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Class Based Components", url = "https://www.theodinproject.com/lessons/node-path-react-new-class-based-components" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-component-lifecycle-methods"
+titulo = "Component Lifecycle Methods"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Component Lifecycle Methods", url = "https://www.theodinproject.com/lessons/node-path-react-new-component-lifecycle-methods" },
+]
+
+[[trilhas]]
+id = "react-testing"
+nome = "React Testing"
+
+[[trilhas.topicos]]
+id = "node-path-react-new-introduction-to-react-testing"
+titulo = "Introduction To React Testing"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction To React Testing", url = "https://www.theodinproject.com/lessons/node-path-react-new-introduction-to-react-testing" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-mocking-callbacks-and-components"
+titulo = "Mocking Callbacks And Components"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Mocking Callbacks And Components", url = "https://www.theodinproject.com/lessons/node-path-react-new-mocking-callbacks-and-components" },
+]
+
+[[trilhas]]
+id = "the-react-ecosystem"
+nome = "The React Ecosystem"
+
+[[trilhas.topicos]]
+id = "node-path-react-new-react-router"
+titulo = "React Router"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "React Router", url = "https://www.theodinproject.com/lessons/node-path-react-new-react-router" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-fetching-data-in-react"
+titulo = "Fetching Data In React"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Fetching Data In React", url = "https://www.theodinproject.com/lessons/node-path-react-new-fetching-data-in-react" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-styling-react-applications"
+titulo = "Styling React Applications"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Styling React Applications", url = "https://www.theodinproject.com/lessons/node-path-react-new-styling-react-applications" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-shopping-cart"
+titulo = "Project: Shopping Cart"
+horas = 7.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Shopping Cart", url = "https://www.theodinproject.com/lessons/node-path-react-new-shopping-cart" },
+]
+
+[[trilhas]]
+id = "more-react-concepts"
+nome = "More React Concepts"
+
+[[trilhas.topicos]]
+id = "node-path-react-new-managing-state-with-the-context-api"
+titulo = "Managing State With The Context API"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Managing State With The Context API", url = "https://www.theodinproject.com/lessons/node-path-react-new-managing-state-with-the-context-api" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-reducing-state"
+titulo = "Reducing State"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Reducing State", url = "https://www.theodinproject.com/lessons/node-path-react-new-reducing-state" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-react-new-refs-and-memoization"
+titulo = "Refs And Memoization"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Refs And Memoization", url = "https://www.theodinproject.com/lessons/node-path-react-new-refs-and-memoization" },
+]
+
+[[trilhas]]
+id = "conclusion"
+nome = "Conclusion"
+
+[[trilhas.topicos]]
+id = "node-path-react-conclusion"
+titulo = "Conclusion"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Conclusion", url = "https://www.theodinproject.com/lessons/node-path-react-conclusion" },
+]

@@ -1,0 +1,448 @@
+id = 0
+nome = "Foundations"
+
+[[trilhas]]
+id = "introduction"
+nome = "Introduction"
+
+[[trilhas.topicos]]
+id = "foundations-how-this-course-will-work"
+titulo = "How This Course Will Work"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "How This Course Will Work", url = "https://www.theodinproject.com/lessons/foundations-how-this-course-will-work" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-introduction-to-web-development"
+titulo = "Introduction to Web Development"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction to Web Development", url = "https://www.theodinproject.com/lessons/foundations-introduction-to-web-development" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-motivation-and-mindset"
+titulo = "Motivation and Mindset"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Motivation and Mindset", url = "https://www.theodinproject.com/lessons/foundations-motivation-and-mindset" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-asking-for-help"
+titulo = "Asking For Help"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Asking For Help", url = "https://www.theodinproject.com/lessons/foundations-asking-for-help" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-join-the-odin-community"
+titulo = "Join the Odin Community"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Join the Odin Community", url = "https://www.theodinproject.com/lessons/foundations-join-the-odin-community" },
+]
+
+[[trilhas]]
+id = "prerequisites"
+nome = "Prerequisites"
+
+[[trilhas.topicos]]
+id = "foundations-how-does-the-web-work"
+titulo = "How Does the Web Work?"
+horas = 2.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "How Does the Web Work?", url = "https://www.theodinproject.com/lessons/foundations-how-does-the-web-work" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-installations"
+titulo = "Installations"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Installations", url = "https://www.theodinproject.com/lessons/foundations-installations" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-text-editors"
+titulo = "Text Editors"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Text Editors", url = "https://www.theodinproject.com/lessons/foundations-text-editors" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-command-line-basics"
+titulo = "Command Line Basics"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Command Line Basics", url = "https://www.theodinproject.com/lessons/foundations-command-line-basics" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-setting-up-git"
+titulo = "Setting up Git"
+horas = 2.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Setting up Git", url = "https://www.theodinproject.com/lessons/foundations-setting-up-git" },
+]
+
+[[trilhas]]
+id = "git-basics"
+nome = "Git Basics"
+
+[[trilhas.topicos]]
+id = "foundations-introduction-to-git"
+titulo = "Introduction to Git"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction to Git", url = "https://www.theodinproject.com/lessons/foundations-introduction-to-git" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-git-basics"
+titulo = "Git Basics"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Git Basics", url = "https://www.theodinproject.com/lessons/foundations-git-basics" },
+]
+
+[[trilhas]]
+id = "html-foundations"
+nome = "HTML Foundations"
+
+[[trilhas.topicos]]
+id = "foundations-introduction-to-html-and-css"
+titulo = "Introduction to HTML and CSS"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction to HTML and CSS", url = "https://www.theodinproject.com/lessons/foundations-introduction-to-html-and-css" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-elements-and-tags"
+titulo = "Elements and Tags"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Elements and Tags", url = "https://www.theodinproject.com/lessons/foundations-elements-and-tags" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-html-boilerplate"
+titulo = "HTML Boilerplate"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "HTML Boilerplate", url = "https://www.theodinproject.com/lessons/foundations-html-boilerplate" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-working-with-text"
+titulo = "Working with Text"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Working with Text", url = "https://www.theodinproject.com/lessons/foundations-working-with-text" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-lists"
+titulo = "Lists"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Lists", url = "https://www.theodinproject.com/lessons/foundations-lists" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-links-and-images"
+titulo = "Links and Images"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Links and Images", url = "https://www.theodinproject.com/lessons/foundations-links-and-images" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-commit-messages"
+titulo = "Commit Messages"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Commit Messages", url = "https://www.theodinproject.com/lessons/foundations-commit-messages" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-recipes"
+titulo = "Project: Recipes"
+horas = 11.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Recipes", url = "https://www.theodinproject.com/lessons/foundations-recipes" },
+]
+
+[[trilhas]]
+id = "css-foundations"
+nome = "CSS Foundations"
+
+[[trilhas.topicos]]
+id = "foundations-intro-to-css"
+titulo = "Intro to CSS"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Intro to CSS", url = "https://www.theodinproject.com/lessons/foundations-intro-to-css" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-the-cascade"
+titulo = "The Cascade"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "The Cascade", url = "https://www.theodinproject.com/lessons/foundations-the-cascade" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-inspecting-html-and-css"
+titulo = "Inspecting HTML and CSS"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Inspecting HTML and CSS", url = "https://www.theodinproject.com/lessons/foundations-inspecting-html-and-css" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-the-box-model"
+titulo = "The Box Model"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "The Box Model", url = "https://www.theodinproject.com/lessons/foundations-the-box-model" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-block-and-inline"
+titulo = "Block and Inline"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Block and Inline", url = "https://www.theodinproject.com/lessons/foundations-block-and-inline" },
+]
+
+[[trilhas]]
+id = "flexbox"
+nome = "Flexbox"
+
+[[trilhas.topicos]]
+id = "foundations-introduction-to-flexbox"
+titulo = "Introduction to Flexbox"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction to Flexbox", url = "https://www.theodinproject.com/lessons/foundations-introduction-to-flexbox" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-growing-and-shrinking"
+titulo = "Growing and Shrinking"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Growing and Shrinking", url = "https://www.theodinproject.com/lessons/foundations-growing-and-shrinking" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-axes"
+titulo = "Axes"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Axes", url = "https://www.theodinproject.com/lessons/foundations-axes" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-alignment"
+titulo = "Alignment"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Alignment", url = "https://www.theodinproject.com/lessons/foundations-alignment" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-landing-page"
+titulo = "Project: Landing Page"
+horas = 8.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Landing Page", url = "https://www.theodinproject.com/lessons/foundations-landing-page" },
+]
+
+[[trilhas]]
+id = "javascript-basics"
+nome = "JavaScript Basics"
+
+[[trilhas.topicos]]
+id = "foundations-variables-and-operators"
+titulo = "Variables and Operators"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Variables and Operators", url = "https://www.theodinproject.com/lessons/foundations-variables-and-operators" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-installing-node-js"
+titulo = "Installing Node.js"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Installing Node.js", url = "https://www.theodinproject.com/lessons/foundations-installing-node-js" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-data-types-and-conditionals"
+titulo = "Data Types and Conditionals"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Data Types and Conditionals", url = "https://www.theodinproject.com/lessons/foundations-data-types-and-conditionals" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-javascript-developer-tools"
+titulo = "JavaScript Developer Tools"
+horas = 2.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "JavaScript Developer Tools", url = "https://www.theodinproject.com/lessons/foundations-javascript-developer-tools" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-function-basics"
+titulo = "Function Basics"
+horas = 2.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Function Basics", url = "https://www.theodinproject.com/lessons/foundations-function-basics" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-problem-solving"
+titulo = "Problem Solving"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Problem Solving", url = "https://www.theodinproject.com/lessons/foundations-problem-solving" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-understanding-errors"
+titulo = "Understanding Errors"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Understanding Errors", url = "https://www.theodinproject.com/lessons/foundations-understanding-errors" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-rock-paper-scissors"
+titulo = "Project: Rock Paper Scissors"
+horas = 9.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Rock Paper Scissors", url = "https://www.theodinproject.com/lessons/foundations-rock-paper-scissors" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-clean-code"
+titulo = "Clean Code"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Clean Code", url = "https://www.theodinproject.com/lessons/foundations-clean-code" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-loops-and-arrays"
+titulo = "Loops and Arrays"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Loops and Arrays", url = "https://www.theodinproject.com/lessons/foundations-loops-and-arrays" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-dom-manipulation-and-events"
+titulo = "DOM Manipulation and Events"
+horas = 2.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "DOM Manipulation and Events", url = "https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-revisiting-rock-paper-scissors"
+titulo = "Revisiting Rock Paper Scissors"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Revisiting Rock Paper Scissors", url = "https://www.theodinproject.com/lessons/foundations-revisiting-rock-paper-scissors" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-etch-a-sketch"
+titulo = "Project: Etch-a-Sketch"
+horas = 7.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Etch-a-Sketch", url = "https://www.theodinproject.com/lessons/foundations-etch-a-sketch" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-object-basics"
+titulo = "Object Basics"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Object Basics", url = "https://www.theodinproject.com/lessons/foundations-object-basics" },
+]
+
+[[trilhas.topicos]]
+id = "foundations-calculator"
+titulo = "Project: Calculator"
+horas = 9.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Calculator", url = "https://www.theodinproject.com/lessons/foundations-calculator" },
+]
+
+[[trilhas]]
+id = "conclusion"
+nome = "Conclusion"
+
+[[trilhas.topicos]]
+id = "foundations-choose-your-path-forward"
+titulo = "Choose Your Path Forward"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Choose Your Path Forward", url = "https://www.theodinproject.com/lessons/foundations-choose-your-path-forward" },
+]

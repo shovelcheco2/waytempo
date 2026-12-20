@@ -1,0 +1,806 @@
+{
+ "foundations/foundations": [
+  [
+   "foundations-how-this-course-will-work",
+   "How This Course Will Work"
+  ],
+  [
+   "foundations-introduction-to-web-development",
+   "Introduction to Web Development"
+  ],
+  [
+   "foundations-motivation-and-mindset",
+   "Motivation and Mindset"
+  ],
+  [
+   "foundations-asking-for-help",
+   "Asking For Help"
+  ],
+  [
+   "foundations-join-the-odin-community",
+   "Join the Odin Community"
+  ],
+  [
+   "foundations-how-does-the-web-work",
+   "How Does the Web Work?"
+  ],
+  [
+   "foundations-installations",
+   "Installations"
+  ],
+  [
+   "foundations-text-editors",
+   "Text Editors"
+  ],
+  [
+   "foundations-command-line-basics",
+   "Command Line Basics"
+  ],
+  [
+   "foundations-setting-up-git",
+   "Setting up Git"
+  ],
+  [
+   "foundations-introduction-to-git",
+   "Introduction to Git"
+  ],
+  [
+   "foundations-git-basics",
+   "Git Basics"
+  ],
+  [
+   "foundations-introduction-to-html-and-css",
+   "Introduction to HTML and CSS"
+  ],
+  [
+   "foundations-elements-and-tags",
+   "Elements and Tags"
+  ],
+  [
+   "foundations-html-boilerplate",
+   "HTML Boilerplate"
+  ],
+  [
+   "foundations-working-with-text",
+   "Working with Text"
+  ],
+  [
+   "foundations-lists",
+   "Lists"
+  ],
+  [
+   "foundations-links-and-images",
+   "Links and Images"
+  ],
+  [
+   "foundations-commit-messages",
+   "Commit Messages"
+  ],
+  [
+   "foundations-recipes",
+   "Project: Recipes"
+  ],
+  [
+   "foundations-intro-to-css",
+   "Intro to CSS"
+  ],
+  [
+   "foundations-the-cascade",
+   "The Cascade"
+  ],
+  [
+   "foundations-inspecting-html-and-css",
+   "Inspecting HTML and CSS"
+  ],
+  [
+   "foundations-the-box-model",
+   "The Box Model"
+  ],
+  [
+   "foundations-block-and-inline",
+   "Block and Inline"
+  ],
+  [
+   "foundations-introduction-to-flexbox",
+   "Introduction to Flexbox"
+  ],
+  [
+   "foundations-growing-and-shrinking",
+   "Growing and Shrinking"
+  ],
+  [
+   "foundations-axes",
+   "Axes"
+  ],
+  [
+   "foundations-alignment",
+   "Alignment"
+  ],
+  [
+   "foundations-landing-page",
+   "Project: Landing Page"
+  ],
+  [
+   "foundations-variables-and-operators",
+   "Variables and Operators"
+  ],
+  [
+   "foundations-installing-node-js",
+   "Installing Node.js"
+  ],
+  [
+   "foundations-data-types-and-conditionals",
+   "Data Types and Conditionals"
+  ],
+  [
+   "foundations-javascript-developer-tools",
+   "JavaScript Developer Tools"
+  ],
+  [
+   "foundations-function-basics",
+   "Function Basics"
+  ],
+  [
+   "foundations-problem-solving",
+   "Problem Solving"
+  ],
+  [
+   "foundations-understanding-errors",
+   "Understanding Errors"
+  ],
+  [
+   "foundations-rock-paper-scissors",
+   "Project: Rock Paper Scissors"
+  ],
+  [
+   "foundations-clean-code",
+   "Clean Code"
+  ],
+  [
+   "foundations-loops-and-arrays",
+   "Loops and Arrays"
+  ],
+  [
+   "foundations-dom-manipulation-and-events",
+   "DOM Manipulation and Events"
+  ],
+  [
+   "foundations-revisiting-rock-paper-scissors",
+   "Revisiting Rock Paper Scissors"
+  ],
+  [
+   "foundations-etch-a-sketch",
+   "Project: Etch-a-Sketch"
+  ],
+  [
+   "foundations-object-basics",
+   "Object Basics"
+  ],
+  [
+   "foundations-calculator",
+   "Project: Calculator"
+  ],
+  [
+   "foundations-choose-your-path-forward",
+   "Choose Your Path Forward"
+  ]
+ ],
+ "full-stack-javascript/advanced-html-and-css": [
+  [
+   "node-path-advanced-html-and-css-transforms",
+   "Transforms"
+  ],
+  [
+   "node-path-advanced-html-and-css-transitions",
+   "Transitions"
+  ],
+  [
+   "node-path-advanced-html-and-css-keyframes",
+   "Keyframes"
+  ],
+  [
+   "node-path-advanced-html-and-css-introduction-to-web-accessibility",
+   "Introduction to Web Accessibility"
+  ],
+  [
+   "node-path-advanced-html-and-css-the-web-content-accessibility-guidelines-wcag",
+   "The Web Content Accessibility Guidelines (WCAG)"
+  ],
+  [
+   "node-path-advanced-html-and-css-semantic-html",
+   "Semantic HTML"
+  ],
+  [
+   "node-path-advanced-html-and-css-accessible-colors",
+   "Accessible Colors"
+  ],
+  [
+   "node-path-advanced-html-and-css-keyboard-navigation",
+   "Keyboard Navigation"
+  ],
+  [
+   "node-path-advanced-html-and-css-meaningful-text",
+   "Meaningful Text"
+  ],
+  [
+   "node-path-advanced-html-and-css-wai-aria",
+   "WAI-ARIA"
+  ],
+  [
+   "node-path-advanced-html-and-css-accessibility-auditing",
+   "Accessibility Auditing"
+  ],
+  [
+   "node-path-advanced-html-and-css-introduction-to-responsive-design",
+   "Introduction to Responsive Design"
+  ],
+  [
+   "node-path-advanced-html-and-css-natural-responsiveness",
+   "Natural Responsiveness"
+  ],
+  [
+   "node-path-advanced-html-and-css-responsive-images",
+   "Responsive Images"
+  ],
+  [
+   "node-path-advanced-html-and-css-media-queries",
+   "Media Queries"
+  ],
+  [
+   "node-path-advanced-html-and-css-homepage",
+   "Project: Homepage"
+  ]
+ ],
+ "full-stack-javascript/databases": [
+  [
+   "node-path-databases",
+   "Databases"
+  ],
+  [
+   "node-path-databases-databases-and-sql",
+   "Databases and SQL"
+  ],
+  [
+   "node-path-databases-sql-zoo",
+   "Project: SQL Zoo"
+  ]
+ ],
+ "full-stack-javascript/getting-hired": [
+  [
+   "node-path-getting-hired-how-this-course-will-work",
+   "How This Course Will Work"
+  ],
+  [
+   "node-path-getting-hired-professional-networking",
+   "Professional Networking"
+  ],
+  [
+   "node-path-getting-hired-strategy",
+   "Strategy"
+  ],
+  [
+   "node-path-getting-hired-it-starts-with-you",
+   "It Starts with YOU"
+  ],
+  [
+   "node-path-getting-hired-what-companies-want",
+   "What Companies Want"
+  ],
+  [
+   "node-path-getting-hired-what-you-can-do-to-prepare",
+   "What You Can Do to Prepare"
+  ],
+  [
+   "node-path-getting-hired-building-your-personal-website",
+   "Project: Building Your Personal Website"
+  ],
+  [
+   "node-path-getting-hired-collecting-job-leads",
+   "Collecting Job Leads"
+  ],
+  [
+   "node-path-getting-hired-qualifying-job-leads",
+   "Qualifying Job Leads"
+  ],
+  [
+   "node-path-getting-hired-building-your-resume",
+   "Project: Building Your Resume"
+  ],
+  [
+   "node-path-getting-hired-applying-for-web-development-jobs",
+   "Applying for Web Development Jobs"
+  ],
+  [
+   "node-path-getting-hired-preparing-to-interview-and-interviewing",
+   "Preparing to Interview and Interviewing"
+  ],
+  [
+   "node-path-getting-hired-handling-a-job-offer",
+   "Handling a Job Offer"
+  ],
+  [
+   "node-path-getting-hired-conclusion",
+   "Conclusion"
+  ]
+ ],
+ "full-stack-javascript/intermediate-html-and-css": [
+  [
+   "node-path-intermediate-html-and-css-introduction",
+   "Introduction"
+  ],
+  [
+   "node-path-intermediate-html-and-css-svg",
+   "SVG"
+  ],
+  [
+   "node-path-intermediate-html-and-css-tables",
+   "Tables"
+  ],
+  [
+   "node-path-intermediate-html-and-css-default-styles",
+   "Default Styles"
+  ],
+  [
+   "node-path-intermediate-html-and-css-css-units",
+   "CSS Units"
+  ],
+  [
+   "node-path-intermediate-html-and-css-more-text-styles",
+   "More Text Styles"
+  ],
+  [
+   "node-path-intermediate-html-and-css-more-css-properties",
+   "More CSS Properties"
+  ],
+  [
+   "node-path-intermediate-html-and-css-advanced-selectors",
+   "Advanced Selectors"
+  ],
+  [
+   "node-path-intermediate-html-and-css-positioning",
+   "Positioning"
+  ],
+  [
+   "node-path-intermediate-html-and-css-css-functions",
+   "CSS Functions"
+  ],
+  [
+   "node-path-intermediate-html-and-css-custom-properties",
+   "Custom Properties"
+  ],
+  [
+   "node-path-intermediate-html-and-css-browser-compatibility",
+   "Browser Compatibility"
+  ],
+  [
+   "node-path-intermediate-html-and-css-frameworks-and-preprocessors",
+   "Frameworks and Preprocessors"
+  ],
+  [
+   "node-path-intermediate-html-and-css-form-basics",
+   "Form Basics"
+  ],
+  [
+   "node-path-intermediate-html-and-css-form-validation",
+   "Form Validation"
+  ],
+  [
+   "node-path-intermediate-html-and-css-sign-up-form",
+   "Project: Sign-up Form"
+  ],
+  [
+   "node-path-intermediate-html-and-css-introduction-to-grid",
+   "Introduction to Grid"
+  ],
+  [
+   "node-path-intermediate-html-and-css-creating-a-grid",
+   "Creating a Grid"
+  ],
+  [
+   "node-path-intermediate-html-and-css-positioning-grid-elements",
+   "Positioning Grid Elements"
+  ],
+  [
+   "node-path-intermediate-html-and-css-advanced-grid-properties",
+   "Advanced Grid Properties"
+  ],
+  [
+   "node-path-intermediate-html-and-css-using-flexbox-and-grid",
+   "Using Flexbox and Grid"
+  ],
+  [
+   "node-path-intermediate-html-and-css-admin-dashboard",
+   "Project: Admin Dashboard"
+  ]
+ ],
+ "full-stack-javascript/javascript": [
+  [
+   "node-path-javascript-how-this-course-will-work",
+   "How This Course Will Work"
+  ],
+  [
+   "node-path-javascript-organizing-code-with-objects",
+   "Organizing Code with Objects"
+  ],
+  [
+   "node-path-javascript-object-constructors",
+   "Object Constructors"
+  ],
+  [
+   "node-path-javascript-library",
+   "Project: Library"
+  ],
+  [
+   "node-path-javascript-factory-functions-and-the-module-pattern",
+   "Factory Functions and the Module Pattern"
+  ],
+  [
+   "node-path-javascript-tic-tac-toe",
+   "Project: Tic Tac Toe"
+  ],
+  [
+   "node-path-javascript-classes",
+   "Classes"
+  ],
+  [
+   "javascript-es6-modules",
+   "ES6 Modules"
+  ],
+  [
+   "node-path-javascript-npm",
+   "npm"
+  ],
+  [
+   "javascript-webpack",
+   "Webpack"
+  ],
+  [
+   "node-path-javascript-restaurant-page",
+   "Project: Restaurant Page"
+  ],
+  [
+   "node-path-javascript-revisiting-webpack",
+   "Revisiting Webpack"
+  ],
+  [
+   "node-path-javascript-json",
+   "JSON"
+  ],
+  [
+   "node-path-javascript-oop-principles",
+   "OOP Principles"
+  ],
+  [
+   "node-path-javascript-todo-list",
+   "Project: Todo List"
+  ],
+  [
+   "node-path-javascript-linting",
+   "Linting"
+  ],
+  [
+   "node-path-javascript-form-validation-with-javascript",
+   "Form Validation with JavaScript"
+  ],
+  [
+   "node-path-javascript-ecmascript",
+   "ECMAScript"
+  ],
+  [
+   "node-path-javascript-asynchronous-code",
+   "Asynchronous Code"
+  ],
+  [
+   "node-path-javascript-working-with-apis",
+   "Working with APIs"
+  ],
+  [
+   "node-path-javascript-async-and-await",
+   "Async and Await"
+  ],
+  [
+   "node-path-javascript-weather-app",
+   "Project: Weather App"
+  ],
+  [
+   "node-path-javascript-testing-basics",
+   "Testing Basics"
+  ],
+  [
+   "node-path-javascript-testing-practice",
+   "Project: Testing Practice"
+  ],
+  [
+   "node-path-javascript-more-testing",
+   "More Testing"
+  ],
+  [
+   "javascript-a-very-brief-intro-to-cs",
+   "A Very Brief Intro to CS"
+  ],
+  [
+   "javascript-recursive-methods",
+   "Recursive Methods"
+  ],
+  [
+   "javascript-recursion",
+   "Project: Recursion"
+  ],
+  [
+   "javascript-time-complexity",
+   "Time Complexity"
+  ],
+  [
+   "javascript-space-complexity",
+   "Space Complexity"
+  ],
+  [
+   "javascript-common-data-structures-and-algorithms",
+   "Common Data Structures and Algorithms"
+  ],
+  [
+   "javascript-linked-lists",
+   "Project: Linked Lists"
+  ],
+  [
+   "javascript-hashmap-data-structure",
+   "HashMap Data Structure"
+  ],
+  [
+   "javascript-hashmap",
+   "Project: HashMap"
+  ],
+  [
+   "javascript-binary-search-trees",
+   "Project: Binary Search Trees"
+  ],
+  [
+   "javascript-knights-travails",
+   "Project: Knights Travails"
+  ],
+  [
+   "javascript-a-deeper-look-at-git",
+   "A Deeper Look at Git"
+  ],
+  [
+   "javascript-working-with-remotes",
+   "Working with Remotes"
+  ],
+  [
+   "javascript-using-git-in-the-real-world",
+   "Using Git in the Real World"
+  ],
+  [
+   "node-path-javascript-battleship",
+   "Project: Battleship"
+  ],
+  [
+   "node-path-javascript-conclusion",
+   "Conclusion"
+  ]
+ ],
+ "full-stack-javascript/nodejs": [
+  [
+   "nodejs-introduction-to-the-back-end",
+   "Introduction to the Back End"
+  ],
+  [
+   "nodejs-introduction-what-is-nodejs",
+   "Introduction: What is NodeJS?"
+  ],
+  [
+   "nodejs-getting-started",
+   "Getting Started"
+  ],
+  [
+   "nodejs-debugging-node",
+   "Debugging Node"
+  ],
+  [
+   "nodejs-basic-informational-site",
+   "Project: Basic Informational Site"
+  ],
+  [
+   "nodejs-environment-variables",
+   "Environment Variables"
+  ],
+  [
+   "nodejs-introduction-to-frameworks",
+   "Introduction to Frameworks"
+  ],
+  [
+   "node-path-nodejs-introduction-to-express",
+   "Introduction to Express"
+  ],
+  [
+   "nodejs-routes",
+   "Routes"
+  ],
+  [
+   "nodejs-controllers",
+   "Controllers"
+  ],
+  [
+   "nodejs-views",
+   "Views"
+  ],
+  [
+   "node-path-nodejs-mini-message-board",
+   "Project: Mini Message Board"
+  ],
+  [
+   "node-path-nodejs-deployment",
+   "Deployment"
+  ],
+  [
+   "nodejs-forms-and-data-handling",
+   "Forms and Data Handling"
+  ],
+  [
+   "nodejs-installing-postgresql",
+   "Installing PostgreSQL"
+  ],
+  [
+   "nodejs-using-postgresql",
+   "Using PostgreSQL"
+  ],
+  [
+   "node-path-nodejs-inventory-application",
+   "Project: Inventory Application"
+  ],
+  [
+   "node-path-nodejs-authentication-basics",
+   "Authentication Basics"
+  ],
+  [
+   "node-path-nodejs-members-only",
+   "Project: Members Only"
+  ],
+  [
+   "nodejs-prisma-orm",
+   "Prisma ORM"
+  ],
+  [
+   "nodejs-file-uploader",
+   "Project: File Uploader"
+  ],
+  [
+   "nodejs-api-basics",
+   "API Basics"
+  ],
+  [
+   "nodejs-api-security",
+   "API Security"
+  ],
+  [
+   "node-path-nodejs-blog-api",
+   "Project: Blog API"
+  ],
+  [
+   "nodejs-testing-routes-and-controllers",
+   "Testing Routes and Controllers"
+  ],
+  [
+   "node-path-nodejs-testing-database-operations",
+   "Testing Database Operations"
+  ],
+  [
+   "nodejs-where-s-waldo-a-photo-tagging-app",
+   "Project: Where's Waldo (A Photo Tagging App)"
+  ],
+  [
+   "nodejs-messaging-app",
+   "Project: Messaging App"
+  ],
+  [
+   "node-path-nodejs-odin-book",
+   "Project: Odin-Book"
+  ],
+  [
+   "nodejs-conclusion",
+   "Conclusion"
+  ]
+ ],
+ "full-stack-javascript/react": [
+  [
+   "node-path-react-new-how-this-course-will-work",
+   "How This Course Will Work"
+  ],
+  [
+   "node-path-react-new-introduction-to-react",
+   "Introduction To React"
+  ],
+  [
+   "node-path-react-new-setting-up-a-react-environment",
+   "Setting Up A React Environment"
+  ],
+  [
+   "node-path-react-new-react-components",
+   "React Components"
+  ],
+  [
+   "node-path-react-new-what-is-jsx",
+   "What Is JSX?"
+  ],
+  [
+   "node-path-react-new-passing-data-between-components",
+   "Passing Data Between Components"
+  ],
+  [
+   "node-path-react-new-rendering-techniques",
+   "Rendering Techniques"
+  ],
+  [
+   "node-path-react-new-keys-in-react",
+   "Keys In React"
+  ],
+  [
+   "node-path-react-new-introduction-to-state",
+   "Introduction To State"
+  ],
+  [
+   "node-path-react-new-more-on-state",
+   "More On State"
+  ],
+  [
+   "node-path-react-new-cv-application",
+   "Project: CV Application"
+  ],
+  [
+   "node-path-react-new-how-to-deal-with-side-effects",
+   "How To Deal With Side Effects"
+  ],
+  [
+   "node-path-react-new-memory-card",
+   "Project: Memory Card"
+  ],
+  [
+   "node-path-react-new-class-based-components",
+   "Class Based Components"
+  ],
+  [
+   "node-path-react-new-component-lifecycle-methods",
+   "Component Lifecycle Methods"
+  ],
+  [
+   "node-path-react-new-introduction-to-react-testing",
+   "Introduction To React Testing"
+  ],
+  [
+   "node-path-react-new-mocking-callbacks-and-components",
+   "Mocking Callbacks And Components"
+  ],
+  [
+   "node-path-react-new-react-router",
+   "React Router"
+  ],
+  [
+   "node-path-react-new-fetching-data-in-react",
+   "Fetching Data In React"
+  ],
+  [
+   "node-path-react-new-styling-react-applications",
+   "Styling React Applications"
+  ],
+  [
+   "node-path-react-new-shopping-cart",
+   "Project: Shopping Cart"
+  ],
+  [
+   "node-path-react-new-managing-state-with-the-context-api",
+   "Managing State With The Context API"
+  ],
+  [
+   "node-path-react-new-reducing-state",
+   "Reducing State"
+  ],
+  [
+   "node-path-react-new-refs-and-memoization",
+   "Refs And Memoization"
+  ],
+  [
+   "node-path-react-conclusion",
+   "Conclusion"
+  ]
+ ]
+}

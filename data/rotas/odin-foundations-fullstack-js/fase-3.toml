@@ -1,0 +1,158 @@
+id = 3
+nome = "Advanced HTML and CSS"
+
+[[trilhas]]
+id = "animation"
+nome = "Animation"
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-transforms"
+titulo = "Transforms"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Transforms", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-transforms" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-transitions"
+titulo = "Transitions"
+horas = 2.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Transitions", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-transitions" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-keyframes"
+titulo = "Keyframes"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Keyframes", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-keyframes" },
+]
+
+[[trilhas]]
+id = "accessibility"
+nome = "Accessibility"
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-introduction-to-web-accessibility"
+titulo = "Introduction to Web Accessibility"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction to Web Accessibility", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-introduction-to-web-accessibility" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-the-web-content-accessibility-guidelines-wcag"
+titulo = "The Web Content Accessibility Guidelines (WCAG)"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "The Web Content Accessibility Guidelines (WCAG)", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-the-web-content-accessibility-guidelines-wcag" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-semantic-html"
+titulo = "Semantic HTML"
+horas = 2.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Semantic HTML", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-semantic-html" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-accessible-colors"
+titulo = "Accessible Colors"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Accessible Colors", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-accessible-colors" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-keyboard-navigation"
+titulo = "Keyboard Navigation"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Keyboard Navigation", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-keyboard-navigation" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-meaningful-text"
+titulo = "Meaningful Text"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Meaningful Text", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-meaningful-text" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-wai-aria"
+titulo = "WAI-ARIA"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "WAI-ARIA", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-wai-aria" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-accessibility-auditing"
+titulo = "Accessibility Auditing"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Accessibility Auditing", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-accessibility-auditing" },
+]
+
+[[trilhas]]
+id = "responsive-design"
+nome = "Responsive Design"
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-introduction-to-responsive-design"
+titulo = "Introduction to Responsive Design"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction to Responsive Design", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-introduction-to-responsive-design" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-natural-responsiveness"
+titulo = "Natural Responsiveness"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Natural Responsiveness", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-natural-responsiveness" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-responsive-images"
+titulo = "Responsive Images"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Responsive Images", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-responsive-images" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-media-queries"
+titulo = "Media Queries"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Media Queries", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-media-queries" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-advanced-html-and-css-homepage"
+titulo = "Project: Homepage"
+horas = 8.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Homepage", url = "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-homepage" },
+]

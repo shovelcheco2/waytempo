@@ -1,0 +1,304 @@
+id = 6
+nome = "NodeJS"
+
+[[trilhas]]
+id = "introduction-to-nodejs"
+nome = "Introduction to NodeJS"
+
+[[trilhas.topicos]]
+id = "nodejs-introduction-to-the-back-end"
+titulo = "Introduction to the Back End"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction to the Back End", url = "https://www.theodinproject.com/lessons/nodejs-introduction-to-the-back-end" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-introduction-what-is-nodejs"
+titulo = "Introduction: What is NodeJS?"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction: What is NodeJS?", url = "https://www.theodinproject.com/lessons/nodejs-introduction-what-is-nodejs" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-getting-started"
+titulo = "Getting Started"
+horas = 2.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Getting Started", url = "https://www.theodinproject.com/lessons/nodejs-getting-started" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-debugging-node"
+titulo = "Debugging Node"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Debugging Node", url = "https://www.theodinproject.com/lessons/nodejs-debugging-node" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-basic-informational-site"
+titulo = "Project: Basic Informational Site"
+horas = 5.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Basic Informational Site", url = "https://www.theodinproject.com/lessons/nodejs-basic-informational-site" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-environment-variables"
+titulo = "Environment Variables"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Environment Variables", url = "https://www.theodinproject.com/lessons/nodejs-environment-variables" },
+]
+
+[[trilhas]]
+id = "express"
+nome = "Express"
+
+[[trilhas.topicos]]
+id = "nodejs-introduction-to-frameworks"
+titulo = "Introduction to Frameworks"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction to Frameworks", url = "https://www.theodinproject.com/lessons/nodejs-introduction-to-frameworks" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-nodejs-introduction-to-express"
+titulo = "Introduction to Express"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Introduction to Express", url = "https://www.theodinproject.com/lessons/node-path-nodejs-introduction-to-express" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-routes"
+titulo = "Routes"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Routes", url = "https://www.theodinproject.com/lessons/nodejs-routes" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-controllers"
+titulo = "Controllers"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Controllers", url = "https://www.theodinproject.com/lessons/nodejs-controllers" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-views"
+titulo = "Views"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Views", url = "https://www.theodinproject.com/lessons/nodejs-views" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-nodejs-mini-message-board"
+titulo = "Project: Mini Message Board"
+horas = 6.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Mini Message Board", url = "https://www.theodinproject.com/lessons/node-path-nodejs-mini-message-board" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-nodejs-deployment"
+titulo = "Deployment"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Deployment", url = "https://www.theodinproject.com/lessons/node-path-nodejs-deployment" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-forms-and-data-handling"
+titulo = "Forms and Data Handling"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Forms and Data Handling", url = "https://www.theodinproject.com/lessons/nodejs-forms-and-data-handling" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-installing-postgresql"
+titulo = "Installing PostgreSQL"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Installing PostgreSQL", url = "https://www.theodinproject.com/lessons/nodejs-installing-postgresql" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-using-postgresql"
+titulo = "Using PostgreSQL"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Using PostgreSQL", url = "https://www.theodinproject.com/lessons/nodejs-using-postgresql" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-nodejs-inventory-application"
+titulo = "Project: Inventory Application"
+horas = 6.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Inventory Application", url = "https://www.theodinproject.com/lessons/node-path-nodejs-inventory-application" },
+]
+
+[[trilhas]]
+id = "authentication"
+nome = "Authentication"
+
+[[trilhas.topicos]]
+id = "node-path-nodejs-authentication-basics"
+titulo = "Authentication Basics"
+horas = 2.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Authentication Basics", url = "https://www.theodinproject.com/lessons/node-path-nodejs-authentication-basics" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-nodejs-members-only"
+titulo = "Project: Members Only"
+horas = 6.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Members Only", url = "https://www.theodinproject.com/lessons/node-path-nodejs-members-only" },
+]
+
+[[trilhas]]
+id = "orms"
+nome = "ORMs"
+
+[[trilhas.topicos]]
+id = "nodejs-prisma-orm"
+titulo = "Prisma ORM"
+horas = 2.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Prisma ORM", url = "https://www.theodinproject.com/lessons/nodejs-prisma-orm" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-file-uploader"
+titulo = "Project: File Uploader"
+horas = 6.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "File Uploader", url = "https://www.theodinproject.com/lessons/nodejs-file-uploader" },
+]
+
+[[trilhas]]
+id = "apis"
+nome = "APIs"
+
+[[trilhas.topicos]]
+id = "nodejs-api-basics"
+titulo = "API Basics"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "API Basics", url = "https://www.theodinproject.com/lessons/nodejs-api-basics" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-api-security"
+titulo = "API Security"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "API Security", url = "https://www.theodinproject.com/lessons/nodejs-api-security" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-nodejs-blog-api"
+titulo = "Project: Blog API"
+horas = 10.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Blog API", url = "https://www.theodinproject.com/lessons/node-path-nodejs-blog-api" },
+]
+
+[[trilhas]]
+id = "testing-express"
+nome = "Testing Express"
+
+[[trilhas.topicos]]
+id = "nodejs-testing-routes-and-controllers"
+titulo = "Testing Routes and Controllers"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Testing Routes and Controllers", url = "https://www.theodinproject.com/lessons/nodejs-testing-routes-and-controllers" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-nodejs-testing-database-operations"
+titulo = "Testing Database Operations"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Testing Database Operations", url = "https://www.theodinproject.com/lessons/node-path-nodejs-testing-database-operations" },
+]
+
+[[trilhas]]
+id = "full-stack-projects"
+nome = "Full Stack Projects"
+
+[[trilhas.topicos]]
+id = "nodejs-where-s-waldo-a-photo-tagging-app"
+titulo = "Project: Where's Waldo (A Photo Tagging App)"
+horas = 7.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Where's Waldo (A Photo Tagging App)", url = "https://www.theodinproject.com/lessons/nodejs-where-s-waldo-a-photo-tagging-app" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-messaging-app"
+titulo = "Project: Messaging App"
+horas = 5.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Messaging App", url = "https://www.theodinproject.com/lessons/nodejs-messaging-app" },
+]
+
+[[trilhas]]
+id = "final-project"
+nome = "FINAL PROJECT"
+
+[[trilhas.topicos]]
+id = "node-path-nodejs-odin-book"
+titulo = "Project: Odin-Book"
+horas = 9.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Odin-Book", url = "https://www.theodinproject.com/lessons/node-path-nodejs-odin-book" },
+]
+
+[[trilhas.topicos]]
+id = "nodejs-conclusion"
+titulo = "Conclusion"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Conclusion", url = "https://www.theodinproject.com/lessons/nodejs-conclusion" },
+]

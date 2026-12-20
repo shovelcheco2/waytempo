@@ -1,0 +1,403 @@
+id = 2
+nome = "JavaScript"
+
+[[trilhas]]
+id = "introduction"
+nome = "Introduction"
+
+[[trilhas.topicos]]
+id = "node-path-javascript-how-this-course-will-work"
+titulo = "How This Course Will Work"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "How This Course Will Work", url = "https://www.theodinproject.com/lessons/node-path-javascript-how-this-course-will-work" },
+]
+
+[[trilhas]]
+id = "organizing-your-javascript-code"
+nome = "Organizing Your JavaScript Code"
+
+[[trilhas.topicos]]
+id = "node-path-javascript-organizing-code-with-objects"
+titulo = "Organizing Code with Objects"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Organizing Code with Objects", url = "https://www.theodinproject.com/lessons/node-path-javascript-organizing-code-with-objects" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-object-constructors"
+titulo = "Object Constructors"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Object Constructors", url = "https://www.theodinproject.com/lessons/node-path-javascript-object-constructors" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-library"
+titulo = "Project: Library"
+horas = 7.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Library", url = "https://www.theodinproject.com/lessons/node-path-javascript-library" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-factory-functions-and-the-module-pattern"
+titulo = "Factory Functions and the Module Pattern"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Factory Functions and the Module Pattern", url = "https://www.theodinproject.com/lessons/node-path-javascript-factory-functions-and-the-module-pattern" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-tic-tac-toe"
+titulo = "Project: Tic Tac Toe"
+horas = 6.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Tic Tac Toe", url = "https://www.theodinproject.com/lessons/node-path-javascript-tic-tac-toe" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-classes"
+titulo = "Classes"
+horas = 2.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Classes", url = "https://www.theodinproject.com/lessons/node-path-javascript-classes" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-es6-modules"
+titulo = "ES6 Modules"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "ES6 Modules", url = "https://www.theodinproject.com/lessons/javascript-es6-modules" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-npm"
+titulo = "npm"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "npm", url = "https://www.theodinproject.com/lessons/node-path-javascript-npm" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-webpack"
+titulo = "Webpack"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Webpack", url = "https://www.theodinproject.com/lessons/javascript-webpack" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-restaurant-page"
+titulo = "Project: Restaurant Page"
+horas = 8.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Restaurant Page", url = "https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-revisiting-webpack"
+titulo = "Revisiting Webpack"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Revisiting Webpack", url = "https://www.theodinproject.com/lessons/node-path-javascript-revisiting-webpack" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-json"
+titulo = "JSON"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "JSON", url = "https://www.theodinproject.com/lessons/node-path-javascript-json" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-oop-principles"
+titulo = "OOP Principles"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "OOP Principles", url = "https://www.theodinproject.com/lessons/node-path-javascript-oop-principles" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-todo-list"
+titulo = "Project: Todo List"
+horas = 8.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Todo List", url = "https://www.theodinproject.com/lessons/node-path-javascript-todo-list" },
+]
+
+[[trilhas]]
+id = "javascript-in-the-real-world"
+nome = "JavaScript in the Real World"
+
+[[trilhas.topicos]]
+id = "node-path-javascript-linting"
+titulo = "Linting"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Linting", url = "https://www.theodinproject.com/lessons/node-path-javascript-linting" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-form-validation-with-javascript"
+titulo = "Form Validation with JavaScript"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Form Validation with JavaScript", url = "https://www.theodinproject.com/lessons/node-path-javascript-form-validation-with-javascript" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-ecmascript"
+titulo = "ECMAScript"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "ECMAScript", url = "https://www.theodinproject.com/lessons/node-path-javascript-ecmascript" },
+]
+
+[[trilhas]]
+id = "asynchronous-javascript-and-apis"
+nome = "Asynchronous JavaScript and APIs"
+
+[[trilhas.topicos]]
+id = "node-path-javascript-asynchronous-code"
+titulo = "Asynchronous Code"
+horas = 2.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Asynchronous Code", url = "https://www.theodinproject.com/lessons/node-path-javascript-asynchronous-code" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-working-with-apis"
+titulo = "Working with APIs"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Working with APIs", url = "https://www.theodinproject.com/lessons/node-path-javascript-working-with-apis" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-async-and-await"
+titulo = "Async and Await"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Async and Await", url = "https://www.theodinproject.com/lessons/node-path-javascript-async-and-await" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-weather-app"
+titulo = "Project: Weather App"
+horas = 6.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Weather App", url = "https://www.theodinproject.com/lessons/node-path-javascript-weather-app" },
+]
+
+[[trilhas]]
+id = "testing-javascript"
+nome = "Testing JavaScript"
+
+[[trilhas.topicos]]
+id = "node-path-javascript-testing-basics"
+titulo = "Testing Basics"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Testing Basics", url = "https://www.theodinproject.com/lessons/node-path-javascript-testing-basics" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-testing-practice"
+titulo = "Project: Testing Practice"
+horas = 6.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Testing Practice", url = "https://www.theodinproject.com/lessons/node-path-javascript-testing-practice" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-more-testing"
+titulo = "More Testing"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "More Testing", url = "https://www.theodinproject.com/lessons/node-path-javascript-more-testing" },
+]
+
+[[trilhas]]
+id = "a-bit-of-computer-science"
+nome = "A Bit of Computer Science"
+
+[[trilhas.topicos]]
+id = "javascript-a-very-brief-intro-to-cs"
+titulo = "A Very Brief Intro to CS"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "A Very Brief Intro to CS", url = "https://www.theodinproject.com/lessons/javascript-a-very-brief-intro-to-cs" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-recursive-methods"
+titulo = "Recursive Methods"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Recursive Methods", url = "https://www.theodinproject.com/lessons/javascript-recursive-methods" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-recursion"
+titulo = "Project: Recursion"
+horas = 7.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Recursion", url = "https://www.theodinproject.com/lessons/javascript-recursion" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-time-complexity"
+titulo = "Time Complexity"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Time Complexity", url = "https://www.theodinproject.com/lessons/javascript-time-complexity" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-space-complexity"
+titulo = "Space Complexity"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Space Complexity", url = "https://www.theodinproject.com/lessons/javascript-space-complexity" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-common-data-structures-and-algorithms"
+titulo = "Common Data Structures and Algorithms"
+horas = 2.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Common Data Structures and Algorithms", url = "https://www.theodinproject.com/lessons/javascript-common-data-structures-and-algorithms" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-linked-lists"
+titulo = "Project: Linked Lists"
+horas = 7.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Linked Lists", url = "https://www.theodinproject.com/lessons/javascript-linked-lists" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-hashmap-data-structure"
+titulo = "HashMap Data Structure"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "HashMap Data Structure", url = "https://www.theodinproject.com/lessons/javascript-hashmap-data-structure" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-hashmap"
+titulo = "Project: HashMap"
+horas = 8.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "HashMap", url = "https://www.theodinproject.com/lessons/javascript-hashmap" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-binary-search-trees"
+titulo = "Project: Binary Search Trees"
+horas = 10.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Binary Search Trees", url = "https://www.theodinproject.com/lessons/javascript-binary-search-trees" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-knights-travails"
+titulo = "Project: Knights Travails"
+horas = 7.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Knights Travails", url = "https://www.theodinproject.com/lessons/javascript-knights-travails" },
+]
+
+[[trilhas]]
+id = "intermediate-git"
+nome = "Intermediate Git"
+
+[[trilhas.topicos]]
+id = "javascript-a-deeper-look-at-git"
+titulo = "A Deeper Look at Git"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "A Deeper Look at Git", url = "https://www.theodinproject.com/lessons/javascript-a-deeper-look-at-git" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-working-with-remotes"
+titulo = "Working with Remotes"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Working with Remotes", url = "https://www.theodinproject.com/lessons/javascript-working-with-remotes" },
+]
+
+[[trilhas.topicos]]
+id = "javascript-using-git-in-the-real-world"
+titulo = "Using Git in the Real World"
+horas = 1.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Using Git in the Real World", url = "https://www.theodinproject.com/lessons/javascript-using-git-in-the-real-world" },
+]
+
+[[trilhas]]
+id = "finishing-up-with-javascript"
+nome = "Finishing Up with JavaScript"
+
+[[trilhas.topicos]]
+id = "node-path-javascript-battleship"
+titulo = "Project: Battleship"
+horas = 8.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Battleship", url = "https://www.theodinproject.com/lessons/node-path-javascript-battleship" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-javascript-conclusion"
+titulo = "Conclusion"
+horas = 0.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Conclusion", url = "https://www.theodinproject.com/lessons/node-path-javascript-conclusion" },
+]

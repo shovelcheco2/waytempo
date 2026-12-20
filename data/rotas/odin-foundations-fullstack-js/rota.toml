@@ -1,0 +1,11 @@
+id = "odin-foundations-fullstack-js"
+nome = "The Odin Project: Foundations and Full Stack JavaScript"
+versao = "1"
+idioma = "en"
+licenca = "CC-BY-NC-SA-4.0"
+atribuicao = "The Odin Project curriculum (https://github.com/TheOdinProject/curriculum), CC BY-NC-SA 4.0. Course, section and lesson order from the seed files of https://github.com/TheOdinProject/theodinproject (MIT) at commit 9ca041a841396542448061b6afe13e588e9d46ff. Adapted: Getting Hired course left out; hours are estimates."
+gerada_por = "scripts/rotas/odin.py"
+
+[fonte]
+url = "https://github.com/TheOdinProject/curriculum"
+commit = "5c2b9ba18374ce0c77d0e3e6793f5d2276ed6c7c"

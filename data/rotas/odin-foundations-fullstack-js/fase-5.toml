@@ -1,0 +1,33 @@
+id = 5
+nome = "Databases"
+
+[[trilhas]]
+id = "databases"
+nome = "Databases"
+
+[[trilhas.topicos]]
+id = "node-path-databases"
+titulo = "Databases"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Databases", url = "https://www.theodinproject.com/lessons/node-path-databases" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-databases-databases-and-sql"
+titulo = "Databases and SQL"
+horas = 1.0
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "Databases and SQL", url = "https://www.theodinproject.com/lessons/node-path-databases-databases-and-sql" },
+]
+
+[[trilhas.topicos]]
+id = "node-path-databases-sql-zoo"
+titulo = "Project: SQL Zoo"
+horas = 5.5
+nota = "Horas estimadas pelo tamanho da lição, pelos links da tarefa e, em projetos, por uma base fixa."
+links = [
+  { titulo = "SQL Zoo", url = "https://www.theodinproject.com/lessons/node-path-databases-sql-zoo" },
+]
