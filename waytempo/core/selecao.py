@@ -38,8 +38,14 @@ class Selecao:
         self._aplicar(d)
 
     def estender(self, d: date) -> None:
-        if self.ancora is None or d not in self.permitidos:
+        if self.ancora is None:
             return
+        if d not in self.permitidos:
+            # Arrasto rápido pode saltar de um dia do mês direto para uma célula de outro mês.
+            validos = [x for x in entre(self.ancora, d) if x in self.permitidos]
+            if not validos:
+                return
+            d = validos[-1] if d > self.ancora else validos[0]
         self.dias = set(self._base)
         self._aplicar(d)
 

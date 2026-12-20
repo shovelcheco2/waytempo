@@ -71,3 +71,14 @@ def test_limpar_esquece_a_ancora():
     s.limpar()
     s.comecar(d(6), intervalo=True)
     assert s.ordenados() == [d(6)]
+
+
+def test_arrasto_que_salta_para_fora_do_mes_vai_ate_o_fim():
+    from datetime import date
+
+    from waytempo.core.selecao import Selecao, entre
+
+    s = Selecao(entre(date(2027, 3, 1), date(2027, 3, 31)))
+    s.comecar(date(2027, 3, 29))
+    s.estender(date(2027, 4, 4))
+    assert s.ordenados() == [date(2027, 3, 29), date(2027, 3, 30), date(2027, 3, 31)]

@@ -359,9 +359,10 @@ class PaginaAgenda(Gtk.Box):
         if not dias:
             return
         self.selecao.limpar()
-        self.servico.ajustar_dias(dias, tipo)
-        n = len(dias)
-        if tipo is None:
+        n = self.servico.ajustar_dias(dias, tipo)
+        if n == 0:
+            texto = _("Esses dias já estavam assim")
+        elif tipo is None:
             texto = ngettext("{n} dia voltou para a escala", "{n} dias voltaram para a escala", n).format(n=n)
         else:
             texto = ngettext("{n} dia marcado como {tipo}", "{n} dias marcados como {tipo}", n).format(
