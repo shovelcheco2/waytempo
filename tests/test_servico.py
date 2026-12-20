@@ -146,7 +146,7 @@ def test_aplicar_coleta_sem_duplicar_e_requisitos_automaticos(servico):
     e = servico.estado
     assert len(e.commits) == 15 and len(e.exercicios) == 1
     assert {"sinapse-dev/f0-repo", "sinapse-dev/f0-commits", "sinapse-dev/f0-readme"} <= e.requisitos[0]
-    assert any("chefão" in n for n in novidades)
+    assert any(n.startswith("requisito do projeto: ") for n in novidades)
 
 
 def test_ics_dia_inteiro_e_multiplos_dias():
