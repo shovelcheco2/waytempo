@@ -25,6 +25,7 @@ videos = [
   { yt = "p-gpaIGRCQI", titulo = "Lecture 11 | Programming Abstractions", idioma = "en" },
   { yt = "ngCos392W4w", titulo = "5 Simple Steps for Solving Any Recursive Problem", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "dynamic-programming"
@@ -52,6 +53,7 @@ videos = [
   { yt = "0EzHjQ_SOeU", titulo = "Simonson: Dynamic Programming I - Lecture 11", idioma = "en" },
   { yt = "v1qiRwuJU7g", titulo = "Simonson: Dynamic programming II - Lecture 12", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "design-patterns"
@@ -66,6 +68,7 @@ links = [
 videos = [
   { yt = "3cmzqZzwNDM", titulo = "Quick UML review", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "combinatorics-n-choose-k-probability"
@@ -81,6 +84,7 @@ videos = [
   { yt = "dNaJg-mLobQ", titulo = "Make School: More Probability and Markov Chains", idioma = "en" },
   { yt = "uzkc-qNVoOk", titulo = "Probability Explained", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "np-np-complete-and-approximation-algorithms"
@@ -104,6 +108,7 @@ videos = [
   { yt = "MEz1J9wY2iM", titulo = "Complexity: Approximation Algorithms", idioma = "en" },
   { yt = "4q-jmGrmxKs", titulo = "Complexity: Fixed-Parameter Algorithms", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "how-computers-process-a-program"
@@ -116,6 +121,7 @@ videos = [
   { yt = "FZGugFqdr60", titulo = "The Central Processing Unit (CPU)", idioma = "en" },
   { yt = "zltgXvg6r3k", titulo = "Instructions and Programs", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "caches"
@@ -128,6 +134,7 @@ videos = [
   { yt = "vjYF_fAZI5E", titulo = "MIT 6.004 L15: The Memory Hierarchy", idioma = "en" },
   { yt = "ajgC3-pyGlk", titulo = "MIT 6.004 L16: Cache Issues", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "processes-and-threads"
@@ -152,6 +159,7 @@ videos = [
   { yt = "ZzfHjytDceU", titulo = "Keynote David Beazley - Topics of Interest (Python Asyncio)", idioma = "en" },
   { yt = "0zaPs8OtyKY", titulo = "Mutex in Python", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "testing"
@@ -169,6 +177,7 @@ videos = [
   { yt = "ILkT_HV9DVU", titulo = "Open Lecture by James Bach on Software Testing", idioma = "en" },
   { yt = "IKD2-MAkXyQ", titulo = "Dependency injection: video", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "string-searching-manipulations"
@@ -185,6 +194,7 @@ links = [
   { titulo = "5. Rabin-Karp", url = "https://www.coursera.org/lecture/algorithms-part2/rabin-karp-3KiqT" },
   { titulo = "Search pattern in a text", url = "https://www.coursera.org/learn/data-structures/lecture/tAfHI/search-pattern-in-text" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "tries"
@@ -207,6 +217,7 @@ videos = [
   { yt = "TJ8SkcUSdbU", titulo = "Stanford Lecture (real-world use case)", idioma = "en" },
   { yt = "NinWEPPrkDQ", titulo = "MIT, Advanced Data Structures, Strings (can get pretty obscure about halfway through)", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "floating-point-numbers"
@@ -215,6 +226,7 @@ horas = 0.5
 videos = [
   { yt = "ji3SfClm8TU", titulo = "Representation of Floating Point Numbers - 1 (video - there is an error in calculations - see video description)", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "unicode"
@@ -225,6 +237,7 @@ links = [
   { titulo = "The Absolute Minimum Every Software Developer Absolutely, Positively Must Know About Unicode and Character Sets", url = "https://www.joelonsoftware.com/articles/Unicode.html" },
   { titulo = "What Every Programmer Absolutely, Positively Needs To Know About Encodings And Character Sets To Work With Text", url = "https://kunststube.net/encoding/" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "endianness"
@@ -238,6 +251,7 @@ videos = [
   { yt = "JrNF0KRAlyo", titulo = "Big Endian Vs Little Endian", idioma = "en" },
   { yt = "oBSuXP-1Tc0", titulo = "Big And Little Endian Inside/Out", idioma = "en" },
 ]
+requer = []
 
 [[trilhas.topicos]]
 id = "networking"
@@ -260,6 +274,7 @@ videos = [
   { yt = "6G_W54zuadg", titulo = "Java - Sockets - Introduction", idioma = "en" },
   { yt = "G75vN2mnJeQ", titulo = "Socket Programming", idioma = "en" },
 ]
+requer = []
 
 [[trilhas]]
 id = "final-review"

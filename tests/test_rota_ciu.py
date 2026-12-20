@@ -14,7 +14,7 @@ def test_ciu_subsecoes_viram_topicos_com_links_e_exercicios():
     assert itens[2].yt == "D6gu-_tmEpQ"
     assert exercicios == 3
     _, ex_stack = ciu.itens(blocos[0][1])
-    assert ex_stack == 1
+    assert ex_stack == 0
 
 
 def test_ciu_horas_somam_youtube_medido_e_estimam_o_resto():
@@ -42,3 +42,16 @@ def test_ciu_ids_repetidos_ganham_sufixo():
     b = ciu.topico("Trees", [], {"videos": {}, "listas": {}}, usados)
     assert (a["id"], b["id"]) == ("trees", "trees-2")
     assert a["horas"] == 0.5
+
+
+def test_ciu_aula_de_playlist_ja_contada_nao_soma_de_novo():
+    linhas = [
+        "- [ ] [MIT (23 videos)](https://www.youtube.com/playlist?list=PLx)",
+        "- [ ] [Aula 1](https://www.youtube.com/watch?v=abc123def45&list=PLx&index=1)",
+        "- [ ] [Outro](https://www.youtube.com/watch?v=zzz999zzz99)",
+    ]
+    t = ciu.topico(
+        "Seg", linhas, {"videos": {"abc123def45": 3600, "zzz999zzz99": 1800}, "listas": {"PLx": 36000}}, set()
+    )
+    assert t["horas"] == 10.5
+    assert [v["yt"] for v in t["videos"]] == ["zzz999zzz99"]

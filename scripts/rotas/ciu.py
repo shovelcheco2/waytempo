@@ -67,6 +67,9 @@ FASES = [
 ]
 
 SECAO_LIVROS = "Books for Data Structures and Algorithms"
+NAO_FAZER = re.compile(r"\bwill not implement\b", re.I)
+# Seções de assuntos independentes: sem isso o carregador encadeia cada tópico ao anterior.
+SEM_ORDEM = {"Even More Knowledge", "Additional Learning", "Additional Detail on Some Subjects"}
 
 LINK = re.compile(r"\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\(((?:[^()\s]|\([^()\s]*\))+)\)")
 YT_VIDEO = re.compile(r"(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|embed/|live/)|youtu\.be/)([\w-]{11})")
@@ -218,7 +221,7 @@ def itens(linhas: list[str]) -> tuple[list[Item], int]:
         links = [(m.group(1).strip(), m.group(2)) for m in LINK.finditer(texto)]
         links = [(t, u) for t, u in links if u.startswith("http")]
         if not links:
-            if CHECK.match(linha.strip()) and not _tem_subtarefa(linhas, k):
+            if CHECK.match(linha.strip()) and not _tem_subtarefa(linhas, k) and not NAO_FAZER.search(texto):
                 exercicios += 1
             pilha.append((recuo, _rotulo(texto)))
             continue
@@ -279,6 +282,11 @@ def _nota(medidas: float, estimadas: float) -> str:
     )
 
 
+def _lista_da_url(url: str) -> str:
+    m = YT_LISTA.search(url)
+    return m.group(1) if m else ""
+
+
 def topico(titulo: str, linhas: list[str], duracoes: dict, usados: set[str]) -> dict:
     lista, exercicios = itens(linhas)
     unicos: list[Item] = []
@@ -288,6 +296,8 @@ def topico(titulo: str, linhas: list[str], duracoes: dict, usados: set[str]) -> 
         if chave not in vistos:
             vistos.add(chave)
             unicos.append(it)
+    listas = {it.lista for it in unicos if it.tipo == "playlist"}
+    unicos = [it for it in unicos if not (it.tipo == "yt" and _lista_da_url(it.url) in listas)]
     medidas, estimadas = _horas(unicos, exercicios, duracoes)
     base = slug(titulo)
     ident = base
@@ -315,6 +325,9 @@ def montar(texto: str, duracoes: dict) -> list[dict]:
         trilhas = []
         for secao, modo in partes:
             topicos = [topico(t, linhas, duracoes, usados) for t, linhas in blocos(secao, sec[secao], modo)]
+            if secao in SEM_ORDEM:
+                for t in topicos:
+                    t["requer"] = ()
             trilhas.append({"id": slug(secao), "nome": secao, "topicos": topicos})
         fase = {"id": fid, "nome": nome, "curto": curto, "descricao": descricao, "trilhas": trilhas}
         if fid == 0 and SECAO_LIVROS in sec:

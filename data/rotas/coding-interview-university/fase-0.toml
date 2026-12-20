@@ -81,8 +81,8 @@ videos = [
 [[trilhas.topicos]]
 id = "stack"
 titulo = "Stack"
-horas = 1.0
-nota = "Horas estimadas em parte: 3 min de vídeos do YouTube medidas, 1.0 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+horas = 0.5
+nota = "Horas estimadas em parte: 3 min de vídeos do YouTube medidas, 30 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
 links = [
   { titulo = "Stacks", url = "https://www.coursera.org/lecture/data-structures/stacks-UdKzQ" },
 ]
