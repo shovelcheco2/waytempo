@@ -12,7 +12,7 @@ from .comum import botao, modo_jogo, rotulo, vbox
 
 class DialogoRepo(Adw.Dialog):
     def __init__(self, janela, fid: int):
-        super().__init__(title=f"Repositório da Fase {fid}", content_width=560)
+        super().__init__(title=_("Repositório da Fase {n}").format(n=fid), content_width=560)
         self.janela, self.fid = janela, fid
         self.servico = janela.servico
         fase = self.servico.curriculo.fase(fid)
@@ -31,17 +31,17 @@ class DialogoRepo(Adw.Dialog):
             )
         )
 
-        g = Adw.PreferencesGroup(title="Usar um que já existe")
-        self.combo = Adw.ComboRow(title="Repositório", model=Gtk.StringList.new(["Carregando…"]), sensitive=False)
+        g = Adw.PreferencesGroup(title=_("Usar um que já existe"))
+        self.combo = Adw.ComboRow(title=_("Repositório"), model=Gtk.StringList.new([_("Carregando…")]), sensitive=False)
         g.add(self.combo)
         self.manual = Adw.EntryRow(title=_("Repositório (dono/nome)"), visible=False)
         g.add(self.manual)
         self.pasta = Adw.EntryRow(
-            title="Pasta local (opcional)",
+            title=_("Pasta local (opcional)"),
             text=self.servico.config["projetos"].get(self.servico.curriculo.chave_fase(fid), ""),
         )
         g.add(self.pasta)
-        b = botao("Vincular", "suggested-action", ao_clicar=self._vincular)
+        b = botao(_("Vincular"), "suggested-action", ao_clicar=self._vincular)
         b.set_halign(Gtk.Align.END)
         corpo.append(g)
         corpo.append(b)
@@ -50,14 +50,15 @@ class DialogoRepo(Adw.Dialog):
             title=_("Criar um novo, privado"), description=_("Cria no GitHub com README e clona na pasta de projetos.")
         )
         nome_padrao = self.servico.curriculo.repositorios.get(fid, f"fase-{fid}")
-        self.nome = Adw.EntryRow(title="Nome", text=nome_padrao)
+        self.nome = Adw.EntryRow(title=_("Nome"), text=nome_padrao)
         g2.add(self.nome)
         corpo.append(g2)
-        self.b_criar = botao("Criar repositório privado", ao_clicar=self._criar)
+        self.b_criar = botao(_("Criar repositório privado"), ao_clicar=self._criar)
         self.b_criar.set_halign(Gtk.Align.END)
         self.b_criar.set_sensitive(False)
         corpo.append(self.b_criar)
-        self.desc = f"Projeto da Fase {fid}: {fase.chefao.nome if fase.chefao else fase.nome}"
+        self.desc = _("Projeto da Fase {n}: {nome}").format(n=fid, nome=fase.chefao.nome if fase.chefao else fase.nome)
+
         tv.set_content(corpo)
         self.set_child(tv)
         self.repos: list[str] = []
@@ -77,7 +78,7 @@ class DialogoRepo(Adw.Dialog):
             return
         self.b_criar.set_sensitive(True)
         self.repos = repos
-        self.combo.set_model(Gtk.StringList.new(repos or ["Nenhum repositório"]))
+        self.combo.set_model(Gtk.StringList.new(repos or [_("Nenhum repositório")]))
         self.combo.set_sensitive(bool(repos))
         atual = self.servico.estado.repos.get(self.fid)
         if atual in repos:
@@ -95,10 +96,10 @@ class DialogoRepo(Adw.Dialog):
             return
         pasta = self.pasta.get_text().strip()
         if pasta and not Path(pasta).expanduser().is_dir():
-            self.janela.mostrar_toast("Essa pasta não existe.")
+            self.janela.mostrar_toast(_("Essa pasta não existe."))
             return
         self.servico.vincular_repo(self.fid, repo, str(Path(pasta).expanduser()) if pasta else "")
-        self.janela.mostrar_toast(f"Fase {self.fid} vinculada a {repo}")
+        self.janela.mostrar_toast(_("Fase {n} vinculada a {repo}").format(n=self.fid, repo=repo))
         self.janela.sincronizar()
         self.close()
 
@@ -107,7 +108,7 @@ class DialogoRepo(Adw.Dialog):
         if not nome:
             return
         self.b_criar.set_sensitive(False)
-        self.b_criar.set_label("Criando…")
+        self.b_criar.set_label(_("Criando…"))
         pai = self.servico.config.pasta("projetos")
         pai.mkdir(parents=True, exist_ok=True)
 
@@ -118,12 +119,14 @@ class DialogoRepo(Adw.Dialog):
 
         def fim(ok, msg, usuario):
             if not ok:
-                self.janela.mostrar_toast(f"Não deu: {msg.splitlines()[-1] if msg else 'erro'}", 6)
+                self.janela.mostrar_toast(
+                    _("Não deu: {erro}").format(erro=msg.splitlines()[-1] if msg else _("erro")), 6
+                )
                 self.b_criar.set_sensitive(True)
-                self.b_criar.set_label("Criar repositório privado")
+                self.b_criar.set_label(_("Criar repositório privado"))
                 return
             self.servico.vincular_repo(self.fid, f"{usuario}/{nome}", str(pai / nome))
-            self.janela.mostrar_toast(f"Criado e clonado em {pai / nome}")
+            self.janela.mostrar_toast(_("Criado e clonado em {pasta}").format(pasta=pai / nome))
             self.close()
 
         threading.Thread(target=trabalho, daemon=True).start()
@@ -140,25 +143,25 @@ class DialogoAgenda(Adw.Dialog):
         corpo.append(
             rotulo(
                 _(
-                    "O Waytempo lê só as exceções da escala (os códigos do seu perfil) pelo endereço secreto iCal da agenda."
-                )
-                + " No Google Agenda: Configurações → sua agenda → Integrar agenda → “Endereço secreto no formato iCal”. "
-                "O endereço fica no chaveiro do GNOME, nunca em arquivo.",
+                    "O Waytempo lê só as exceções da escala (os códigos do seu perfil) pelo endereço secreto iCal da agenda. "
+                    "No Google Agenda: Configurações → sua agenda → Integrar agenda → “Endereço secreto no formato iCal”. "
+                    "O endereço fica no chaveiro do GNOME, nunca em arquivo."
+                ),
                 "sutil",
                 wrap=True,
             )
         )
         g = Adw.PreferencesGroup()
-        self.ativa = Adw.SwitchRow(title="Usar a agenda", active=bool(self.servico.config["escala"]["agenda_ativa"]))
+        self.ativa = Adw.SwitchRow(title=_("Usar a agenda"), active=bool(self.servico.config["escala"]["agenda_ativa"]))
         g.add(self.ativa)
-        self.url = Adw.PasswordEntryRow(title="Endereço secreto iCal")
+        self.url = Adw.PasswordEntryRow(title=_("Endereço secreto iCal"))
         if chaveiro.ler("agenda_ics"):
-            self.url.set_title("Endereço secreto iCal (já guardado; cole outro para trocar)")
+            self.url.set_title(_("Endereço secreto iCal (já guardado; cole outro para trocar)"))
         g.add(self.url)
         corpo.append(g)
         linha = Gtk.Box(spacing=8, halign=Gtk.Align.END)
-        linha.append(botao("Esquecer endereço", "flat", ao_clicar=self._esquecer))
-        linha.append(botao("Salvar", "suggested-action", ao_clicar=self._salvar))
+        linha.append(botao(_("Esquecer endereço"), "flat", ao_clicar=self._esquecer))
+        linha.append(botao(_("Salvar"), "suggested-action", ao_clicar=self._salvar))
         corpo.append(linha)
         tv.set_content(corpo)
         self.set_child(tv)
@@ -171,15 +174,16 @@ class DialogoAgenda(Adw.Dialog):
                 self.janela.mostrar_toast(problema, 6)
                 return
             if not chaveiro.gravar("agenda_ics", url):
-                self.janela.mostrar_toast("Não consegui gravar no chaveiro do GNOME.")
+                self.janela.mostrar_toast(_("Não consegui gravar no chaveiro do GNOME."))
                 return
         self.servico.config.definir("escala", "agenda_ativa", self.ativa.get_active())
         self.janela.sincronizar()
-        self.janela.mostrar_toast("Agenda configurada. Lendo eventos…")
+        self.janela.mostrar_toast(_("Agenda configurada. Lendo eventos…"))
         self.close()
 
     def _esquecer(self) -> None:
         chaveiro.apagar("agenda_ics")
         self.servico.config.definir("escala", "agenda_ativa", False)
-        self.janela.mostrar_toast("Endereço apagado do chaveiro.")
+        self.janela.mostrar_toast(_("Endereço apagado do chaveiro."))
+
         self.close()
