@@ -1,13 +1,29 @@
 from __future__ import annotations
 
+import locale
 from collections import defaultdict
 from datetime import date, timedelta
 from gettext import gettext as _
+from gettext import ngettext
 
 from gi.repository import Gtk
 
 from ..core.escala import inicio_semana
-from .comum import MESES_CURTOS, duracao, hbox, limpar, milhar, modo_jogo, painel, rolavel, rotulo, titulo_secao, vbox
+from ..i18n import N_
+from .comum import (
+    data_curta,
+    duracao,
+    hbox,
+    limpar,
+    mes_ano_curto,
+    milhar,
+    modo_jogo,
+    painel,
+    rolavel,
+    rotulo,
+    titulo_secao,
+    vbox,
+)
 from .desenho import Barras, BarrasHorizontais, MapaCalor, Previsao
 
 
@@ -22,7 +38,7 @@ def minutos_por_semana(minutos: dict[date, int], hoje: date, semanas: int = 12) 
 
 
 class PaginaEstatisticas(Gtk.Box):
-    titulo = "Estatísticas"
+    titulo = N_("Estatísticas")
     icone = "power-profile-performance-symbolic"
 
     def __init__(self, janela):
@@ -37,16 +53,33 @@ class PaginaEstatisticas(Gtk.Box):
         s = self.servico
         e = s.estado
         hoje = s.hoje()
-        self.corpo.append(rotulo("Estatísticas", "titulo-dia"))
+        self.corpo.append(rotulo(_("Estatísticas"), "titulo-dia"))
 
         tiles = hbox(12, homogeneous=True)
         total_min = sum(e.minutos.values())
         seq = e.planejador.sequencia()
         jogo = modo_jogo(s)
-        cartoes = ([("XP total", milhar(e.xp), f"nível {e.nivel}", "atencao")] if jogo else []) + [
-            ("Tempo de foco", duracao(total_min), f"{sum(1 for v in e.minutos.values() if v)} dias com estudo", ""),
-            ("Melhor sequência", f"{seq.melhor}", f"atual {seq.atual} dias", ""),
-            ("Trilha", f"{round(e.progresso_geral() * 100)}%", f"{len(e.concluidos)} tópicos", "sucesso"),
+        dias = sum(1 for v in e.minutos.values() if v)
+        n_topicos = len(e.concluidos)
+        cartoes = ([(_("XP total"), milhar(e.xp), _("nível {n}").format(n=e.nivel), "atencao")] if jogo else []) + [
+            (
+                _("Tempo de foco"),
+                duracao(total_min),
+                ngettext("{n} dia com estudo", "{n} dias com estudo", dias).format(n=dias),
+                "",
+            ),
+            (
+                _("Melhor sequência"),
+                f"{seq.melhor}",
+                ngettext("atual {n} dia", "atual {n} dias", seq.atual).format(n=seq.atual),
+                "",
+            ),
+            (
+                _("Trilha"),
+                f"{round(e.progresso_geral() * 100)}%",
+                ngettext("{n} tópico", "{n} tópicos", n_topicos).format(n=n_topicos),
+                "sucesso",
+            ),
         ]
         for titulo, valor, extra, cor in cartoes:
             t = painel(4)
@@ -58,20 +91,27 @@ class PaginaEstatisticas(Gtk.Box):
 
         if jogo:
             semanas = e.xp_por_semana(12)
-            titulo, unidade, casas = "XP por semana", "XP", 0
+            titulo, unidade, casas = _("XP por semana"), _("XP"), 0
         else:
             semanas = [(d, m / 60) for d, m in minutos_por_semana(e.minutos, hoje, 12)]
-            titulo, unidade, casas = _("Horas por semana"), "h", 1
+            titulo, unidade, casas = _("Horas por semana"), _("h"), 1
         p = painel(8)
         valores = [v for _, v in semanas]
         media = sum(valores[:-1]) / max(1, len(valores) - 1)
-        p.append(titulo_secao(titulo, rotulo("últimas 12 semanas", "minusculo", "sutil")))
+        p.append(titulo_secao(titulo, rotulo(_("últimas 12 semanas"), "minusculo", "sutil")))
         b = Barras(190, "destaque")
         b.formato = lambda v: f"{v:.{casas}f} {unidade}"
         b.definir(
-            [(f"{d.day}/{d.month}", v, f"semana de {d.day} {MESES_CURTOS[d.month - 1]}") for d, v in semanas],
+            [
+                (
+                    _("{dia}/{mes}").format(dia=d.day, mes=d.month),
+                    v,
+                    _("semana de {data}").format(data=data_curta(d)),
+                )
+                for d, v in semanas
+            ],
             referencia=media if media > 0 else None,
-            rotulo_ref=f"média {media:.0f}" if jogo else f"média {media:.1f} h",
+            rotulo_ref=_("média {n}").format(n=f"{media:.0f}") if jogo else _("média {n} h").format(n=f"{media:.1f}"),
             destaque=len(semanas) - 1,
         )
         p.append(b)
@@ -82,7 +122,7 @@ class PaginaEstatisticas(Gtk.Box):
         legenda = None
         if hachurado:
             legenda = rotulo(_("hachurado = {tipo}").format(tipo=hachurado.nome.lower()), "minusculo", "atencao")
-        p.append(titulo_secao("Minutos estudados", legenda))
+        p.append(titulo_secao(_("Minutos estudados"), legenda))
         mapa = MapaCalor()
         mapa.nome_hachura = hachurado.nome.lower() if hachurado else ""
         ini = hoje - timedelta(weeks=53)
@@ -98,12 +138,12 @@ class PaginaEstatisticas(Gtk.Box):
         sw = Gtk.ScrolledWindow(vscrollbar_policy=Gtk.PolicyType.NEVER, propagate_natural_height=True)
         sw.set_child(mapa)
         p.append(sw)
-        p.append(rotulo("Cor mais forte = mais perto da meta do dia (ou além dela).", "minusculo", "sutil"))
+        p.append(rotulo(_("Cor mais forte = mais perto da meta do dia (ou além dela)."), "minusculo", "sutil"))
         self.corpo.append(p)
 
         dupla = hbox(12, homogeneous=True)
         p = painel(8)
-        p.append(titulo_secao("Tempo por fase"))
+        p.append(titulo_secao(_("Tempo por fase")))
         hb = BarrasHorizontais()
         dados = []
         outras = sum(m for rota, m in e.minutos_rota.items() if rota not in ("", s.curriculo.rota))
@@ -112,23 +152,24 @@ class PaginaEstatisticas(Gtk.Box):
             m = e.minutos_fase.get(s.curriculo.chave_fase(f.id), 0)
             dados.append((f"{f.id} · {f.nome}", m, duracao(m)))
         if outras > 0:
-            dados.append(("Outras rotas", outras, duracao(outras)))
+            dados.append((_("Outras rotas"), outras, duracao(outras)))
         if sem_topico > 0:
-            dados.append(("Sem tópico", sem_topico, duracao(sem_topico)))
+            dados.append((_("Sem tópico"), sem_topico, duracao(sem_topico)))
         hb.definir(dados)
         p.append(hb)
         dupla.append(p)
 
         prev = e.previsao()
         p = painel(8)
-        p.append(titulo_secao("Previsão de conclusão"))
+        p.append(titulo_secao(_("Previsão de conclusão")))
         if prev.data:
-            txt = (
-                f"No ritmo atual ({prev.horas_semana:.1f} h/semana), faltam {prev.horas_restantes:.0f} h: "
-                f"termina por volta de {MESES_CURTOS[prev.data.month - 1]}/{prev.data.year}."
-            ).replace(".", ",", 1)
+            txt = _("No ritmo atual ({ritmo} h/semana), faltam {restantes} h: termina por volta de {quando}.").format(
+                ritmo=locale.format_string("%.1f", prev.horas_semana),
+                restantes=f"{prev.horas_restantes:.0f}",
+                quando=mes_ano_curto(prev.data),
+            )
         else:
-            txt = "Ainda sem ritmo para calcular. Estude alguns dias e a previsão aparece."
+            txt = _("Ainda sem ritmo para calcular. Estude alguns dias e a previsão aparece.")
         p.append(rotulo(txt, "sutil", wrap=True))
         pontos = self._acumulado(e, hoje)
         g = Previsao()
@@ -137,7 +178,7 @@ class PaginaEstatisticas(Gtk.Box):
         if prev.data and s.config.prazo and prev.data > s.config.prazo:
             p.append(
                 rotulo(
-                    "Passa do seu prazo. Nada de culpa: ajuste metas ou corte opcionais quando fizer sentido.",
+                    _("Passa do seu prazo. Nada de culpa: ajuste metas ou corte opcionais quando fizer sentido."),
                     "minusculo",
                     "atencao",
                     wrap=True,
