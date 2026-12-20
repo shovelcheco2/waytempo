@@ -114,3 +114,33 @@ def test_fase_sem_chefao_conclui_pelo_progresso(tmp_path):
     m = e.metricas()
     assert "chefao:0" not in m and m["chefao:1"] == 0 and m["fase:0"] == 1
     assert [g for g in e.ganhos() if g.origem == "chefao"] == []
+
+
+def test_metadados_do_pacote(tmp_path):
+    cab = (
+        'id = "r"\nversao = "1"\nidioma = "pt-BR"\nlicenca = "MIT"\natribuicao = "Fonte X"\n'
+        'gerada_por = "scripts/rotas/x.py"\n[fonte]\nurl = "https://exemplo.org/x"\ncommit = "abc123"\n'
+    )
+    o = Curriculo.carregar(rota(tmp_path, cab)).origem
+    assert (o.versao, o.idioma, o.licenca, o.atribuicao) == ("1", "pt-BR", "MIT", "Fonte X")
+    assert (o.fonte_url, o.fonte_commit, o.gerada_por) == ("https://exemplo.org/x", "abc123", "scripts/rotas/x.py")
+
+
+def test_rota_sem_fases_da_erro(tmp_path):
+    tmp_path.mkdir(exist_ok=True)
+    (tmp_path / "rota.toml").write_text('id = "r"\n')
+    with pytest.raises(ValueError, match="sem fases"):
+        Curriculo.carregar(tmp_path)
+
+
+CATALOGO = sorted((Path(__file__).resolve().parent.parent / "data" / "rotas").glob("*/rota.toml"))
+
+
+@pytest.mark.parametrize("arquivo", CATALOGO, ids=[a.parent.name for a in CATALOGO])
+def test_rotas_do_catalogo_carregam_com_origem(arquivo):
+    c = Curriculo.carregar(arquivo.parent)
+    assert c.rota == arquivo.parent.name
+    o = c.origem
+    assert o.licenca and o.atribuicao and o.fonte_url and o.fonte_commit and o.gerada_por and o.idioma
+    assert (arquivo.parent.parent.parent.parent / o.gerada_por).is_file()
+    assert all(t.horas > 0 for t in c.topicos())

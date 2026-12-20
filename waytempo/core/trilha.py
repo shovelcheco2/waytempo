@@ -227,6 +227,17 @@ def carregar_fase(caminho: Path, rota: str) -> Fase:
     )
 
 
+@dataclass(frozen=True)
+class Origem:
+    versao: str = ""
+    idioma: str = ""
+    licenca: str = ""
+    atribuicao: str = ""
+    fonte_url: str = ""
+    fonte_commit: str = ""
+    gerada_por: str = ""
+
+
 @dataclass
 class Curriculo:
     rota: str
@@ -237,6 +248,7 @@ class Curriculo:
     repositorios: dict[int, str] = field(default_factory=dict)
     cursos: tuple[Curso, ...] = ()
     conquistas: list[Conquista] = field(default_factory=list)
+    origem: Origem = Origem()
 
     @classmethod
     def carregar(cls, pasta: Path) -> Curriculo:
@@ -254,11 +266,22 @@ class Curriculo:
             repositorios={int(k): v for k, v in d.get("repositorios", {}).items()},
             cursos=tuple(Curso(c["id"], c["nome"], c["url"], c.get("nota", "")) for c in d.get("cursos", [])),
             conquistas=construir(d.get("conquista", []), lambda i: qualificar(rota, _id_local(i))),
+            origem=Origem(
+                versao=str(d.get("versao", "")),
+                idioma=d.get("idioma", ""),
+                licenca=d.get("licenca", ""),
+                atribuicao=d.get("atribuicao", ""),
+                fonte_url=d.get("fonte", {}).get("url", ""),
+                fonte_commit=d.get("fonte", {}).get("commit", ""),
+                gerada_por=d.get("gerada_por", ""),
+            ),
         )
         cur.validar()
         return cur
 
     def validar(self) -> None:
+        if not self.fases:
+            raise ValueError("rota sem fases")
         fids = {f.id for f in self.fases}
         if self.banco_desde_fase is not None and self.banco_desde_fase not in fids:
             raise ValueError(f"banco_desde_fase cita fase inexistente: {self.banco_desde_fase}")
