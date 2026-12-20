@@ -114,7 +114,7 @@ class PaginaLoja(Gtk.Box):
         hoje = s.hoje()
         cab = hbox(8)
         cab.append(rotulo(_("Loja"), "titulo-dia", hexpand=True))
-        cab.append(rotulo(_("{n} moedas").format(n=e.moedas), "numero-grande", "sucesso"))
+        cab.append(rotulo(ngettext("{n} moeda", "{n} moedas", e.moedas).format(n=e.moedas), "numero-grande", "sucesso"))
         self.corpo.append(cab)
         self.corpo.append(
             rotulo(

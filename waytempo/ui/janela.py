@@ -346,7 +346,7 @@ class Janela(Adw.ApplicationWindow):
         xp, _ini, fim = e.faixa_nivel()
         self.l_xp.set_text(_("nível {n}").format(n=e.nivel))
         self.l_xp.set_tooltip_text(_("{xp} de {fim} XP para o próximo nível").format(xp=xp, fim=fim))
-        self.l_moedas.set_text(_("{n} moedas").format(n=e.moedas))
+        self.l_moedas.set_text(ngettext("{n} moeda", "{n} moedas", e.moedas).format(n=e.moedas))
         pend = self.paginas["revisao"].contador()
         c = self._contadores["revisao"]
         c.set_text(str(pend))
