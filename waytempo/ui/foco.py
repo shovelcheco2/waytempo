@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta
+from gettext import gettext as _
 
 from gi.repository import Adw, Gtk
 
 from ..core import datas
 from ..core.pomodoro import Fase
 from ..core.trilha import topico_disponivel
-from .comum import botao, confirmar, duracao, hbox, limpar, painel, rolavel, rotulo, titulo_secao, vbox
+from .comum import botao, confirmar, duracao, hbox, limpar, modo_jogo, painel, rolavel, rotulo, titulo_secao, vbox
 from .desenho import Anel, BarraProgresso
 
 COR_FASE = {
@@ -111,7 +112,9 @@ class PaginaFoco(Gtk.Box):
         if not blocos:
             self.hoje.append(
                 rotulo(
-                    "Nenhum bloco ainda. Um bloco de 25 min já vale 10 XP e 5 moedas. Estudou sem o cronômetro? Use Registrar tempo.",
+                    "Nenhum bloco ainda. Um bloco de 25 min já vale 10 XP e 5 moedas. Estudou sem o cronômetro? Use Registrar tempo."
+                    if modo_jogo(s)
+                    else _("Nenhum bloco ainda. Estudou sem o cronômetro? Use Registrar tempo."),
                     "sutil",
                     wrap=True,
                 )
@@ -226,7 +229,9 @@ class DialogoTempo(Adw.Dialog):
             margin_bottom=18,
             margin_start=18,
             margin_end=18,
-            description="Para o tempo que o cronômetro não pegou. Vale XP e moedas como qualquer bloco.",
+            description="Para o tempo que o cronômetro não pegou. Vale XP e moedas como qualquer bloco."
+            if modo_jogo(s)
+            else _("Para o tempo que o cronômetro não pegou. Conta na meta como qualquer bloco."),
         )
         concl = s.estado.concluidos_set()
         self.ids = [""]

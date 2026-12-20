@@ -44,6 +44,7 @@ PADRAO = {
         "boas_vindas": False,
         "esconder_passos": False,
         "modo_trilha": "roteiro",
+        "modo_jogo": True,
         "prazo": "",
     },
     "pastas": {

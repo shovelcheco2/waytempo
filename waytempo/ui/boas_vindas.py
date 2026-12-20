@@ -8,10 +8,10 @@ from gi.repository import Adw, Gtk
 from ..core import datas
 from ..integracoes import git_estudos
 from ..integracoes.processo import tem
-from .comum import botao, hbox, rotulo, vbox
+from .comum import botao, hbox, modo_jogo, rotulo, vbox
 
 
-def texto_rota(curriculo, proximo: str) -> str:
+def texto_rota(curriculo, proximo: str, jogo: bool = True) -> str:
     fases = curriculo.fases
     if not fases:
         inicio = ""
@@ -26,14 +26,18 @@ def texto_rota(curriculo, proximo: str) -> str:
             ultima=fases[-1].curto or fases[-1].nome,
         )
     if any(f.chefao for f in fases):
-        inicio += " " + _("Uma fase pode terminar num projeto seu, o chefão.")
+        inicio += " " + (
+            _("Uma fase pode terminar num projeto seu, o chefão.")
+            if jogo
+            else _("Uma fase pode terminar num projeto seu.")
+        )
     return (inicio + "\n\n" if inicio else "") + _(
         "Você não precisa decidir o que estudar: o Início sempre mostra a sua prioridade, "
         "o próximo tópico da trilha na ordem certa. Agora é: {proximo}."
     ).format(proximo=proximo)
 
 
-def texto_escala(perfil, metas: dict[str, int]) -> str:
+def texto_escala(perfil, metas: dict[str, int], jogo: bool = True) -> str:
     efetivas = [(t, metas.get(t.id, t.meta)) for t in perfil.tipos]
     lista = ", ".join(f"{t.nome.lower()} {m}" for t, m in efetivas if m > 0)
     partes = [_("Cada dia tem uma meta em minutos: {lista}.").format(lista=lista) if lista else ""]
@@ -42,8 +46,30 @@ def texto_escala(perfil, metas: dict[str, int]) -> str:
             partes.append(
                 _("{tipo} nunca bloqueia: se o dia for tranquilo, tudo o que você estudar conta.").format(tipo=t.nome)
             )
-    partes.append(_("Se um dia não render, a semana compensa. As moedas compram dias livres quando precisar."))
+    partes.append(
+        _("Se um dia não render, a semana compensa. As moedas compram dias livres quando precisar.")
+        if jogo
+        else _("Se um dia não render, a semana compensa. Na Agenda dá para tirar um dia livre quando precisar.")
+    )
     return "\n\n".join(p for p in partes if p)
+
+
+def texto_como_estudar(jogo: bool = True) -> str:
+    if jogo:
+        return _(
+            "1. Clique em Continuar: abre a aula no navegador e liga o timer.\n"
+            "2. Anote no tópico o que aprendeu (5 linhas suas valem XP).\n"
+            "3. Faça o exercício e marque como feito.\n"
+            "4. Clique em Concluir tópico. O próximo passo avança sozinho.\n\n"
+            "Uma vez por dia, passe na Revisão para os cartões que vencerem."
+        )
+    return _(
+        "1. Clique em Continuar: abre a aula no navegador e liga o timer.\n"
+        "2. Anote no tópico o que aprendeu.\n"
+        "3. Faça o exercício e marque como feito.\n"
+        "4. Clique em Concluir tópico. O próximo passo avança sozinho.\n\n"
+        "Uma vez por dia, passe na Revisão para os cartões que vencerem."
+    )
 
 
 class BoasVindas(Adw.Dialog):
@@ -57,19 +83,11 @@ class BoasVindas(Adw.Dialog):
         s = self.servico
         t = s.estado.proximo()
         proximo = t.titulo if t else _("a trilha está completa")
+        jogo = modo_jogo(s)
         paginas = [
-            (_("Uma trilha, um passo por vez"), texto_rota(s.curriculo, proximo)),
-            (_("A meta segue a sua escala"), texto_escala(s.perfil, s.metas_tipo())),
-            (
-                _("Como estudar"),
-                _(
-                    "1. Clique em Continuar: abre a aula no navegador e liga o timer.\n"
-                    "2. Anote no tópico o que aprendeu (5 linhas suas valem XP).\n"
-                    "3. Faça o exercício e marque como feito.\n"
-                    "4. Clique em Concluir tópico. O próximo passo avança sozinho.\n\n"
-                    "Uma vez por dia, passe na Revisão para os cartões que vencerem."
-                ),
-            ),
+            (_("Uma trilha, um passo por vez"), texto_rota(s.curriculo, proximo, jogo)),
+            (_("A meta segue a sua escala"), texto_escala(s.perfil, s.metas_tipo(), jogo)),
+            (_("Como estudar"), texto_como_estudar(jogo)),
         ]
         for titulo, texto in paginas:
             self.carrossel.append(self._pagina(titulo, texto))

@@ -11,7 +11,7 @@ from ..config import RAIZ_APP
 from ..core import datas
 from ..integracoes import ferramentas, git_estudos, github
 from ..integracoes.processo import tem
-from .comum import botao, confirmar
+from .comum import botao, confirmar, modo_jogo
 from .inicio import aviso_opcional
 
 SCRIPT_SETUP = RAIZ_APP / "scripts" / "setup-ambiente.sh"
@@ -50,6 +50,15 @@ class Preferencias(Adw.PreferencesDialog):
         )
         for tipo in self.servico.perfil.tipos:
             g.add(self._spin(tipo.nome, "", "metas", tipo.id, 0, 600, padrao=tipo.meta))
+        p.add(g)
+        g = Adw.PreferencesGroup()
+        jogo = Adw.SwitchRow(
+            title=_("Modo jogo"),
+            subtitle=_("XP, moedas, loja, chefões e conquistas"),
+            active=modo_jogo(self.servico),
+        )
+        jogo.connect("notify::active", lambda w, *_: self.janela.trocar_modo_jogo(w.get_active()))
+        g.add(jogo)
         p.add(g)
         g = Adw.PreferencesGroup(
             title="Pomodoro", description="O modo livre conta o tempo e sugere uma pausa de 1/5 do bloco."

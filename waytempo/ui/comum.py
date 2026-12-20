@@ -158,6 +158,10 @@ def icone_svg(nome: str, cor: str, tamanho: int = 28) -> Gtk.Image:
     return img
 
 
+def modo_jogo(servico) -> bool:
+    return bool(servico.config["geral"].get("modo_jogo", True))
+
+
 def toast(widget: Gtk.Widget, texto: str, tempo: int = 3) -> None:
     raiz = widget.get_root()
     if raiz and hasattr(raiz, "mostrar_toast"):

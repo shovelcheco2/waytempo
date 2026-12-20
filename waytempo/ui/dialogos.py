@@ -7,7 +7,7 @@ from pathlib import Path
 from gi.repository import Adw, GLib, Gtk
 
 from ..integracoes import agenda, chaveiro, github
-from .comum import botao, rotulo, vbox
+from .comum import botao, modo_jogo, rotulo, vbox
 
 
 class DialogoRepo(Adw.Dialog):
@@ -21,8 +21,10 @@ class DialogoRepo(Adw.Dialog):
         corpo = vbox(14, margin_top=6, margin_bottom=20, margin_start=18, margin_end=18)
         corpo.append(
             rotulo(
-                _(
-                    "O Waytempo lê os commits desse repositório pelo GitHub CLI (XP e requisitos automáticos do chefão)."
+                _("O Waytempo lê os commits desse repositório pelo GitHub CLI (XP e requisitos automáticos do chefão).")
+                if modo_jogo(self.servico)
+                else _(
+                    "O Waytempo lê os commits desse repositório pelo GitHub CLI (requisitos automáticos do projeto)."
                 ),
                 "sutil",
                 wrap=True,

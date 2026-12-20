@@ -14,6 +14,7 @@ from .comum import (
     hbox,
     limpar,
     milhar,
+    modo_jogo,
     painel,
     rolavel,
     rotulo,
@@ -60,13 +61,15 @@ class PaginaInicio(Gtk.Box):
         e = s.estado
         hoje = s.hoje()
         dm = e.planejador.dia(hoje)
+        jogo = modo_jogo(s)
 
         topo = hbox(24)
         esq = vbox(4, hexpand=True)
         esq.append(rotulo(data_longa(hoje), "titulo-dia"))
         detalhe = nome_tipo(e.escala, dm.dia.tipo) + (f" · {dm.dia.detalhe}" if dm.dia.detalhe else "")
         if "dia_livre" in dm.itens:
-            detalhe += " · dia livre comprado"
+            gratis = any(c.gratis and c.data == hoje for c in e.compras)
+            detalhe += " · " + (_("dia livre comprado") if jogo and not gratis else _("dia livre"))
         esq.append(rotulo(detalhe, "sutil"))
         topo.append(esq)
         meta = vbox(6, valign=Gtk.Align.CENTER, width_request=260)
@@ -90,20 +93,12 @@ class PaginaInicio(Gtk.Box):
         topo.append(meta)
         self.corpo.append(topo)
 
-        self.corpo.append(self._proximo(e))
+        self.corpo.append(self._proximo(e, jogo))
         passos = self._passos()
         if passos:
             self.corpo.append(passos)
 
         tiles = hbox(12, homogeneous=True)
-        xp, ini, fim = e.faixa_nivel()
-        t1 = painel(6)
-        t1.append(rotulo("Nível", "sutil", "minusculo"))
-        l = hbox(8)
-        l.append(rotulo(str(e.nivel), "numero-grande", "atencao"))
-        l.append(rotulo(f"{milhar(xp)} / {milhar(fim)} XP", "numero", "sutil", valign=Gtk.Align.CENTER))
-        t1.append(l)
-        t1.append(BarraProgresso((xp - ini) / max(1, fim - ini), "atencao", altura=8))
         seq = e.planejador.sequencia()
         t2 = painel(6)
         t2.append(rotulo("Sequência", "sutil", "minusculo"))
@@ -114,6 +109,44 @@ class PaginaInicio(Gtk.Box):
         t2.append(
             rotulo(f"{seq.congelamentos} congelamento(s) guardado(s) · recorde {seq.melhor}", "minusculo", "sutil")
         )
+        if jogo:
+            for t in (self._nivel(e), t2, self._moedas(e, hoje)):
+                tiles.append(t)
+        else:
+            tiles.append(t2)
+            tiles.append(self._tempo(e))
+        self.corpo.append(tiles)
+
+        self.corpo.append(self._semana(e, hoje))
+
+        dupla = hbox(12, homogeneous=True)
+        if self.servico.curriculo.fase(e.fase_atual()).chefao is not None:
+            dupla.append(self._chefao(e) if jogo else self._projeto(e))
+        dupla.append(self._revisao(e, jogo))
+        self.corpo.append(dupla)
+
+        self.corpo.append(self.janela.painel_ferramentas(e.fase_atual()))
+
+    def _nivel(self, e) -> Gtk.Widget:
+        xp, ini, fim = e.faixa_nivel()
+        t1 = painel(6)
+        t1.append(rotulo("Nível", "sutil", "minusculo"))
+        l = hbox(8)
+        l.append(rotulo(str(e.nivel), "numero-grande", "atencao"))
+        l.append(rotulo(f"{milhar(xp)} / {milhar(fim)} XP", "numero", "sutil", valign=Gtk.Align.CENTER))
+        t1.append(l)
+        t1.append(BarraProgresso((xp - ini) / max(1, fim - ini), "atencao", altura=8))
+        return t1
+
+    def _tempo(self, e) -> Gtk.Widget:
+        t = painel(6)
+        t.append(rotulo(_("Tempo de foco"), "sutil", "minusculo"))
+        t.append(rotulo(duracao(sum(e.minutos.values())), "numero-grande"))
+        dias = sum(1 for v in e.minutos.values() if v)
+        t.append(rotulo(_("{n} dia(s) com estudo").format(n=dias), "minusculo", "sutil"))
+        return t
+
+    def _moedas(self, e, hoje) -> Gtk.Widget:
         t3 = painel(6)
         t3.append(rotulo("Moedas", "sutil", "minusculo"))
         l = hbox(8)
@@ -135,28 +168,19 @@ class PaginaInicio(Gtk.Box):
             l.append(rotulo(dica, "sutil", "minusculo", valign=Gtk.Align.CENTER))
         t3.append(l)
         t3.append(botao("Abrir loja", "flat", "minusculo", ao_clicar=lambda: self.janela.ir("loja")))
-        for t in (t1, t2, t3):
-            tiles.append(t)
-        self.corpo.append(tiles)
+        return t3
 
-        self.corpo.append(self._semana(e, hoje))
-
-        dupla = hbox(12, homogeneous=True)
-        if self.servico.curriculo.fase(e.fase_atual()).chefao is not None:
-            dupla.append(self._chefao(e))
-        dupla.append(self._revisao(e))
-        self.corpo.append(dupla)
-
-        self.corpo.append(self.janela.painel_ferramentas(e.fase_atual()))
-
-    def _proximo(self, e) -> Gtk.Widget:
+    def _proximo(self, e, jogo: bool = True) -> Gtk.Widget:
         t = e.proximo()
         p = painel(10)
         if t is None:
             p.append(rotulo("Trilha completa", "secao"))
-            p.append(
-                rotulo("Todos os tópicos foram concluídos. Os chefões que faltam estão na Trilha.", "sutil", wrap=True)
+            fim = (
+                _("Todos os tópicos foram concluídos. Os chefões que faltam estão na Trilha.")
+                if jogo
+                else _("Todos os tópicos foram concluídos. Os projetos de fase que faltam estão na Trilha.")
             )
+            p.append(rotulo(fim, "sutil", wrap=True))
             return p
         fase = self.servico.curriculo.fase(t.fase)
         trilha = next(tr for tr in fase.trilhas if tr.id == t.trilha)
@@ -345,7 +369,29 @@ class PaginaInicio(Gtk.Box):
         p.append(botao("Ver requisitos", "flat", ao_clicar=lambda: self.janela.ir("trilha", fase=fid)))
         return p
 
-    def _revisao(self, e) -> Gtk.Widget:
+    def _projeto(self, e) -> Gtk.Widget:
+        fid = e.fase_atual()
+        fase = self.servico.curriculo.fase(fid)
+        reqs = fase.chefao.requisitos
+        feitos = e.requisitos.get(fid, set())
+        p = painel(8)
+        p.append(rotulo(_("Projeto da Fase {n}").format(n=fid), "sutil", "minusculo"))
+        p.append(rotulo(fase.chefao.nome, "secao", wrap=True))
+        n = sum(1 for r in reqs if r.id in feitos)
+        p.append(BarraProgresso(n / len(reqs) if reqs else 0, "sucesso", altura=8))
+        p.append(rotulo(_("{n} de {total} requisitos").format(n=n, total=len(reqs)), "numero", "minusculo", "sutil"))
+        for r in reqs[:5]:
+            h = hbox(8)
+            icone = Gtk.Image(icon_name="object-select-symbolic" if r.id in feitos else "radio-symbolic")
+            if r.id in feitos:
+                icone.add_css_class("sucesso")
+            h.append(icone)
+            h.append(rotulo(r.titulo, "minusculo", "sutil" if r.id in feitos else "", hexpand=True, ellipsize=3))
+            p.append(h)
+        p.append(botao(_("Ver requisitos"), "flat", ao_clicar=lambda: self.janela.ir("trilha", fase=fid)))
+        return p
+
+    def _revisao(self, e, jogo: bool = True) -> Gtk.Widget:
         pend = len(e.baralho.pendentes(e.agora))
         p = painel(8)
         p.append(rotulo("Revisão espaçada", "sutil", "minusculo"))
@@ -354,7 +400,10 @@ class PaginaInicio(Gtk.Box):
         linha.append(rotulo("cartão para hoje" if pend == 1 else "cartões para hoje", "sutil", valign=Gtk.Align.CENTER))
         p.append(linha)
         total = len(e.baralho.cartoes)
-        p.append(rotulo(f"{total} no baralho · zerar as revisões do dia rende XP", "minusculo", "sutil", wrap=True))
+        texto = (
+            f"{total} no baralho · zerar as revisões do dia rende XP" if jogo else _("{n} no baralho").format(n=total)
+        )
+        p.append(rotulo(texto, "minusculo", "sutil", wrap=True))
         p.append(
             botao("Revisar agora" if pend else "Criar cartão", "flat", ao_clicar=lambda: self.janela.ir("revisao"))
         )

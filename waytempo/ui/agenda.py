@@ -16,6 +16,7 @@ from .comum import (
     hbox,
     limpar,
     mes_ano,
+    modo_jogo,
     painel,
     rolavel,
     rotulo,
@@ -111,7 +112,11 @@ class PaginaAgenda(Gtk.Box):
         codigos = " · ".join(f"{r.exemplo}: {perfil.tipo(r.tipo).nome}" for r in perfil.regras)
         leg = painel(8)
         leg.append(rotulo(_("Códigos da agenda"), "secao"))
-        ajuda = _("Clique num dia para comprar folga ou corrigir a escala.")
+        ajuda = (
+            _("Clique num dia para comprar folga ou corrigir a escala.")
+            if modo_jogo(self.servico)
+            else _("Clique num dia para tirar o dia livre ou corrigir a escala.")
+        )
         leg.append(rotulo(f"{codigos}. {ajuda}" if codigos else ajuda, "minusculo", "sutil", wrap=True))
         self.corpo.append(leg)
 
@@ -198,7 +203,12 @@ class DialogoDia(Adw.Dialog):
         info.add(r)
         self.corpo.append(info)
 
-        if d >= s.hoje():
+        jogo = modo_jogo(s)
+        gratis = any(c.gratis and c.data == d for c in e.compras)
+        # Um dia livre marcado com o modo jogo desligado precisa continuar desfazível depois de religar.
+        if d >= s.hoje() and (not jogo or gratis):
+            self.corpo.append(self._dia_livre(dm, gratis))
+        if d >= s.hoje() and jogo:
             loja = Adw.PreferencesGroup(title="Loja", description=f"Você tem {e.moedas} moedas.")
             for item, titulo, sub in (
                 (
@@ -258,6 +268,31 @@ class DialogoDia(Adw.Dialog):
     def _trocar(self, para: date) -> None:
         erro = self.servico.comprar("trocar_dia", self.d, para)
         self.janela.mostrar_toast(erro or f"Meta levada para {DIAS[para.weekday()]} {para.day}")
+        self.montar()
+
+    def _dia_livre(self, dm, gratis: bool) -> Gtk.Widget:
+        g = Adw.PreferencesGroup(title=_("Dia livre"))
+        if gratis:
+            row = Adw.ActionRow(title=_("Dia livre"), subtitle=_("A meta deste dia está zerada."))
+            b = botao(_("Desfazer"), "flat")
+            b.connect("clicked", lambda *_: self._liberar(False))
+        else:
+            row = Adw.ActionRow(title=_("Tirar o dia livre"), subtitle=_("Zera a meta do dia, sem custo."))
+            b = botao(_("Liberar"), "pill")
+            erro = None if dm.meta > 0 and "dia_livre" not in dm.itens else _("Esse dia já não tem meta.")
+            b.set_sensitive(erro is None)
+            if erro:
+                b.set_tooltip_text(erro)
+            b.connect("clicked", lambda *_: self._liberar(True))
+        b.set_valign(Gtk.Align.CENTER)
+        row.add_suffix(b)
+        g.add(row)
+        return g
+
+    def _liberar(self, livre: bool) -> None:
+        erro = self.servico.liberar_dia(self.d, livre)
+        if erro:
+            self.janela.mostrar_toast(erro)
         self.montar()
 
     def _ajustar(self, tipo) -> None:

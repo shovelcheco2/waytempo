@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from gettext import gettext as _
+
 from gi.repository import Adw, Gtk
 
 from ..core.revisao import ROTULOS, intervalo_legivel
-from .comum import botao, confirmar, hbox, limpar, rolavel, rotulo, titulo_secao, vbox
+from .comum import botao, confirmar, hbox, limpar, modo_jogo, rolavel, rotulo, titulo_secao, vbox
 
 
 class PaginaRevisao(Gtk.Box):
@@ -121,7 +123,9 @@ class PaginaRevisao(Gtk.Box):
         antes = len(self.servico.estado.revisoes_zeradas)
         self.servico.revisar(cid, nota)
         if len(self.servico.estado.revisoes_zeradas) > antes:
-            self.janela.mostrar_toast("Revisões do dia zeradas · +20 XP")
+            self.janela.mostrar_toast(
+                "Revisões do dia zeradas · +20 XP" if modo_jogo(self.servico) else _("Revisões do dia zeradas")
+            )
 
 
 class DialogoCartao(Adw.Dialog):

@@ -14,7 +14,7 @@ from ..integracoes import backup, coleta, exercism, ferramentas, git_estudos
 from ..sessao import Sessao, sessao_interrompida
 from .agenda import PaginaAgenda
 from .biblioteca import PaginaBiblioteca
-from .comum import botao, confirmar, hbox, painel, rotulo, titulo_secao, vbox
+from .comum import botao, confirmar, hbox, modo_jogo, painel, rotulo, titulo_secao, vbox
 from .conquistas import PaginaConquistas, PaginaLoja
 from .estatisticas import PaginaEstatisticas
 from .estudo import PaginaEstudo
@@ -35,6 +35,18 @@ PAGINAS = [
     ("loja", PaginaLoja),
     ("biblioteca", PaginaBiblioteca),
 ]
+PAGINAS_JOGO = {"conquistas", "loja"}
+
+
+def paginas_visiveis(jogo: bool) -> list[str]:
+    return [n for n, _c in PAGINAS if jogo or n not in PAGINAS_JOGO]
+
+
+def atalhos_paginas(jogo: bool) -> dict[str, list[str]]:
+    visiveis = paginas_visiveis(jogo)
+    return {n: [f"<Ctrl>{visiveis.index(n) + 1}"] if n in visiveis[:9] else [] for n, _c in PAGINAS}
+
+
 SCRIPT_SETUP = RAIZ_APP / "scripts" / "setup-ambiente.sh"
 
 
@@ -47,6 +59,7 @@ class Janela(Adw.ApplicationWindow):
         self.cinema = False
         self._sujas: set[str] = set()
         self._nivel = servico.estado.nivel
+        self._jogo = modo_jogo(servico)
         self._sincronizando = False
 
         self.toasts = Adw.ToastOverlay()
@@ -199,16 +212,35 @@ class Janela(Adw.ApplicationWindow):
             a = Gio.SimpleAction.new(nome, None)
             a.connect("activate", lambda *_a, ff=f: ff())
             self.add_action(a)
-        for i, (nome, _c) in enumerate(PAGINAS):
+        for nome, _c in PAGINAS:
             a = Gio.SimpleAction.new(f"ir-{nome}", None)
             a.connect("activate", lambda *_a, n=nome: self.ir(n))
             self.add_action(a)
-            if i < 9:
-                app.set_accels_for_action(f"win.ir-{nome}", [f"<Ctrl>{i + 1}"])
         atalhos = self.servico.config["atalhos"]
         for acao, teclas in atalhos.items():
             app.set_accels_for_action(f"win.{acao}", [teclas] if isinstance(teclas, str) else list(teclas))
-        self.set_help_overlay(self._ajuda_atalhos(atalhos))
+        self._aplicar_modo_jogo()
+
+    def _aplicar_modo_jogo(self) -> None:
+        app = self.get_application()
+        visiveis = paginas_visiveis(self._jogo)
+        for nome, teclas in atalhos_paginas(self._jogo).items():
+            self._linhas[nome].set_visible(nome in visiveis)
+            self.lookup_action(f"ir-{nome}").set_enabled(nome in visiveis)
+            app.set_accels_for_action(f"win.ir-{nome}", teclas)
+        self.l_xp.set_visible(self._jogo)
+        self.l_moedas.set_visible(self._jogo)
+        self.set_help_overlay(self._ajuda_atalhos(self.servico.config["atalhos"]))
+
+    def trocar_modo_jogo(self, ligado: bool) -> None:
+        self.servico.config["geral"]["modo_jogo"] = ligado
+        self.servico.config.salvar()
+        self._jogo = ligado
+        self._nivel = self.servico.estado.nivel
+        self._aplicar_modo_jogo()
+        if not ligado and self.pilha.get_visible_child_name() in PAGINAS_JOGO:
+            self.ir("inicio")
+        self._mudou()
 
     def _ajuda_atalhos(self, atalhos) -> Gtk.ShortcutsWindow:
         nomes = {
@@ -230,7 +262,7 @@ class Janela(Adw.ApplicationWindow):
             )
         sec.add_group(g)
         g2 = Gtk.ShortcutsGroup(title="Navegação")
-        for i, (nome, _c) in enumerate(PAGINAS[:9]):
+        for i, nome in enumerate(paginas_visiveis(self._jogo)[:9]):
             g2.add_shortcut(Gtk.ShortcutsShortcut(title=self.paginas[nome].titulo, accelerator=f"<Ctrl>{i + 1}"))
         sec.add_group(g2)
         w = Gtk.ShortcutsWindow(modal=True)
@@ -238,6 +270,8 @@ class Janela(Adw.ApplicationWindow):
         return w
 
     def ir(self, nome: str, **kw) -> None:
+        if nome not in paginas_visiveis(self._jogo):
+            nome = "inicio"
         anterior = self.pilha.get_visible_child_name()
         if anterior == "estudo" and nome != "estudo":
             self.paginas["estudo"].sair()
@@ -269,10 +303,11 @@ class Janela(Adw.ApplicationWindow):
         self.paginas[atual].atualizar()
         self._cabecalho()
         novas = self.servico.novas_conquistas()
-        for c in novas:
-            self.mostrar_toast(f"Conquista desbloqueada: {c.nome}", 5)
+        if self._jogo:
+            for c in novas:
+                self.mostrar_toast(f"Conquista desbloqueada: {c.nome}", 5)
         nivel = self.servico.estado.nivel
-        if nivel > self._nivel:
+        if nivel > self._nivel and self._jogo:
             self._subiu_nivel(nivel)
         self._nivel = nivel
 
@@ -461,7 +496,11 @@ class Janela(Adw.ApplicationWindow):
         if not pasta:
             p.append(
                 rotulo(
-                    "Vincule um repositório à fase (na Trilha, no chefão) para os comandos abrirem na pasta certa.",
+                    "Vincule um repositório à fase (na Trilha, no chefão) para os comandos abrirem na pasta certa."
+                    if self._jogo
+                    else _(
+                        "Vincule um repositório à fase (na Trilha, no projeto) para os comandos abrirem na pasta certa."
+                    ),
                     "minusculo",
                     "sutil",
                     wrap=True,

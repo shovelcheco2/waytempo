@@ -9,7 +9,7 @@ from gi.repository import Adw, Gdk, GLib, Gtk
 
 from ..core.pomodoro import Fase
 from ..integracoes import ferramentas
-from .comum import botao, hbox, limpar, painel, rotulo, vbox
+from .comum import botao, hbox, limpar, modo_jogo, painel, rotulo, vbox
 
 try:
     import gi
@@ -460,7 +460,7 @@ class PaginaEstudo(Gtk.Box):
         return True
 
     def checar_nota(self) -> None:
-        if self.t and self.servico.checar_nota(self.t):
+        if self.t and self.servico.checar_nota(self.t) and modo_jogo(self.servico):
             self.janela.mostrar_toast(_("+15 XP · anotação"))
 
     def sair(self) -> None:

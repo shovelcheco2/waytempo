@@ -9,7 +9,7 @@ from gi.repository import Adw, GLib, Gtk
 from ..core import regras
 from ..core.trilha import topico_disponivel
 from ..integracoes import ferramentas
-from .comum import botao, duracao, hbox, limpar, painel, rolavel, rotulo, titulo_secao, toast, vbox
+from .comum import botao, duracao, hbox, limpar, modo_jogo, painel, rolavel, rotulo, titulo_secao, toast, vbox
 from .desenho import BarraProgresso, BarraVida
 
 
@@ -150,7 +150,14 @@ class PaginaTrilha(Gtk.Box):
             p = painel(6)
             p.append(
                 titulo_secao(
-                    "Extras", rotulo("opcional · não conta na trilha, na meta nem no chefão", "minusculo", "sutil")
+                    "Extras",
+                    rotulo(
+                        "opcional · não conta na trilha, na meta nem no chefão"
+                        if modo_jogo(self.servico)
+                        else _("opcional · não conta na trilha, na meta nem no projeto"),
+                        "minusculo",
+                        "sutil",
+                    ),
                 )
             )
             for l in fase.opcionais:
@@ -208,18 +215,26 @@ class PaginaTrilha(Gtk.Box):
         return b
 
     def _chefao(self, fase, e) -> Gtk.Widget:
-        caixa = vbox(10, "chefao-caixa")
+        jogo = modo_jogo(self.servico)
+        caixa = vbox(10, "chefao-caixa") if jogo else painel(10)
         cab = hbox(12)
         txt = vbox(2, hexpand=True)
-        txt.append(rotulo("Chefão", "atencao", "minusculo"))
+        txt.append(rotulo("Chefão" if jogo else _("Projeto da fase"), "atencao" if jogo else "destaque", "minusculo"))
         txt.append(rotulo(fase.chefao.nome, "secao"))
         txt.append(rotulo(fase.chefao.descricao, "sutil", wrap=True))
         cab.append(txt)
-        acordado = e.chefao_acordado(fase.id)
+        acordado = e.chefao_acordado(fase.id) or not jogo
         feitos = e.requisitos.get(fase.id, set())
         vida = e.vida_chefao(fase.id)
         info = vbox(4, valign=Gtk.Align.CENTER, width_request=220)
-        if acordado:
+        if not jogo:
+            reqs = fase.chefao.requisitos
+            n = sum(1 for r in reqs if r.id in feitos)
+            info.append(
+                rotulo(_("{n} de {total} requisitos").format(n=n, total=len(reqs)), "numero", "sucesso", xalign=1)
+            )
+            info.append(BarraProgresso(n / len(reqs) if reqs else 0, "sucesso", altura=8))
+        elif acordado:
             info.append(
                 rotulo("derrotado" if vida == 0 else f"vida {round(vida * 100)}%", "numero", "atencao", xalign=1)
             )
@@ -234,10 +249,11 @@ class PaginaTrilha(Gtk.Box):
         repo = e.repos.get(fase.id)
         for r in fase.chefao.requisitos:
             linha = Adw.ActionRow(title=r.titulo)
-            sub = f"−{r.peso} de vida"
+            partes = [f"−{r.peso} de vida"] if jogo else []
             if r.auto:
-                sub += " · confere sozinho" + (f" em {repo}" if repo else " quando houver repositório vinculado")
-            linha.set_subtitle(sub)
+                partes.append("confere sozinho" + (f" em {repo}" if repo else " quando houver repositório vinculado"))
+            if partes:
+                linha.set_subtitle(" · ".join(partes))
             ch = Gtk.CheckButton(active=r.id in feitos, valign=Gtk.Align.CENTER, sensitive=acordado)
             ch.connect("toggled", lambda c, rid=r.id: self.servico.marcar_requisito(fase.id, rid, c.get_active()))
             linha.add_prefix(ch)
@@ -360,9 +376,13 @@ class DialogoTopico(Adw.Dialog):
                     row.add_suffix(b)
                 g.add(row)
             self.corpo.append(g)
+        jogo = modo_jogo(s)
         if t.exercicios:
             g = Adw.PreferencesGroup(
-                title="Exercícios", description="Evidência (link do commit, print, gist) é opcional e dá +50% de XP."
+                title="Exercícios",
+                description="Evidência (link do commit, print, gist) é opcional e dá +50% de XP."
+                if jogo
+                else _("Evidência (link do commit, print, gist) é opcional."),
             )
             for ex in t.exercicios:
                 row = Adw.ActionRow(title=ex.titulo)
@@ -394,7 +414,9 @@ class DialogoTopico(Adw.Dialog):
                     "XP de anotação recebido" if ganhou else "5 linhas suas rendem +15 XP",
                     "minusculo",
                     "sucesso" if ganhou else "sutil",
-                ),
+                )
+                if jogo
+                else None,
             )
         )
         moldura = Gtk.Frame()
@@ -441,7 +463,12 @@ class DialogoTopico(Adw.Dialog):
         self._salvar_agora()
         self.servico.concluir_topico(self.t.id, feito)
         if feito:
-            toast(self.janela, f"+10 XP · {self.t.titulo}")
+            toast(
+                self.janela,
+                f"+10 XP · {self.t.titulo}"
+                if modo_jogo(self.servico)
+                else _("Tópico concluído · {titulo}").format(titulo=self.t.titulo),
+            )
         self.montar()
 
     def _definir_atual(self) -> None:
@@ -453,7 +480,12 @@ class DialogoTopico(Adw.Dialog):
             self.servico.desfazer_exercicio(ex.id)
             self.montar()
             return
-        d = Adw.AlertDialog(heading="Exercício feito", body="Quer anexar uma evidência? É opcional e vale +50% de XP.")
+        d = Adw.AlertDialog(
+            heading="Exercício feito",
+            body="Quer anexar uma evidência? É opcional e vale +50% de XP."
+            if modo_jogo(self.servico)
+            else _("Quer anexar uma evidência? É opcional."),
+        )
         entrada = Gtk.Entry(placeholder_text="Link do commit, gist ou caminho do print")
         d.set_extra_child(entrada)
         d.add_response("cancelar", "Cancelar")
@@ -469,7 +501,12 @@ class DialogoTopico(Adw.Dialog):
             evid = entrada.get_text().strip() if r == "com" else ""
             self.servico.registrar_exercicio(ex.id, ex.titulo, self.t.id, evid)
             xp = regras.XP["exercicio_manual"]
-            toast(self.janela, f"+{round(xp * (1 + regras.BONUS_EVIDENCIA)) if evid else xp} XP · {ex.titulo}")
+            toast(
+                self.janela,
+                f"+{round(xp * (1 + regras.BONUS_EVIDENCIA)) if evid else xp} XP · {ex.titulo}"
+                if modo_jogo(self.servico)
+                else _("Exercício registrado · {titulo}").format(titulo=ex.titulo),
+            )
             self.montar()
 
         d.connect("response", resp)
@@ -524,7 +561,7 @@ class DialogoTopico(Adw.Dialog):
             return False
         antes = self.t.id in self.servico.estado.anotacao_bonus
         self.servico.salvar_anotacao(self.t, texto)
-        if not antes and self.t.id in self.servico.estado.anotacao_bonus:
+        if not antes and self.t.id in self.servico.estado.anotacao_bonus and modo_jogo(self.servico):
             toast(self.janela, "+15 XP · anotação")
         return False
 

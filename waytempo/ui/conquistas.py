@@ -154,10 +154,11 @@ class PaginaLoja(Gtk.Box):
             regras_g.add(Adw.ActionRow(title=t, subtitle=sub))
         self.corpo.append(regras_g)
 
-        if e.compras:
+        compras = [c for c in e.compras if not c.gratis]
+        if compras:
             h = Adw.PreferencesGroup(title="Compras")
             nomes = {"dia_livre": "Dia livre", "meia_meta": "Meia meta", "trocar_dia": "Troca de dia"}
-            for c in reversed(e.compras[-20:]):
+            for c in reversed(compras[-20:]):
                 row = Adw.ActionRow(
                     title=f"{nomes.get(c.item, c.item)} · {data_curta(c.data)}"
                     + (f" → {data_curta(c.para)}" if c.para else "")

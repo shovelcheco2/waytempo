@@ -6,8 +6,19 @@ from gettext import gettext as _
 
 from gi.repository import Gtk
 
-from .comum import MESES_CURTOS, duracao, hbox, limpar, milhar, painel, rolavel, rotulo, titulo_secao, vbox
+from ..core.escala import inicio_semana
+from .comum import MESES_CURTOS, duracao, hbox, limpar, milhar, modo_jogo, painel, rolavel, rotulo, titulo_secao, vbox
 from .desenho import Barras, BarrasHorizontais, MapaCalor, Previsao
+
+
+def minutos_por_semana(minutos: dict[date, int], hoje: date, semanas: int = 12) -> list[tuple[date, int]]:
+    fim = inicio_semana(hoje)
+    tot = {fim - timedelta(weeks=i): 0 for i in range(semanas - 1, -1, -1)}
+    for d, m in minutos.items():
+        s = inicio_semana(d)
+        if s in tot:
+            tot[s] += m
+    return list(tot.items())
 
 
 class PaginaEstatisticas(Gtk.Box):
@@ -31,12 +42,13 @@ class PaginaEstatisticas(Gtk.Box):
         tiles = hbox(12, homogeneous=True)
         total_min = sum(e.minutos.values())
         seq = e.planejador.sequencia()
-        for titulo, valor, extra, cor in (
-            ("XP total", milhar(e.xp), f"nível {e.nivel}", "atencao"),
+        jogo = modo_jogo(s)
+        cartoes = ([("XP total", milhar(e.xp), f"nível {e.nivel}", "atencao")] if jogo else []) + [
             ("Tempo de foco", duracao(total_min), f"{sum(1 for v in e.minutos.values() if v)} dias com estudo", ""),
             ("Melhor sequência", f"{seq.melhor}", f"atual {seq.atual} dias", ""),
             ("Trilha", f"{round(e.progresso_geral() * 100)}%", f"{len(e.concluidos)} tópicos", "sucesso"),
-        ):
+        ]
+        for titulo, valor, extra, cor in cartoes:
             t = painel(4)
             t.append(rotulo(titulo, "minusculo", "sutil"))
             t.append(rotulo(valor, "numero-grande", cor))
@@ -44,17 +56,22 @@ class PaginaEstatisticas(Gtk.Box):
             tiles.append(t)
         self.corpo.append(tiles)
 
-        semanas = e.xp_por_semana(12)
+        if jogo:
+            semanas = e.xp_por_semana(12)
+            titulo, unidade, casas = "XP por semana", "XP", 0
+        else:
+            semanas = [(d, m / 60) for d, m in minutos_por_semana(e.minutos, hoje, 12)]
+            titulo, unidade, casas = _("Horas por semana"), "h", 1
         p = painel(8)
         valores = [v for _, v in semanas]
         media = sum(valores[:-1]) / max(1, len(valores) - 1)
-        p.append(titulo_secao("XP por semana", rotulo("últimas 12 semanas", "minusculo", "sutil")))
+        p.append(titulo_secao(titulo, rotulo("últimas 12 semanas", "minusculo", "sutil")))
         b = Barras(190, "destaque")
-        b.formato = lambda v: f"{v:.0f} XP"
+        b.formato = lambda v: f"{v:.{casas}f} {unidade}"
         b.definir(
             [(f"{d.day}/{d.month}", v, f"semana de {d.day} {MESES_CURTOS[d.month - 1]}") for d, v in semanas],
             referencia=media if media > 0 else None,
-            rotulo_ref=f"média {media:.0f}",
+            rotulo_ref=f"média {media:.0f}" if jogo else f"média {media:.1f} h",
             destaque=len(semanas) - 1,
         )
         p.append(b)
