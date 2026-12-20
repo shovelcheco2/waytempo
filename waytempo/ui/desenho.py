@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 from datetime import date, timedelta
+from gettext import gettext as _
 
 import gi
 
@@ -10,6 +11,8 @@ gi.require_version("Gsk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Graphene, Gsk, Gtk, Pango
 
+from ..core.datas import br
+from .comum import DIAS_CURTOS, MESES_CURTOS, mes_ano_curto
 from .tema import paleta, rgba
 
 
@@ -93,7 +96,7 @@ class Pincel:
         self._recortes[-1] += 1
 
     def restore(self):
-        for _ in range(self._recortes.pop() if self._recortes else 0):
+        for _n in range(self._recortes.pop() if self._recortes else 0):
             self.snap.pop()
 
     def texto(self, s, x, y, cor, tam=11.0, alinhar="esq", mono=True, negrito=False):
@@ -291,7 +294,7 @@ class Barras(Tela):
             return
         topo, base_rot, esq, dir_ = 18, 22, 4, 4
         ph = h - topo - base_rot
-        maxv = max([v for _, v, _ in self.dados] + [self.referencia or 0, 1])
+        maxv = max([v for _r, v, _d in self.dados] + [self.referencia or 0, 1])
         n = len(self.dados)
         passo = (w - esq - dir_) / n
         bw = max(4, min(28, passo * 0.56))
@@ -301,7 +304,7 @@ class Barras(Tela):
         cr.move_to(esq, topo + ph + 0.5)
         cr.line_to(w - dir_, topo + ph + 0.5)
         cr.stroke()
-        for i, (rot, v, _) in enumerate(self.dados):
+        for i, (rot, v, _dica) in enumerate(self.dados):
             cx = esq + passo * i + passo / 2
             bh = ph * v / maxv
             x0 = cx - bw / 2
@@ -372,14 +375,14 @@ class MapaCalor(Tela):
             return False
         m = self.minutos.get(d, 0)
         extra = f" · {self.nome_hachura}" if d in self.plantao and self.nome_hachura else ""
-        tip.set_text(f"{d.strftime('%d/%m/%Y')}: {m} min{extra}")
+        tip.set_text(_("{data}: {n} min").format(data=br(d), n=m) + extra)
         return True
 
     def _desenhar(self, _a, cr, w, h):
         p = paleta()
         ini = self._inicio()
-        meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
-        for lin, rot in ((0, "seg"), (2, "qua"), (4, "sex")):
+        for lin in (0, 2, 4):
+            rot = DIAS_CURTOS[lin]
             _texto(cr, rot, 0, 18 + lin * (self.CEL + self.GAP) + 10, rgba(p["texto3"]), 10)
         ultimo_mes = None
         for col in range(self.semanas):
@@ -391,7 +394,7 @@ class MapaCalor(Tela):
                 y = 18 + lin * (self.CEL + self.GAP)
                 if lin == 0 and d.month != ultimo_mes:
                     ultimo_mes = d.month
-                    _texto(cr, meses[d.month - 1], x, 11, rgba(p["texto3"]), 10)
+                    _texto(cr, MESES_CURTOS[d.month - 1], x, 11, rgba(p["texto3"]), 10)
                 _ret_arred(cr, x, y, self.CEL, self.CEL, 2.5)
                 cr.set_source_rgba(*rgba(p["calor"][self._nivel(d)]))
                 cr.fill()
@@ -429,7 +432,7 @@ class BarrasHorizontais(Tela):
         p = paleta()
         if not self.dados:
             return
-        maxv = max([v for _, v, _ in self.dados] + [1])
+        maxv = max([v for _r, v, _d in self.dados] + [1])
         rot_w, val_w = 150, 70
         for i, (rot, v, txt) in enumerate(self.dados):
             y = i * 30
@@ -501,7 +504,7 @@ class Previsao(Tela):
             cr.fill()
             _texto(
                 cr,
-                self.alvo.strftime("%b/%Y").lower(),
+                mes_ano_curto(self.alvo),
                 min(X(self.alvo), w - 60),
                 h - 8,
                 rgba(p["texto"]),
@@ -517,8 +520,8 @@ class Previsao(Tela):
             cr.line_to(x, topo + ph)
             cr.stroke()
             cr.set_dash([])
-            _texto(cr, "prazo", x - 4, topo + 10, rgba(p["atencao_txt"]), 10, "dir")
+            _texto(cr, _("prazo"), x - 4, topo + 10, rgba(p["atencao_txt"]), 10, "dir")
         cr.set_source_rgba(*rgba(p["destaque"]))
         cr.arc(X(ud), Y(uv), 4.5, 0, 2 * math.pi)
         cr.fill()
-        _texto(cr, "hoje", X(ud), h - 8, rgba(p["texto3"]), 10.5, "centro")
+        _texto(cr, _("hoje"), X(ud), h - 8, rgba(p["texto3"]), 10.5, "centro")
