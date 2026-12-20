@@ -6,12 +6,12 @@
 
 Rotas de estudo de programação para o GNOME, com metas diárias que se ajustam à sua rotina de trabalho. Você escolhe uma rota, diz quanto tempo tem em cada tipo de dia, e o app mostra o que estudar agora e quando você termina no seu ritmo.
 
-Em desenvolvimento. Hoje o app traz uma rota de exemplo (fundamentos de computação até TypeScript, Node, React, AWS e Go). Rotas importadas de currículos abertos, como o OSSU, e a rotina configurável para qualquer escala estão a caminho.
+Em desenvolvimento. Hoje o app traz uma rota de exemplo (fundamentos de computação até TypeScript, Node, React, AWS e Go). Rotas importadas de currículos abertos, como o OSSU, estão a caminho.
 
 ![Tela Início no tema escuro: meta do dia, próximo tópico da trilha e os tópicos seguintes](docs/inicio-escuro.png)
 
 - Rota em fases, com tópicos, links oficiais, exercícios e um projeto no fim de cada fase
-- Meta diária diferente para dia de trabalho, folga, plantão, férias e viagem, com exceções lidas da sua agenda
+- Meta diária diferente para cada tipo de dia da sua escala, com exceções lidas de uma agenda iCal
 - Tela de estudo com o vídeo da aula, timer e anotação lado a lado
 - Revisão espaçada (FSRS) com cartões criados a partir das anotações
 - Foco com Pomodoro ou modo livre, com o tempo registrado no tópico
@@ -43,29 +43,65 @@ Ubuntu 24.04 ou mais novo (testado no 26.04), GTK 4, libadwaita 1.7 ou mais nova
 1. Em **Preferências → Estudo**, ajuste a data de início e as metas de cada tipo de dia.
 2. Em **Agenda → Configurar agenda**, cole o endereço iCal secreto da sua agenda. Ele fica guardado no chaveiro do GNOME.
 3. Clique em **Começar sessão** (Ctrl+Enter). O timer começa e abre o material do tópico, ou o VS Code e o terminal se a fase tiver um projeto vinculado.
-4. Marque o tópico como concluído, registre exercícios e escreva a anotação.
+4. Marque o tópico como concluído, registre exercícios e escreva a anotação. **Abrir nota** usa o Obsidian se estiver instalado; senão, o editor padrão de Markdown.
 
-### Agenda
+### Escala
 
-Eventos de dia inteiro mudam o tipo do dia pelo começo do título. A agenda tem prioridade sobre a semana padrão, e qualquer dia pode ser corrigido à mão na tela Agenda.
+A meta de cada dia vem de um perfil de escala. Sem perfil, vale uma semana de cinco dias de trabalho e dois de folga. Para outra rotina, crie `~/.config/waytempo/escala.toml`:
 
-| Título | Dia |
-|---|---|
-| `Plantão` | plantão |
-| `→Nome` | você cobre o plantão de alguém |
-| `Nome→` | alguém cobre o seu, dia livre |
-| `$Nome` | repasse pago |
+```toml
+ciclo_inicio = "2027-01-04"
+
+[[tipos]]
+id = "sobreaviso"
+nome = "Sobreaviso"
+meta = 15
+cor = "atencao"
+hachura = true     # dia opcional: nada bloqueia
+silencioso = true  # sem lembretes
+
+[[tipos]]
+id = "folga"
+nome = "Folga"
+meta = 120
+cor = "livre"
+
+[[tipos]]
+id = "trabalho"
+nome = "Trabalho"
+meta = 60
+feriado_vira = "folga"
+
+[[ciclo]]
+tipo = "trabalho"
+
+[[ciclo]]
+tipo = "sobreaviso"
+
+[[ciclo]]
+tipo = "folga"
+
+[[regras]]
+comeca = "Viagem"
+tipo = "folga"
+```
+
+- `[[tipos]]` vêm em ordem de prioridade, do mais forte para o mais fraco
+- `[[ciclo]]` repete a sequência de dias a partir de `ciclo_inicio`
+- `[[regras]]` mudam o tipo do dia pelo título de um evento de dia inteiro da agenda, com `comeca`, `contem` ou `regex`
+
+A agenda tem prioridade sobre o ciclo, e qualquer dia pode ser corrigido à mão na tela Agenda.
 
 ## Dados
 
 | O quê | Onde |
 |---|---|
-| Configuração | `~/.config/waytempo/config.toml` |
-| Anotações, certificados, materiais e backups | `~/Documentos/Waytempo/` |
-| Progresso, um log por computador | `~/Documentos/Waytempo/sync/` |
+| Configuração e perfil de escala | `~/.config/waytempo/config.toml` e `escala.toml` |
+| Anotações, certificados, materiais e backups | pasta de documentos (`~/Documentos/Waytempo`, ou `~/Waytempo` se não houver) |
+| Progresso, um log por computador | `sync/` dentro dessa pasta |
 | Cache da agenda | `~/.local/share/waytempo/` |
 
-O progresso é um log que só recebe acréscimos, um arquivo por computador, então dois computadores sincronizados não entram em conflito. Nada sai do computador até você criar o repositório de sincronização em **Preferências → Dados**.
+O progresso é um log que só recebe acréscimos, um arquivo por computador, então dois computadores sincronizados não entram em conflito. A sincronização vem desligada e nada sai do computador até você criar o repositório em **Preferências → Dados**, o que pede o git e o GitHub CLI (`gh`) com login.
 
 ## Desenvolvimento
 

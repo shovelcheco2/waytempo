@@ -662,7 +662,7 @@ class Janela(Adw.ApplicationWindow):
             version=__version__,
             developer_name="shovelcheco2",
             license_type=Gtk.License.MIT_X11,
-            comments="Trilha de estudos de programação gamificada, que respeita a escala de plantões.",
+            comments=_("Rotas de estudo com metas que se ajustam à sua rotina de trabalho."),
             website="https://github.com/shovelcheco2/waytempo",
         )
         d.present(self)

@@ -12,6 +12,7 @@ from ..core import datas
 from ..integracoes import ferramentas, git_estudos, github
 from ..integracoes.processo import tem
 from .comum import botao, confirmar
+from .inicio import aviso_opcional
 
 SCRIPT_SETUP = RAIZ_APP / "scripts" / "setup-ambiente.sh"
 
@@ -45,7 +46,7 @@ class Preferencias(Adw.PreferencesDialog):
         p = Adw.PreferencesPage(title="Estudo", icon_name="alarm-symbolic")
         g = Adw.PreferencesGroup(
             title="Meta diária por tipo de dia",
-            description="Em minutos. Plantão nunca bloqueia: a meta é pequena e tudo o que vier conta.",
+            description=" ".join(filter(None, [_("Em minutos."), aviso_opcional(self.servico.perfil)])),
         )
         for tipo in self.servico.perfil.tipos:
             g.add(self._spin(tipo.nome, "", "metas", tipo.id, 0, 600, padrao=tipo.meta))
@@ -69,7 +70,7 @@ class Preferencias(Adw.PreferencesDialog):
                 "Carnaval e Corpus Christi", "Pontos facultativos também viram folga", "escala", "facultativos"
             )
         )
-        r = Adw.ActionRow(title="Agenda do Google", subtitle="Endereço secreto iCal, guardado no chaveiro")
+        r = Adw.ActionRow(title=_("Agenda"), subtitle=_("Endereço secreto iCal, guardado no chaveiro"))
         b = botao("Configurar", "flat", ao_clicar=self.janela.configurar_agenda)
         b.set_valign(Gtk.Align.CENTER)
         r.add_suffix(b)
@@ -80,7 +81,13 @@ class Preferencias(Adw.PreferencesDialog):
         inicio.connect("apply", self._inicio)
         g.add(inicio)
         p.add(g)
-        g = Adw.PreferencesGroup(title="Notificações", description="Lembretes gentis. Nenhum em dia de plantão.")
+        silenciosos = [t.nome.lower() for t in self.servico.perfil.tipos if t.silencioso]
+        g = Adw.PreferencesGroup(
+            title=_("Notificações"),
+            description=_("Lembretes gentis. Nenhum em dia de {tipos}.").format(tipos=", ".join(silenciosos))
+            if silenciosos
+            else _("Lembretes gentis."),
+        )
         g.add(self._switch("Notificações", "Fim de bloco, lembrete da noite e revisões", "notificacoes", "ativas"))
         hora = Adw.EntryRow(
             title="Lembrete da meta (HH:MM)", text=self.cfg["notificacoes"]["lembrete_hora"], show_apply_button=True

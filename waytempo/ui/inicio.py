@@ -36,6 +36,13 @@ def nome_tipo(escala, tid: str) -> str:
     return t.nome if t else tid
 
 
+def aviso_opcional(perfil) -> str:
+    tipos = [t.nome for t in perfil.tipos if t.hachura]
+    if not tipos:
+        return ""
+    return _("{tipos}: meta pequena e nada bloqueia, tudo o que você estudar conta.").format(tipos=", ".join(tipos))
+
+
 class PaginaInicio(Gtk.Box):
     titulo = "Início"
     icone = "go-home-symbolic"
@@ -310,15 +317,7 @@ class PaginaInicio(Gtk.Box):
             grade.append(col)
         p.append(grade)
         rod = hbox(8)
-        rod.append(
-            rotulo(
-                "Plantão é sempre opcional: a meta é pequena e tudo o que você estudar conta.",
-                "minusculo",
-                "sutil",
-                hexpand=True,
-                wrap=True,
-            )
-        )
+        rod.append(rotulo(aviso_opcional(e.escala.perfil), "minusculo", "sutil", hexpand=True, wrap=True))
         rod.append(botao("Planejar semana", "flat", ao_clicar=lambda: self.janela.ir("agenda")))
         p.append(rod)
         return p

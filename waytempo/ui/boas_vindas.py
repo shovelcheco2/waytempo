@@ -1,33 +1,48 @@
 from __future__ import annotations
 
+from gettext import gettext as _
+from gettext import ngettext
+
 from gi.repository import Adw, Gtk
 
 from ..core import datas
 from ..integracoes import git_estudos
 from .comum import botao, hbox, rotulo, vbox
 
-PAGINAS = [
-    (
-        "Uma trilha, um passo por vez",
-        "São 6 fases, de Fundamentos até Go, e cada uma termina num projeto seu (o chefão).\n\n"
+
+def texto_rota(curriculo, proximo: str) -> str:
+    fases = curriculo.fases
+    if not fases:
+        inicio = ""
+    elif len(fases) == 1:
+        inicio = _("A rota tem uma fase: {nome}.").format(nome=fases[0].curto or fases[0].nome)
+    else:
+        inicio = ngettext(
+            "São {n} fase, de {primeira} até {ultima}.", "São {n} fases, de {primeira} até {ultima}.", len(fases)
+        ).format(
+            n=len(fases),
+            primeira=fases[0].curto or fases[0].nome,
+            ultima=fases[-1].curto or fases[-1].nome,
+        )
+    if any(f.chefao for f in fases):
+        inicio += " " + _("Uma fase pode terminar num projeto seu, o chefão.")
+    return (inicio + "\n\n" if inicio else "") + _(
         "Você não precisa decidir o que estudar: o Início sempre mostra a sua prioridade, "
-        "o próximo tópico da trilha na ordem certa. Agora é: {proximo}.",
-    ),
-    (
-        "A meta segue a sua escala",
-        "Cada dia tem uma meta em minutos: posto 60, folga 120, plantão 15.\n\n"
-        "Plantão nunca bloqueia: se o dia for tranquilo, tudo o que você estudar conta. "
-        "Se um dia não render, a semana compensa. As moedas compram dias livres quando precisar.",
-    ),
-    (
-        "Como estudar",
-        "1. Clique em Continuar: abre a aula no navegador e liga o timer.\n"
-        "2. Anote no tópico o que aprendeu (5 linhas suas valem XP).\n"
-        "3. Faça o exercício e marque como feito.\n"
-        "4. Clique em Concluir tópico. O próximo passo avança sozinho.\n\n"
-        "Uma vez por dia, passe na Revisão para os cartões que vencerem.",
-    ),
-]
+        "o próximo tópico da trilha na ordem certa. Agora é: {proximo}."
+    ).format(proximo=proximo)
+
+
+def texto_escala(perfil, metas: dict[str, int]) -> str:
+    efetivas = [(t, metas.get(t.id, t.meta)) for t in perfil.tipos]
+    lista = ", ".join(f"{t.nome.lower()} {m}" for t, m in efetivas if m > 0)
+    partes = [_("Cada dia tem uma meta em minutos: {lista}.").format(lista=lista) if lista else ""]
+    for t in perfil.tipos:
+        if t.hachura:
+            partes.append(
+                _("{tipo} nunca bloqueia: se o dia for tranquilo, tudo o que você estudar conta.").format(tipo=t.nome)
+            )
+    partes.append(_("Se um dia não render, a semana compensa. As moedas compram dias livres quando precisar."))
+    return "\n\n".join(p for p in partes if p)
 
 
 class BoasVindas(Adw.Dialog):
@@ -38,10 +53,25 @@ class BoasVindas(Adw.Dialog):
         tv = Adw.ToolbarView()
         tv.add_top_bar(Adw.HeaderBar())
         self.carrossel = Adw.Carousel(vexpand=True, allow_scroll_wheel=False)
-        t = self.servico.estado.proximo()
-        proximo = t.titulo if t else "a trilha está completa"
-        for titulo, texto in PAGINAS:
-            self.carrossel.append(self._pagina(titulo, texto.replace("{proximo}", proximo)))
+        s = self.servico
+        t = s.estado.proximo()
+        proximo = t.titulo if t else _("a trilha está completa")
+        paginas = [
+            (_("Uma trilha, um passo por vez"), texto_rota(s.curriculo, proximo)),
+            (_("A meta segue a sua escala"), texto_escala(s.perfil, s.metas_tipo())),
+            (
+                _("Como estudar"),
+                _(
+                    "1. Clique em Continuar: abre a aula no navegador e liga o timer.\n"
+                    "2. Anote no tópico o que aprendeu (5 linhas suas valem XP).\n"
+                    "3. Faça o exercício e marque como feito.\n"
+                    "4. Clique em Concluir tópico. O próximo passo avança sozinho.\n\n"
+                    "Uma vez por dia, passe na Revisão para os cartões que vencerem."
+                ),
+            ),
+        ]
+        for titulo, texto in paginas:
+            self.carrossel.append(self._pagina(titulo, texto))
         self.carrossel.append(self._ultima())
         corpo = vbox(10, margin_bottom=18)
         corpo.append(self.carrossel)
@@ -80,7 +110,7 @@ class BoasVindas(Adw.Dialog):
         g = Adw.PreferencesGroup()
         self.inicio = Adw.EntryRow(title="Início da trilha (dd/mm/aaaa)", text=datas.br(self.servico.config.inicio))
         g.add(self.inicio)
-        r = Adw.ActionRow(title="Agenda do Google", subtitle="Opcional: traz trocas de plantão e viagens")
+        r = Adw.ActionRow(title=_("Agenda"), subtitle=_("Opcional: lê exceções da escala de uma agenda iCal"))
         b = botao("Configurar", "flat", ao_clicar=self.janela.configurar_agenda)
         b.set_valign(Gtk.Align.CENTER)
         r.add_suffix(b)
@@ -121,7 +151,7 @@ def passos_iniciais(servico) -> list[tuple[str, bool, str]]:
     return [
         ("Definir quando a trilha começa", bool(cfg["geral"].get("boas_vindas")), "boas_vindas"),
         (
-            "Ligar a agenda do Google",
+            _("Ligar a agenda"),
             bool(cfg["escala"]["agenda_ativa"]) and servico.agenda_status.startswith("atualizada"),
             "agenda",
         ),

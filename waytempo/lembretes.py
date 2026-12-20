@@ -4,6 +4,7 @@ import json
 import shutil
 import subprocess
 from datetime import datetime, time
+from gettext import gettext as _
 
 from .config import DIR_DADOS
 
@@ -45,21 +46,21 @@ def verificar(servico, agora: datetime | None = None) -> list[tuple[str, str]]:
     dm = e.planejador.dia(agora.date())
     msgs: list[tuple[str, str, str]] = []
     tipo = e.escala.tipo(dm.dia.tipo)
-    plantao = bool(tipo and tipo.silencioso)
-    if agora.time() >= _hora(cfg["lembrete_hora"]) and not plantao and dm.feito < dm.meta:
+    silencioso = bool(tipo and tipo.silencioso)
+    if agora.time() >= _hora(cfg["lembrete_hora"]) and not silencioso and dm.feito < dm.meta:
         msgs.append(
             ("meta", "Meta de hoje", f"Faltam {_duracao(dm.meta - dm.feito)}. Se não der, a semana ainda compensa.")
         )
     pend = len(e.baralho.pendentes(e.agora))
-    if pend >= int(cfg["revisoes_minimo"]) and not plantao:
+    if pend >= int(cfg["revisoes_minimo"]) and not silencioso:
         msgs.append(("revisao", "Revisões", f"{pend} cartões esperando. Uns 10 minutos resolvem."))
     if agora.weekday() == 6:
         if agora.time() >= _hora(cfg["planejamento_domingo"]):
             msgs.append(
                 (
                     "planejar",
-                    "Semana nova amanhã",
-                    "Dá uma olhada na agenda: plantões trocados, dias livres para comprar.",
+                    _("Semana nova amanhã"),
+                    _("Dá uma olhada na agenda: trocas na escala, dias livres para comprar."),
                 )
             )
     fase = e.fase_atual()
@@ -67,7 +68,7 @@ def verificar(servico, agora: datetime | None = None) -> list[tuple[str, str]]:
     if repo:
         datas = [c["dia"] for c in e.commits.values() if c["repo"] == repo]
         dias = int(cfg["dias_sem_commit"])
-        if datas and (agora.date() - max(datas)).days >= dias and not plantao:
+        if datas and (agora.date() - max(datas)).days >= dias and not silencioso:
             msgs.append(
                 (
                     "commit",

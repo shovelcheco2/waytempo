@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import timedelta
+from gettext import gettext as _
 
 from gi.repository import Adw, Gtk
 
@@ -8,7 +9,7 @@ from ..core import regras
 from ..core.conquistas import RARIDADES
 from .comum import DIAS, botao, confirmar, data_curta, hbox, icone_svg, limpar, rolavel, rotulo, vbox
 from .desenho import BarraProgresso
-from .inicio import nome_tipo
+from .inicio import aviso_opcional, nome_tipo
 from .tema import paleta
 
 COR_RARIDADE = {"comum": "texto2", "rara": "destaque", "epica": "atencao", "lendaria": "sucesso"}
@@ -104,10 +105,7 @@ class PaginaLoja(Gtk.Box):
             )
         )
 
-        g = Adw.PreferencesGroup(
-            title="Próximos dias",
-            description="Plantão tem meta pequena e nada é bloqueado: se der para estudar, conta.",
-        )
+        g = Adw.PreferencesGroup(title=_("Próximos dias"), description=aviso_opcional(e.escala.perfil))
         for i in range(14):
             d = hoje + timedelta(days=i)
             dm = p.dia(d)
