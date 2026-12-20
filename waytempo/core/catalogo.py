@@ -1,15 +1,17 @@
 from __future__ import annotations
 
+import dataclasses
 import re
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
+from .pacote_rota import recuperar
 from .trilha import Curriculo
 
 ROTA_PADRAO = {"pt": "universidade-livre", "en": "ossu-cs"}
 PREFIXO_USUARIO = "meu-"
-_ID_USUARIO = re.compile(r"meu-[a-z0-9]+(-[a-z0-9]+)*")
+ID_USUARIO = re.compile(r"meu-[a-z0-9]+(-[a-z0-9]+)*")
 
 
 def lingua(idioma: str) -> str:
@@ -68,19 +70,55 @@ def novo_id(nome: str, existentes) -> str:
 
 
 def pasta_da_rota(rid: str, embutidas: Path, usuario: Path) -> Path:
-    return Path(usuario if e_do_usuario(rid) else embutidas) / rid
+    if e_do_usuario(rid):
+        if not ID_USUARIO.fullmatch(rid):
+            raise ValueError(f"id de rota inválido: {rid}")
+        return Path(usuario) / rid
+    return Path(embutidas) / rid
+
+
+def _tipos_ok(obj) -> bool:
+    """Confere os tipos anotados: o TOML de uma rota do usuário pode trazer `nome = 5` e quebrar a interface depois."""
+    if isinstance(obj, (list, tuple)):
+        return all(_tipos_ok(x) for x in obj)
+    if not dataclasses.is_dataclass(obj):
+        return True
+    for f in dataclasses.fields(obj):
+        v = getattr(obj, f.name)
+        tipo = str(f.type).replace(" | None", "")
+        if v is None and "None" in str(f.type):
+            continue
+        if tipo == "str" and not isinstance(v, str):
+            return False
+        if tipo in ("int", "float") and (isinstance(v, bool) or not isinstance(v, (int, float))):
+            return False
+        if tipo.startswith("tuple[str") and not all(isinstance(x, str) for x in v):
+            return False
+        if not _tipos_ok(v):
+            return False
+    return True
+
+
+def carregar_do_usuario(pasta: Path) -> Curriculo | None:
+    """None quando a rota não abre: ela veio de fora e não pode derrubar o app."""
+    try:
+        cur = Curriculo.carregar(pasta)
+        cur.validar()
+    except Exception:
+        return None
+    if cur.rota != Path(pasta).name or not _tipos_ok(cur):
+        return None
+    return cur
 
 
 def _do_usuario(pasta: Path) -> list[ResumoRota]:
     rotas = []
+    recuperar(pasta)
     for p in sorted(Path(pasta).glob("*/rota.toml")):
-        if not _ID_USUARIO.fullmatch(p.parent.name):
+        if not ID_USUARIO.fullmatch(p.parent.name):
             continue
-        try:
-            cur = Curriculo.carregar(p.parent)
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
-        if cur.rota == p.parent.name:
+        cur = carregar_do_usuario(p.parent)
+        if cur:
             rotas.append(resumo(cur))
     return sorted(rotas, key=lambda r: r.nome.casefold())
 

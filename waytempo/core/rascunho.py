@@ -17,14 +17,14 @@ _TITULO = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 _ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*)$")
 _LINHA_TABELA = re.compile(r"^\s*\|(.*)$")
 _SEPARADOR_TABELA = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$")
-_IMAGEM = re.compile(r"!\[[^\]]*\]\([^)]*\)|!\[[^\]]*\]\[[^\]]*\]")
-_LINK = re.compile(r"\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
-_LINK_REF = re.compile(r"\[([^\]]+)\]\[([^\]]*)\]")
-_DEF_REF = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*<?(\S+?)>?(?:\s+.*)?$")
-_AUTOLINK = re.compile(r"<(https?://[^>\s]+)>")
+_IMAGEM = re.compile(r"!\[[^\]]{0,500}\]\([^)]{0,1000}\)|!\[[^\]]{0,500}\]\[[^\]]{0,500}\]")
+_LINK = re.compile(r"\[([^\]]{0,500})\]\(\s*<?([^)\s>]{1,1000})>?(?:\s+\"[^\"]{0,500}\")?\s*\)")
+_LINK_REF = re.compile(r"\[([^\]]{1,500})\]\[([^\]]{0,500})\]")
+_DEF_REF = re.compile(r"^\s{0,3}\[([^\]]{1,500})\]:\s*<?(\S+?)>?(?:\s+.*)?$")
+_AUTOLINK = re.compile(r"<(https?://[^>\s]{1,1000})>")
 _URL_SOLTA = re.compile(r"(?<![(<\[])\bhttps?://[^\s)<>\]]+")
-_COMENTARIO = re.compile(r"<!--.*?-->", re.S)
-_HTML = re.compile(r"<[^>]+>")
+_HTML = re.compile(r"<[^<>]{1,500}>")
+_LINHA_MAX = 2000
 _ENFASE = re.compile(r"[*_`~]+")
 
 _SUMARIO = {"indice", "sumario", "table-of-contents", "contents", "conteudo", "toc", "indice-de-conteudo"}
@@ -153,12 +153,26 @@ def _nivel_das_fases(titulos: list[int]) -> int:
     return 2
 
 
+def _sem_comentarios(texto: str) -> str:
+    partes, i = [], 0
+    while (ini := texto.find("<!--", i)) >= 0:
+        partes.append(texto[i:ini])
+        fim = texto.find("-->", ini + 4)
+        if fim < 0:
+            return "".join(partes)
+        i = fim + 3
+    partes.append(texto[i:])
+    return "".join(partes)
+
+
 def montar(texto: str, url: str, base: str | None = None) -> Rascunho:
     base = base or url
-    texto = _COMENTARIO.sub("", texto)
+    texto = _sem_comentarios(texto)
     linhas = []
     na_cerca = False
     for linha in texto.splitlines():
+        # Linha longa demais não é item de lista de estudo, e cortá-la mantém as regex em tempo linear.
+        linha = linha[:_LINHA_MAX]
         if _CERCA.match(linha):
             na_cerca = not na_cerca
             continue

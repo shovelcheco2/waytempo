@@ -93,3 +93,77 @@ def test_escrever_invalido_nao_estraga_a_rota(tmp_path):
         pacote_rota.nova_versao(pasta, *_rota_minima("Ruim", requer=["fantasma"]))
     assert Curriculo.carregar(pasta).nome == "Boa"
     assert sorted(p.name for p in tmp_path.iterdir()) == ["meu-x"]
+
+
+def _estado(tmp_path, etapa: str):
+    """Monta no disco o que sobra de uma gravação interrompida em `etapa`."""
+    import shutil
+
+    from waytempo.core import pacote_rota
+
+    pasta = tmp_path / "meu-x"
+    pacote_rota.escrever(pasta, *_rota_minima("V1"))
+    pacote_rota.nova_versao(pasta, *_rota_minima("V2"))
+    irma = lambda s: tmp_path / ("meu-x" + s)  # noqa: E731
+    if etapa == "escrever-trocando":
+        pacote_rota.escrever(irma(".tmp"), *_rota_minima("V3"))
+        irma(".tmp").rename(irma(".novo"))
+        pasta.rename(irma(".velho"))
+    elif etapa == "nova-versao-trocando":
+        shutil.copytree(pasta, irma(".anterior"), ignore=shutil.ignore_patterns(".anterior"))
+        pacote_rota.escrever(irma(".tmp"), *_rota_minima("V3"))
+        irma(".tmp").rename(irma(".novo"))
+        pasta.rename(irma(".velho"))
+    elif etapa == "nova-versao-sem-guardar":
+        shutil.copytree(pasta, irma(".anterior"), ignore=shutil.ignore_patterns(".anterior"))
+        shutil.rmtree(pasta / ".anterior")
+    elif etapa == "desfazer-trocando":
+        (pasta / ".anterior").rename(irma(".anterior"))
+        pasta.rename(irma(".velho"))
+    elif etapa == "copiando":
+        (irma(".anterior.copiando")).mkdir()
+    elif etapa == "primeira-gravacao":
+        shutil.rmtree(pasta)
+        pacote_rota.escrever(irma(".tmp"), *_rota_minima("V0"))
+        irma(".tmp").rename(irma(".novo"))
+    return pasta
+
+
+@pytest.mark.parametrize(
+    ("etapa", "nome", "anterior"),
+    [
+        ("escrever-trocando", "V3", False),
+        ("nova-versao-trocando", "V3", True),
+        ("nova-versao-sem-guardar", "V2", True),
+        ("desfazer-trocando", "V1", False),
+        ("copiando", "V2", True),
+        ("primeira-gravacao", None, False),
+    ],
+)
+def test_recuperar_gravacao_interrompida(tmp_path, etapa, nome, anterior):
+    from waytempo.core import pacote_rota
+    from waytempo.core.trilha import Curriculo
+
+    pasta = _estado(tmp_path, etapa)
+    pacote_rota.recuperar(tmp_path)
+    if nome is None:
+        assert list(tmp_path.iterdir()) == []
+        return
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["meu-x"]
+    assert Curriculo.carregar(pasta).nome == nome
+    assert pacote_rota.tem_anterior(pasta) == anterior
+
+
+def test_toml_escapa_controles():
+    for c in [*map(chr, range(32)), "\x7f"]:
+        d = {"a": f"x{c}y"}
+        assert tomllib.loads(toml(d)) == d
+
+
+def test_surrogate_solto_nao_quebra_a_gravacao(tmp_path):
+    from waytempo.core.pacote_rota import escrever
+    from waytempo.core.trilha import Curriculo
+
+    escrever(tmp_path / "meu-x", *_rota_minima("A\ud800B"))
+    assert Curriculo.carregar(tmp_path / "meu-x").nome == "A?B"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["meu-x"]

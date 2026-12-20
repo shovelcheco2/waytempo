@@ -182,6 +182,8 @@ def montar(cur: Curriculo, rota_toml: dict, resposta: dict) -> Preparo:
                 if tid in vistos:
                     raise ValueError(_("O tópico {id} aparece mais de uma vez.").format(id=tid))
                 vistos[tid] = n
+        if n not in vistos.values():
+            raise ValueError(_("A fase {n} da resposta está sem tópicos.").format(n=n))
         fases_resp.append(f)
     faltando = [t for t in originais if t not in vistos]
     if faltando:

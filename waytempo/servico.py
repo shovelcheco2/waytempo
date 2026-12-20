@@ -11,7 +11,15 @@ from pathlib import Path
 from .config import ARQ_ESCALA, DIR_DADOS, DIR_RECURSOS, Config
 from .core import conquistas as mod_conquistas
 from .core import pacote_rota
-from .core.catalogo import ResumoRota, e_do_usuario, novo_id, pasta_da_rota, rota_padrao
+from .core.catalogo import (
+    ID_USUARIO,
+    ResumoRota,
+    carregar_do_usuario,
+    e_do_usuario,
+    novo_id,
+    pasta_da_rota,
+    rota_padrao,
+)
 from .core.catalogo import listar as listar_catalogo
 from .core.escala import Escala, Perfil, carregar_perfil
 from .core.estado import Estado
@@ -67,14 +75,14 @@ class Servico:
         return pasta_da_rota(rid, DIR_RECURSOS / "rotas", self.pasta_rotas_usuario)
 
     def _carregar_rota(self) -> None:
-        pasta = self.pasta_rota(self.rota_id)
+        rid = self.rota_id
         curriculo = None
-        if (pasta / "rota.toml").is_file():
-            try:
-                curriculo = Curriculo.carregar(pasta)
-            except (OSError, ValueError, KeyError, TypeError):
-                if not e_do_usuario(self.rota_id):
-                    raise
+        if e_do_usuario(rid):
+            if ID_USUARIO.fullmatch(rid):
+                pacote_rota.recuperar(self.pasta_rotas_usuario)
+                curriculo = carregar_do_usuario(self.pasta_rota(rid))
+        elif (DIR_RECURSOS / "rotas" / rid / "rota.toml").is_file():
+            curriculo = Curriculo.carregar(DIR_RECURSOS / "rotas" / rid)
         self.curriculo = curriculo or Curriculo.carregar(DIR_RECURSOS / "rotas" / rota_padrao(self.config.idioma))
         self.conquistas = mod_conquistas.juntar(
             mod_conquistas.carregar(DIR_RECURSOS / "conquistas.toml"), self.curriculo.conquistas

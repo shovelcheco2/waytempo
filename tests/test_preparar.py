@@ -152,3 +152,17 @@ def test_regras_auto_iguais_as_do_servico():
         assert Servico._auto_ok(regra, "x", e, r) is True
     for regra in ("estrelas:3", "commits", "exercism:python", "repo:x"):
         assert not preparar.REGRA_AUTO.fullmatch(regra) or not Servico._auto_ok(regra, "x", e, r)
+
+
+def test_fase_sem_topicos_recusada(rota):
+    cur, toml = rota
+    r = _alterada(lambda r: r["fases"].insert(1, {"nome": "Vazia", "trilhas": [{"nome": "Nada", "topicos": []}]}))
+    with pytest.raises(ValueError, match="fase 2 da resposta está sem tópicos"):
+        preparar.montar(cur, toml, r)
+
+
+def test_trilha_vazia_nao_cria_trilha(rota):
+    cur, toml = rota
+    r = _alterada(lambda r: r["fases"][0]["trilhas"].append({"nome": "Vazia", "topicos": []}))
+    p = preparar.montar(cur, toml, r)
+    assert [len(f["trilhas"]) for f in p.fases] == [1, 1, 1]

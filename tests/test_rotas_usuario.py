@@ -201,3 +201,72 @@ def test_nova_versao_recarrega_a_atual_e_desfaz(servico, rascunho):
     assert servico.curriculo.nome == "Arrumada" and servico.tem_versao_anterior(rid)
     servico.desfazer_versao_rota(rid)
     assert servico.curriculo.nome == "Trilha de Exemplo" and not servico.tem_versao_anterior(rid)
+
+
+@pytest.mark.parametrize("pedaco", ["[", "[a](", "<", "![", "<!--", "*_"])
+def test_rascunho_linear_em_linhas_patologicas(pedaco):
+    import time
+
+    t = time.monotonic()
+    montar("# T\n## Fase\n- " + pedaco * 200_000 + "\n- [Ok](https://a.org)\n", "https://a.org")
+    assert time.monotonic() - t < 1
+
+
+def test_comentario_sem_fim_descarta_o_resto():
+    r = montar("## F\n- [A](https://a.org)\n<!-- \n- [B](https://b.org)\n", "https://a.org")
+    assert r.n_topicos == 1
+
+
+def test_pasta_da_rota_recusa_id_de_usuario_invalido(tmp_path):
+    assert catalogo.pasta_da_rota("meu-ok-2", tmp_path / "e", tmp_path / "u") == tmp_path / "u" / "meu-ok-2"
+    for rid in ("meu-../x", "meu-a/b", "meu-", "meu-A"):
+        with pytest.raises(ValueError):
+            catalogo.pasta_da_rota(rid, tmp_path / "e", tmp_path / "u")
+
+
+ROTA_BOA = 'id = "meu-a"\nnome = "a"\nversao = "1"\nidioma = "pt-BR"\n'
+FASE_BOA = (
+    'id = 1\nnome = "f"\n[[trilhas]]\nid = "t"\nnome = "t"\n[[trilhas.topicos]]\nid = "a"\ntitulo = "a"\nhoras = 2\n'
+)
+
+
+@pytest.mark.parametrize(
+    ("rota", "fase"),
+    [
+        ('nome = 5\nid = "meu-a"\n', FASE_BOA),
+        ('id = "meu-a"\nfonte = "x"\n', FASE_BOA),
+        ('id = "meu-a"\nnome = ["a"]\n', FASE_BOA),
+        ('id = "meu-a"\nnome = "a"\nfonte = { url = 3 }\n', FASE_BOA),
+        ('id = "meu-a"\nnome = "a"\n[[conquista]]\nid = 1\n', FASE_BOA),
+        (ROTA_BOA, 'id = 1\nnome = "f"\ntrilhas = "x"\n'),
+        (ROTA_BOA, 'id = "x"\nnome = "f"\n'),
+        (ROTA_BOA, FASE_BOA.replace('titulo = "a"', "titulo = 3")),
+        (ROTA_BOA, FASE_BOA + 'links = ["http://x"]\n'),
+        (ROTA_BOA, 'id = 1\nnome = "f"\nroteiro = [1]\n'),
+    ],
+)
+def test_rota_do_usuario_malformada_nao_quebra(tmp_path, monkeypatch, rota, fase):
+    pasta = tmp_path / "dados" / "rotas" / "meu-a"
+    pasta.mkdir(parents=True)
+    (pasta / "rota.toml").write_text(rota)
+    (pasta / "fase-1.toml").write_text(fase)
+    assert catalogo.carregar_do_usuario(pasta) is None
+    assert not any(r.do_usuario for r in catalogo.listar(ROTAS, "pt-BR", pasta.parent))
+    monkeypatch.setattr("waytempo.servico.DIR_DADOS", tmp_path / "dados")
+    monkeypatch.setattr("waytempo.servico.ARQ_ESCALA", tmp_path / "escala.toml")
+    cfg = Config(tmp_path / "config.toml")
+    cfg.definir("geral", "idioma", "pt-BR")
+    cfg.definir("geral", "rota", "meu-a")
+    for k in ("estudos", "anotacoes", "materiais", "certificados", "backups", "projetos"):
+        cfg.definir("pastas", k, str(tmp_path / "Estudos" / k))
+    from waytempo.servico import Servico
+
+    assert Servico(cfg).curriculo.rota == catalogo.rota_padrao("pt-BR")
+
+
+def test_rota_do_usuario_boa_carrega(tmp_path):
+    pasta = tmp_path / "meu-a"
+    pasta.mkdir()
+    (pasta / "rota.toml").write_text(ROTA_BOA)
+    (pasta / "fase-1.toml").write_text(FASE_BOA)
+    assert catalogo.carregar_do_usuario(pasta).nome == "a"

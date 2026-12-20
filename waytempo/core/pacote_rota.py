@@ -13,7 +13,10 @@ def _valor(v) -> str:
     if isinstance(v, (int, float)):
         return repr(v)
     if isinstance(v, str):
-        return json.dumps(v, ensure_ascii=False)
+        # O JSON já escapa U+0000..U+001F com as mesmas sequências do TOML; o DEL o TOML também proíbe cru.
+        if any("\ud800" <= c <= "\udfff" for c in v):
+            v = v.encode("utf-8", "replace").decode("utf-8")
+        return json.dumps(v, ensure_ascii=False).replace("\x7f", "\\u007f")
     if isinstance(v, dict):
         return "{ " + ", ".join(f"{k} = {_valor(x)}" for k, x in v.items()) + " }"
     if isinstance(v, (list, tuple)):
@@ -43,35 +46,92 @@ def toml(d: dict, prefixo: str = "", manter: frozenset[str] = frozenset()) -> st
     return "".join(f"{x}\n" for x in linhas) + "".join("\n" + b for b in blocos)
 
 
+NOVO, VELHO, COPIANDO = ".novo", ".velho", ".copiando"
+
+
+def _irma(pasta: Path, sufixo: str) -> Path:
+    return pasta.with_name(pasta.name + sufixo)
+
+
+def _apagar(p: Path) -> None:
+    if p.exists():
+        shutil.rmtree(p)
+
+
+def _trocar(pasta: Path, nova: Path) -> None:
+    """Dois renames: em nenhum momento a única cópia boa está pela metade, e `recuperar` termina o que faltou."""
+    velha = _irma(pasta, VELHO)
+    _apagar(velha)
+    if pasta.exists():
+        pasta.rename(velha)
+    nova.rename(pasta)
+    _apagar(velha)
+
+
+def recuperar(raiz: Path) -> None:
+    """Conserta pastas deixadas pela metade por uma gravação interrompida."""
+    raiz = Path(raiz)
+    if not raiz.is_dir():
+        return
+    sufixos = (NOVO, ANTERIOR, VELHO, ANTERIOR + COPIANDO)
+    nomes = {p.name.removesuffix(s) for p in raiz.iterdir() for s in sufixos if p.name.endswith(s)}
+    for nome in nomes:
+        pasta = raiz / nome
+        try:
+            _recuperar(pasta)
+        except OSError:
+            pass
+
+
+def _recuperar(pasta: Path) -> None:
+    novo, anterior, velho = _irma(pasta, NOVO), _irma(pasta, ANTERIOR), _irma(pasta, VELHO)
+    _apagar(_irma(pasta, ANTERIOR + COPIANDO))
+    # Com `.velho` presente a troca estava no meio: `.novo` já tinha sido validado. Sem ele, um `.novo` solto
+    # é uma primeira gravação que não terminou e é descartado.
+    if not pasta.exists() and velho.exists():
+        for candidata in (novo, anterior, velho):
+            if (candidata / "rota.toml").is_file():
+                candidata.rename(pasta)
+                break
+    if not pasta.exists():
+        _apagar(novo)
+        return
+    _apagar(novo)
+    _apagar(velho)
+    if anterior.exists():
+        if (pasta / ANTERIOR).exists():
+            _apagar(anterior)
+        else:
+            anterior.rename(pasta / ANTERIOR)
+
+
 def escrever(pasta: Path, rota: dict, fases: list[dict], manter: frozenset[str] = frozenset()) -> Path:
     from .trilha import Curriculo
 
     pasta = Path(pasta)
-    temp = pasta.with_name(pasta.name + ".novo")
-    if temp.exists():
-        shutil.rmtree(temp)
+    temp = _irma(pasta, NOVO)
+    _apagar(temp)
     temp.mkdir(parents=True)
-    (temp / "rota.toml").write_text(toml(rota, manter=manter), encoding="utf-8")
-    for f in fases:
-        (temp / f"fase-{f['id']}.toml").write_text(toml(f, manter=manter), encoding="utf-8")
     try:
+        (temp / "rota.toml").write_text(toml(rota, manter=manter), encoding="utf-8")
+        for f in fases:
+            (temp / f"fase-{f['id']}.toml").write_text(toml(f, manter=manter), encoding="utf-8")
         Curriculo.carregar(temp)
     except Exception:
         shutil.rmtree(temp)
         raise
-    if pasta.exists():
-        shutil.rmtree(pasta)
-    temp.rename(pasta)
+    _trocar(pasta, temp)
     return pasta
 
 
 def nova_versao(pasta: Path, rota: dict, fases: list[dict], manter: frozenset[str] = frozenset()) -> Path:
     """Grava por cima guardando a versão atual em `.anterior`, dentro da pasta, onde a listagem não a vê."""
     pasta = Path(pasta)
-    guardada = pasta.with_name(pasta.name + ANTERIOR)
-    if guardada.exists():
-        shutil.rmtree(guardada)
-    shutil.copytree(pasta, guardada, ignore=shutil.ignore_patterns(ANTERIOR))
+    guardada, copiando = _irma(pasta, ANTERIOR), _irma(pasta, ANTERIOR + COPIANDO)
+    _apagar(guardada)
+    _apagar(copiando)
+    shutil.copytree(pasta, copiando, ignore=shutil.ignore_patterns(ANTERIOR))
+    copiando.rename(guardada)
     try:
         escrever(pasta, rota, fases, manter)
     except Exception:
@@ -89,9 +149,7 @@ def desfazer(pasta: Path) -> None:
     pasta = Path(pasta)
     if not tem_anterior(pasta):
         raise ValueError("rota sem versão anterior")
-    fora = pasta.with_name(pasta.name + ANTERIOR)
-    if fora.exists():
-        shutil.rmtree(fora)
+    fora = _irma(pasta, ANTERIOR)
+    _apagar(fora)
     (pasta / ANTERIOR).rename(fora)
-    shutil.rmtree(pasta)
-    fora.rename(pasta)
+    _trocar(pasta, fora)
