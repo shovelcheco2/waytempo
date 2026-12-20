@@ -4,6 +4,7 @@ import argparse
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import urljoin
 
 from scripts.rotas import tabelas as md
 from scripts.rotas.pacote import commit_da_fonte, gravar
@@ -50,7 +51,7 @@ def url_absoluta(u: str) -> str:
         return u
     if u.startswith("#"):
         return FONTE_URL + u
-    return BLOB + u.lstrip("./")
+    return urljoin(BLOB, u)
 
 
 def media(celula: str, unidade: str) -> float | None:

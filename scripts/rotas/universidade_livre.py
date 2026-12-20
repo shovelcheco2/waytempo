@@ -6,7 +6,7 @@ import re
 import subprocess
 import time
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 from scripts.rotas import tabelas as md
 from scripts.rotas.pacote import RAIZ, commit_da_fonte, gravar
@@ -39,7 +39,7 @@ ETAPA = re.compile(r"^(\d+)ª Etapa$")
 def url_absoluta(u: str) -> str:
     if u.startswith(("http://", "https://")):
         return u
-    return BLOB + u.lstrip("./")
+    return urljoin(BLOB, u)
 
 
 def chave_youtube(url: str) -> str | None:
@@ -204,14 +204,22 @@ def atualizar_cache(texto: str, arquivo: Path, rede: bool) -> dict[str, dict]:
     cache = json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.exists() else {}
     for url in urls_de_video(texto):
         chave = chave_youtube(url)
-        if not chave or chave in cache or not rede:
+        if not chave or not rede or cache.get(chave, {}).get("segundos") is not None:
             continue
-        cache[chave] = duracao_youtube(chave)
+        try:
+            cache[chave] = duracao_youtube(chave)
+        except subprocess.TimeoutExpired:
+            cache[chave] = {"segundos": None, "info": "tempo esgotado"}
         print(f"{chave}: {cache[chave]}")
+        gravar_cache(cache, arquivo)
         time.sleep(2)
+    gravar_cache(cache, arquivo)
+    return cache
+
+
+def gravar_cache(cache: dict[str, dict], arquivo: Path) -> None:
     arquivo.parent.mkdir(parents=True, exist_ok=True)
     arquivo.write_text(json.dumps(cache, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return cache
 
 
 def main(argv: list[str] | None = None) -> None:
