@@ -1,0 +1,762 @@
+#, python-brace-format
+msgid "O arquivo da escala tem um erro e foi ignorado: {erro}"
+msgstr "The shift pattern file has an error and was ignored: {erro}"
+
+msgid "Preferências"
+msgstr "Preferences"
+
+msgid "Sincronizar agora"
+msgstr "Sync now"
+
+msgid "Fazer backup agora"
+msgstr "Back up now"
+
+msgid "Importar backup…"
+msgstr "Import backup…"
+
+msgid "Como usar"
+msgstr "How to use"
+
+msgid "Atalhos de teclado"
+msgstr "Keyboard shortcuts"
+
+msgid "Sobre o Waytempo"
+msgstr "About Waytempo"
+
+msgid "Menu principal"
+msgstr "Main menu"
+
+msgid "Ferramentas"
+msgstr "Tools"
+
+#, python-brace-format
+msgid "{nome} não está instalado. Clique para instalar."
+msgstr "{nome} is not installed. Click to install."
+
+msgid "Início"
+msgstr "Home"
+
+msgid "Começar sessão"
+msgstr "Start session"
+
+msgid "Abre o projeto ou o material do próximo passo e começa o timer (Ctrl+Enter)"
+msgstr "Opens the project or material for the next step and starts the timer (Ctrl+Enter)"
+
+msgid "Ir para o foco"
+msgstr "Go to focus"
+
+msgid "Moedas"
+msgstr "Coins"
+
+msgid "Nível"
+msgstr "Level"
+
+msgid "Termine a sessão antes de trocar de rota."
+msgstr "Finish the session before switching routes."
+
+msgid "Pausar ou retomar o timer"
+msgstr "Pause or resume the timer"
+
+msgid "Terminal no projeto"
+msgstr "Terminal in the project"
+
+msgid "VS Code no projeto"
+msgstr "VS Code in the project"
+
+msgid "Novo cartão"
+msgstr "New card"
+
+msgid "Sincronizar"
+msgstr "Sync"
+
+msgid "Ações"
+msgstr "Actions"
+
+msgid "Navegação"
+msgstr "Navigation"
+
+#, python-brace-format
+msgid "Conquista desbloqueada: {nome}"
+msgstr "Achievement unlocked: {nome}"
+
+#, python-brace-format
+msgid "nível {n}"
+msgstr "level {n}"
+
+#, python-brace-format
+msgid "{xp} de {fim} XP para o próximo nível"
+msgstr "{xp} of {fim} XP to the next level"
+
+#, python-brace-format
+msgid "{n} moeda"
+msgid_plural "{n} moedas"
+msgstr[0] "{n} coin"
+msgstr[1] "{n} coins"
+
+#, python-brace-format
+msgid "{fase} · {relogio}"
+msgstr "{fase} · {relogio}"
+
+msgid "Estudo livre"
+msgstr "Free study"
+
+msgid "Hora da pausa"
+msgstr "Time for a break"
+
+msgid "Bloco de foco registrado. Levanta, bebe água."
+msgstr "Focus block logged. Stand up, drink some water."
+
+msgid "Pausa acabou"
+msgstr "Break is over"
+
+msgid "Bora para o próximo bloco quando quiser."
+msgstr "Start the next block whenever you're ready."
+
+msgid "Subiu de nível"
+msgstr "Level up"
+
+msgid "Esforço de verdade virando habilidade."
+msgstr "Real effort turning into skill."
+
+msgid "Continuar"
+msgstr "Continue"
+
+msgid "Sessão pausada"
+msgstr "Session paused"
+
+msgid "Sessão retomada"
+msgstr "Session resumed"
+
+msgid "Sessão iniciada"
+msgstr "Session started"
+
+msgid "Ctrl+Alt+P pausa de novo."
+msgstr "Ctrl+Alt+P pauses again."
+
+#, python-brace-format
+msgid "{nome} não encontrado."
+msgstr "{nome} not found."
+
+#, python-brace-format
+msgid "Instalar {nome}?"
+msgstr "Install {nome}?"
+
+msgid "Vou abrir um terminal rodando o instalador do ambiente (só fontes oficiais). Se pedir senha, é você quem digita."
+msgstr "A terminal will open running the environment installer (official sources only). If it asks for a password, you type it."
+
+msgid "Abrir instalador"
+msgstr "Open installer"
+
+#, python-brace-format
+msgid "Waytempo · Fase {n}"
+msgstr "Waytempo · Phase {n}"
+
+msgid "sem pasta de projeto"
+msgstr "no project folder"
+
+msgid "Ferramentas desta fase"
+msgstr "Tools for this phase"
+
+msgid "Vincule um repositório à fase (na Trilha, no chefão) para os comandos abrirem na pasta certa."
+msgstr "Link a repository to the phase (in Path, on the boss) so commands open in the right folder."
+
+msgid "Vincule um repositório à fase (na Trilha, no projeto) para os comandos abrirem na pasta certa."
+msgstr "Link a repository to the phase (in Path, on the project) so commands open in the right folder."
+
+msgid "estudo livre"
+msgstr "free study"
+
+msgid "Sessão interrompida"
+msgstr "Session interrupted"
+
+#, python-brace-format
+msgid "O app fechou no meio de um bloco: cerca de {min} min em {nome}, até {hora}. Registrar esse tempo?"
+msgstr "The app closed in the middle of a block: about {min} min on {nome}, until {hora}. Log this time?"
+
+msgid "Descartar"
+msgstr "Discard"
+
+msgid "Revisar antes"
+msgstr "Review first"
+
+msgid "Registrar"
+msgstr "Log"
+
+#, python-brace-format
+msgid "{n} min registrados."
+msgstr "{n} min logged."
+
+#, python-brace-format
+msgid "Sincronização: {erro}"
+msgstr "Sync: {erro}"
+
+#, python-brace-format
+msgid "Backup semanal falhou: {erro}"
+msgstr "Weekly backup failed: {erro}"
+
+#, python-brace-format
+msgid "Novidades: {lista}"
+msgstr "New: {lista}"
+
+#, python-brace-format
+msgid "Backup salvo: {arquivo}"
+msgstr "Backup saved: {arquivo}"
+
+#, python-brace-format
+msgid "Backup falhou: {erro}"
+msgstr "Backup failed: {erro}"
+
+msgid "Importar backup do Waytempo"
+msgstr "Import Waytempo backup"
+
+msgid "Importar backup?"
+msgstr "Import backup?"
+
+msgid "Juntar mantém tudo o que existe e acrescenta o que estiver no backup. Substituir troca o progresso pelo do backup (o atual vai para a pasta Backups antes)."
+msgstr "Merge keeps everything that exists and adds what is in the backup. Replace swaps your progress for the backup's (the current one goes to the Backups folder first)."
+
+msgid "Cancelar"
+msgstr "Cancel"
+
+msgid "Substituir"
+msgstr "Replace"
+
+msgid "Juntar"
+msgstr "Merge"
+
+#, python-brace-format
+msgid "{n} arquivo importado."
+msgid_plural "{n} arquivos importados."
+msgstr[0] "{n} file imported."
+msgstr[1] "{n} files imported."
+
+msgid "Rotas de estudo com metas que se ajustam à sua rotina de trabalho."
+msgstr "Study routes with goals that adapt to your work routine."
+
+#, python-brace-format
+msgid "{tipos}: meta pequena e nada bloqueia, tudo o que você estudar conta."
+msgstr "{tipos}: small goal and nothing blocks, everything you study counts."
+
+msgid "dia livre comprado"
+msgstr "day off bought"
+
+msgid "dia livre"
+msgstr "day off"
+
+#, python-brace-format
+msgid "/ {n} min"
+msgstr "/ {n} min"
+
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} min"
+
+msgid "Sem meta hoje"
+msgstr "No goal today"
+
+msgid "meta feita"
+msgstr "goal met"
+
+msgid "tudo o que vier hoje é bônus"
+msgstr "anything today is a bonus"
+
+#, python-brace-format
+msgid "faltam {tempo}"
+msgstr "{tempo} to go"
+
+msgid "Sequência"
+msgstr "Streak"
+
+msgid "dia"
+msgid_plural "dias"
+msgstr[0] "day"
+msgstr[1] "days"
+
+#, python-brace-format
+msgid "{n} congelamento guardado · recorde {melhor}"
+msgid_plural "{n} congelamentos guardados · recorde {melhor}"
+msgstr[0] "{n} freeze saved · best {melhor}"
+msgstr[1] "{n} freezes saved · best {melhor}"
+
+#, python-brace-format
+msgid "{xp} / {fim} XP"
+msgstr "{xp} / {fim} XP"
+
+msgid "Tempo de foco"
+msgstr "Focus time"
+
+#, python-brace-format
+msgid "{n} dia com estudo"
+msgid_plural "{n} dias com estudo"
+msgstr[0] "{n} day with study"
+msgstr[1] "{n} days with study"
+
+#, python-brace-format
+msgid "liberar o dia de {tipo} de {dia} custa {preco}"
+msgstr "freeing the {tipo} day on {dia} costs {preco}"
+
+msgid "Abrir loja"
+msgstr "Open shop"
+
+msgid "Trilha completa"
+msgstr "Path complete"
+
+msgid "Todos os tópicos foram concluídos. Os chefões que faltam estão na Trilha."
+msgstr "All topics are done. The remaining bosses are in Path."
+
+msgid "Todos os tópicos foram concluídos. Os projetos de fase que faltam estão na Trilha."
+msgstr "All topics are done. The remaining phase projects are in Path."
+
+msgid "Sua prioridade agora"
+msgstr "Your priority now"
+
+msgid "o próximo tópico da trilha, na ordem; concluir libera o seguinte"
+msgstr "the next topic in the path, in order; finishing it unlocks the next one"
+
+#, python-brace-format
+msgid "Fase {n} · {trilha}"
+msgstr "Phase {n} · {trilha}"
+
+#, python-brace-format
+msgid "Parou em {posicao} · {video}"
+msgstr "Stopped at {posicao} · {video}"
+
+#, python-brace-format
+msgid "Parou em: {texto}"
+msgstr "Stopped at: {texto}"
+
+msgid "Retomar"
+msgstr "Resume"
+
+msgid "Abre a tela Estudando, no ponto em que você parou, e começa o timer"
+msgstr "Opens the Studying screen where you left off and starts the timer"
+
+msgid "Ver tópico"
+msgstr "View topic"
+
+msgid "Depois"
+msgstr "Next"
+
+msgid "Ver roteiro da fase"
+msgstr "View phase outline"
+
+#, python-brace-format
+msgid "{h}h"
+msgstr "{h}h"
+
+msgid "Esconder"
+msgstr "Hide"
+
+#, python-brace-format
+msgid "Comece por aqui · {n} de {total}"
+msgstr "Start here · {n} of {total}"
+
+msgid "Configurar"
+msgstr "Set up"
+
+msgid "Começar"
+msgstr "Start"
+
+msgid "Abrir tópico"
+msgstr "Open topic"
+
+#, python-brace-format
+msgid "{feito} de {meta}"
+msgstr "{feito} of {meta}"
+
+#, python-brace-format
+msgid "{n} dia de {tipo}"
+msgid_plural "{n} dias de {tipo}"
+msgstr[0] "{n} {tipo} day"
+msgstr[1] "{n} {tipo} days"
+
+msgid "Esta semana"
+msgstr "This week"
+
+msgid "livre"
+msgstr "free"
+
+msgid "congelado"
+msgstr "frozen"
+
+msgid "Planejar semana"
+msgstr "Plan week"
+
+#, python-brace-format
+msgid "Chefão da Fase {n}"
+msgstr "Phase {n} boss"
+
+msgid "Dormindo. Acorda quando a fase anterior chegar a 80%."
+msgstr "Asleep. Wakes up when the previous phase reaches 80%."
+
+#, python-brace-format
+msgid "vida {pct}% · {n} de {total} requisitos"
+msgstr "health {pct}% · {n} of {total} requirements"
+
+msgid "Ver requisitos"
+msgstr "View requirements"
+
+#, python-brace-format
+msgid "Projeto da Fase {n}"
+msgstr "Phase {n} project"
+
+#, python-brace-format
+msgid "{n} de {total} requisitos"
+msgstr "{n} of {total} requirements"
+
+msgid "Revisão espaçada"
+msgstr "Spaced review"
+
+msgid "cartão para hoje"
+msgid_plural "cartões para hoje"
+msgstr[0] "card due today"
+msgstr[1] "cards due today"
+
+#, python-brace-format
+msgid "{n} no baralho · zerar as revisões do dia rende XP"
+msgstr "{n} in the deck · clearing today's reviews earns XP"
+
+#, python-brace-format
+msgid "{n} no baralho"
+msgstr "{n} in the deck"
+
+msgid "Revisar agora"
+msgstr "Review now"
+
+msgid "Criar cartão"
+msgstr "Create card"
+
+msgid "segunda"
+msgstr "Monday"
+
+msgid "terça"
+msgstr "Tuesday"
+
+msgid "quarta"
+msgstr "Wednesday"
+
+msgid "quinta"
+msgstr "Thursday"
+
+msgid "sexta"
+msgstr "Friday"
+
+msgid "sábado"
+msgstr "Saturday"
+
+msgid "domingo"
+msgstr "Sunday"
+
+msgid "seg"
+msgstr "Mon"
+
+msgid "ter"
+msgstr "Tue"
+
+msgid "qua"
+msgstr "Wed"
+
+msgid "qui"
+msgstr "Thu"
+
+msgid "sex"
+msgstr "Fri"
+
+msgid "sáb"
+msgstr "Sat"
+
+msgid "dom"
+msgstr "Sun"
+
+msgid "janeiro"
+msgstr "January"
+
+msgid "fevereiro"
+msgstr "February"
+
+msgid "março"
+msgstr "March"
+
+msgid "abril"
+msgstr "April"
+
+msgid "maio"
+msgstr "May"
+
+msgid "junho"
+msgstr "June"
+
+msgid "julho"
+msgstr "July"
+
+msgid "agosto"
+msgstr "August"
+
+msgid "setembro"
+msgstr "September"
+
+msgid "outubro"
+msgstr "October"
+
+msgid "novembro"
+msgstr "November"
+
+msgid "dezembro"
+msgstr "December"
+
+msgid "jan"
+msgstr "Jan"
+
+msgid "fev"
+msgstr "Feb"
+
+msgid "mar"
+msgstr "Mar"
+
+msgid "abr"
+msgstr "Apr"
+
+msgid "mai"
+msgstr "May"
+
+msgid "jun"
+msgstr "Jun"
+
+msgid "jul"
+msgstr "Jul"
+
+msgid "ago"
+msgstr "Aug"
+
+msgid "set"
+msgstr "Sep"
+
+msgid "out"
+msgstr "Oct"
+
+msgid "nov"
+msgstr "Nov"
+
+msgid "dez"
+msgstr "Dec"
+
+#, python-brace-format
+msgid "{dia_semana}, {dia} de {mes}"
+msgstr "{dia_semana}, {mes} {dia}"
+
+#, python-brace-format
+msgid "{dia} {mes}"
+msgstr "{mes} {dia}"
+
+#, python-brace-format
+msgid "{mes} de {ano}"
+msgstr "{mes} {ano}"
+
+#, python-brace-format
+msgid "{mes}/{ano}"
+msgstr "{mes} {ano}"
+
+#, python-brace-format
+msgid "{dia_semana} {dia}"
+msgstr "{dia_semana} {dia}"
+
+#, python-brace-format
+msgid "{h}h{m:02d}"
+msgstr "{h}h{m:02d}"
+
+#, python-brace-format
+msgid "{m} min"
+msgstr "{m} min"
+
+#, python-brace-format
+msgid "{data}: {n} min"
+msgstr "{data}: {n} min"
+
+msgid "prazo"
+msgstr "deadline"
+
+msgid "hoje"
+msgstr "today"
+
+msgid "Estatísticas"
+msgstr "Statistics"
+
+msgid "XP total"
+msgstr "Total XP"
+
+msgid "Melhor sequência"
+msgstr "Best streak"
+
+#, python-brace-format
+msgid "atual {n} dia"
+msgid_plural "atual {n} dias"
+msgstr[0] "current {n} day"
+msgstr[1] "current {n} days"
+
+msgid "Trilha"
+msgstr "Path"
+
+#, python-brace-format
+msgid "{n} tópico"
+msgid_plural "{n} tópicos"
+msgstr[0] "{n} topic"
+msgstr[1] "{n} topics"
+
+msgid "XP por semana"
+msgstr "XP per week"
+
+msgid "XP"
+msgstr "XP"
+
+msgid "Horas por semana"
+msgstr "Hours per week"
+
+msgid "h"
+msgstr "h"
+
+msgid "últimas 12 semanas"
+msgstr "last 12 weeks"
+
+#, python-brace-format
+msgid "{dia}/{mes}"
+msgstr "{mes}/{dia}"
+
+#, python-brace-format
+msgid "semana de {data}"
+msgstr "week of {data}"
+
+#, python-brace-format
+msgid "média {n}"
+msgstr "average {n}"
+
+#, python-brace-format
+msgid "média {n} h"
+msgstr "average {n} h"
+
+#, python-brace-format
+msgid "hachurado = {tipo}"
+msgstr "hatched = {tipo}"
+
+msgid "Minutos estudados"
+msgstr "Minutes studied"
+
+msgid "Cor mais forte = mais perto da meta do dia (ou além dela)."
+msgstr "Stronger color = closer to the day's goal (or past it)."
+
+msgid "Tempo por fase"
+msgstr "Time per phase"
+
+msgid "Outras rotas"
+msgstr "Other routes"
+
+msgid "Sem tópico"
+msgstr "No topic"
+
+msgid "Previsão de conclusão"
+msgstr "Completion forecast"
+
+#, python-brace-format
+msgid "No ritmo atual ({ritmo} h/semana), faltam {restantes} h: termina por volta de {quando}."
+msgstr "At the current pace ({ritmo} h/week), {restantes} h to go: finishes around {quando}."
+
+msgid "Ainda sem ritmo para calcular. Estude alguns dias e a previsão aparece."
+msgstr "Not enough pace to calculate yet. Study for a few days and the forecast will appear."
+
+msgid "Passa do seu prazo. Nada de culpa: ajuste metas ou corte opcionais quando fizer sentido."
+msgstr "Past your deadline. No guilt: adjust goals or cut optional items when it makes sense."
+
+msgid "Comum"
+msgstr "Common"
+
+msgid "Rara"
+msgstr "Rare"
+
+msgid "Épica"
+msgstr "Epic"
+
+msgid "Lendária"
+msgstr "Legendary"
+
+msgid "Dia livre"
+msgstr "Day off"
+
+msgid "Meia meta"
+msgstr "Half goal"
+
+msgid "Troca de dia"
+msgstr "Day swap"
+
+msgid "Conquistas"
+msgstr "Achievements"
+
+#, python-brace-format
+msgid "{n} de {total}"
+msgstr "{n} of {total}"
+
+msgid "Loja"
+msgstr "Shop"
+
+msgid "Moedas só compram tempo de estudo: folgas, metas menores e trocas de dia. Blocos de foco, exercícios, revisões, commits e semanas cumpridas rendem moedas."
+msgstr "Coins only buy study time: days off, smaller goals and day swaps. Focus blocks, exercises, reviews, commits and completed weeks earn coins."
+
+msgid "Próximos dias"
+msgstr "Next days"
+
+#, python-brace-format
+msgid "meta {n} min"
+msgstr "goal {n} min"
+
+msgid "½ meta"
+msgstr "½ goal"
+
+#, python-brace-format
+msgid "Falta {n} moeda"
+msgid_plural "Faltam {n} moedas"
+msgstr[0] "{n} coin short"
+msgstr[1] "{n} coins short"
+
+msgid "Como funciona"
+msgstr "How it works"
+
+#, python-brace-format
+msgid "Custa um terço da meta do dia. Do {n}º na mesma semana em diante, +50%."
+msgstr "Costs a third of the day's goal. From the {n}th in the same week on, +50%."
+
+msgid "Metade do preço do dia livre."
+msgstr "Half the price of a day off."
+
+msgid "Trocar dia"
+msgstr "Swap day"
+
+#, python-brace-format
+msgid "{n} moedas: leva a meta para outro dia da mesma semana (pela Agenda)."
+msgstr "{n} coins: moves the goal to another day in the same week (from Schedule)."
+
+msgid "Congelamento"
+msgstr "Freeze"
+
+#, python-brace-format
+msgid "A cada {dias} dias cumpridos você ganha um, até {maximo}. Ele protege a sequência sozinho."
+msgstr "Every {dias} completed days you earn one, up to {maximo}. It protects your streak on its own."
+
+msgid "Compras"
+msgstr "Purchases"
+
+#, python-brace-format
+msgid "{item} em {dia}: −{n} moeda"
+msgid_plural "{item} em {dia}: −{n} moedas"
+msgstr[0] "{item} on {dia}: −{n} coin"
+msgstr[1] "{item} on {dia}: −{n} coins"
+
+#, python-brace-format
+msgid "{item}?"
+msgstr "{item}?"
+
+#, python-brace-format
+msgid "{data} · {n} moeda."
+msgid_plural "{data} · {n} moedas."
+msgstr[0] "{data} · {n} coin."
+msgstr[1] "{data} · {n} coins."
+
+msgid "Comprar"
+msgstr "Buy"
