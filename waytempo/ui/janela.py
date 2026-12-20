@@ -5,6 +5,7 @@ import sys
 import threading
 from datetime import datetime, timedelta
 from gettext import gettext as _
+from gettext import ngettext
 from pathlib import Path
 
 from gi.repository import Adw, Gio, GLib, Gtk
@@ -98,19 +99,21 @@ class Janela(Adw.ApplicationWindow):
         tv = Adw.ToolbarView()
         hb = Adw.HeaderBar()
         menu = Gio.Menu()
-        menu.append("Preferências", "win.preferencias")
-        menu.append("Sincronizar agora", "win.sincronizar")
+        menu.append(_("Preferências"), "win.preferencias")
+        menu.append(_("Sincronizar agora"), "win.sincronizar")
         sec = Gio.Menu()
-        sec.append("Fazer backup agora", "win.backup")
-        sec.append("Importar backup…", "win.importar")
+        sec.append(_("Fazer backup agora"), "win.backup")
+        sec.append(_("Importar backup…"), "win.importar")
         menu.append_section(None, sec)
         sec2 = Gio.Menu()
-        sec2.append("Como usar", "win.como-usar")
-        sec2.append("Atalhos de teclado", "win.show-help-overlay")
-        sec2.append("Sobre o Waytempo", "win.sobre")
+        sec2.append(_("Como usar"), "win.como-usar")
+        sec2.append(_("Atalhos de teclado"), "win.show-help-overlay")
+        sec2.append(_("Sobre o Waytempo"), "win.sobre")
         menu.append_section(None, sec2)
         hb.pack_end(
-            Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text="Menu principal", primary=True)
+            Gtk.MenuButton(
+                icon_name="open-menu-symbolic", menu_model=menu, tooltip_text=_("Menu principal"), primary=True
+            )
         )
         tv.add_top_bar(hb)
 
@@ -126,7 +129,7 @@ class Janela(Adw.ApplicationWindow):
             row.nome = nome
             h = hbox(12, margin_top=2, margin_bottom=2)
             h.append(Gtk.Image(icon_name=p.icone))
-            h.append(rotulo(p.titulo, hexpand=True))
+            h.append(rotulo(_(p.titulo), hexpand=True))
             cont = rotulo("", "contador", visible=False)
             h.append(cont)
             self._contadores[nome] = cont
@@ -149,7 +152,7 @@ class Janela(Adw.ApplicationWindow):
         f = self.faixa
         while c := f.get_first_child():
             f.remove(c)
-        f.append(rotulo("Ferramentas", "minusculo", "sutil"))
+        f.append(rotulo(_("Ferramentas"), "minusculo", "sutil"))
         fb = hbox(2, homogeneous=True)
         for fid in self.servico.config["ferramentas"]["ordem"]:
             ft = ferramentas.CATALOGO.get(fid)
@@ -159,7 +162,9 @@ class Janela(Adw.ApplicationWindow):
             b = Gtk.Button(icon_name=ft.icone)
             b.add_css_class("flat")
             b.add_css_class("ferramenta")
-            b.set_tooltip_text(ft.dica if ok else f"{ft.nome} não está instalado. Clique para instalar.")
+            b.set_tooltip_text(
+                _(ft.dica) if ok else _("{nome} não está instalado. Clique para instalar.").format(nome=ft.nome)
+            )
             if not ok:
                 b.set_opacity(0.4)
             b.connect("clicked", lambda *_, x=ft: self.usar_ferramenta(x.id))
@@ -169,28 +174,28 @@ class Janela(Adw.ApplicationWindow):
     def _montar_conteudo(self) -> None:
         tv = Adw.ToolbarView()
         hb = Adw.HeaderBar()
-        self.titulo = Adw.WindowTitle(title="Início")
+        self.titulo = Adw.WindowTitle(title=_("Início"))
         hb.set_title_widget(self.titulo)
         self.b_sessao = botao(
-            "Começar sessão",
+            _("Começar sessão"),
             "suggested-action",
             icone="media-playback-start-symbolic",
             ao_clicar=lambda: self.comecar_sessao(),
         )
-        self.b_sessao.set_tooltip_text("Abre o projeto ou o material do próximo passo e começa o timer (Ctrl+Enter)")
-        self.b_timer = Gtk.Button(visible=False, tooltip_text="Ir para o foco")
+        self.b_sessao.set_tooltip_text(_("Abre o projeto ou o material do próximo passo e começa o timer (Ctrl+Enter)"))
+        self.b_timer = Gtk.Button(visible=False, tooltip_text=_("Ir para o foco"))
         self.b_timer.add_css_class("flat")
         self.b_timer.connect("clicked", lambda *_: self.ir("foco"))
         hb.pack_end(self.b_sessao)
         hb.pack_end(self.b_timer)
-        self.l_moedas = rotulo("", "numero", "sucesso", tooltip_text="Moedas", margin_start=10)
-        self.l_xp = rotulo("", "numero", "atencao", tooltip_text="Nível", margin_start=6)
+        self.l_moedas = rotulo("", "numero", "sucesso", tooltip_text=_("Moedas"), margin_start=10)
+        self.l_xp = rotulo("", "numero", "atencao", tooltip_text=_("Nível"), margin_start=6)
         hb.pack_start(self.l_xp)
         hb.pack_start(self.l_moedas)
         tv.add_top_bar(hb)
         tv.set_content(self.pilha)
         self.tv_conteudo = tv
-        self.pag_conteudo = Adw.NavigationPage(title="Início", child=tv)
+        self.pag_conteudo = Adw.NavigationPage(title=_("Início"), child=tv)
         self.split.set_content(self.pag_conteudo)
 
     def _acoes(self) -> None:
@@ -265,16 +270,16 @@ class Janela(Adw.ApplicationWindow):
 
     def _ajuda_atalhos(self, atalhos) -> Gtk.ShortcutsWindow:
         nomes = {
-            "sessao": "Começar sessão",
-            "pausar": "Pausar ou retomar o timer",
-            "terminal": "Terminal no projeto",
-            "vscode": "VS Code no projeto",
-            "novo-cartao": "Novo cartão",
-            "preferencias": "Preferências",
-            "sincronizar": "Sincronizar",
+            "sessao": _("Começar sessão"),
+            "pausar": _("Pausar ou retomar o timer"),
+            "terminal": _("Terminal no projeto"),
+            "vscode": _("VS Code no projeto"),
+            "novo-cartao": _("Novo cartão"),
+            "preferencias": _("Preferências"),
+            "sincronizar": _("Sincronizar"),
         }
         sec = Gtk.ShortcutsSection(section_name="geral", visible=True)
-        g = Gtk.ShortcutsGroup(title="Ações")
+        g = Gtk.ShortcutsGroup(title=_("Ações"))
         for acao, teclas in atalhos.items():
             g.add_shortcut(
                 Gtk.ShortcutsShortcut(
@@ -282,9 +287,9 @@ class Janela(Adw.ApplicationWindow):
                 )
             )
         sec.add_group(g)
-        g2 = Gtk.ShortcutsGroup(title="Navegação")
+        g2 = Gtk.ShortcutsGroup(title=_("Navegação"))
         for i, nome in enumerate(paginas_visiveis(self._jogo)[:9]):
-            g2.add_shortcut(Gtk.ShortcutsShortcut(title=self.paginas[nome].titulo, accelerator=f"<Ctrl>{i + 1}"))
+            g2.add_shortcut(Gtk.ShortcutsShortcut(title=_(self.paginas[nome].titulo), accelerator=f"<Ctrl>{i + 1}"))
         sec.add_group(g2)
         w = Gtk.ShortcutsWindow(modal=True)
         w.add_section(sec)
@@ -312,8 +317,8 @@ class Janela(Adw.ApplicationWindow):
             self._sujas.add("agenda")
         self.pilha.set_visible_child_name(nome)
         p = self.paginas[nome]
-        self.titulo.set_title(p.titulo)
-        self.pag_conteudo.set_title(p.titulo)
+        self.titulo.set_title(_(p.titulo))
+        self.pag_conteudo.set_title(_(p.titulo))
         self.lista.select_row(self._linhas[nome])
         if nome in self._sujas or not getattr(p, "_montada", False):
             p.atualizar()
@@ -330,7 +335,7 @@ class Janela(Adw.ApplicationWindow):
         novas = self.servico.novas_conquistas()
         if self._jogo:
             for c in novas:
-                self.mostrar_toast(f"Conquista desbloqueada: {c.nome}", 5)
+                self.mostrar_toast(_("Conquista desbloqueada: {nome}").format(nome=c.nome), 5)
         nivel = self.servico.estado.nivel
         if nivel > self._nivel and self._jogo:
             self._subiu_nivel(nivel)
@@ -339,9 +344,9 @@ class Janela(Adw.ApplicationWindow):
     def _cabecalho(self) -> None:
         e = self.servico.estado
         xp, _ini, fim = e.faixa_nivel()
-        self.l_xp.set_text(f"nível {e.nivel}")
-        self.l_xp.set_tooltip_text(f"{xp} de {fim} XP para o próximo nível")
-        self.l_moedas.set_text(f"{e.moedas} moedas")
+        self.l_xp.set_text(_("nível {n}").format(n=e.nivel))
+        self.l_xp.set_tooltip_text(_("{xp} de {fim} XP para o próximo nível").format(xp=xp, fim=fim))
+        self.l_moedas.set_text(_("{n} moedas").format(n=e.moedas))
         pend = self.paginas["revisao"].contador()
         c = self._contadores["revisao"]
         c.set_text(str(pend))
@@ -356,16 +361,16 @@ class Janela(Adw.ApplicationWindow):
         if ativa:
             t = self.servico.curriculo.topico(self.sessao.topico)
             fase = self.sessao.timer.fase.rotulo
-            self.b_timer.set_label(f"{fase} · {self.sessao.texto_relogio()}")
-            self.b_timer.set_tooltip_text(t.titulo if t else "Estudo livre")
+            self.b_timer.set_label(_("{fase} · {relogio}").format(fase=fase, relogio=self.sessao.texto_relogio()))
+            self.b_timer.set_tooltip_text(t.titulo if t else _("Estudo livre"))
 
     def _fase_trocada(self, _s, antes: str, depois: str) -> None:
         if not self.servico.config["notificacoes"]["ativas"]:
             return
         if depois in ("pausa_curta", "pausa_longa"):
-            self.notificar("Hora da pausa", "Bloco de foco registrado. Levanta, bebe água.")
+            self.notificar(_("Hora da pausa"), _("Bloco de foco registrado. Levanta, bebe água."))
         elif antes in ("pausa_curta", "pausa_longa"):
-            self.notificar("Pausa acabou", "Bora para o próximo bloco quando quiser.")
+            self.notificar(_("Pausa acabou"), _("Bora para o próximo bloco quando quiser."))
 
     def notificar(self, titulo: str, corpo: str) -> None:
         if self.is_active():
@@ -381,10 +386,10 @@ class Janela(Adw.ApplicationWindow):
     def _subiu_nivel(self, nivel: int) -> None:
         d = Adw.Dialog(content_width=340)
         c = vbox(6, margin_top=28, margin_bottom=24, margin_start=24, margin_end=24)
-        c.append(rotulo("Subiu de nível", "sutil", xalign=0.5))
+        c.append(rotulo(_("Subiu de nível"), "sutil", xalign=0.5))
         c.append(rotulo(str(nivel), "subida-nivel", xalign=0.5))
-        c.append(rotulo("Esforço de verdade virando habilidade.", "minusculo", "sutil", xalign=0.5))
-        b = botao("Continuar", "pill", "suggested-action", ao_clicar=d.close)
+        c.append(rotulo(_("Esforço de verdade virando habilidade."), "minusculo", "sutil", xalign=0.5))
+        b = botao(_("Continuar"), "pill", "suggested-action", ao_clicar=d.close)
         b.set_halign(Gtk.Align.CENTER)
         b.set_margin_top(12)
         c.append(b)
@@ -435,14 +440,14 @@ class Janela(Adw.ApplicationWindow):
     def pausar_global(self) -> None:
         if self.sessao.ativa:
             self.sessao.pausar_ou_retomar()
-            estado = "pausada" if self.sessao.timer.pausado else "retomada"
-            self.notificar(f"Sessão {estado}", self.sessao.texto_relogio())
+            titulo = _("Sessão pausada") if self.sessao.timer.pausado else _("Sessão retomada")
+            self.notificar(titulo, self.sessao.texto_relogio())
         else:
             t = self.servico.curriculo.topico(self.paginas["estudo"].t.id) if self.paginas["estudo"].t else None
             self.sessao.iniciar(
                 t.id if t else (self.servico.estado.proximo().id if self.servico.estado.proximo() else "")
             )
-            self.notificar("Sessão iniciada", "Ctrl+Alt+P pausa de novo.")
+            self.notificar(_("Sessão iniciada"), _("Ctrl+Alt+P pausa de novo."))
 
     def _pausar(self) -> None:
         if self.sessao.ativa:
@@ -452,14 +457,17 @@ class Janela(Adw.ApplicationWindow):
         ft = ferramentas.CATALOGO[fid]
         if not ferramentas.instalada(ft):
             if not ft.item_setup:
-                self.mostrar_toast(f"{ft.nome} não encontrado.")
+                self.mostrar_toast(_("{nome} não encontrado.").format(nome=ft.nome))
                 return
             confirmar(
                 self,
-                f"Instalar {ft.nome}?",
-                f"Vou abrir um terminal rodando o instalador do ambiente (só fontes oficiais). Se pedir senha, é você quem digita.\n\n"
-                f"{SCRIPT_SETUP.name} --item {ft.item_setup}",
-                "Abrir instalador",
+                _("Instalar {nome}?").format(nome=ft.nome),
+                _(
+                    "Vou abrir um terminal rodando o instalador do ambiente (só fontes oficiais). "
+                    "Se pedir senha, é você quem digita."
+                )
+                + f"\n\n{SCRIPT_SETUP.name} --item {ft.item_setup}",
+                _("Abrir instalador"),
                 lambda: (
                     ferramentas.instalar(ft.item_setup, SCRIPT_SETUP),
                     GLib.timeout_add_seconds(30, self._recheca_faixa),
@@ -475,7 +483,8 @@ class Janela(Adw.ApplicationWindow):
             desde = s.curriculo.banco_desde_fase
             if desde is not None and fase >= desde:
                 repo = s.estado.repos.get(fase, "")
-                ferramentas.dbeaver(f"Waytempo · Fase {fase}" + (f" · {repo.split('/')[-1]}" if repo else ""))
+                nome = _("Waytempo · Fase {n}").format(n=fase)
+                ferramentas.dbeaver(nome + (f" · {repo.split('/')[-1]}" if repo else ""))
             else:
                 ferramentas.abrir("dbeaver")
         elif fid == "navegador":
@@ -493,9 +502,12 @@ class Janela(Adw.ApplicationWindow):
         p = painel(10)
         pasta = self.servico.pasta_projeto(fid)
         extra = rotulo(
-            str(pasta).replace(str(Path.home()), "~") if pasta else "sem pasta de projeto", "minusculo", "sutil", "mono"
+            str(pasta).replace(str(Path.home()), "~") if pasta else _("sem pasta de projeto"),
+            "minusculo",
+            "sutil",
+            "mono",
         )
-        p.append(titulo_secao("Ferramentas desta fase", extra))
+        p.append(titulo_secao(_("Ferramentas desta fase"), extra))
         fb = Gtk.FlowBox(
             selection_mode=Gtk.SelectionMode.NONE,
             max_children_per_line=4,
@@ -521,7 +533,7 @@ class Janela(Adw.ApplicationWindow):
         if not pasta:
             p.append(
                 rotulo(
-                    "Vincule um repositório à fase (na Trilha, no chefão) para os comandos abrirem na pasta certa."
+                    _("Vincule um repositório à fase (na Trilha, no chefão) para os comandos abrirem na pasta certa.")
                     if self._jogo
                     else _(
                         "Vincule um repositório à fase (na Trilha, no projeto) para os comandos abrirem na pasta certa."
@@ -600,14 +612,16 @@ class Janela(Adw.ApplicationWindow):
         minutos = max(1, int(d["segundos"]) // 60)
         fim = datetime.fromisoformat(d["fim"]).astimezone().replace(tzinfo=None)
         t = self.servico.curriculo.topico(d.get("topico", ""))
-        nome = t.titulo if t else "estudo livre"
+        nome = t.titulo if t else _("estudo livre")
         a = Adw.AlertDialog(
-            heading="Sessão interrompida",
-            body=f"O app fechou no meio de um bloco: cerca de {minutos} min em {nome}, até {fim:%H:%M}. Registrar esse tempo?",
+            heading=_("Sessão interrompida"),
+            body=_(
+                "O app fechou no meio de um bloco: cerca de {min} min em {nome}, até {hora}. Registrar esse tempo?"
+            ).format(min=minutos, nome=nome, hora=f"{fim:%H:%M}"),
         )
-        a.add_response("nao", "Descartar")
-        a.add_response("ajustar", "Revisar antes")
-        a.add_response("sim", "Registrar")
+        a.add_response("nao", _("Descartar"))
+        a.add_response("ajustar", _("Revisar antes"))
+        a.add_response("sim", _("Registrar"))
         a.set_response_appearance("sim", Adw.ResponseAppearance.SUGGESTED)
         a.set_default_response("sim")
         a.set_close_response("nao")
@@ -616,7 +630,7 @@ class Janela(Adw.ApplicationWindow):
             if r == "sim":
                 ini = fim.astimezone() - timedelta(seconds=int(d["segundos"]))
                 self.servico.registrar_foco(ini, int(d["segundos"]), d.get("topico", ""), "manual")
-                self.mostrar_toast(f"{minutos} min registrados.")
+                self.mostrar_toast(_("{n} min registrados.").format(n=minutos))
             elif r == "ajustar":
                 DialogoTempo(self, d.get("topico", ""), minutos, fim).present(self)
 
@@ -649,7 +663,7 @@ class Janela(Adw.ApplicationWindow):
             if puxar and s.config["sync"]["ativo"]:
                 erro = git_estudos.puxar(estudos)
                 if erro:
-                    avisos.append(f"Sincronização: {erro}")
+                    avisos.append(_("Sincronização: {erro}").format(erro=erro))
             r = coleta.coletar(DIR_DADOS / "agenda.ics", janela, repos, usar_agenda)
             r.avisos = avisos + r.avisos
             if s.config["sync"]["backup_semanal"] and backup.precisa_semanal(s.config.pasta("backups"), s.hoje()):
@@ -657,7 +671,7 @@ class Janela(Adw.ApplicationWindow):
                     backup.criar(estudos, s.config.pasta("backups"), cfg)
                     backup.limpar_antigos(s.config.pasta("backups"), int(s.config["sync"]["manter_backups"]))
                 except Exception as ex:
-                    r.avisos.append(f"Backup semanal falhou: {ex}")
+                    r.avisos.append(_("Backup semanal falhou: {erro}").format(erro=ex))
             GLib.idle_add(fim, r)
 
         def fim(r):
@@ -667,7 +681,7 @@ class Janela(Adw.ApplicationWindow):
             for a in r.avisos:
                 self.mostrar_toast(a, 5)
             if novidades:
-                self.mostrar_toast("Novidades: " + ", ".join(novidades), 5)
+                self.mostrar_toast(_("Novidades: {lista}").format(lista=", ".join(novidades)), 5)
 
         threading.Thread(target=trabalho, daemon=True).start()
 
@@ -676,13 +690,13 @@ class Janela(Adw.ApplicationWindow):
         try:
             arq = backup.criar(s.pasta_estudos, s.config.pasta("backups"), s.config.arquivo)
             backup.limpar_antigos(s.config.pasta("backups"), int(s.config["sync"]["manter_backups"]))
-            self.mostrar_toast(f"Backup salvo: {arq.name}")
+            self.mostrar_toast(_("Backup salvo: {arquivo}").format(arquivo=arq.name))
         except Exception as ex:
-            self.mostrar_toast(f"Backup falhou: {ex}")
+            self.mostrar_toast(_("Backup falhou: {erro}").format(erro=ex))
 
     def importar_backup(self) -> None:
         d = Gtk.FileDialog(
-            title="Importar backup do Waytempo",
+            title=_("Importar backup do Waytempo"),
             initial_folder=Gio.File.new_for_path(str(self.servico.config.pasta("backups"))),
         )
         d.open(self, None, self._importar_escolhido)
@@ -694,13 +708,15 @@ class Janela(Adw.ApplicationWindow):
             return
         caminho = Path(f.get_path())
         a = Adw.AlertDialog(
-            heading="Importar backup?",
-            body="Juntar mantém tudo o que existe e acrescenta o que estiver no backup. Substituir troca o progresso pelo do backup "
-            "(o atual vai para a pasta Backups antes).",
+            heading=_("Importar backup?"),
+            body=_(
+                "Juntar mantém tudo o que existe e acrescenta o que estiver no backup. Substituir troca o progresso "
+                "pelo do backup (o atual vai para a pasta Backups antes)."
+            ),
         )
-        a.add_response("cancelar", "Cancelar")
-        a.add_response("substituir", "Substituir")
-        a.add_response("juntar", "Juntar")
+        a.add_response("cancelar", _("Cancelar"))
+        a.add_response("substituir", _("Substituir"))
+        a.add_response("juntar", _("Juntar"))
         a.set_response_appearance("substituir", Adw.ResponseAppearance.DESTRUCTIVE)
         a.set_response_appearance("juntar", Adw.ResponseAppearance.SUGGESTED)
         a.set_close_response("cancelar")
@@ -714,7 +730,7 @@ class Janela(Adw.ApplicationWindow):
             )
             s.registro.recarregar()
             s.mudou()
-            self.mostrar_toast(f"{n} arquivo(s) importado(s).")
+            self.mostrar_toast(ngettext("{n} arquivo importado.", "{n} arquivos importados.", n).format(n=n))
 
         a.connect("response", resp)
         a.present(self)
