@@ -10,11 +10,13 @@ from gi.repository import Adw, GLib, Gtk
 
 from ..config import RAIZ_APP
 from ..core import datas
+from ..core.catalogo import e_do_usuario
 from ..integracoes import ferramentas, git_estudos, github
 from ..integracoes.processo import tem
 from .assistente import nome_idioma
 from .comum import botao, confirmar, modo_jogo
 from .inicio import aviso_opcional
+from .rotas import GrupoIA
 
 SCRIPT_SETUP = RAIZ_APP / "scripts" / "setup-ambiente.sh"
 
@@ -50,6 +52,7 @@ class Preferencias(Adw.PreferencesDialog):
         self._linhas_rota: list[Gtk.Widget] = []
         self._montar_rota()
         p.add(self.g_rota)
+        p.add(GrupoIA(self.janela))
         g = Adw.PreferencesGroup(
             title="Meta diária por tipo de dia",
             description=" ".join(filter(None, [_("Em minutos."), aviso_opcional(self.servico.perfil)])),
@@ -159,6 +162,24 @@ class Preferencias(Adw.PreferencesDialog):
             fonte.add_suffix(Gtk.Image(icon_name="adw-external-link-symbolic"))
             fonte.connect("activated", lambda *_: ferramentas.abrir_url(o.fonte_url))
         linhas.append(fonte)
+        if e_do_usuario(cur.rota):
+            from .rotas import DialogoPreparar
+
+            prep = Adw.ActionRow(
+                use_markup=False,
+                title=_("Preparar rota"),
+                subtitle=_("Reorganiza a rota importada com o serviço configurado em IA (opcional)."),
+            )
+            prep.set_subtitle_lines(0)
+            b = botao(
+                _("Preparar…"),
+                ao_clicar=lambda: DialogoPreparar(
+                    self.janela, cur.rota, ao_aceitar=lambda _r: self._montar_rota()
+                ).present(self),
+            )
+            b.set_valign(Gtk.Align.CENTER)
+            prep.add_suffix(b)
+            linhas.append(prep)
         for linha in linhas:
             self.g_rota.add(linha)
         self._linhas_rota = linhas

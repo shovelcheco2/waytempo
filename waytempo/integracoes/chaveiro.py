@@ -10,7 +10,11 @@ _ESQUEMA = Secret.Schema.new(
     Secret.SchemaFlags.NONE,
     {"chave": Secret.SchemaAttributeType.STRING},
 )
-ROTULOS = {"agenda_ics": "Waytempo: endereço secreto da agenda", "exercism": "Waytempo: token do Exercism"}
+ROTULOS = {
+    "agenda_ics": "Waytempo: endereço secreto da agenda",
+    "exercism": "Waytempo: token do Exercism",
+    "ia": "Waytempo: chave do serviço de IA",
+}
 
 
 def ler(chave: str) -> str | None:

@@ -10,7 +10,7 @@ from gi.repository import Adw, Gtk
 from .. import config as mod_config
 from ..config import DIR_RECURSOS
 from ..core import datas
-from ..core.catalogo import ResumoRota, lingua, listar
+from ..core.catalogo import ResumoRota, lingua
 from ..core.escala import CICLOS, carregar_perfil, perfil_ciclo, perfil_de_dados, perfil_para_toml
 from ..core.ritmo import plano_ate, termino_no_ritmo
 from ..core.trilha import Curriculo, horas_restantes
@@ -25,21 +25,41 @@ def nome_idioma(idioma: str) -> str:
 
 def legenda_rota(r: ResumoRota) -> str:
     return " · ".join(
-        [
-            nome_idioma(r.idioma),
-            _("{h} horas").format(h=round(r.horas)),
-            _("{n} fases").format(n=r.fases),
-            r.licenca,
-        ]
+        filter(
+            None,
+            [
+                _("Importada") if r.do_usuario else nome_idioma(r.idioma),
+                _("{h} horas").format(h=round(r.horas)),
+                _("{n} fases").format(n=r.fases),
+                "" if r.do_usuario else r.licenca,
+            ],
+        )
     )
 
 
 class SeletorRota(Adw.PreferencesGroup):
-    def __init__(self, rotas: list[ResumoRota], atual: str = "", ao_escolher=None):
+    def __init__(self, rotas: list[ResumoRota], atual: str = "", ao_escolher=None, janela=None, fonte=None):
         super().__init__()
         self.ao_escolher = ao_escolher
+        self.janela = janela
+        self.fonte = fonte
         self.escolhida = ""
+        if janela and fonte:
+            importar = botao(_("Importar de um link…"), "flat", icone="list-add-symbolic", ao_clicar=self._importar)
+            importar.set_valign(Gtk.Align.CENTER)
+            self.set_header_suffix(importar)
         self.listar(rotas, atual)
+
+    def _importar(self) -> None:
+        from .rotas import DialogoImportar
+
+        DialogoImportar(self.janela, ao_gravar=self.recarregar).present(self.janela)
+
+    def recarregar(self, rid: str = "") -> None:
+        alvo = rid or self.escolhida
+        if alvo not in {r.id for r in self.fonte()}:
+            alvo = self.janela.servico.curriculo.rota
+        self.listar(self.fonte(), alvo)
 
     def listar(self, rotas: list[ResumoRota], atual: str = "") -> None:
         for linha in getattr(self, "_linhas", []):
@@ -68,6 +88,10 @@ class SeletorRota(Adw.PreferencesGroup):
                 info.add_css_class("flat")
                 info.get_popover().get_child().set_max_width_chars(48)
                 linha.add_suffix(info)
+            if r.do_usuario and self.janela:
+                from .rotas import menu_rota_usuario
+
+                linha.add_suffix(menu_rota_usuario(self.janela, r.id, r.nome, self.recarregar))
             check.connect("toggled", self._marcou, r.id)
             if r.id == atual:
                 check.set_active(True)
@@ -156,14 +180,21 @@ class Assistente(Adw.Dialog):
             self.seletor.listar(self._catalogo(), self.seletor.escolhida or self.rota)
 
     def _catalogo(self) -> list[ResumoRota]:
-        return listar(DIR_RECURSOS / "rotas", self.idioma)
+        self._horas_rota.clear()
+        return self.servico.catalogo(self.idioma)
 
     def _passo_rota(self) -> Gtk.Widget:
         p = self._pagina(
             _("Escolha uma rota"),
             _("Cada rota é um currículo aberto, dividido em fases. O progresso de cada uma fica guardado."),
         )
-        self.seletor = SeletorRota(self._catalogo(), self.rota, ao_escolher=lambda rid: self._mostrar())
+        self.seletor = SeletorRota(
+            self._catalogo(),
+            self.rota,
+            ao_escolher=lambda rid: self._mostrar(),
+            janela=self.janela,
+            fonte=self._catalogo,
+        )
         p.append(self.seletor)
         return p
 
@@ -312,7 +343,7 @@ class Assistente(Adw.Dialog):
             cur = (
                 self.servico.curriculo
                 if rid == self.servico.curriculo.rota
-                else Curriculo.carregar(DIR_RECURSOS / "rotas" / rid)
+                else Curriculo.carregar(self.servico.pasta_rota(rid))
             )
             self._horas_rota[rid] = horas_restantes(cur, self.servico.estado.concluidos_set())
         return self._horas_rota[rid]
@@ -542,7 +573,11 @@ class DialogoRota(Adw.Dialog):
         )
         atual = servico.curriculo.rota
         self.seletor = SeletorRota(
-            servico.catalogo(), atual, ao_escolher=lambda rid: self.trocar.set_sensitive(rid != atual)
+            servico.catalogo(),
+            atual,
+            ao_escolher=lambda rid: self.trocar.set_sensitive(rid != atual),
+            janela=janela,
+            fonte=servico.catalogo,
         )
         corpo.append(self.seletor)
         sw = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)

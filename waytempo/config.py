@@ -79,6 +79,7 @@ PADRAO = {
         "dias_sem_commit": 3,
     },
     "sync": {"ativo": False, "backup_semanal": True, "manter_backups": 8},
+    "ia": {"servico": "", "base": "", "modelo": ""},
     "ferramentas": {"ordem": ["vscode", "terminal", "dbeaver", "bruno", "obsidian", "navegador"], "extras": []},
     "atalhos": {
         "sessao": "<Ctrl>Return",

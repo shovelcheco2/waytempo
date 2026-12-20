@@ -138,3 +138,25 @@ def test_baixar_recusa_grande_html_e_404(servidor):
         baixar.texto(servidor.base + "/nada.md")
     with pytest.raises(ValueError, match="http"):
         baixar.texto("file:///etc/hostname")
+
+
+def test_configuracao_le_a_chave_so_quando_precisa(tmp_path):
+    from waytempo.config import Config
+    from waytempo.ui.rotas import configuracao_ia, ia_configurada
+
+    cfg = Config(tmp_path / "config.toml")
+    assert not ia_configurada(cfg)
+    lidas = []
+
+    def ler(k):
+        lidas.append(k)
+        return "segredo"
+
+    cfg.definir("ia", "servico", "ollama")
+    cfg.definir("ia", "base", "http://localhost:11434/v1")
+    cfg.definir("ia", "modelo", "llama")
+    assert ia_configurada(cfg)
+    assert configuracao_ia(cfg, ler) == ("http://localhost:11434/v1", "llama", "") and not lidas
+    cfg.definir("ia", "servico", "openai")
+    assert configuracao_ia(cfg, ler)[2] == "segredo" and lidas == ["ia"]
+    assert "segredo" not in (tmp_path / "config.toml").read_text(encoding="utf-8")
