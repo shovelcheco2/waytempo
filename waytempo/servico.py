@@ -4,6 +4,7 @@ import re
 import uuid
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
+from gettext import gettext as _
 from pathlib import Path
 
 from .config import ARQ_ESCALA, DIR_DADOS, DIR_RECURSOS, Config
@@ -210,6 +211,15 @@ class Servico:
         if preco > self.estado.moedas:
             return f"Faltam {preco - self.estado.moedas} moedas."
         self.evento("cosmetico", {"item": item, "preco": preco})
+        return None
+
+    def liberar_dia(self, dia: date, livre: bool = True) -> str | None:
+        if dia < self.hoje():
+            return _("Só dá para mudar hoje ou dias futuros.")
+        dm = self.estado.planejador.dia(dia)
+        if livre and (dm.meta <= 0 or "dia_livre" in dm.itens):
+            return _("Esse dia já não tem meta.")
+        self.evento("dia_livre", {"data": dia.isoformat(), "livre": livre})
         return None
 
     def ajustar_dia(self, dia: date, tipo: str | None) -> None:

@@ -14,6 +14,7 @@ class Compra:
     data: date
     preco: int
     para: date | None = None
+    gratis: bool = False
 
 
 @dataclass
@@ -181,7 +182,7 @@ class Planejador:
 
     def dias_livres_na_semana(self, d: date) -> int:
         ini = inicio_semana(d)
-        return sum(1 for c in self.compras if c.item == "dia_livre" and inicio_semana(c.data) == ini)
+        return sum(1 for c in self.compras if c.item == "dia_livre" and not c.gratis and inicio_semana(c.data) == ini)
 
     def preco(self, item: str, d: date) -> int:
         if item == "trocar_dia":

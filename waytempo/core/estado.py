@@ -232,6 +232,12 @@ class Estado:
         )
         self.gasto += int(d["preco"])
 
+    def _ev_dia_livre(self, ev, _):
+        d = date.fromisoformat(ev.dados["data"])
+        self.compras[:] = [c for c in self.compras if not (c.gratis and c.data == d)]
+        if ev.dados.get("livre", True):
+            self.compras.append(Compra("dia_livre", d, 0, gratis=True))
+
     def _ev_cosmetico(self, ev, _):
         if ev.dados["item"] not in self.cosmeticos:
             self.cosmeticos.append(ev.dados["item"])
@@ -426,7 +432,7 @@ class Estado:
             "revisoes_seguidas": _maior_sequencia(self.revisoes_zeradas),
             "certificados": len(self.certificados),
             "nivel": self.nivel,
-            "dias_livres": sum(1 for c in self.compras if c.item == "dia_livre"),
+            "dias_livres": sum(1 for c in self.compras if c.item == "dia_livre" and not c.gratis),
             "geral": self.progresso_geral(),
         }
         for f in self.curriculo.fases:

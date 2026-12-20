@@ -101,6 +101,25 @@ def test_compra_desconta_moedas_e_recusa_sem_saldo(servico):
     assert servico.estado.planejador.dia(date(2027, 3, 18)).meta == 30
 
 
+def test_dia_livre_sem_custo_zera_meta_e_nao_gasta_moedas(servico):
+    assert servico.estado.planejador.dia(date(2027, 3, 20)).meta > 0
+    moedas = servico.estado.moedas
+    assert servico.liberar_dia(date(2027, 3, 20)) is None
+    e = servico.estado
+    dm = e.planejador.dia(date(2027, 3, 20))
+    assert dm.meta == 0 and "dia_livre" in dm.itens
+    assert e.moedas == moedas
+    assert e.planejador.dias_livres_na_semana(date(2027, 3, 20)) == 0
+    assert servico.liberar_dia(date(2027, 3, 20)) is not None
+    assert servico.liberar_dia(date(2027, 3, 20), False) is None
+    assert servico.estado.planejador.dia(date(2027, 3, 20)).meta > 0
+
+
+def test_dia_livre_sem_custo_recusa_passado(servico):
+    assert servico.liberar_dia(date(2027, 3, 15)) is not None
+    assert servico.estado.planejador.dia(HOJE).meta >= 0
+
+
 def test_anotacao_so_da_xp_com_texto_proprio(servico):
     t = servico.curriculo.topico("sinapse-dev/git-1")
     modelo = servico.modelo_anotacao(t)
