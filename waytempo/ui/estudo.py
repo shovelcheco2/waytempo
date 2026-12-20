@@ -214,7 +214,7 @@ class PaginaEstudo(Gtk.Box):
             lista = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
             lista.add_css_class("boxed-list")
             for l in t.links:
-                row = Adw.ActionRow(title=l.titulo, subtitle=l.url.split("/")[2], activatable=True)
+                row = Adw.ActionRow(use_markup=False, title=l.titulo, subtitle=l.url.split("/")[2], activatable=True)
                 row.add_suffix(Gtk.Image(icon_name="adw-external-link-symbolic"))
                 row.connect("activated", lambda _r, u=l.url: ferramentas.abrir_url(u))
                 lista.append(row)
@@ -560,7 +560,7 @@ class DialogoAjuste(Adw.Dialog):
             "Se o cronômetro perdeu tempo, aumente o total; a diferença entra como tempo registrado à mão. "
             "Para tirar tempo, apague o bloco na tela Foco." + extra
         )
-        g.add(Adw.ActionRow(title="Tópico", subtitle=t.titulo))
+        g.add(Adw.ActionRow(use_markup=False, title="Tópico", subtitle=t.titulo))
         self.minutos = Adw.SpinRow.new_with_range(self.registrado, self.registrado + 600, 5)
         self.minutos.set_title("Estudado hoje nesta aula (min)")
         self.minutos.set_value(self.registrado)

@@ -85,6 +85,7 @@ class PaginaRevisao(Gtk.Box):
             lista.add_css_class("boxed-list")
             for c in sorted(e.baralho.cartoes.values(), key=lambda c: c.vence)[:200]:
                 row = Adw.ActionRow(
+                    use_markup=False,
                     title=c.frente[:120],
                     subtitle=f"vence em {intervalo_legivel(e.agora, c.vence)}" if c.vence > e.agora else "para hoje",
                 )

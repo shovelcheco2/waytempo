@@ -409,10 +409,12 @@ class DialogoDia(Adw.Dialog):
         info = Adw.PreferencesGroup()
         info.add(
             Adw.ActionRow(
-                title=nome_tipo(e.escala, dm.dia.tipo), subtitle=f"{dm.dia.codigo} · {dm.dia.detalhe or '—'} · {origem}"
+                use_markup=False,
+                title=nome_tipo(e.escala, dm.dia.tipo),
+                subtitle=f"{dm.dia.codigo} · {dm.dia.detalhe or '—'} · {origem}",
             )
         )
-        r = Adw.ActionRow(title="Meta", subtitle=STATUS.get(dm.status, ""))
+        r = Adw.ActionRow(use_markup=False, title="Meta", subtitle=STATUS.get(dm.status, ""))
         r.add_suffix(rotulo(f"{dm.feito} / {dm.meta} min" if dm.meta else f"{dm.feito} min · sem meta", "numero"))
         info.add(r)
         self.corpo.append(info)
@@ -432,7 +434,7 @@ class DialogoDia(Adw.Dialog):
                 ),
                 ("meia_meta", "Meia meta", "Corta a meta do dia pela metade."),
             ):
-                row = Adw.ActionRow(title=titulo, subtitle=sub)
+                row = Adw.ActionRow(use_markup=False, title=titulo, subtitle=sub)
                 erro = p.pode_comprar(item, d)
                 preco = p.preco(item, d) if dm.meta_base else 0
                 b = botao(f"{preco} moedas", "pill")
@@ -487,11 +489,13 @@ class DialogoDia(Adw.Dialog):
     def _dia_livre(self, dm, gratis: bool) -> Gtk.Widget:
         g = Adw.PreferencesGroup(title=_("Dia livre"))
         if gratis:
-            row = Adw.ActionRow(title=_("Dia livre"), subtitle=_("A meta deste dia está zerada."))
+            row = Adw.ActionRow(use_markup=False, title=_("Dia livre"), subtitle=_("A meta deste dia está zerada."))
             b = botao(_("Desfazer"), "flat")
             b.connect("clicked", lambda *_: self._liberar(False))
         else:
-            row = Adw.ActionRow(title=_("Tirar o dia livre"), subtitle=_("Zera a meta do dia, sem custo."))
+            row = Adw.ActionRow(
+                use_markup=False, title=_("Tirar o dia livre"), subtitle=_("Zera a meta do dia, sem custo.")
+            )
             b = botao(_("Liberar"), "pill")
             erro = None if dm.meta > 0 and "dia_livre" not in dm.itens else _("Esse dia já não tem meta.")
             b.set_sensitive(erro is None)

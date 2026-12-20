@@ -125,7 +125,9 @@ class PaginaFoco(Gtk.Box):
             ini = datetime.fromisoformat(ev.dados["inicio"]).astimezone()
             t = s.curriculo.topico(ev.dados.get("topico", ""))
             manual = " · registrado à mão" if ev.dados.get("tipo") == "manual" else ""
-            row = Adw.ActionRow(title=t.titulo if t else "Estudo livre", subtitle=ini.strftime("%H:%M") + manual)
+            row = Adw.ActionRow(
+                use_markup=False, title=t.titulo if t else "Estudo livre", subtitle=ini.strftime("%H:%M") + manual
+            )
             row.add_suffix(rotulo(duracao(int(ev.dados["segundos"]) // 60), "numero"))
             apagar = botao("", "flat", icone="user-trash-symbolic", dica="Apagar este bloco")
             apagar.set_valign(Gtk.Align.CENTER)

@@ -129,7 +129,9 @@ class BoasVindas(Adw.Dialog):
         g = Adw.PreferencesGroup()
         self.inicio = Adw.EntryRow(title="Início da trilha (dd/mm/aaaa)", text=datas.br(self.servico.config.inicio))
         g.add(self.inicio)
-        r = Adw.ActionRow(title=_("Agenda"), subtitle=_("Opcional: lê exceções da escala de uma agenda iCal"))
+        r = Adw.ActionRow(
+            use_markup=False, title=_("Agenda"), subtitle=_("Opcional: lê exceções da escala de uma agenda iCal")
+        )
         b = botao("Configurar", "flat", ao_clicar=self.janela.configurar_agenda)
         b.set_valign(Gtk.Align.CENTER)
         r.add_suffix(b)

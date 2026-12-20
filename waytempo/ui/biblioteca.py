@@ -47,7 +47,7 @@ class PaginaBiblioteca(Gtk.Box):
         for t in s.curriculo.topicos():
             for d in t.downloads:
                 destino = s.material(t, d.arquivo)
-                row = Adw.ActionRow(title=d.titulo, subtitle=f"Fase {t.fase} · {d.licenca}")
+                row = Adw.ActionRow(use_markup=False, title=d.titulo, subtitle=f"Fase {t.fase} · {d.licenca}")
                 if destino.exists():
                     b = botao("Abrir", "flat", ao_clicar=lambda p=destino: ferramentas.abrir_url(p.as_uri()))
                 else:
@@ -63,12 +63,16 @@ class PaginaBiblioteca(Gtk.Box):
         if not e.certificados:
             g.add(
                 Adw.ActionRow(
-                    title="Nenhum certificado ainda", subtitle=_("Adicione os certificados dos cursos que concluir.")
+                    use_markup=False,
+                    title="Nenhum certificado ainda",
+                    subtitle=_("Adicione os certificados dos cursos que concluir."),
                 )
             )
         for c in e.certificados:
             row = Adw.ActionRow(
-                title=c["nome"], subtitle=f"{c.get('emissor', '')} · {datas.br(date.fromisoformat(c['data']))}"
+                use_markup=False,
+                title=c["nome"],
+                subtitle=f"{c.get('emissor', '')} · {datas.br(date.fromisoformat(c['data']))}",
             )
             if c.get("arquivo"):
                 b = Gtk.Button(
@@ -144,7 +148,7 @@ class DialogoCertificado(Adw.Dialog):
         self.nome = Adw.EntryRow(title="Nome do curso")
         self.emissor = Adw.EntryRow(title="Emissor")
         self.data = Adw.EntryRow(title="Data (dd/mm/aaaa)", text=datas.br(date.today()))
-        self.r_arq = Adw.ActionRow(title="Arquivo", subtitle="PDF ou imagem")
+        self.r_arq = Adw.ActionRow(use_markup=False, title="Arquivo", subtitle="PDF ou imagem")
         self.r_arq.add_suffix(botao("Escolher", "flat", ao_clicar=self._escolher))
         for w in (self.nome, self.emissor, self.data, self.r_arq):
             g.add(w)

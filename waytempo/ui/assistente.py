@@ -52,7 +52,7 @@ class SeletorRota(Adw.PreferencesGroup):
             if grupo:
                 check.set_group(grupo)
             grupo = grupo or check
-            linha = Adw.ActionRow(title=r.nome, subtitle=legenda_rota(r), activatable_widget=check)
+            linha = Adw.ActionRow(use_markup=False, title=r.nome, subtitle=legenda_rota(r), activatable_widget=check)
             linha.set_subtitle_lines(2)
             linha.add_prefix(check)
             texto = "\n\n".join(filter(None, [r.descricao, r.atribuicao]))
@@ -143,7 +143,7 @@ class Assistente(Adw.Dialog):
             if grupo:
                 check.set_group(grupo)
             grupo = grupo or check
-            linha = Adw.ActionRow(title=nome, activatable_widget=check)
+            linha = Adw.ActionRow(use_markup=False, title=nome, activatable_widget=check)
             linha.add_prefix(check)
             check.connect("toggled", self._trocou_idioma, cod)
             g.add(linha)
@@ -184,7 +184,7 @@ class Assistente(Adw.Dialog):
             if grupo:
                 check.set_group(grupo)
             grupo = grupo or check
-            linha = Adw.ActionRow(title=titulo, subtitle=sub, activatable_widget=check)
+            linha = Adw.ActionRow(use_markup=False, title=titulo, subtitle=sub, activatable_widget=check)
             linha.add_prefix(check)
             check.connect("toggled", lambda c, cod=cod: c.get_active() and self._trocou_rotina(cod))
             g.add(linha)
@@ -283,14 +283,16 @@ class Assistente(Adw.Dialog):
         prazo = self.servico.config.prazo
         self.com_prazo = Gtk.CheckButton(valign=Gtk.Align.CENTER, active=prazo is not None)
         self.no_ritmo = Gtk.CheckButton(valign=Gtk.Align.CENTER, group=self.com_prazo, active=prazo is None)
-        linha = Adw.ActionRow(title=_("Até uma data"), activatable_widget=self.com_prazo)
+        linha = Adw.ActionRow(use_markup=False, title=_("Até uma data"), activatable_widget=self.com_prazo)
         linha.add_prefix(self.com_prazo)
         g.add(linha)
         self.prazo = Adw.EntryRow(
             title=_("Até quando quer terminar? (dd/mm/aaaa)"), text=datas.br(prazo) if prazo else ""
         )
         g.add(self.prazo)
-        linha = Adw.ActionRow(title=_("No meu ritmo"), subtitle=_("Sem prazo"), activatable_widget=self.no_ritmo)
+        linha = Adw.ActionRow(
+            use_markup=False, title=_("No meu ritmo"), subtitle=_("Sem prazo"), activatable_widget=self.no_ritmo
+        )
         linha.add_prefix(self.no_ritmo)
         g.add(linha)
         p.append(g)
@@ -409,7 +411,7 @@ class Assistente(Adw.Dialog):
         ]
         self._linhas_resumo = []
         for titulo, valor in itens:
-            linha = Adw.ActionRow(title=titulo, subtitle=valor)
+            linha = Adw.ActionRow(use_markup=False, title=titulo, subtitle=valor)
             linha.add_css_class("property")
             self.g_resumo.add(linha)
             self._linhas_resumo.append(linha)

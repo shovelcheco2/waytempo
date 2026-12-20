@@ -85,7 +85,9 @@ class Preferencias(Adw.PreferencesDialog):
                 "Carnaval e Corpus Christi", "Pontos facultativos também viram folga", "escala", "facultativos"
             )
         )
-        r = Adw.ActionRow(title=_("Agenda"), subtitle=_("Endereço secreto iCal, guardado no chaveiro"))
+        r = Adw.ActionRow(
+            use_markup=False, title=_("Agenda"), subtitle=_("Endereço secreto iCal, guardado no chaveiro")
+        )
         b = botao("Configurar", "flat", ao_clicar=self.janela.configurar_agenda)
         b.set_valign(Gtk.Align.CENTER)
         r.add_suffix(b)
@@ -138,15 +140,17 @@ class Preferencias(Adw.PreferencesDialog):
             self.g_rota.remove(linha)
         cur = self.servico.curriculo
         o = cur.origem
-        r = Adw.ActionRow(title=cur.nome, subtitle=cur.descricao)
+        r = Adw.ActionRow(use_markup=False, title=cur.nome, subtitle=cur.descricao)
         r.set_subtitle_lines(3)
         b = botao(_("Trocar rota"), "flat", ao_clicar=self._trocar_rota)
         b.set_valign(Gtk.Align.CENTER)
         r.add_suffix(b)
-        idioma = Adw.ActionRow(title=_("Idioma e licença"), subtitle=f"{nome_idioma(o.idioma)} · {o.licenca}")
+        idioma = Adw.ActionRow(
+            use_markup=False, title=_("Idioma e licença"), subtitle=f"{nome_idioma(o.idioma)} · {o.licenca}"
+        )
         idioma.add_css_class("property")
         linhas = [r, idioma]
-        fonte = Adw.ActionRow(title=_("Origem"), subtitle=o.atribuicao)
+        fonte = Adw.ActionRow(use_markup=False, title=_("Origem"), subtitle=o.atribuicao)
         fonte.add_css_class("property")
         fonte.set_subtitle_lines(0)
         if o.fonte_url:
@@ -200,7 +204,7 @@ class Preferencias(Adw.PreferencesDialog):
             ("backups", "Backups"),
             ("projetos", "Projetos da trilha"),
         ):
-            r = Adw.ActionRow(title=nome, subtitle=str(self.cfg.pasta(chave)), activatable=True)
+            r = Adw.ActionRow(use_markup=False, title=nome, subtitle=str(self.cfg.pasta(chave)), activatable=True)
             r.add_suffix(Gtk.Image(icon_name="folder-open-symbolic"))
             r.connect("activated", lambda _r, c=chave: ferramentas.abrir_url(self.cfg.pasta(c).as_uri()))
             g.add(r)
@@ -219,10 +223,12 @@ class Preferencias(Adw.PreferencesDialog):
             g.add(self._switch(_("Sincronizar"), _("Puxa ao abrir, envia ao fechar"), "sync", "ativo"))
         estudos = self.servico.pasta_estudos
         if git_estudos.tem_remoto(estudos):
-            g.add(Adw.ActionRow(title=_("Repositório"), subtitle=_("configurado")))
+            g.add(Adw.ActionRow(use_markup=False, title=_("Repositório"), subtitle=_("configurado")))
         elif tem_git:
             r = Adw.ActionRow(
-                title=_("Criar repositório privado “estudos”"), subtitle=_("No GitHub, pela sua conta do gh")
+                use_markup=False,
+                title=_("Criar repositório privado “estudos”"),
+                subtitle=_("No GitHub, pela sua conta do gh"),
             )
             b = botao(_("Criar"), "flat", ao_clicar=self._criar_repo)
             b.set_valign(Gtk.Align.CENTER)
@@ -299,7 +305,7 @@ class Preferencias(Adw.PreferencesDialog):
 
         def pronto(out):
             for nome, v, item in out:
-                r = Adw.ActionRow(title=nome, subtitle=v or "não encontrado")
+                r = Adw.ActionRow(use_markup=False, title=nome, subtitle=v or "não encontrado")
                 if not v:
                     b = botao("Instalar", "flat", ao_clicar=lambda it=item: ferramentas.instalar(it, SCRIPT_SETUP))
                     b.set_valign(Gtk.Align.CENTER)
@@ -316,6 +322,10 @@ class Preferencias(Adw.PreferencesDialog):
         )
         for acao, teclas in self.cfg["atalhos"].items():
             ok, chave, mods = Gtk.accelerator_parse(teclas)
-            g2.add(Adw.ActionRow(title=acao, subtitle=Gtk.accelerator_get_label(chave, mods) if ok else teclas))
+            g2.add(
+                Adw.ActionRow(
+                    use_markup=False, title=acao, subtitle=Gtk.accelerator_get_label(chave, mods) if ok else teclas
+                )
+            )
         p.add(g2)
         return p

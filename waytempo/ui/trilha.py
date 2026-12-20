@@ -113,7 +113,9 @@ class PaginaTrilha(Gtk.Box):
         nomes = {tr.id: tr.nome for tr in fase.trilhas}
         for i, t in enumerate(fase.ordem(), 1):
             feito = t.id in concl
-            row = Adw.ActionRow(title=t.titulo, subtitle=f"{nomes[t.trilha]} · {t.horas:g} h", activatable=True)
+            row = Adw.ActionRow(
+                use_markup=False, title=t.titulo, subtitle=f"{nomes[t.trilha]} · {t.horas:g} h", activatable=True
+            )
             num = rotulo(f"{i:02d}", "numero", "sutil", valign=Gtk.Align.CENTER)
             row.add_prefix(num)
             bol = Gtk.Box(valign=Gtk.Align.CENTER)
@@ -161,7 +163,7 @@ class PaginaTrilha(Gtk.Box):
                 )
             )
             for l in fase.opcionais:
-                linha = Adw.ActionRow(title=l.titulo, subtitle=l.nota, activatable=True)
+                linha = Adw.ActionRow(use_markup=False, title=l.titulo, subtitle=l.nota, activatable=True)
                 linha.set_subtitle_lines(0)
                 linha.add_suffix(Gtk.Image(icon_name="adw-external-link-symbolic"))
                 linha.connect("activated", lambda _r, u=l.url: ferramentas.abrir_url(u))
@@ -250,7 +252,7 @@ class PaginaTrilha(Gtk.Box):
         lista.add_css_class("boxed-list")
         repo = e.repos.get(fase.id)
         for r in fase.chefao.requisitos:
-            linha = Adw.ActionRow(title=r.titulo)
+            linha = Adw.ActionRow(use_markup=False, title=r.titulo)
             partes = [f"−{r.peso} de vida"] if jogo else []
             if r.auto:
                 partes.append("confere sozinho" + (f" em {repo}" if repo else " quando houver repositório vinculado"))
@@ -345,7 +347,7 @@ class DialogoTopico(Adw.Dialog):
             self.corpo.append(self._grupo("Material", t.links))
         if trilha.ambiente:
             g = Adw.PreferencesGroup(title="Onde programar", description=trilha.ambiente.nota)
-            row = Adw.ActionRow(title=f"Abrir o {trilha.ambiente.titulo}", activatable=True)
+            row = Adw.ActionRow(use_markup=False, title=f"Abrir o {trilha.ambiente.titulo}", activatable=True)
             row.add_prefix(Gtk.Image(icon_name="utilities-terminal-symbolic"))
             row.add_suffix(Gtk.Image(icon_name="adw-external-link-symbolic"))
             row.connect("activated", lambda *_: ferramentas.abrir_url(trilha.ambiente.url))
@@ -356,7 +358,7 @@ class DialogoTopico(Adw.Dialog):
                 title="Travou?",
                 description="Empacar faz parte. Pergunte a quem já passou por isso, mostrando o que tentou.",
             )
-            row = Adw.ActionRow(title=f"Pedir ajuda: {trilha.ajuda.titulo}", activatable=True)
+            row = Adw.ActionRow(use_markup=False, title=f"Pedir ajuda: {trilha.ajuda.titulo}", activatable=True)
             row.add_prefix(Gtk.Image(icon_name="help-faq-symbolic"))
             row.add_suffix(Gtk.Image(icon_name="adw-external-link-symbolic"))
             row.connect("activated", lambda *_: ferramentas.abrir_url(trilha.ajuda.url))
@@ -368,7 +370,9 @@ class DialogoTopico(Adw.Dialog):
             g = Adw.PreferencesGroup(title="Downloads gratuitos")
             for d in t.downloads:
                 destino = s.material(t, d.arquivo)
-                row = Adw.ActionRow(title=d.titulo, subtitle=f"Licença {d.licenca}" if d.licenca else "")
+                row = Adw.ActionRow(
+                    use_markup=False, title=d.titulo, subtitle=f"Licença {d.licenca}" if d.licenca else ""
+                )
                 if destino.exists():
                     row.add_suffix(self._botao_abrir(destino))
                 else:
@@ -387,7 +391,7 @@ class DialogoTopico(Adw.Dialog):
                 else _("Evidência (link do commit, print, gist) é opcional."),
             )
             for ex in t.exercicios:
-                row = Adw.ActionRow(title=ex.titulo)
+                row = Adw.ActionRow(use_markup=False, title=ex.titulo)
                 feito_ex = ex.id in e.exercicios
                 if feito_ex and e.exercicios[ex.id].evidencia:
                     row.set_subtitle("feito · com evidência")
@@ -455,7 +459,9 @@ class DialogoTopico(Adw.Dialog):
     def _grupo(self, titulo, links) -> Gtk.Widget:
         g = Adw.PreferencesGroup(title=titulo)
         for l in links:
-            row = Adw.ActionRow(title=l.titulo, subtitle=l.url.split("//", 1)[-1].split("/", 1)[0], activatable=True)
+            row = Adw.ActionRow(
+                use_markup=False, title=l.titulo, subtitle=l.url.split("//", 1)[-1].split("/", 1)[0], activatable=True
+            )
             row.add_suffix(Gtk.Image(icon_name="adw-external-link-symbolic"))
             row.connect("activated", lambda _r, u=l.url: ferramentas.abrir_url(u))
             g.add(row)

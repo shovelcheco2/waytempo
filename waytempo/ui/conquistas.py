@@ -119,7 +119,7 @@ class PaginaLoja(Gtk.Box):
             if dm.dia.detalhe:
                 partes.append(dm.dia.detalhe)
             sub = " · ".join(partes) + f" · meta {dm.meta} min"
-            row = Adw.ActionRow(title=titulo, subtitle=sub)
+            row = Adw.ActionRow(use_markup=False, title=titulo, subtitle=sub)
             if "dia_livre" in dm.itens:
                 row.add_suffix(rotulo("livre", "sucesso", "numero"))
             else:
@@ -151,7 +151,7 @@ class PaginaLoja(Gtk.Box):
                 f"A cada {regras.DIAS_POR_CONGELAMENTO} dias cumpridos você ganha um, até {regras.MAX_CONGELAMENTOS}. Ele protege a sequência sozinho.",
             ),
         ):
-            regras_g.add(Adw.ActionRow(title=t, subtitle=sub))
+            regras_g.add(Adw.ActionRow(use_markup=False, title=t, subtitle=sub))
         self.corpo.append(regras_g)
 
         compras = [c for c in e.compras if not c.gratis]
@@ -160,8 +160,9 @@ class PaginaLoja(Gtk.Box):
             nomes = {"dia_livre": "Dia livre", "meia_meta": "Meia meta", "trocar_dia": "Troca de dia"}
             for c in reversed(compras[-20:]):
                 row = Adw.ActionRow(
+                    use_markup=False,
                     title=f"{nomes.get(c.item, c.item)} · {data_curta(c.data)}"
-                    + (f" → {data_curta(c.para)}" if c.para else "")
+                    + (f" → {data_curta(c.para)}" if c.para else ""),
                 )
                 row.add_suffix(rotulo(f"−{c.preco}", "numero", "sutil"))
                 h.add(row)

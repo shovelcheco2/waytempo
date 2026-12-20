@@ -282,7 +282,7 @@ class PaginaInicio(Gtk.Box):
             "repo": ("Preferências", self.janela.preferencias),
         }
         for titulo, ok, chave in passos:
-            row = Adw.ActionRow(title=titulo)
+            row = Adw.ActionRow(use_markup=False, title=titulo)
             icone = Gtk.Image(icon_name="object-select-symbolic" if ok else "radio-symbolic")
             if ok:
                 icone.add_css_class("sucesso")
