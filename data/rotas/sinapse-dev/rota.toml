@@ -1,5 +1,5 @@
 id = "sinapse-dev"
-nome = "Desenvolvimento web (Sinapse)"
+nome = "Desenvolvimento web"
 descricao = "Desenvolvimento web do zero ao deploy: fundamentos, JavaScript e TypeScript, back-end, front-end, nuvem e Go, com um projeto por fase."
 pasta = ""
 idioma = "pt-BR"
