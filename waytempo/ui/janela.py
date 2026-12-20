@@ -248,6 +248,7 @@ class Janela(Adw.ApplicationWindow):
             return False
         self.ir("inicio")
         self.paginas["estudo"].t = None
+        self.sessao.topico = ""
         self.servico.trocar_rota(rid)
         antiga = self.paginas["trilha"]
         nova = PaginaTrilha(self)

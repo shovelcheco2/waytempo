@@ -3,6 +3,7 @@ from __future__ import annotations
 import tomllib
 from datetime import date
 from gettext import gettext as _
+from gettext import ngettext
 
 from gi.repository import Adw, Gtk
 
@@ -346,9 +347,11 @@ class Assistente(Adw.Dialog):
                     partes.append(_("Até lá não há nenhum dia com meta de estudo."))
                 else:
                     partes.append(
-                        _("São {dias} dias com meta até lá: precisa de {min} por dia de estudo.").format(
-                            dias=plano.dias_com_meta, min=duracao(plano.minutos_por_dia)
-                        )
+                        ngettext(
+                            "É {dias} dia com meta até lá: precisa de {min} nesse dia.",
+                            "São {dias} dias com meta até lá: precisa de {min} por dia de estudo.",
+                            plano.dias_com_meta,
+                        ).format(dias=plano.dias_com_meta, min=duracao(plano.minutos_por_dia))
                     )
                     if plano.minutos_do_perfil < horas * 60:
                         partes.append(_("Isso passa das metas que você definiu; aumente as metas ou o prazo."))
@@ -420,8 +423,12 @@ class Assistente(Adw.Dialog):
         if nome == "prazo":
             if self._data_inicio() is None:
                 return _("Digite a data de início no formato dd/mm/aaaa.")
-            if self.com_prazo.get_active() and self._data_prazo() is None:
-                return _("Digite o prazo no formato dd/mm/aaaa ou escolha No meu ritmo.")
+            if self.com_prazo.get_active():
+                prazo = self._data_prazo()
+                if prazo is None:
+                    return _("Digite o prazo no formato dd/mm/aaaa ou escolha No meu ritmo.")
+                if prazo < date.today():
+                    return _("O prazo já passou. Escolha uma data a partir de hoje.")
         return ""
 
     def _ir(self, passo: int) -> None:
@@ -474,6 +481,9 @@ class Assistente(Adw.Dialog):
         return atual == self._perfil()
 
     def _gravar(self) -> None:
+        if self.janela.sessao.ativa:
+            self.janela.mostrar_toast(_("Termine a sessão antes de começar a rota."))
+            return
         cfg = self.servico.config
         g = cfg.dados["geral"]
         g["idioma"] = self.idioma
@@ -483,8 +493,8 @@ class Assistente(Adw.Dialog):
         g["boas_vindas"] = True
         if self.rotina == "fixa":
             perfil = self._perfil()
-            for t in perfil.tipos:
-                cfg.dados["metas"].pop(t.id, None)
+            for tid in self.spins:
+                cfg.dados["metas"].pop(tid, None)
             arq = mod_config.ARQ_ESCALA
             arq.parent.mkdir(parents=True, exist_ok=True)
             tmp = arq.with_suffix(".tmp")

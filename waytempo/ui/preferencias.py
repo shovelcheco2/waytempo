@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import subprocess
 import threading
+from datetime import date
 from gettext import gettext as _
 
 from gi.repository import Adw, GLib, Gtk
@@ -94,6 +95,13 @@ class Preferencias(Adw.PreferencesDialog):
         )
         inicio.connect("apply", self._inicio)
         g.add(inicio)
+        prazo = Adw.EntryRow(
+            title=_("Prazo (dd/mm/aaaa; vazio = no seu ritmo)"),
+            text=datas.br(self.cfg.prazo) if self.cfg.prazo else "",
+            show_apply_button=True,
+        )
+        prazo.connect("apply", self._prazo)
+        g.add(prazo)
         p.add(g)
         silenciosos = [t.nome.lower() for t in self.servico.perfil.tipos if t.silencioso]
         g = Adw.PreferencesGroup(
@@ -163,6 +171,22 @@ class Preferencias(Adw.PreferencesDialog):
             self.add_toast(Adw.Toast(title="Data inválida. Use dd/mm/aaaa."))
             return
         self.cfg.definir("geral", "inicio", d.isoformat())
+        w.set_text(datas.br(d))
+
+    def _prazo(self, w) -> None:
+        texto = w.get_text().strip()
+        if not texto:
+            self.cfg.definir("geral", "prazo", "")
+            return
+        try:
+            d = datas.ler(texto)
+        except ValueError:
+            self.add_toast(Adw.Toast(title=_("Data inválida. Use dd/mm/aaaa.")))
+            return
+        if d < date.today():
+            self.add_toast(Adw.Toast(title=_("O prazo já passou.")))
+            return
+        self.cfg.definir("geral", "prazo", d.isoformat())
         w.set_text(datas.br(d))
 
     def _integracoes(self) -> Adw.PreferencesPage:
