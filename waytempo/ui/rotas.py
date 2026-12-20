@@ -4,12 +4,13 @@ import threading
 import tomllib
 from gettext import gettext as _
 from gettext import ngettext
+from urllib.parse import urlsplit
 
 from gi.repository import Adw, GLib, Gtk
 
 from ..core import preparar, rascunho
 from ..core.trilha import Curriculo
-from ..integracoes import baixar, chaveiro, ia
+from ..integracoes import baixar, chaveiro, ia, rede
 from .comum import botao, confirmar, rotulo, vbox
 
 AVISO_IA = _(
@@ -125,6 +126,8 @@ class DialogoImportar(Adw.Dialog):
                 erro = "" if r.n_topicos else _("Nenhum item com link foi encontrado nesse arquivo.")
             except ValueError as e:
                 r, erro = None, str(e)
+            except Exception:
+                r, erro = None, _("Não deu para importar esse endereço.")
             GLib.idle_add(fim, r, erro)
 
         def fim(r, erro):
@@ -217,8 +220,9 @@ def configuracao_ia(cfg, ler_chave=None) -> tuple[str, str, str]:
     c = cfg["ia"]
     servico = ia.PREDEFINICOES.get(c.get("servico", ""))
     precisa = servico.precisa_chave if servico else True
-    chave = (ler_chave or chaveiro.ler)(ia.CHAVEIRO) if precisa else ""
-    return c.get("base", "").strip(), c.get("modelo", "").strip(), chave or ""
+    base = c.get("base", "").strip()
+    chave = (ler_chave or chaveiro.ler)(ia.chave_do_chaveiro(base)) if precisa and base else ""
+    return base, c.get("modelo", "").strip(), chave or ""
 
 
 def ia_configurada(cfg) -> bool:
@@ -248,7 +252,7 @@ class DialogoPreparar(Adw.Dialog):
         cfg = self.servico.config
         corpo = _corpo()
         corpo.append(rotulo(AVISO_IA, "sutil", wrap=True))
-        g = Adw.PreferencesGroup(title=self.curriculo.nome)
+        g = Adw.PreferencesGroup(title=GLib.markup_escape_text(self.curriculo.nome))
         self.objetivo = Adw.EntryRow(title=_("Objetivo (ex.: primeiro emprego como desenvolvedor)"))
         g.add(self.objetivo)
         self.nivel = Adw.ComboRow(title=_("Nível"), model=Gtk.StringList.new([n for _c, n in NIVEIS]))
@@ -303,6 +307,8 @@ class DialogoPreparar(Adw.Dialog):
                 p, erro = None, str(e)
             except (ValueError, KeyError, TypeError) as e:
                 p, erro = None, _("A resposta foi recusada: {e}").format(e=e)
+            except Exception:
+                p, erro = None, _("Não deu para preparar a rota com essa resposta.")
             GLib.idle_add(fim, p, erro)
 
         def fim(p, erro):
@@ -469,7 +475,7 @@ class GrupoIA(Adw.PreferencesGroup):
         self.servico.set_selected(self.ids.index(atual) + 1 if atual in self.ids else 0)
         self.add(self.servico)
         self.base = Adw.EntryRow(title=_("Endereço base"), text=c.get("base", ""), input_purpose=Gtk.InputPurpose.URL)
-        self.base.connect("changed", lambda w: self.cfg.definir("ia", "base", w.get_text().strip()))
+        self.base.connect("changed", self._mudou_base)
         self.add(self.base)
         self.modelo = Adw.EntryRow(title=_("Modelo"), text=c.get("modelo", ""))
         self.modelo.connect("changed", lambda w: self.cfg.definir("ia", "modelo", w.get_text().strip()))
@@ -494,6 +500,13 @@ class GrupoIA(Adw.PreferencesGroup):
         self.servico.connect("notify::selected", self._trocou_servico)
         self._atualizar()
 
+    def _nome_chave(self) -> str:
+        return ia.chave_do_chaveiro(self.cfg["ia"].get("base", ""))
+
+    def _mudou_base(self, w) -> None:
+        self.cfg.definir("ia", "base", w.get_text().strip())
+        self._atualizar()
+
     def _predefinicao(self) -> ia.Predefinicao | None:
         n = self.servico.get_selected()
         return ia.PREDEFINICOES[self.ids[n - 1]] if n > 0 else None
@@ -516,7 +529,7 @@ class GrupoIA(Adw.PreferencesGroup):
         precisa = ativo and p.precisa_chave
         self.chave.set_visible(precisa)
         if precisa:
-            guardada = bool(self._ler_chave(ia.CHAVEIRO))
+            guardada = bool(self._ler_chave(self._nome_chave()))
             self.chave.set_title(_("Chave (guardada no chaveiro)") if guardada else _("Chave"))
             self.apagar.set_visible(guardada)
 
@@ -524,14 +537,21 @@ class GrupoIA(Adw.PreferencesGroup):
         texto = w.get_text().strip()
         if not texto:
             return
-        if not self._gravar_chave(ia.CHAVEIRO, texto):
+        base = self.cfg["ia"].get("base", "")
+        if not base:
+            self.janela.mostrar_toast(_("Configure o endereço base antes da chave."))
+            return
+        if urlsplit(base).scheme != "https" and not rede.local(base):
+            self.janela.mostrar_toast(_("A chave só é enviada por https, ou por http para um serviço local."))
+            return
+        if not self._gravar_chave(self._nome_chave(), texto):
             self.janela.mostrar_toast(_("Não consegui gravar no chaveiro do GNOME."))
             return
         w.set_text("")
         self._atualizar()
 
     def _apagar(self) -> None:
-        self._apagar_chave(ia.CHAVEIRO)
+        self._apagar_chave(self._nome_chave())
         self._atualizar()
 
     def _testar_conexao(self) -> None:
@@ -546,6 +566,8 @@ class GrupoIA(Adw.PreferencesGroup):
                 texto = _("Funcionou.")
             except ia.ErroIA as e:
                 texto = str(e)
+            except Exception:
+                texto = _("O teste falhou.")
             GLib.idle_add(fim, texto)
 
         def fim(texto):

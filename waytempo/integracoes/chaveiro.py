@@ -10,11 +10,13 @@ _ESQUEMA = Secret.Schema.new(
     Secret.SchemaFlags.NONE,
     {"chave": Secret.SchemaAttributeType.STRING},
 )
-ROTULOS = {
-    "agenda_ics": "Waytempo: endereço secreto da agenda",
-    "exercism": "Waytempo: token do Exercism",
-    "ia": "Waytempo: chave do serviço de IA",
-}
+ROTULOS = {"agenda_ics": "Waytempo: endereço secreto da agenda", "exercism": "Waytempo: token do Exercism"}
+
+
+def rotulo(chave: str) -> str:
+    if chave.startswith("ia:"):
+        return f"Waytempo: chave do serviço de IA ({chave.removeprefix('ia:')})"
+    return ROTULOS.get(chave, f"Waytempo: {chave}")
 
 
 def ler(chave: str) -> str | None:
@@ -27,7 +29,7 @@ def ler(chave: str) -> str | None:
 def gravar(chave: str, valor: str) -> bool:
     try:
         return Secret.password_store_sync(
-            _ESQUEMA, {"chave": chave}, Secret.COLLECTION_DEFAULT, ROTULOS.get(chave, f"Waytempo: {chave}"), valor, None
+            _ESQUEMA, {"chave": chave}, Secret.COLLECTION_DEFAULT, rotulo(chave), valor, None
         )
     except Exception:
         return False
