@@ -12,7 +12,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from waytempo.config import DIR_RECURSOS  # noqa: E402
-from waytempo.core.escala import Escala, TipoDia  # noqa: E402
+from waytempo.core.escala import Escala, carregar_perfil  # noqa: E402
 from waytempo.core.estado import Estado  # noqa: E402
 from waytempo.core.eventos import Registro, ler_pasta  # noqa: E402
 from waytempo.core.importar import ROTA_SINAPSE, importar  # noqa: E402
@@ -26,11 +26,13 @@ DIAS_FUTUROS = 60
 def estado_congelado(pasta: Path, sync: Path) -> Estado:
     p = tomllib.loads((pasta / "parametros.toml").read_text(encoding="utf-8"))
     hoje = date.fromisoformat(p["hoje"])
-    escala = Escala(feriados_facultativos=p["facultativos"], usar_feriados=p["feriados"])
+    perfil = pasta / "perfil.toml"
+    perfil = carregar_perfil(perfil if perfil.exists() else DIR_RECURSOS / "escala-padrao.toml")
+    escala = Escala(perfil, feriados_facultativos=p["facultativos"], usar_feriados=p["feriados"])
     ics = pasta / "agenda.ics"
     if ics.exists():
         escala.definir_agenda(eventos_do_ics(ics.read_bytes(), hoje - timedelta(days=400), hoje + timedelta(days=120)))
-    metas = {TipoDia(k): int(v) for k, v in p["metas"].items()}
+    metas = {k: int(v) for k, v in p["metas"].items()}
     return Estado(
         Registro(sync, "referencia"),
         Curriculo.carregar(DIR_RECURSOS / "trilha"),
@@ -49,7 +51,7 @@ def instantaneo(e: Estado) -> dict:
     while d <= e.hoje + timedelta(days=DIAS_FUTUROS):
         dm = e.planejador.dia(d)
         dias[d.isoformat()] = {
-            "tipo": dm.dia.tipo.value,
+            "tipo": dm.dia.tipo,
             "codigo": dm.dia.codigo,
             "origem": dm.dia.origem,
             "meta": dm.meta,

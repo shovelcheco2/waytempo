@@ -6,9 +6,9 @@ from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-from .config import DIR_DADOS, DIR_RECURSOS, Config
+from .config import ARQ_ESCALA, DIR_DADOS, DIR_RECURSOS, Config
 from .core import conquistas as mod_conquistas
-from .core.escala import Escala, TipoDia
+from .core.escala import Escala, Perfil, carregar_perfil
 from .core.estado import Estado
 from .core.eventos import Registro, nome_maquina
 from .core.trilha import Curriculo, Topico
@@ -41,11 +41,21 @@ class Servico:
         )
         maquina = self.config["geral"].get("maquina") or nome_maquina()
         self.registro = Registro(self.pasta_sync, maquina)
+        self.erro_escala: str | None = None
+        self.perfil = self._carregar_perfil()
         self.agenda: list[tuple[date, str]] = []
         self.agenda_status = "sem agenda"
         self._ouvintes: list[Callable[[], None]] = []
         self._estado: Estado | None = None
         self.garantir_pastas()
+
+    def _carregar_perfil(self) -> Perfil:
+        if ARQ_ESCALA.exists():
+            try:
+                return carregar_perfil(ARQ_ESCALA)
+            except ValueError as e:
+                self.erro_escala = str(e)
+        return carregar_perfil(DIR_RECURSOS / "escala-padrao.toml")
 
     @property
     def pasta_estudos(self) -> Path:
@@ -73,13 +83,16 @@ class Servico:
 
     def escala(self) -> Escala:
         e = Escala(
-            feriados_facultativos=self.config["escala"]["facultativos"], usar_feriados=self.config["escala"]["feriados"]
+            self.perfil,
+            feriados_facultativos=self.config["escala"]["facultativos"],
+            usar_feriados=self.config["escala"]["feriados"],
         )
         e.definir_agenda(self.agenda)
         return e
 
-    def metas_tipo(self) -> dict[TipoDia, int]:
-        return {TipoDia(k): int(v) for k, v in self.config["metas"].items() if k in TipoDia._value2member_map_}
+    def metas_tipo(self) -> dict[str, int]:
+        ids = {t.id for t in self.perfil.tipos}
+        return {k: int(v) for k, v in self.config["metas"].items() if k in ids}
 
     @property
     def estado(self) -> Estado:
@@ -199,8 +212,8 @@ class Servico:
         self.evento("cosmetico", {"item": item, "preco": preco})
         return None
 
-    def ajustar_dia(self, dia: date, tipo: TipoDia | None) -> None:
-        self.evento("escala_ajuste", {"data": dia.isoformat(), "tipo": tipo.value if tipo else None})
+    def ajustar_dia(self, dia: date, tipo: str | None) -> None:
+        self.evento("escala_ajuste", {"data": dia.isoformat(), "tipo": tipo})
 
     def vincular_repo(self, fase: int, repo: str, pasta: str = "") -> None:
         if pasta:

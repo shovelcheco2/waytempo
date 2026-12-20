@@ -1,5 +1,6 @@
 import zipfile
 from datetime import UTC, date, datetime
+from pathlib import Path
 
 import pytest
 
@@ -13,6 +14,7 @@ HOJE = date(2027, 3, 16)
 @pytest.fixture
 def servico(tmp_path, monkeypatch):
     monkeypatch.setattr("waytempo.servico.DIR_DADOS", tmp_path / "dados")
+    monkeypatch.setattr("waytempo.servico.ARQ_ESCALA", Path(__file__).parent / "dados" / "escala.toml")
     est = tmp_path / "Estudos"
     cfg = tmp_path / "config.toml"
     cfg.write_text(
@@ -37,7 +39,7 @@ def servico(tmp_path, monkeypatch):
 def test_config_preenche_padroes_e_round_trip(tmp_path):
     arq = tmp_path / "c.toml"
     c = Config(arq)
-    assert c["metas"]["plantao"] == 15
+    assert c["metas"] == {}
     c.definir("metas", "posto", 75)
     assert Config(arq)["metas"]["posto"] == 75
     assert "[atalhos]" in dump_toml(c.dados)
@@ -49,6 +51,44 @@ def test_config_invalida_vira_padrao(tmp_path):
     c = Config(arq)
     assert c["pomodoro"]["foco"] == 25
     assert (tmp_path / "c.toml.invalido").exists()
+
+
+def test_perfil_padrao_sem_escala_toml(servico, tmp_path, monkeypatch):
+    monkeypatch.setattr("waytempo.servico.ARQ_ESCALA", tmp_path / "nao-existe.toml")
+    from waytempo.servico import Servico
+
+    s = Servico(servico.config, hoje=lambda: HOJE)
+    assert [t.id for t in s.perfil.tipos] == ["indisponivel", "ferias", "folga", "trabalho"]
+    assert s.escala().dia(HOJE).tipo == "trabalho"
+
+
+@pytest.mark.parametrize("texto", ["isso [não é toml", "regras = [1]\n", '[[tipos]]\nid = "a"\nnome = "A"\n'])
+def test_escala_invalida_cai_no_padrao(servico, tmp_path, monkeypatch, texto):
+    arq = tmp_path / "escala.toml"
+    arq.write_text(texto)
+    monkeypatch.setattr("waytempo.servico.ARQ_ESCALA", arq)
+    from waytempo.servico import Servico
+
+    s = Servico(servico.config, hoje=lambda: HOJE)
+    assert [t.id for t in s.perfil.tipos] == ["indisponivel", "ferias", "folga", "trabalho"]
+    assert s.erro_escala and "escala.toml" in s.erro_escala
+    assert servico.erro_escala is None
+
+
+def test_metas_da_config_sobrescrevem_o_perfil(servico):
+    servico.config.definir("metas", "posto", 75)
+    servico.config.definir("metas", "sumiu", 10)
+    assert servico.metas_tipo() == {"posto": 75}
+    servico.mudou()
+    assert servico.estado.planejador.dia(HOJE).meta == 75
+    assert servico.estado.planejador.dia(date(2027, 3, 20)).meta == 15
+
+
+def test_ajuste_de_dia_grava_o_id(servico):
+    servico.ajustar_dia(HOJE, "ferias")
+    assert servico.estado.escala.dia(HOJE).tipo == "ferias"
+    servico.ajustar_dia(HOJE, None)
+    assert servico.estado.escala.dia(HOJE).tipo == "posto"
 
 
 def test_compra_desconta_moedas_e_recusa_sem_saldo(servico):
@@ -103,13 +143,13 @@ BEGIN:VEVENT
 UID:2
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270404
-SUMMARY:SSA
+SUMMARY:VIAG
 END:VEVENT
 END:VCALENDAR
 """
     ev = agenda.eventos_do_ics(ics, date(2027, 3, 1), date(2027, 4, 30))
     assert (date(2027, 3, 20), "Bia→") in ev
-    assert [d for d, t in ev if t == "SSA"] == [date(2027, 4, 1), date(2027, 4, 2), date(2027, 4, 3)]
+    assert [d for d, t in ev if t == "VIAG"] == [date(2027, 4, 1), date(2027, 4, 2), date(2027, 4, 3)]
 
 
 def test_backup_e_importacao(tmp_path):

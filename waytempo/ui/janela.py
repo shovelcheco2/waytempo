@@ -4,6 +4,7 @@ import subprocess
 import sys
 import threading
 from datetime import datetime, timedelta
+from gettext import gettext as _
 from pathlib import Path
 
 from gi.repository import Adw, Gio, GLib, Gtk
@@ -71,6 +72,10 @@ class Janela(Adw.ApplicationWindow):
         self.connect("close-request", self._fechar)
         self.connect("notify::is-active", self._ativou)
         self.ir("inicio")
+        if servico.erro_escala:
+            self.mostrar_toast(
+                _("O arquivo da escala tem um erro e foi ignorado: {erro}").format(erro=servico.erro_escala), 8
+            )
         GLib.timeout_add_seconds(1, self._primeira_sincronia)
         GLib.timeout_add_seconds(15 * 60, self._sincronia_periodica)
         GLib.timeout_add_seconds(60, self._virada_do_dia)

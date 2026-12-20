@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from math import floor
 
 from . import regras
 from .datas import dia_local
-from .escala import Escala, TipoDia
+from .escala import Escala
 from .eventos import Evento, Registro
 from .metas import Compra, Planejador
 from .revisao import Baralho
@@ -65,7 +65,7 @@ class Estado:
     hoje: date
     agora: datetime
     inicio: date
-    metas_tipo: dict[TipoDia, int] = field(default_factory=lambda: dict(regras.META_PADRAO))
+    metas_tipo: dict[str, int] | None = None
 
     def __post_init__(self):
         self.concluidos: dict[str, date] = {}
@@ -241,7 +241,7 @@ class Estado:
         d = date.fromisoformat(ev.dados["data"])
         tipo = ev.dados.get("tipo")
         if tipo:
-            self.escala.ajustes[d] = TipoDia(tipo)
+            self.escala.ajustes[d] = tipo
         else:
             self.escala.ajustes.pop(d, None)
 

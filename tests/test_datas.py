@@ -33,7 +33,7 @@ def test_commit_de_noite_conta_no_dia_local(recife):
 def test_foco_de_noite_conta_no_dia_local(recife, tmp_path):
     from datetime import datetime
 
-    from waytempo.core.escala import Escala
+    from waytempo.core.escala import Escala, carregar_perfil
     from waytempo.core.estado import Estado
     from waytempo.core.eventos import Registro
 
@@ -46,6 +46,13 @@ def test_foco_de_noite_conta_no_dia_local(recife, tmp_path):
     from waytempo.core.trilha import Curriculo
 
     cur = Curriculo.carregar(Path(__file__).parent / "dados")
-    e = Estado(reg, cur, Escala(), date(2026, 12, 16), ts, date(2026, 12, 1))
+    e = Estado(
+        reg,
+        cur,
+        Escala(carregar_perfil(Path(__file__).parent / "dados" / "escala.toml")),
+        date(2026, 12, 16),
+        ts,
+        date(2026, 12, 1),
+    )
     assert e.minutos == {date(2026, 12, 15): 30}
     assert next(iter(e.commits.values()))["dia"] == date(2026, 12, 15)

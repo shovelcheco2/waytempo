@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 from datetime import timedelta
+from gettext import gettext as _
 
 from gi.repository import Adw, Gtk
 
-from ..core.escala import TipoDia
 from .boas_vindas import passos_iniciais
 from .comum import (
     DIAS_CURTOS,
@@ -23,7 +23,17 @@ from .comum import (
 from .desenho import BarraProgresso, BarraVida
 from .estudo import mmss
 
-CLASSE_CODIGO = {TipoDia.PLANTAO: "codigo-plantao", TipoDia.FOLGA: "codigo-folga", TipoDia.FERIAS: "codigo-folga"}
+CLASSE_CODIGO = {"atencao": "codigo-plantao", "livre": "codigo-folga"}
+
+
+def classe_codigo(escala, tid: str) -> str | None:
+    t = escala.tipo(tid)
+    return CLASSE_CODIGO.get(t.cor) if t else None
+
+
+def nome_tipo(escala, tid: str) -> str:
+    t = escala.tipo(tid)
+    return t.nome if t else tid
 
 
 class PaginaInicio(Gtk.Box):
@@ -47,7 +57,7 @@ class PaginaInicio(Gtk.Box):
         topo = hbox(24)
         esq = vbox(4, hexpand=True)
         esq.append(rotulo(data_longa(hoje), "titulo-dia"))
-        detalhe = dm.dia.tipo.rotulo + (f" · {dm.dia.detalhe}" if dm.dia.detalhe else "")
+        detalhe = nome_tipo(e.escala, dm.dia.tipo) + (f" · {dm.dia.detalhe}" if dm.dia.detalhe else "")
         if "dia_livre" in dm.itens:
             detalhe += " · dia livre comprado"
         esq.append(rotulo(detalhe, "sutil"))
@@ -101,17 +111,20 @@ class PaginaInicio(Gtk.Box):
         t3.append(rotulo("Moedas", "sutil", "minusculo"))
         l = hbox(8)
         l.append(rotulo(str(e.moedas), "numero-grande", "sucesso"))
-        plantao = next(
+        hachurado = next(
             (
-                hoje + timedelta(days=i)
-                for i in range(14)
-                if e.planejador.dia(hoje + timedelta(days=i)).dia.tipo == TipoDia.PLANTAO
-                and e.planejador.dia(hoje + timedelta(days=i)).meta > 0
+                dm
+                for dm in (e.planejador.dia(hoje + timedelta(days=i)) for i in range(14))
+                if dm.hachurado and dm.meta > 0
             ),
             None,
         )
-        if plantao:
-            dica = f"liberar o plantão de {DIAS_CURTOS[plantao.weekday()]} custa {e.planejador.preco('dia_livre', plantao)}"
+        if hachurado:
+            dica = _("liberar o dia de {tipo} de {dia} custa {preco}").format(
+                tipo=nome_tipo(e.escala, hachurado.dia.tipo).lower(),
+                dia=DIAS_CURTOS[hachurado.data.weekday()],
+                preco=e.planejador.preco("dia_livre", hachurado.data),
+            )
             l.append(rotulo(dica, "sutil", "minusculo", valign=Gtk.Align.CENTER))
         t3.append(l)
         t3.append(botao("Abrir loja", "flat", "minusculo", ao_clicar=lambda: self.janela.ir("loja")))
@@ -256,14 +269,18 @@ class PaginaInicio(Gtk.Box):
     def _semana(self, e, hoje) -> Gtk.Widget:
         sem = e.planejador.semana(hoje)
         p = painel(12)
-        resumo = rotulo(f"{duracao(sem.feito)} de {duracao(sem.meta)} · {sem.plantoes} plantão(ões)", "numero", "sutil")
+        texto = f"{duracao(sem.feito)} de {duracao(sem.meta)}"
+        hachurado = next((t for t in e.escala.perfil.tipos if t.hachura), None)
+        if hachurado:
+            texto += " · " + _("{n} dia(s) de {tipo}").format(n=sem.dias_hachurados, tipo=hachurado.nome.lower())
+        resumo = rotulo(texto, "numero", "sutil")
         p.append(titulo_secao("Esta semana", resumo))
         grade = hbox(0, "semana-grade", homogeneous=True)
         for i, dm in enumerate(sem.dias):
             col = vbox(4, "dia-coluna")
             if i == 6:
                 col.add_css_class("ultimo")
-            if dm.dia.tipo == TipoDia.PLANTAO:
+            if dm.hachurado:
                 col.add_css_class("plantao")
             if dm.data == hoje:
                 col.add_css_class("hoje")
@@ -274,10 +291,10 @@ class PaginaInicio(Gtk.Box):
             cod = rotulo(dm.dia.codigo, "codigo-dia")
             if dm.status == "cumprido":
                 cod.add_css_class("risco")
-            elif dm.dia.tipo in CLASSE_CODIGO:
-                cod.add_css_class(CLASSE_CODIGO[dm.dia.tipo])
+            elif classe := classe_codigo(e.escala, dm.dia.tipo):
+                cod.add_css_class(classe)
             cod.set_halign(Gtk.Align.START)
-            cod.set_tooltip_text(dm.dia.detalhe or dm.dia.tipo.rotulo)
+            cod.set_tooltip_text(dm.dia.detalhe or nome_tipo(e.escala, dm.dia.tipo))
             col.append(cod)
             if dm.meta > 0:
                 txt = f"{dm.feito}/{dm.meta}"

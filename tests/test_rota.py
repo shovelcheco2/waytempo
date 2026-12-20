@@ -4,10 +4,12 @@ from pathlib import Path
 import pytest
 
 from waytempo.core import conquistas
-from waytempo.core.escala import Escala
+from waytempo.core.escala import Escala, carregar_perfil
 from waytempo.core.estado import Estado
 from waytempo.core.eventos import Registro
 from waytempo.core.trilha import Curriculo
+
+PERFIL = carregar_perfil(Path(__file__).parent / "dados" / "escala.toml")
 
 REAL = Path(__file__).resolve().parent.parent / "data" / "trilha"
 FASE = 'id = {id}\nnome = "F{id}"\n[[trilhas]]\nid = "t{id}"\nnome = "T"\n[[trilhas.topicos]]\nid = "x{id}"\ntitulo = "X"\nhoras = 1\n'
@@ -21,7 +23,7 @@ def estado(pasta, cur, eventos=()):
     reg = Registro(pasta / "sync", "teste")
     for tipo, dados in eventos:
         reg.adicionar(tipo, dados, datetime(2027, 3, 8, 20).astimezone())
-    return Estado(reg, cur, Escala(), SEG, datetime(2027, 3, 8, 23).astimezone(), SEG)
+    return Estado(reg, cur, Escala(PERFIL), SEG, datetime(2027, 3, 8, 23).astimezone(), SEG)
 
 
 def rota(tmp_path, cabeca='id = "r"\n', fases=None):

@@ -47,3 +47,10 @@ def test_esquecer_de_qualificar_posicao_e_anotacao_falha(tmp_path, monkeypatch, 
 
 def test_diferencas_aninhadas():
     assert referencia.diferencas({"a": {"b": 1}}, {"a": {"b": 2}, "c": 3}) == ["a.b: 1 → 2", "c: novo 3"]
+
+
+def test_perfil_da_pasta_entra_na_conferencia(tmp_path, capsys):
+    pasta = _copia(tmp_path)
+    perfil = pasta / "perfil.toml"
+    perfil.write_text(perfil.read_text(encoding="utf-8").replace('codigo = "PLANTÃO"', 'codigo = "OUTRO"', 1))
+    assert referencia.conferir(pasta) == 1

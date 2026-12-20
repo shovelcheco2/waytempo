@@ -33,6 +33,62 @@ INICIO = date(2027, 1, 4)
     )
     + "\n[sync]\nativo = false\nbackup_semanal = false\n\n[notificacoes]\nativas = false\n"
 )
+# Perfil de demonstração com plantão, para as capturas mostrarem hachura, coberturas e códigos da agenda.
+(tmp / "config" / "waytempo" / "escala.toml").write_text(
+    """
+[[tipos]]
+id = "indisponivel"
+nome = "Indisponível"
+meta = 0
+
+[[tipos]]
+id = "plantao"
+nome = "Plantão"
+meta = 15
+cor = "atencao"
+hachura = true
+silencioso = true
+
+[[tipos]]
+id = "ferias"
+nome = "Férias"
+meta = 150
+cor = "livre"
+
+[[tipos]]
+id = "folga"
+nome = "Folga"
+meta = 120
+cor = "livre"
+
+[[tipos]]
+id = "trabalho"
+nome = "Trabalho"
+meta = 60
+feriado_vira = "folga"
+"""
+    + '\n[[ciclo]]\ntipo = "trabalho"\n' * 4
+    + '\n[[ciclo]]\ntipo = "folga"\n'
+    + '\n[[ciclo]]\ntipo = "plantao"\n'
+    + '\n[[ciclo]]\ntipo = "folga"\n'
+    + """
+[[regras]]
+regex = '^\\s*(?:→|->)\\s*(\\w+)'
+tipo = "plantao"
+codigo = "→{0}"
+detalhe = "cobrindo {0}"
+
+[[regras]]
+regex = '^\\s*(\\w+)\\s*(?:→|->)'
+tipo = "folga"
+codigo = "{0}→"
+detalhe = "{0} cobre"
+
+[[regras]]
+comeca = "Plantão"
+tipo = "plantao"
+"""
+)
 
 import gi  # noqa: E402
 
@@ -54,8 +110,8 @@ def popular(s: Servico) -> None:
 
     d = INICIO
     while d < HOJE:
-        dm_tipo = s.escala().dia(d).tipo.value
-        alvo = {"posto": 60, "folga": 120, "plantao": 0, "indisponivel": 0, "ferias": 150}[dm_tipo]
+        dm_tipo = s.escala().dia(d).tipo
+        alvo = 0 if s.perfil.tipo(dm_tipo).hachura else s.perfil.tipo(dm_tipo).meta
         if r.random() < 0.85 and alvo:
             mins = int(alvo * r.uniform(0.6, 1.4))
             reg.adicionar("foco", {"inicio": ts(d).isoformat(), "segundos": mins * 60, "topico": ""}, ts(d))
@@ -105,9 +161,9 @@ def popular(s: Servico) -> None:
     )
     s.agenda = [
         (date(2027, 3, 20), "Bia→"),
-        (date(2027, 3, 21), "DOM"),
+        (date(2027, 3, 21), "Plantão"),
         (date(2027, 3, 13), "→Lia"),
-        (date(2027, 3, 7), "DOM"),
+        (date(2027, 3, 7), "Plantão"),
     ]
     s.agenda_status = "atualizada"
     s.mudou()

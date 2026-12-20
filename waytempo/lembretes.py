@@ -6,7 +6,6 @@ import subprocess
 from datetime import datetime, time
 
 from .config import DIR_DADOS
-from .core.escala import TipoDia
 
 ARQ = DIR_DADOS / "lembretes.json"
 
@@ -45,7 +44,8 @@ def verificar(servico, agora: datetime | None = None) -> list[tuple[str, str]]:
     e = servico.estado
     dm = e.planejador.dia(agora.date())
     msgs: list[tuple[str, str, str]] = []
-    plantao = dm.dia.tipo == TipoDia.PLANTAO
+    tipo = e.escala.tipo(dm.dia.tipo)
+    plantao = bool(tipo and tipo.silencioso)
     if agora.time() >= _hora(cfg["lembrete_hora"]) and not plantao and dm.feito < dm.meta:
         msgs.append(
             ("meta", "Meta de hoje", f"Faltam {_duracao(dm.meta - dm.feito)}. Se não der, a semana ainda compensa.")

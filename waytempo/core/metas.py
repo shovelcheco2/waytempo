@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from math import ceil
 
 from . import regras
-from .escala import Dia, Escala, TipoDia, inicio_semana
+from .escala import Dia, Escala, inicio_semana
 
 
 @dataclass(frozen=True)
@@ -25,6 +25,7 @@ class DiaMeta:
     feito: int
     status: str = ""
     itens: list[str] = field(default_factory=list)
+    hachurado: bool = False
 
     @property
     def cumprido(self) -> bool:
@@ -55,8 +56,8 @@ class Semana:
         return self.meta > 0 and self.feito >= self.meta
 
     @property
-    def plantoes(self) -> int:
-        return sum(1 for d in self.dias if d.dia.tipo == TipoDia.PLANTAO)
+    def dias_hachurados(self) -> int:
+        return sum(1 for d in self.dias if d.hachurado)
 
 
 @dataclass
@@ -76,14 +77,14 @@ class Planejador:
         compras: list[Compra],
         hoje: date,
         inicio: date,
-        metas_tipo: dict[TipoDia, int] | None = None,
+        metas_tipo: dict[str, int] | None = None,
     ):
         self.escala = escala
         self.minutos = minutos
         self.compras = compras
         self.hoje = hoje
         self.inicio = inicio
-        self.metas_tipo = metas_tipo or regras.META_PADRAO
+        self.metas_tipo = {**escala.perfil.metas(), **(metas_tipo or {})}
         self._cache: dict[date, DiaMeta] = {}
 
     def meta_base(self, d: date) -> int:
@@ -93,10 +94,12 @@ class Planejador:
 
     def _semana_bruta(self, ini: date) -> dict[date, DiaMeta]:
         dias = {}
+        hachurados = self.escala.perfil.hachurados()
         for i in range(7):
             d = ini + timedelta(days=i)
             base = self.meta_base(d)
-            dias[d] = DiaMeta(d, self.escala.dia(d), base, base, self.minutos.get(d, 0))
+            dia = self.escala.dia(d)
+            dias[d] = DiaMeta(d, dia, base, base, self.minutos.get(d, 0), hachurado=dia.tipo in hachurados)
         for c in self.compras:
             if c.item == "trocar_dia" and c.data in dias and c.para in dias:
                 origem = dias[c.data]

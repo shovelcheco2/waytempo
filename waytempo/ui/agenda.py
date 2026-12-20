@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 from datetime import date, timedelta
+from gettext import gettext as _
 
 from gi.repository import Adw, Gtk
 
-from ..core.escala import TipoDia, inicio_semana
+from ..core.escala import inicio_semana
 from .comum import (
     DIAS,
     DIAS_CURTOS,
@@ -22,7 +23,7 @@ from .comum import (
     vbox,
 )
 from .desenho import BarraProgresso
-from .inicio import CLASSE_CODIGO
+from .inicio import classe_codigo, nome_tipo
 
 STATUS = {
     "cumprido": "meta feita",
@@ -106,17 +107,12 @@ class PaginaAgenda(Gtk.Box):
         )
         self.corpo.append(p)
 
+        perfil = self.servico.perfil
+        codigos = " · ".join(f"{r.exemplo}: {perfil.tipo(r.tipo).nome}" for r in perfil.regras)
         leg = painel(8)
-        leg.append(rotulo("Códigos da agenda", "secao"))
-        leg.append(
-            rotulo(
-                "Plantão ou DOM: plantão seu · →Nome: você cobre (ocupado) · Nome→: cobrem você (livre) · $Nome: repasse pago · "
-                "C7h: começo coberto, ainda é plantão · SSA: viagem. Clique num dia para comprar folga ou corrigir a escala.",
-                "minusculo",
-                "sutil",
-                wrap=True,
-            )
-        )
+        leg.append(rotulo(_("Códigos da agenda"), "secao"))
+        ajuda = _("Clique num dia para comprar folga ou corrigir a escala.")
+        leg.append(rotulo(f"{codigos}. {ajuda}" if codigos else ajuda, "minusculo", "sutil", wrap=True))
         self.corpo.append(leg)
 
     def _celula(self, d: date, hoje: date) -> Gtk.Widget:
@@ -126,7 +122,7 @@ class PaginaAgenda(Gtk.Box):
         b.add_css_class("flat")
         b.add_css_class("dia-coluna")
         b.add_css_class("painel")
-        if dm.dia.tipo == TipoDia.PLANTAO:
+        if dm.hachurado:
             b.add_css_class("plantao")
         if d == hoje:
             b.add_css_class("hoje")
@@ -144,8 +140,8 @@ class PaginaAgenda(Gtk.Box):
         cod.set_halign(Gtk.Align.START)
         if dm.status == "cumprido":
             cod.add_css_class("risco")
-        elif dm.dia.tipo in CLASSE_CODIGO:
-            cod.add_css_class(CLASSE_CODIGO[dm.dia.tipo])
+        elif classe := classe_codigo(e.escala, dm.dia.tipo):
+            cod.add_css_class(classe)
         c.append(cod)
         if d <= hoje and (dm.meta or dm.feito):
             c.append(rotulo(f"{dm.feito}/{dm.meta}" if dm.meta else f"{dm.feito} min", "numero", "minusculo", "sutil"))
@@ -156,7 +152,7 @@ class PaginaAgenda(Gtk.Box):
         b.set_child(c)
         if d.month != self.mes.month:
             b.set_opacity(0.45)
-        b.set_tooltip_text(f"{dm.dia.tipo.rotulo}{' · ' + dm.dia.detalhe if dm.dia.detalhe else ''}")
+        b.set_tooltip_text(f"{nome_tipo(e.escala, dm.dia.tipo)}{' · ' + dm.dia.detalhe if dm.dia.detalhe else ''}")
         b.connect("clicked", lambda *_: DialogoDia(self.janela, d).present(self.janela))
         return b
 
@@ -193,7 +189,9 @@ class DialogoDia(Adw.Dialog):
         ]
         info = Adw.PreferencesGroup()
         info.add(
-            Adw.ActionRow(title=dm.dia.tipo.rotulo, subtitle=f"{dm.dia.codigo} · {dm.dia.detalhe or '—'} · {origem}")
+            Adw.ActionRow(
+                title=nome_tipo(e.escala, dm.dia.tipo), subtitle=f"{dm.dia.codigo} · {dm.dia.detalhe or '—'} · {origem}"
+            )
         )
         r = Adw.ActionRow(title="Meta", subtitle=STATUS.get(dm.status, ""))
         r.add_suffix(rotulo(f"{dm.feito} / {dm.meta} min" if dm.meta else f"{dm.feito} min · sem meta", "numero"))
@@ -239,11 +237,12 @@ class DialogoDia(Adw.Dialog):
             title="Corrigir a escala",
             description="Use quando a agenda não tiver o código certo. A correção vale só para este dia.",
         )
-        opcoes = [None, TipoDia.POSTO, TipoDia.FOLGA, TipoDia.PLANTAO, TipoDia.INDISPONIVEL, TipoDia.FERIAS]
-        nomes = ["Automático (agenda e escala)"] + [o.rotulo for o in opcoes[1:]]
+        tipos = e.escala.perfil.tipos
+        opcoes = [None] + [t.id for t in tipos]
+        nomes = ["Automático (agenda e escala)"] + [t.nome for t in tipos]
         combo = Adw.ComboRow(title="Tipo do dia", model=Gtk.StringList.new(nomes))
         atual = e.escala.ajustes.get(d)
-        combo.set_selected(opcoes.index(atual))
+        combo.set_selected(opcoes.index(atual) if atual in opcoes else 0)
         combo.connect("notify::selected", lambda c, *_: self._ajustar(opcoes[c.get_selected()]))
         ajuste.add(combo)
         self.corpo.append(ajuste)

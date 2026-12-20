@@ -3,12 +3,12 @@ from __future__ import annotations
 import os
 import subprocess
 import threading
+from gettext import gettext as _
 
 from gi.repository import Adw, GLib, Gtk
 
 from ..config import RAIZ_APP
 from ..core import datas
-from ..core.escala import TipoDia
 from ..integracoes import ferramentas, git_estudos
 from .comum import botao, confirmar
 
@@ -26,12 +26,12 @@ class Preferencias(Adw.PreferencesDialog):
         self.add(self._ferramentas())
         self.connect("closed", lambda *_: self.servico.mudou())
 
-    def _spin(self, titulo, sub, secao, chave, minimo, maximo, passo=5):
+    def _spin(self, titulo, sub, secao, chave, minimo, maximo, passo=5, padrao=0):
         r = Adw.SpinRow.new_with_range(minimo, maximo, passo)
         r.set_title(titulo)
         if sub:
             r.set_subtitle(sub)
-        r.set_value(int(self.cfg[secao][chave]))
+        r.set_value(int(self.cfg[secao].get(chave, padrao)))
         r.connect("notify::value", lambda w, *_: self.cfg.definir(secao, chave, int(w.get_value())))
         return r
 
@@ -46,14 +46,8 @@ class Preferencias(Adw.PreferencesDialog):
             title="Meta diária por tipo de dia",
             description="Em minutos. Plantão nunca bloqueia: a meta é pequena e tudo o que vier conta.",
         )
-        for tipo, sub in (
-            (TipoDia.POSTO, "dia de trabalho comum"),
-            (TipoDia.FOLGA, "folgas e feriados"),
-            (TipoDia.PLANTAO, "plantões, coberturas e repasses"),
-            (TipoDia.FERIAS, ""),
-            (TipoDia.INDISPONIVEL, "viagens"),
-        ):
-            g.add(self._spin(tipo.rotulo, sub, "metas", tipo.value, 0, 600))
+        for tipo in self.servico.perfil.tipos:
+            g.add(self._spin(tipo.nome, "", "metas", tipo.id, 0, 600, padrao=tipo.meta))
         p.add(g)
         g = Adw.PreferencesGroup(
             title="Pomodoro", description="O modo livre conta o tempo e sugere uma pausa de 1/5 do bloco."
@@ -64,7 +58,11 @@ class Preferencias(Adw.PreferencesDialog):
         g.add(self._spin("Blocos até a pausa longa", "", "pomodoro", "ciclos", 2, 8, 1))
         p.add(g)
         g = Adw.PreferencesGroup(title="Escala")
-        g.add(self._switch("Feriados nacionais", "Dia de posto vira folga", "escala", "feriados"))
+        g.add(
+            self._switch(
+                "Feriados nacionais", _("Dias de trabalho viram folga nos feriados nacionais"), "escala", "feriados"
+            )
+        )
         g.add(
             self._switch(
                 "Carnaval e Corpus Christi", "Pontos facultativos também viram folga", "escala", "facultativos"
@@ -186,7 +184,7 @@ class Preferencias(Adw.PreferencesDialog):
         def checar():
             out = []
             env = {**os.environ, "PATH": os.environ.get("PATH", "") + ":" + ":".join(ferramentas.PATHS_EXTRA)}
-            for _, nome, cmd, item in ferramentas.CLI:
+            for _cli, nome, cmd, item in ferramentas.CLI:
                 try:
                     r = subprocess.run(cmd, capture_output=True, text=True, timeout=10, env=env)
                     v = (r.stdout or r.stderr).strip().splitlines()[0][:60] if r.returncode == 0 else ""

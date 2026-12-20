@@ -8,6 +8,7 @@ from ..core import regras
 from ..core.conquistas import RARIDADES
 from .comum import DIAS, botao, confirmar, data_curta, hbox, icone_svg, limpar, rolavel, rotulo, vbox
 from .desenho import BarraProgresso
+from .inicio import nome_tipo
 from .tema import paleta
 
 COR_RARIDADE = {"comum": "texto2", "rara": "destaque", "epica": "atencao", "lendaria": "sucesso"}
@@ -113,8 +114,9 @@ class PaginaLoja(Gtk.Box):
             if dm.meta_base <= 0:
                 continue
             titulo = f"{DIAS[d.weekday()].capitalize()} {d.day}" + (" · hoje" if i == 0 else "")
-            partes = [dm.dia.tipo.rotulo]
-            if dm.dia.codigo.upper() != dm.dia.tipo.rotulo.upper():
+            nome = nome_tipo(e.escala, dm.dia.tipo)
+            partes = [nome]
+            if dm.dia.codigo.upper() != nome.upper():
                 partes.append(dm.dia.codigo)
             if dm.dia.detalhe:
                 partes.append(dm.dia.detalhe)

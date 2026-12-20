@@ -1,0 +1,45 @@
+ciclo_inicio = "2024-01-01"
+
+[[tipos]]
+id = "indisponivel"
+nome = "Indisponível"
+meta = 0
+
+[[tipos]]
+id = "ferias"
+nome = "Férias"
+meta = 150
+cor = "livre"
+
+[[tipos]]
+id = "folga"
+nome = "Folga"
+meta = 120
+cor = "livre"
+
+[[tipos]]
+id = "trabalho"
+nome = "Trabalho"
+meta = 60
+feriado_vira = "folga"
+
+[[ciclo]]
+tipo = "trabalho"
+
+[[ciclo]]
+tipo = "trabalho"
+
+[[ciclo]]
+tipo = "trabalho"
+
+[[ciclo]]
+tipo = "trabalho"
+
+[[ciclo]]
+tipo = "trabalho"
+
+[[ciclo]]
+tipo = "folga"
+
+[[ciclo]]
+tipo = "folga"

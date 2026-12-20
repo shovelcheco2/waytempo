@@ -1,0 +1,76 @@
+# Escala de exemplo para a fixture: o sábado é PLANTÃO; os tipos vêm em ordem de prioridade e vale a primeira regra que casar.
+
+ciclo_inicio = "2024-01-01"
+
+[[tipos]]
+id = "indisponivel"
+meta = 0
+nome = "Indisponível"
+
+[[tipos]]
+id = "plantao"
+meta = 15
+nome = "Plantão"
+cor = "atencao"
+hachura = true
+silencioso = true
+
+[[tipos]]
+id = "ferias"
+meta = 150
+nome = "Férias"
+cor = "livre"
+
+[[tipos]]
+id = "folga"
+meta = 120
+nome = "Folga"
+cor = "livre"
+
+[[tipos]]
+id = "posto"
+meta = 60
+nome = "Posto"
+feriado_vira = "folga"
+
+[[ciclo]]
+tipo = "posto"
+codigo = "POSTO"
+detalhe = "manhã"
+
+[[ciclo]]
+tipo = "posto"
+codigo = "POSTO"
+detalhe = "tarde"
+
+[[ciclo]]
+tipo = "posto"
+codigo = "POSTO"
+detalhe = "tarde"
+
+[[ciclo]]
+tipo = "posto"
+codigo = "POSTO"
+detalhe = "manhã"
+
+[[ciclo]]
+tipo = "folga"
+codigo = "FOLGA"
+
+[[ciclo]]
+tipo = "plantao"
+codigo = "PLANTÃO"
+detalhe = "dia"
+
+[[ciclo]]
+tipo = "folga"
+codigo = "FOLGA"
+
+[[regras]]
+comeca = "VIAG"
+tipo = "indisponivel"
+detalhe = "viagem"
+
+[[regras]]
+comeca = "Plantão"
+tipo = "plantao"

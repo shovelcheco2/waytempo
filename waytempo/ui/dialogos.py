@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import threading
+from gettext import gettext as _
 from pathlib import Path
 
 from gi.repository import Adw, GLib, Gtk
@@ -123,8 +124,10 @@ class DialogoAgenda(Adw.Dialog):
         corpo = vbox(14, margin_top=6, margin_bottom=20, margin_start=18, margin_end=18)
         corpo.append(
             rotulo(
-                "O Waytempo lê só as exceções da escala (Plantão, DOM, →Nome, Nome→, $Nome, C7h, SSA) pelo endereço secreto iCal da agenda. "
-                "No Google Agenda: Configurações → sua agenda → Integrar agenda → “Endereço secreto no formato iCal”. "
+                _(
+                    "O Waytempo lê só as exceções da escala (os códigos do seu perfil) pelo endereço secreto iCal da agenda."
+                )
+                + " No Google Agenda: Configurações → sua agenda → Integrar agenda → “Endereço secreto no formato iCal”. "
                 "O endereço fica no chaveiro do GNOME, nunca em arquivo.",
                 "sutil",
                 wrap=True,

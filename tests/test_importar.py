@@ -1,13 +1,16 @@
 from datetime import UTC, date, datetime
+from pathlib import Path
 
 import pytest
 
-from waytempo.core.escala import Escala
+from waytempo.core.escala import Escala, carregar_perfil
 from waytempo.core.estado import Estado
 from waytempo.core.eventos import Evento, Registro
 from waytempo.core.importar import converter, importar
 from waytempo.core.trilha import Curriculo
 from waytempo.integracoes import backup
+
+PERFIL = carregar_perfil(Path(__file__).parent / "dados" / "escala.toml")
 
 TS = datetime(2027, 3, 2, 15, tzinfo=UTC)
 HOJE = date(2027, 3, 10)
@@ -135,7 +138,7 @@ def test_mesmo_id_em_duas_rotas_nao_se_mistura(tmp_path):
     reg.adicionar("requisito", {"fase": "rota-b/fase-0", "requisito": "rota-b/r1", "feito": True}, TS)
     reg.adicionar("repo_vinculado", {"fase": "rota-b/fase-0", "repo": "u/b"}, TS)
     reg.adicionar("foco", {"segundos": 1800, "topico": "rota-b/intro", "inicio": TS.isoformat()}, TS)
-    e = Estado(reg, a, Escala(), HOJE, datetime(2027, 3, 10, 23, tzinfo=UTC), date(2027, 3, 1))
+    e = Estado(reg, a, Escala(PERFIL), HOJE, datetime(2027, 3, 10, 23, tzinfo=UTC), date(2027, 3, 1))
     assert e.progresso_fase(0) == 0
     assert e.requisitos.get(0, set()) == set() and e.repos == {}
     assert e.vida_chefao(0) == 1

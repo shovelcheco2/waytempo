@@ -1,13 +1,16 @@
 from datetime import date, timedelta
+from pathlib import Path
 
-from waytempo.core.escala import Escala, TipoDia
+from waytempo.core.escala import Escala, carregar_perfil
 from waytempo.core.metas import Compra, Planejador
+
+PERFIL = carregar_perfil(Path(__file__).parent / "dados" / "escala.toml")
 
 SEG = date(2027, 3, 8)
 
 
 def plan(minutos=None, compras=None, hoje=None, inicio=SEG, escala=None):
-    return Planejador(escala or Escala(), minutos or {}, compras or [], hoje or SEG + timedelta(days=6), inicio)
+    return Planejador(escala or Escala(PERFIL), minutos or {}, compras or [], hoje or SEG + timedelta(days=6), inicio)
 
 
 def dias(n, minutos, ini=SEG):
@@ -19,7 +22,7 @@ def test_metas_da_semana_padrao():
     s = p.semana(SEG)
     assert [d.meta for d in s.dias] == [60, 60, 60, 60, 120, 15, 120]
     assert s.meta == 495
-    assert s.plantoes == 1
+    assert s.dias_hachurados == 1
 
 
 def test_plantao_nao_quebra_sequencia_quando_meta_cumprida():
@@ -101,8 +104,8 @@ def test_nao_compra_para_o_passado():
 
 
 def test_nao_compra_dia_sem_meta():
-    e = Escala()
-    e.ajustes[SEG] = TipoDia.INDISPONIVEL
+    e = Escala(PERFIL)
+    e.ajustes[SEG] = "indisponivel"
     p = plan(hoje=SEG, escala=e)
     assert p.pode_comprar("dia_livre", SEG) is not None
 
@@ -132,6 +135,6 @@ def test_dias_antes_do_inicio_sao_neutros():
 
 
 def test_indisponivel_tem_meta_zero():
-    e = Escala()
-    e.definir_agenda([(SEG, "SSA")])
+    e = Escala(PERFIL)
+    e.definir_agenda([(SEG, "Viagem")])
     assert plan(escala=e).dia(SEG).meta == 0

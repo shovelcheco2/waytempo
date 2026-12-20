@@ -337,6 +337,7 @@ class MapaCalor(Tela):
         self.minutos: dict[date, int] = {}
         self.metas: dict[date, int] = {}
         self.plantao: set[date] = set()
+        self.nome_hachura = ""
         self.fim = date.today()
         self.semanas = 53
         self.set_content_height(7 * (self.CEL + self.GAP) + 22)
@@ -370,7 +371,7 @@ class MapaCalor(Tela):
         if d > self.fim:
             return False
         m = self.minutos.get(d, 0)
-        extra = " · plantão" if d in self.plantao else ""
+        extra = f" · {self.nome_hachura}" if d in self.plantao and self.nome_hachura else ""
         tip.set_text(f"{d.strftime('%d/%m/%Y')}: {m} min{extra}")
         return True
 

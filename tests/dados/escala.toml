@@ -1,0 +1,55 @@
+[[tipos]]
+id = "indisponivel"
+nome = "Indisponível"
+meta = 0
+
+[[tipos]]
+id = "plantao"
+nome = "Plantão"
+meta = 15
+cor = "atencao"
+hachura = true
+silencioso = true
+
+[[tipos]]
+id = "ferias"
+nome = "Férias"
+meta = 150
+cor = "livre"
+
+[[tipos]]
+id = "folga"
+nome = "Folga"
+meta = 120
+cor = "livre"
+
+[[tipos]]
+id = "posto"
+nome = "Posto"
+meta = 60
+feriado_vira = "folga"
+
+[[ciclo]]
+tipo = "posto"
+
+[[ciclo]]
+tipo = "posto"
+
+[[ciclo]]
+tipo = "posto"
+
+[[ciclo]]
+tipo = "posto"
+
+[[ciclo]]
+tipo = "folga"
+
+[[ciclo]]
+tipo = "plantao"
+
+[[ciclo]]
+tipo = "folga"
+
+[[regras]]
+comeca = "Viagem"
+tipo = "indisponivel"

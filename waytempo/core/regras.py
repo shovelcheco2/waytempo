@@ -1,15 +1,5 @@
 from math import ceil
 
-from .escala import TipoDia
-
-META_PADRAO = {
-    TipoDia.POSTO: 60,
-    TipoDia.FOLGA: 120,
-    TipoDia.PLANTAO: 15,
-    TipoDia.INDISPONIVEL: 0,
-    TipoDia.FERIAS: 150,
-}
-
 XP = {
     "topico": 10,
     "anotacao": 15,

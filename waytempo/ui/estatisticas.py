@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import date, timedelta
+from gettext import gettext as _
 
 from gi.repository import Gtk
 
-from ..core.escala import TipoDia
 from .comum import MESES_CURTOS, duracao, hbox, limpar, milhar, painel, rolavel, rotulo, titulo_secao, vbox
 from .desenho import Barras, BarrasHorizontais, MapaCalor, Previsao
 
@@ -61,15 +61,20 @@ class PaginaEstatisticas(Gtk.Box):
         self.corpo.append(p)
 
         p = painel(8)
-        p.append(titulo_secao("Minutos estudados", rotulo("hachurado = plantão", "minusculo", "atencao")))
+        hachurado = next((t for t in e.escala.perfil.tipos if t.hachura), None)
+        legenda = None
+        if hachurado:
+            legenda = rotulo(_("hachurado = {tipo}").format(tipo=hachurado.nome.lower()), "minusculo", "atencao")
+        p.append(titulo_secao("Minutos estudados", legenda))
         mapa = MapaCalor()
+        mapa.nome_hachura = hachurado.nome.lower() if hachurado else ""
         ini = hoje - timedelta(weeks=53)
         metas, plantao = {}, set()
         d = ini
         while d <= hoje:
             dm = e.planejador.dia(d)
             metas[d] = dm.meta or dm.meta_base or 60
-            if dm.dia.tipo == TipoDia.PLANTAO and d >= e.inicio:
+            if dm.hachurado and d >= e.inicio:
                 plantao.add(d)
             d += timedelta(days=1)
         mapa.definir(dict(e.minutos), metas, plantao, hoje)

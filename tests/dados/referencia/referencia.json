@@ -230,7 +230,7 @@
   },
   "2027-03-06": {
    "tipo": "plantao",
-   "codigo": "UPA",
+   "codigo": "PLANTÃO",
    "origem": "escala",
    "meta": 15,
    "feito": 20,
@@ -293,7 +293,7 @@
   },
   "2027-03-13": {
    "tipo": "plantao",
-   "codigo": "UPA",
+   "codigo": "PLANTÃO",
    "origem": "escala",
    "meta": 15,
    "feito": 0,
@@ -356,7 +356,7 @@
   },
   "2027-03-20": {
    "tipo": "plantao",
-   "codigo": "UPA",
+   "codigo": "PLANTÃO",
    "origem": "escala",
    "meta": 15,
    "feito": 0,
@@ -419,7 +419,7 @@
   },
   "2027-03-27": {
    "tipo": "plantao",
-   "codigo": "UPA",
+   "codigo": "PLANTÃO",
    "origem": "escala",
    "meta": 15,
    "feito": 0,
@@ -482,7 +482,7 @@
   },
   "2027-04-03": {
    "tipo": "plantao",
-   "codigo": "UPA",
+   "codigo": "PLANTÃO",
    "origem": "escala",
    "meta": 15,
    "feito": 0,
@@ -545,7 +545,7 @@
   },
   "2027-04-10": {
    "tipo": "plantao",
-   "codigo": "UPA",
+   "codigo": "PLANTÃO",
    "origem": "escala",
    "meta": 15,
    "feito": 0,
@@ -608,7 +608,7 @@
   },
   "2027-04-17": {
    "tipo": "plantao",
-   "codigo": "UPA",
+   "codigo": "PLANTÃO",
    "origem": "escala",
    "meta": 15,
    "feito": 0,
@@ -671,7 +671,7 @@
   },
   "2027-04-24": {
    "tipo": "plantao",
-   "codigo": "UPA",
+   "codigo": "PLANTÃO",
    "origem": "escala",
    "meta": 15,
    "feito": 0,
@@ -734,7 +734,7 @@
   },
   "2027-05-01": {
    "tipo": "plantao",
-   "codigo": "UPA",
+   "codigo": "PLANTÃO",
    "origem": "escala",
    "meta": 15,
    "feito": 0,
@@ -797,7 +797,7 @@
   },
   "2027-05-08": {
    "tipo": "plantao",
-   "codigo": "UPA",
+   "codigo": "PLANTÃO",
    "origem": "escala",
    "meta": 15,
    "feito": 0,

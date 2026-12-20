@@ -17,6 +17,7 @@ def _xdg(var: str, padrao: str) -> Path:
 DIR_CONFIG = _xdg("XDG_CONFIG_HOME", ".config") / NOME
 DIR_DADOS = _xdg("XDG_DATA_HOME", ".local/share") / NOME
 ARQ_CONFIG = DIR_CONFIG / "config.toml"
+ARQ_ESCALA = DIR_CONFIG / "escala.toml"
 RAIZ_APP = Path(__file__).resolve().parent.parent
 DIR_RECURSOS = Path(os.environ.get("WAYTEMPO_RECURSOS") or RAIZ_APP / "data")
 
@@ -52,7 +53,7 @@ PADRAO = {
         "backups": str(ESTUDOS / "Backups"),
         "projetos": str(Path.home() / "Projetos" / "Waytempo"),
     },
-    "metas": {"posto": 60, "folga": 120, "plantao": 15, "indisponivel": 0, "ferias": 150},
+    "metas": {},
     "escala": {"feriados": True, "facultativos": True, "agenda_ativa": False},
     "pomodoro": {"foco": 25, "pausa_curta": 5, "pausa_longa": 15, "ciclos": 4, "som": False},
     "notificacoes": {

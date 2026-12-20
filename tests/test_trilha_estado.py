@@ -1,13 +1,16 @@
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 import pytest
 
 from waytempo.core import regras
 from waytempo.core.conquistas import Conquista, avaliar, desbloqueadas
-from waytempo.core.escala import Escala
+from waytempo.core.escala import Escala, carregar_perfil
 from waytempo.core.estado import Estado
 from waytempo.core.eventos import Registro
 from waytempo.core.trilha import Curriculo, chefao_acordado, progresso_fase, topico_disponivel
+
+PERFIL = carregar_perfil(Path(__file__).parent / "dados" / "escala.toml")
 
 SEG = date(2027, 3, 8)
 
@@ -20,7 +23,7 @@ def estado(tmp_path, curriculo, eventos=(), hoje=SEG + timedelta(days=2)):
     reg = Registro(tmp_path / "sync", "teste")
     for tipo, dados, ts in eventos:
         reg.adicionar(tipo, dados, ts)
-    return Estado(reg, curriculo, Escala(), hoje, local(hoje, 23), SEG)
+    return Estado(reg, curriculo, Escala(PERFIL), hoje, local(hoje, 23), SEG)
 
 
 def test_prerequisitos_padrao_e_explicitos(curriculo):
