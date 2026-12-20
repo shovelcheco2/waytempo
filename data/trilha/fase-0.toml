@@ -3,7 +3,7 @@ nome = "Fundamentos"
 curto = "Fundamentos"
 descricao = "Ciência da computação de verdade com o CS50x, Git do jeito certo e conforto no terminal."
 meses = "2–3 meses"
-como_seguir = "Um curso por vez, na ordem: CS50x inteiro, depois Git, depois Terminal. O CS50 ensina os comandos de terminal que usa, então não precisa de nada antes. A única dependência real é o Git antes do projeto final, porque o chefão pede repositório, commits e README. O bloco de Terminal prepara a Fase 1 e pode correr junto com o projeto final."
+como_seguir = "Um curso por vez, na ordem: CS50x inteiro, depois Git, depois Terminal. O CS50 ensina os comandos de terminal que usa, então não precisa de nada antes. A única dependência real é o Git antes do projeto final, porque o projeto final pede repositório, commits e README. O bloco de Terminal prepara a Fase 1 e pode correr junto com o projeto final."
 roteiro = [
   "cs50-s0",
   "cs50-s1",

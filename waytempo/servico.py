@@ -337,7 +337,7 @@ class Servico:
                         "requisito",
                         {"fase": self.curriculo.chave_fase(f.id), "requisito": req.id, "feito": True, "auto": True},
                     )
-                    novidades.append(f"chefão: {req.titulo}")
+                    novidades.append(_("requisito do projeto: {titulo}").format(titulo=req.titulo))
         self.mudou()
         return novidades
 

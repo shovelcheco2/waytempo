@@ -223,7 +223,7 @@ class PaginaTrilha(Gtk.Box):
         txt.append(rotulo(fase.chefao.nome, "secao"))
         txt.append(rotulo(fase.chefao.descricao, "sutil", wrap=True))
         cab.append(txt)
-        acordado = e.chefao_acordado(fase.id) or not jogo
+        acordado = e.chefao_acordado(fase.id)
         feitos = e.requisitos.get(fase.id, set())
         vida = e.vida_chefao(fase.id)
         info = vbox(4, valign=Gtk.Align.CENTER, width_request=220)
@@ -234,6 +234,8 @@ class PaginaTrilha(Gtk.Box):
                 rotulo(_("{n} de {total} requisitos").format(n=n, total=len(reqs)), "numero", "sucesso", xalign=1)
             )
             info.append(BarraProgresso(n / len(reqs) if reqs else 0, "sucesso", altura=8))
+            if not acordado:
+                info.append(rotulo(_("libera com a fase anterior em 80%"), "minusculo", "sutil", xalign=1))
         elif acordado:
             info.append(
                 rotulo("derrotado" if vida == 0 else f"vida {round(vida * 100)}%", "numero", "atencao", xalign=1)
