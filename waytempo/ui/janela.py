@@ -230,7 +230,7 @@ class Janela(Adw.ApplicationWindow):
             )
         sec.add_group(g)
         g2 = Gtk.ShortcutsGroup(title="Navegação")
-        for i, (nome, _c) in enumerate(PAGINAS):
+        for i, (nome, _c) in enumerate(PAGINAS[:9]):
             g2.add_shortcut(Gtk.ShortcutsShortcut(title=self.paginas[nome].titulo, accelerator=f"<Ctrl>{i + 1}"))
         sec.add_group(g2)
         w = Gtk.ShortcutsWindow(modal=True)
