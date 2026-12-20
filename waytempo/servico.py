@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import shutil
 import uuid
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
@@ -9,7 +10,8 @@ from pathlib import Path
 
 from .config import ARQ_ESCALA, DIR_DADOS, DIR_RECURSOS, Config
 from .core import conquistas as mod_conquistas
-from .core.catalogo import ResumoRota, rota_padrao
+from .core import pacote_rota
+from .core.catalogo import ResumoRota, e_do_usuario, novo_id, pasta_da_rota, rota_padrao
 from .core.catalogo import listar as listar_catalogo
 from .core.escala import Escala, Perfil, carregar_perfil
 from .core.estado import Estado
@@ -57,24 +59,67 @@ class Servico:
     def rota_escolhida(self) -> bool:
         return bool(self.config["geral"].get("rota"))
 
+    @property
+    def pasta_rotas_usuario(self) -> Path:
+        return DIR_DADOS / "rotas"
+
+    def pasta_rota(self, rid: str) -> Path:
+        return pasta_da_rota(rid, DIR_RECURSOS / "rotas", self.pasta_rotas_usuario)
+
     def _carregar_rota(self) -> None:
-        pasta = DIR_RECURSOS / "rotas" / self.rota_id
-        if not (pasta / "rota.toml").is_file():
-            pasta = DIR_RECURSOS / "rotas" / rota_padrao(self.config.idioma)
-        self.curriculo = Curriculo.carregar(pasta)
+        pasta = self.pasta_rota(self.rota_id)
+        curriculo = None
+        if (pasta / "rota.toml").is_file():
+            try:
+                curriculo = Curriculo.carregar(pasta)
+            except (OSError, ValueError, KeyError, TypeError):
+                if not e_do_usuario(self.rota_id):
+                    raise
+        self.curriculo = curriculo or Curriculo.carregar(DIR_RECURSOS / "rotas" / rota_padrao(self.config.idioma))
         self.conquistas = mod_conquistas.juntar(
             mod_conquistas.carregar(DIR_RECURSOS / "conquistas.toml"), self.curriculo.conquistas
         )
 
-    def catalogo(self) -> list[ResumoRota]:
-        return listar_catalogo(DIR_RECURSOS / "rotas", self.config.idioma)
+    def catalogo(self, idioma: str | None = None) -> list[ResumoRota]:
+        return listar_catalogo(DIR_RECURSOS / "rotas", idioma or self.config.idioma, self.pasta_rotas_usuario)
 
     def trocar_rota(self, rid: str) -> None:
-        if not (DIR_RECURSOS / "rotas" / rid / "rota.toml").is_file():
+        if not (self.pasta_rota(rid) / "rota.toml").is_file():
             raise ValueError(f"rota desconhecida: {rid}")
         self.config.definir("geral", "rota", rid)
         self._carregar_rota()
         self.mudou()
+
+    def gravar_rota_usuario(self, rota: dict, fases: list[dict]) -> str:
+        existentes = {r.id for r in self.catalogo()} | {p.name for p in self.pasta_rotas_usuario.glob("*")}
+        rid = novo_id(rota.get("nome", ""), existentes)
+        pacote_rota.escrever(self.pasta_rota(rid), {**rota, "id": rid}, fases)
+        return rid
+
+    def remover_rota(self, rid: str) -> None:
+        if not e_do_usuario(rid):
+            raise ValueError(_("Só rotas importadas podem ser removidas."))
+        if rid == self.curriculo.rota:
+            raise ValueError(_("Esta é a rota atual. Troque de rota antes de removê-la."))
+        shutil.rmtree(self.pasta_rota(rid))
+
+    def tem_versao_anterior(self, rid: str) -> bool:
+        return e_do_usuario(rid) and pacote_rota.tem_anterior(self.pasta_rota(rid))
+
+    def nova_versao_rota(self, rid: str, rota: dict, fases: list[dict]) -> None:
+        if not e_do_usuario(rid):
+            raise ValueError(_("Só rotas importadas podem ser preparadas."))
+        pacote_rota.nova_versao(self.pasta_rota(rid), {**rota, "id": rid}, fases, manter=frozenset({"requer"}))
+        self._recarregar_se_atual(rid)
+
+    def desfazer_versao_rota(self, rid: str) -> None:
+        pacote_rota.desfazer(self.pasta_rota(rid))
+        self._recarregar_se_atual(rid)
+
+    def _recarregar_se_atual(self, rid: str) -> None:
+        if rid == self.curriculo.rota:
+            self._carregar_rota()
+            self.mudou()
 
     def recarregar_escala(self) -> None:
         self.erro_escala = None
