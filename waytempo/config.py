@@ -23,15 +23,16 @@ DIR_RECURSOS = Path(os.environ.get("WAYTEMPO_RECURSOS") or RAIZ_APP / "data")
 
 
 def _documentos() -> Path:
+    casa = Path.home()
     try:
         import subprocess
 
         out = subprocess.run(["xdg-user-dir", "DOCUMENTS"], capture_output=True, text=True, timeout=3).stdout.strip()
-        if out and out != str(Path.home()):
+        if out and Path(out) != casa:
             return Path(out)
     except Exception:
         pass
-    return Path.home() / "Documentos"
+    return next((p for p in (casa / "Documentos", casa / "Documents") if p.is_dir()), casa)
 
 
 ESTUDOS = _documentos() / "Waytempo"
@@ -63,7 +64,7 @@ PADRAO = {
         "planejamento_domingo": "20:00",
         "dias_sem_commit": 3,
     },
-    "sync": {"ativo": True, "backup_semanal": True, "manter_backups": 8},
+    "sync": {"ativo": False, "backup_semanal": True, "manter_backups": 8},
     "ferramentas": {"ordem": ["vscode", "terminal", "dbeaver", "bruno", "obsidian", "navegador"], "extras": []},
     "atalhos": {
         "sessao": "<Ctrl>Return",
