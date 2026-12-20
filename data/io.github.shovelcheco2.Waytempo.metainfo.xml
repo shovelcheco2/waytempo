@@ -12,9 +12,25 @@
   </description>
   <launchable type="desktop-id">io.github.shovelcheco2.Waytempo.desktop</launchable>
   <url type="homepage">https://github.com/shovelcheco2/waytempo</url>
+  <url type="bugtracker">https://github.com/shovelcheco2/waytempo/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Meta do dia e próximo tópico da rota</caption>
+      <image>https://raw.githubusercontent.com/shovelcheco2/waytempo/main/docs/inicio.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Trilha da fase com o tópico atual</caption>
+      <image>https://raw.githubusercontent.com/shovelcheco2/waytempo/main/docs/trilha.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Agenda com a meta de cada dia da escala</caption>
+      <image>https://raw.githubusercontent.com/shovelcheco2/waytempo/main/docs/agenda.png</image>
+    </screenshot>
+  </screenshots>
   <developer id="io.github.shovelcheco2"><name>shovelcheco2</name></developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.0" date="2026-12-20"/>
     <release version="0.1.0" date="2026-12-19"/>
   </releases>
 </component>

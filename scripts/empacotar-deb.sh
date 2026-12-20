@@ -41,7 +41,7 @@ Priority: optional
 Architecture: all
 Installed-Size: $TAM
 Depends: python3 (>= 3.12), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.7), gir1.2-secret-1, libnotify-bin
-Recommends: git, gh
+Recommends: gir1.2-webkit-6.0, git, gh
 Maintainer: shovelcheco2 <125098571+shovelcheco2@users.noreply.github.com>
 Homepage: https://github.com/shovelcheco2/waytempo
 Description: Trilha de programação gamificada que respeita a escala de plantões
