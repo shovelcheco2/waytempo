@@ -29,8 +29,8 @@ def legenda_rota(r: ResumoRota) -> str:
             None,
             [
                 _("Importada") if r.do_usuario else nome_idioma(r.idioma),
-                _("{h} horas").format(h=round(r.horas)),
-                _("{n} fases").format(n=r.fases),
+                ngettext("{h} hora", "{h} horas", round(r.horas)).format(h=round(r.horas)),
+                ngettext("{n} fase", "{n} fases", r.fases).format(n=r.fases),
                 "" if r.do_usuario else r.licenca,
             ],
         )

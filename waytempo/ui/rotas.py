@@ -10,17 +10,18 @@ from gi.repository import Adw, GLib, Gtk
 
 from ..core import preparar, rascunho
 from ..core.trilha import Curriculo
+from ..i18n import N_
 from ..integracoes import baixar, chaveiro, ia, rede
 from .comum import botao, confirmar, rotulo, vbox
 
-AVISO_IA = _(
+AVISO_IA = N_(
     "Opcional. Melhora a ordem, as fases e o projeto final. O app funciona igual sem isso. "
     "O conteúdo da rota é enviado ao serviço que você configurar."
 )
 NIVEIS = (
-    ("iniciante", _("Iniciante")),
-    ("intermediario", _("Intermediário")),
-    ("avancado", _("Avançado")),
+    ("iniciante", N_("Iniciante")),
+    ("intermediario", N_("Intermediário")),
+    ("avancado", N_("Avançado")),
 )
 
 
@@ -251,11 +252,11 @@ class DialogoPreparar(Adw.Dialog):
     def _pagina_pedido(self) -> Adw.NavigationPage:
         cfg = self.servico.config
         corpo = _corpo()
-        corpo.append(rotulo(AVISO_IA, "sutil", wrap=True))
+        corpo.append(rotulo(_(AVISO_IA), "sutil", wrap=True))
         g = Adw.PreferencesGroup(title=GLib.markup_escape_text(self.curriculo.nome))
         self.objetivo = Adw.EntryRow(title=_("Objetivo (ex.: primeiro emprego como desenvolvedor)"))
         g.add(self.objetivo)
-        self.nivel = Adw.ComboRow(title=_("Nível"), model=Gtk.StringList.new([n for _c, n in NIVEIS]))
+        self.nivel = Adw.ComboRow(title=_("Nível"), model=Gtk.StringList.new([_(n) for _c, n in NIVEIS]))
         g.add(self.nivel)
         self.horas = Adw.SpinRow.new_with_range(1, 80, 1)
         self.horas.set_title(_("Horas por semana"))
@@ -458,7 +459,8 @@ def menu_rota_usuario(janela, rid: str, nome: str, ao_mudar) -> Gtk.MenuButton:
 
 class GrupoIA(Adw.PreferencesGroup):
     def __init__(self, janela, testar=None, ler_chave=None, gravar_chave=None, apagar_chave=None):
-        super().__init__(title=_("IA (opcional)"), description=AVISO_IA)
+        super().__init__(title=_("IA (opcional)"), description=_(AVISO_IA))
+
         self.janela = janela
         self.cfg = janela.servico.config
         self._testar = testar or ia.testar
