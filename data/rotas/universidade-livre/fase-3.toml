@@ -1,0 +1,70 @@
+id = 3
+nome = "3ª etapa"
+curto = "3ª etapa"
+descricao = "Disciplinas obrigatórias da 3ª etapa, com aulas em vídeo e leitura recomendada."
+como_seguir = "As disciplinas da etapa podem correr juntas; cada uma só espera os pré-requisitos que a grade indica."
+roteiro = ["algoritmos-grafos", "arquitetura-computadores-i", "probabilidade-estatistica", "calculo-ii", "programacao-funcional-haskell"]
+
+[[trilhas]]
+id = "etapa-3"
+nome = "Disciplinas"
+
+[[trilhas.topicos]]
+id = "algoritmos-grafos"
+titulo = "Algoritmos em Grafos"
+horas = 25.9
+requer = ["estruturas-dados"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=fjOiu6CD5pc&list=PLrPn-zKAOzUzKdPqFNF52g-i9p1f-vmsk" },
+]
+apoio = [
+  { titulo = "Livros sobre Algoritmos em Grafos", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/11_graph_algorithms.md" },
+]
+
+[[trilhas.topicos]]
+id = "arquitetura-computadores-i"
+titulo = "Arquitetura de Computadores I"
+horas = 12.9
+requer = ["circuitos-digitais"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/playlist?list=PLEUHFTHcrJmswfeq7QEHskgkT6HER3gK6" },
+]
+apoio = [
+  { titulo = "Livros sobre Arquitetura de Computadores I", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/12_computer_architecture.md" },
+]
+
+[[trilhas.topicos]]
+id = "probabilidade-estatistica"
+titulo = "Probabilidade e Estatística"
+horas = 21.1
+requer = ["calculo-i"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=snXf8YT7L3U&list=PLrOyM49ctTx8HWnxWRBtKrfcuf7ew_3nm" },
+]
+apoio = [
+  { titulo = "Livros sobre Probabilidade e Estatística", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/13_statistics_probability.md" },
+]
+
+[[trilhas.topicos]]
+id = "calculo-ii"
+titulo = "Cálculo II"
+horas = 30.4
+requer = ["calculo-i"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=lQdzRBRL9Tw&list=PLAudUnJeNg4sd0TEJ9EG6hr-3d3jqrddN" },
+]
+apoio = [
+  { titulo = "Livros sobre Cálculo II", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/14_advanced_calculus.md" },
+]
+
+[[trilhas.topicos]]
+id = "programacao-funcional-haskell"
+titulo = "Programação Funcional em Haskell"
+horas = 23.5
+requer = []
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=eTisiy5FB7k&list=PLYItvall0TqJ25sVTLcMhxsE0Hci58mpQ&index=1" },
+]
+apoio = [
+  { titulo = "Livros sobre Programação Funcional", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/15_haskell.md" },
+]

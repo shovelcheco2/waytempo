@@ -1,0 +1,70 @@
+id = 4
+nome = "4ª etapa"
+curto = "4ª etapa"
+descricao = "Disciplinas obrigatórias da 4ª etapa, com aulas em vídeo e leitura recomendada."
+como_seguir = "As disciplinas da etapa podem correr juntas; cada uma só espera os pré-requisitos que a grade indica."
+roteiro = ["analise-algoritmos", "metodos-numericos-i", "banco-dados", "arquitetura-computadores-ii", "programacao-logica"]
+
+[[trilhas]]
+id = "etapa-4"
+nome = "Disciplinas"
+
+[[trilhas.topicos]]
+id = "analise-algoritmos"
+titulo = "Análise de Algoritmos"
+horas = 20.8
+requer = ["algoritmos-grafos"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=_HBTCUNPxOg&list=PLncEdvQ20-mgGanwuFczm-4IwIdIcIiha" },
+]
+apoio = [
+  { titulo = "Livros sobre Análise de Algoritmos", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/16_analysis_of_algorithms.md" },
+]
+
+[[trilhas.topicos]]
+id = "metodos-numericos-i"
+titulo = "Métodos Numéricos I"
+horas = 8.4
+requer = ["introducao-ciencia-computacao-python-i", "calculo-i"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=a6nNQ6qKgiY&list=PLI9WiBCz67cPTTRER4CrsN0wpRN-NmjGA" },
+]
+apoio = [
+  { titulo = "Livros sobre Métodos Numéricos", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/17_numeric_methods.md" },
+]
+
+[[trilhas.topicos]]
+id = "banco-dados"
+titulo = "Banco de Dados"
+horas = 11.0
+requer = []
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=pmAxIs5U1KI&list=PLxI8Can9yAHeHQr2McJ01e-ANyh3K0Lfq" },
+]
+apoio = [
+  { titulo = "Livros sobre Bancos de Dados", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/18_database.md" },
+]
+
+[[trilhas.topicos]]
+id = "arquitetura-computadores-ii"
+titulo = "Arquitetura de Computadores II"
+horas = 10.0
+requer = ["introducao-ciencia-computacao-python-ii", "arquitetura-computadores-i"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/playlist?list=PLEUHFTHcrJmsqKX-GDD-hBvkF8h2_BfKJ" },
+]
+apoio = [
+  { titulo = "Livros sobre Arquitetura de Computadores", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/19_computer_architecture_II.md" },
+]
+
+[[trilhas.topicos]]
+id = "programacao-logica"
+titulo = "Programação Lógica"
+horas = 4.0
+requer = []
+links = [
+  { titulo = "Aulas em vídeo", url = "https://youtube.com/playlist?list=PLZ-Bk6jzsb-OScKa7vhpcQXoU2uxYGaFx&si=Y52_w6CQPYEE2fLN" },
+]
+apoio = [
+  { titulo = "Livros sobre Programação Lógica", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/20_logical_programming.md" },
+]

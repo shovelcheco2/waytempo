@@ -1,0 +1,11 @@
+id = "universidade-livre"
+nome = "Ciência da Computação (Universidade Livre)"
+versao = "1"
+idioma = "pt-BR"
+licenca = "MIT"
+atribuicao = "Universidade Brasileira Livre, currículo de Ciência da Computação (MIT), github.com/Universidade-Livre/ciencia-da-computacao, derivado do OSSU Brasil (github.com/ossu/computer-science-br) e do OSSU Computer Science"
+gerada_por = "scripts/rotas/universidade_livre.py"
+
+[fonte]
+url = "https://github.com/Universidade-Livre/ciencia-da-computacao"
+commit = "b995c118fdb3929412004ee041a25c77cb0aa997"

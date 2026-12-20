@@ -1,0 +1,70 @@
+id = 6
+nome = "6ª etapa"
+curto = "6ª etapa"
+descricao = "Disciplinas obrigatórias da 6ª etapa, com aulas em vídeo e leitura recomendada."
+como_seguir = "As disciplinas da etapa podem correr juntas; cada uma só espera os pré-requisitos que a grade indica."
+roteiro = ["linguagens-formais-automatos", "inteligencia-artificial", "sistemas-distribuidos", "teoria-grafos", "calculo-iii"]
+
+[[trilhas]]
+id = "etapa-6"
+nome = "Disciplinas"
+
+[[trilhas.topicos]]
+id = "linguagens-formais-automatos"
+titulo = "Linguagens Formais e Autômatos"
+horas = 20.9
+requer = ["matematica-discreta"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=4zMwOozUt9U&list=PLncEdvQ20-mhD_qMeLHtLnA3XDT1Fr_k4&pp=iAQB" },
+]
+apoio = [
+  { titulo = "Livros sobre Linguagens Formais e Autômatos", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/26_automata_theory.md" },
+]
+
+[[trilhas.topicos]]
+id = "inteligencia-artificial"
+titulo = "Inteligência Artificial"
+horas = 15.5
+requer = ["estruturas-dados", "probabilidade-estatistica"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=-T3zDFxngf4&list=PLeejGOroKw_txh7j7S3etF5eudI2WvMx0" },
+]
+apoio = [
+  { titulo = "Livros sobre Inteligência Artificial", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/27_artificial_intelligence.md" },
+]
+
+[[trilhas.topicos]]
+id = "sistemas-distribuidos"
+titulo = "Sistemas Distribuídos"
+horas = 9.7
+requer = ["redes-computadores"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=TEEy5f46h_Q&list=PLP0bYj2MTFcuXa4-EbBKhvehr-rkxpeR8&index=1" },
+]
+apoio = [
+  { titulo = "Livros sobre Sistemas Distribuídos", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/28_distributed_computing.md" },
+]
+
+[[trilhas.topicos]]
+id = "teoria-grafos"
+titulo = "Teoria dos Grafos"
+horas = 24.4
+requer = ["matematica-discreta"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=kfHqZLYHfHU&list=PLndfcZyvAqbr2MLCOLEvBNX6FgD8UNWfX" },
+]
+apoio = [
+  { titulo = "Livros sobre Teoria dos Grafos", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/29_graphs.md" },
+]
+
+[[trilhas.topicos]]
+id = "calculo-iii"
+titulo = "Cálculo III"
+horas = 34.8
+requer = ["calculo-ii"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=8mBTfk7s63s&list=PLAudUnJeNg4ugGUJo52dtgFZ_tCm1Ds5W" },
+]
+apoio = [
+  { titulo = "Livros sobre Cálculo III", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/30_multivariable_calculus.md" },
+]

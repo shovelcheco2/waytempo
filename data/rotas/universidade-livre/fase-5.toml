@@ -1,0 +1,71 @@
+id = 5
+nome = "5ª etapa"
+curto = "5ª etapa"
+descricao = "Disciplinas obrigatórias da 5ª etapa, com aulas em vídeo e leitura recomendada."
+como_seguir = "As disciplinas da etapa podem correr juntas; cada uma só espera os pré-requisitos que a grade indica."
+roteiro = ["redes-computadores", "introducao-engenharia-software", "sistemas-operacionais", "programacao-matematica", "fundamentos-computacao-grafica"]
+
+[[trilhas]]
+id = "etapa-5"
+nome = "Disciplinas"
+
+[[trilhas.topicos]]
+id = "redes-computadores"
+titulo = "Redes de Computadores"
+horas = 32.8
+requer = []
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/playlist?list=PLvHXLbw-JSPfKp65psX5C9tyNLHHC4uoR" },
+]
+apoio = [
+  { titulo = "Livros sobre Rede de Computadores", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/21_computer_network.md" },
+]
+
+[[trilhas.topicos]]
+id = "introducao-engenharia-software"
+titulo = "Introdução à Engenharia de Software"
+horas = 10.4
+requer = ["introducao-ciencia-computacao-python-ii"]
+resumo = "Horas estimadas: parte dos vídeos da playlist não informa duração e conta pela média dos outros."
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=h_hEI1Kfm2U&list=PLhBaeEzs3d7lsn_Mq2n3R4_api16Wkp1Q" },
+]
+apoio = [
+  { titulo = "Livros sobre Engenharia de Software", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/22_software_engineering.md" },
+]
+
+[[trilhas.topicos]]
+id = "sistemas-operacionais"
+titulo = "Sistemas Operacionais"
+horas = 24.6
+requer = ["arquitetura-computadores-ii"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=EGn8fOf7zE0&list=PLSmh8AKk_aUn9HxFs5FnjQupdQnV56MXV" },
+]
+apoio = [
+  { titulo = "Livros sobre Sistemas Operacionais", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/23_operating_system.md" },
+]
+
+[[trilhas.topicos]]
+id = "programacao-matematica"
+titulo = "Programação Matemática"
+horas = 24.8
+requer = ["algebra-linear-i"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=8rrgnFCL9LM&list=PL2peXovwG2kuqXC6sECjFSiG-MT1yXMQ-" },
+]
+apoio = [
+  { titulo = "Livros sobre Programação Matemática/Pesquisa Operacional", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/24_math_optimization.md" },
+]
+
+[[trilhas.topicos]]
+id = "fundamentos-computacao-grafica"
+titulo = "Fundamentos de Computação Gráfica"
+horas = 8.5
+requer = ["geometria-analitica"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=AVSAesOiKYY&list=PLE51fUFkeIwLXwe4rvG4EMgw7zgjP-tDx" },
+]
+apoio = [
+  { titulo = "Livros sobre Computação Gráfica", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/25_fundamentals_computer_graphics.md" },
+]

@@ -1,0 +1,71 @@
+id = 2
+nome = "2ª etapa"
+curto = "2ª etapa"
+descricao = "Disciplinas obrigatórias da 2ª etapa, com aulas em vídeo e leitura recomendada."
+como_seguir = "As disciplinas da etapa podem correr juntas; cada uma só espera os pré-requisitos que a grade indica."
+roteiro = ["calculo-i", "algebra-linear-i", "estruturas-dados", "introducao-ciencia-computacao-python-ii", "laboratorio-programacao-orientada-objetos-i"]
+
+[[trilhas]]
+id = "etapa-2"
+nome = "Disciplinas"
+
+[[trilhas.topicos]]
+id = "calculo-i"
+titulo = "Cálculo I"
+horas = 47.4
+requer = ["geometria-analitica"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=WgHUHPlJETs&list=PLAudUnJeNg4tr-aiNyYCXE46L3qEZ2Nzx" },
+]
+apoio = [
+  { titulo = "Livros de Cálculo I", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/06_intro_calculus.md" },
+]
+
+[[trilhas.topicos]]
+id = "algebra-linear-i"
+titulo = "Álgebra Linear I"
+horas = 34.7
+requer = ["geometria-analitica"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/playlist?list=PLIEzh1OveCVczEZAjhVIVd7Qs-X8ILgnI" },
+]
+apoio = [
+  { titulo = "Livros de Álgebra Linear", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/07_intro_linear_algebra.md" },
+]
+
+[[trilhas.topicos]]
+id = "estruturas-dados"
+titulo = "Estruturas de Dados"
+horas = 23.2
+requer = ["matematica-discreta", "introducao-ciencia-computacao-python-i"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=0hT3EKGhbpI&list=PLndfcZyvAqbofQl2kLLdeWWjCcPlOPnrW" },
+]
+apoio = [
+  { titulo = "Livros de Estruturas de Dados", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/08_data_structure.md" },
+]
+
+[[trilhas.topicos]]
+id = "introducao-ciencia-computacao-python-ii"
+titulo = "Introdução à Ciência da Computação com Python II"
+horas = 11.9
+requer = ["introducao-ciencia-computacao-python-i"]
+resumo = "Horas estimadas: a fonte aponta a mesma playlist de Introdução à Ciência da Computação com Python I."
+links = [
+  { titulo = "Aulas em vídeo", url = "https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD" },
+]
+apoio = [
+  { titulo = "Livros de Introdução a Programação", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/09_python.md" },
+]
+
+[[trilhas.topicos]]
+id = "laboratorio-programacao-orientada-objetos-i"
+titulo = "Laboratório de Programação Orientada a Objetos I"
+horas = 11.4
+requer = ["introducao-ciencia-computacao-python-i"]
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/playlist?list=PLTeQ2u81sjqfsFNWrUCIoqJZBSJrai8M7" },
+]
+apoio = [
+  { titulo = "Livros sobre Orientação a Objetos", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/10_object_orientation.md" },
+]

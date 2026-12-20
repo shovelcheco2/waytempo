@@ -1,0 +1,76 @@
+id = 1
+nome = "1ª etapa"
+curto = "1ª etapa"
+descricao = "Disciplinas obrigatórias da 1ª etapa, com aulas em vídeo e leitura recomendada."
+como_seguir = "As disciplinas da etapa podem correr juntas; cada uma só espera os pré-requisitos que a grade indica."
+roteiro = ["circuitos-digitais", "matematica-discreta", "linguagens-programacao", "introducao-ciencia-computacao-python-i", "geometria-analitica"]
+opcionais = [
+  { titulo = "Aprendendo a aprender", url = "https://pt.coursera.org/learn/aprender", nota = "Memória; Técnicas de estudo; Recursos de estudo." },
+  { titulo = "Como estudar do jeito certo", url = "https://www.youtube.com/playlist?list=PL5TJqBvpXQv7Q2lT7L7BrTrh6tgZY872s", nota = "Tempo; Técnica; Discussão." },
+  { titulo = "Git e Github para Iniciantes", url = "https://www.youtube.com/playlist?list=PLlAbYrWSYTiPA2iEiQ2PF_A9j__C4hi0A", nota = "Git; GitHub; Controle de versão." },
+  { titulo = "Git e GitHub", url = "https://www.cursoemvideo.com/curso/curso-de-git-e-github/", nota = "Git; GitHub; Controle de versão." },
+]
+
+[[trilhas]]
+id = "etapa-1"
+nome = "Disciplinas"
+
+[[trilhas.topicos]]
+id = "circuitos-digitais"
+titulo = "Circuitos Digitais"
+horas = 30.5
+requer = []
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/playlist?list=PLXyWBo_coJnMYO9Na3t-oYsc2X4kPJBWf" },
+]
+apoio = [
+  { titulo = "Livros sobre Circuitos Digitais", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/01_digital_circuits.md" },
+]
+
+[[trilhas.topicos]]
+id = "matematica-discreta"
+titulo = "Matemática Discreta"
+horas = 34.3
+requer = []
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=KGoSTh1sgyM&list=PL6mfjjCaO1WrEJ0JKRyXO3QjaPkJaSvAS" },
+]
+apoio = [
+  { titulo = "Livros sobre Matemática Discreta", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/02_discrete_mathematics.md" },
+]
+
+[[trilhas.topicos]]
+id = "linguagens-programacao"
+titulo = "Linguagens de Programação"
+horas = 16.4
+requer = []
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=xfDdxqbkiSQ&list=PLnzT8EWpmbka4KukGR184tifzqcuq_ZDv" },
+]
+apoio = [
+  { titulo = "Livros sobre Linguagens de Programação", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/03_programming_languages.md" },
+]
+
+[[trilhas.topicos]]
+id = "introducao-ciencia-computacao-python-i"
+titulo = "Introdução à Ciência da Computação com Python I"
+horas = 11.9
+requer = []
+links = [
+  { titulo = "Aulas em vídeo", url = "https://youtube.com/playlist?list=PLcoJJSvnDgcKpOi_UeneTNTIVOigRQwcn&si=RT7FxhHXAYGUuYJD" },
+]
+apoio = [
+  { titulo = "Livros sobre Introdução a CC", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/04_intro_python.md" },
+]
+
+[[trilhas.topicos]]
+id = "geometria-analitica"
+titulo = "Geometria Analítica"
+horas = 15.9
+requer = []
+links = [
+  { titulo = "Aulas em vídeo", url = "https://www.youtube.com/watch?v=ijkDjQT7UPM&list=PL82Svt6JAgOH3M6TCELx8oegTVCriUg3L" },
+]
+apoio = [
+  { titulo = "Livros sobre Geometria Analítica", url = "https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/bibliography/05_analytic_geometry.md" },
+]
