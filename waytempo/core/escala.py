@@ -4,7 +4,10 @@ import re
 import tomllib
 from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
+from gettext import gettext as _
 from pathlib import Path
+
+from ..i18n import N_
 
 CORES = ("", "atencao", "livre")
 FORMAS = ("comeca", "contem", "regex")
@@ -97,35 +100,35 @@ class Perfil:
 def _texto(d: dict, chave: str, onde: str, obrigatorio: bool = False) -> str:
     v = d.get(chave, "")
     if not isinstance(v, str):
-        raise ValueError(f"{onde}: '{chave}' tem de ser texto")
+        raise ValueError(_("{onde}: '{chave}' tem de ser texto").format(onde=onde, chave=chave))
     if obrigatorio and not v.strip():
-        raise ValueError(f"{onde}: falta '{chave}'")
+        raise ValueError(_("{onde}: falta '{chave}'").format(onde=onde, chave=chave))
     return v
 
 
 def _bool(d: dict, chave: str, onde: str) -> bool:
     v = d.get(chave, False)
     if not isinstance(v, bool):
-        raise ValueError(f"{onde}: '{chave}' tem de ser true ou false")
+        raise ValueError(_("{onde}: '{chave}' tem de ser true ou false").format(onde=onde, chave=chave))
     return v
 
 
 def _tipo_ref(d: dict, ids: set[str], onde: str, chave: str = "tipo") -> str:
     tid = _texto(d, chave, onde, obrigatorio=True)
     if tid not in ids:
-        raise ValueError(f"{onde}: tipo '{tid}' não existe em [[tipos]]")
+        raise ValueError(_("{onde}: tipo '{tipo}' não existe em [[tipos]]").format(onde=onde, tipo=tid))
     return tid
 
 
 def _tabelas(d: dict, chave: str, obrigatorio: bool) -> list[dict]:
     lista = d.get(chave, [])
     if not isinstance(lista, list):
-        raise ValueError(f"'{chave}' tem de ser uma lista de tabelas [[{chave}]]")
+        raise ValueError(_("'{chave}' tem de ser uma lista de tabelas [[{chave}]]").format(chave=chave))
     if obrigatorio and not lista:
-        raise ValueError(f"o perfil precisa de pelo menos um [[{chave}]]")
+        raise ValueError(_("o perfil precisa de pelo menos um [[{chave}]]").format(chave=chave))
     for i, item in enumerate(lista, 1):
         if not isinstance(item, dict):
-            raise ValueError(f"{chave} #{i}: tem de ser uma tabela [[{chave}]]")
+            raise ValueError(_("{chave} #{i}: tem de ser uma tabela [[{chave}]]").format(chave=chave, i=i))
     return lista
 
 
@@ -135,16 +138,19 @@ def _tipos(lista: list[dict]) -> tuple[TipoEscala, ...]:
         onde = f"tipos #{i}"
         tid = _texto(t, "id", onde, obrigatorio=True)
         if not _ID.fullmatch(tid):
-            raise ValueError(f"{onde}: id '{tid}' só pode ter a-z, 0-9, _ e -")
+            raise ValueError(_("{onde}: id '{id}' só pode ter a-z, 0-9, _ e -").format(onde=onde, id=tid))
         if tid in vistos:
-            raise ValueError(f"{onde}: id '{tid}' repetido")
+            raise ValueError(_("{onde}: id '{id}' repetido").format(onde=onde, id=tid))
         vistos.add(tid)
         meta = t.get("meta", 0)
         if not isinstance(meta, int) or isinstance(meta, bool) or meta < 0:
-            raise ValueError(f"{onde}: 'meta' tem de ser um inteiro >= 0")
+            raise ValueError(_("{onde}: 'meta' tem de ser um inteiro >= 0").format(onde=onde))
         cor = _texto(t, "cor", onde)
         if cor not in CORES:
-            raise ValueError(f"{onde}: cor '{cor}' inválida (use {', '.join(repr(c) for c in CORES)})")
+            validas = ", ".join(repr(c) for c in CORES)
+            raise ValueError(
+                _("{onde}: cor '{cor}' inválida (use {validas})").format(onde=onde, cor=cor, validas=validas)
+            )
         tipos.append(
             TipoEscala(
                 tid,
@@ -158,14 +164,16 @@ def _tipos(lista: list[dict]) -> tuple[TipoEscala, ...]:
         )
     for i, t in enumerate(tipos, 1):
         if t.feriado_vira and t.feriado_vira not in vistos:
-            raise ValueError(f"tipos #{i}: feriado_vira '{t.feriado_vira}' não existe em [[tipos]]")
+            raise ValueError(
+                _("tipos #{i}: feriado_vira '{tipo}' não existe em [[tipos]]").format(i=i, tipo=t.feriado_vira)
+            )
     return tuple(tipos)
 
 
 def _regra(r: dict, tipos: dict[str, TipoEscala], onde: str) -> Regra:
     formas = [f for f in FORMAS if f in r]
     if len(formas) != 1:
-        raise ValueError(f"{onde}: use exatamente uma de {', '.join(FORMAS)}")
+        raise ValueError(_("{onde}: use exatamente uma de {formas}").format(onde=onde, formas=", ".join(FORMAS)))
     forma = formas[0]
     texto = _texto(r, forma, onde, obrigatorio=True)
     tid = _tipo_ref(r, set(tipos), onde)
@@ -173,7 +181,7 @@ def _regra(r: dict, tipos: dict[str, TipoEscala], onde: str) -> Regra:
         try:
             padrao = re.compile(texto)
         except re.error as e:
-            raise ValueError(f"{onde}: regex inválida ({e})") from None
+            raise ValueError(_("{onde}: regex inválida ({erro})").format(onde=onde, erro=e)) from None
         codigo = _texto(r, "codigo", onde) or tipos[tid].nome.upper()
     else:
         fim = r"(?!\w)" if forma == "comeca" else ""
@@ -186,7 +194,9 @@ def _regra(r: dict, tipos: dict[str, TipoEscala], onde: str) -> Regra:
             codigo.format(*[""] * padrao.groups)
             detalhe.format(*[""] * padrao.groups)
         except (IndexError, KeyError, ValueError):
-            raise ValueError(f"{onde}: codigo ou detalhe usa um grupo que a regex não tem") from None
+            raise ValueError(
+                _("{onde}: codigo ou detalhe usa um grupo que a regex não tem").format(onde=onde)
+            ) from None
     return Regra(forma, texto, tid, codigo, detalhe, _bool(r, "dia_seguinte", onde), padrao)
 
 
@@ -206,17 +216,23 @@ def perfil_de_dados(d: dict) -> Perfil:
         try:
             inicio = date.fromisoformat(inicio)
         except ValueError:
-            raise ValueError(f"ciclo_inicio '{inicio}' não é uma data AAAA-MM-DD") from None
+            raise ValueError(_("ciclo_inicio '{valor}' não é uma data AAAA-MM-DD").format(valor=inicio)) from None
     if not isinstance(inicio, date):
-        raise ValueError("ciclo_inicio tem de ser uma data AAAA-MM-DD")
+        raise ValueError(_("ciclo_inicio tem de ser uma data AAAA-MM-DD"))
     regras = tuple(_regra(r, por_id, f"regras #{i}") for i, r in enumerate(_tabelas(d, "regras", False), 1))
     return Perfil(tipos, tuple(ciclo), inicio, regras)
 
 
-def carregar_perfil(caminho: Path) -> Perfil:
+def carregar_perfil(caminho: Path, traduzir: bool = False) -> Perfil:
     caminho = Path(caminho)
     try:
-        return perfil_de_dados(tomllib.loads(caminho.read_text(encoding="utf-8")))
+        dados = tomllib.loads(caminho.read_text(encoding="utf-8"))
+        if traduzir:
+            # Só o perfil de exemplo do app: o nome vira também o código mostrado no dia (TRABALHO, WORK).
+            for t in dados.get("tipos", []):
+                if isinstance(t, dict) and isinstance(t.get("nome"), str) and t["nome"]:
+                    t["nome"] = _(t["nome"])
+        return perfil_de_dados(dados)
     except ValueError as e:
         raise ValueError(f"{caminho}: {e}") from None
 
@@ -256,7 +272,7 @@ def perfil_para_toml(p: Perfil) -> str:
     return "\n".join(linhas) + "\n"
 
 
-POS_TRABALHO = TipoEscala("pos", "Pós-trabalho", 45)
+POS_TRABALHO = TipoEscala("pos", N_("Pós-trabalho"), 45)
 
 # O dia depois de um turno de 24 horas é de descanso, não de folga inteira.
 CICLOS: dict[str, tuple[str, ...]] = {
@@ -272,7 +288,8 @@ def perfil_ciclo(base: Perfil, ciclo: str, inicio: date, metas: dict[str, int] |
     tipos = list(base.tipos)
     ids = {t.id for t in tipos}
     if "pos" in sequencia and "pos" not in ids:
-        tipos.insert(next((i for i, t in enumerate(tipos) if t.id == "trabalho"), len(tipos)), POS_TRABALHO)
+        pos = replace(POS_TRABALHO, nome=_(POS_TRABALHO.nome))
+        tipos.insert(next((i for i, t in enumerate(tipos) if t.id == "trabalho"), len(tipos)), pos)
     tipos = [replace(t, meta=int(metas[t.id])) if metas and t.id in metas else t for t in tipos]
     por_id = {t.id: t for t in tipos}
     entradas = tuple(EntradaCiclo(tid, por_id[tid].nome.upper()) for tid in sequencia)
@@ -296,21 +313,21 @@ def pascoa(ano: int) -> date:
 def feriados_nacionais(ano: int, incluir_facultativos: bool = True) -> dict[date, str]:
     p = pascoa(ano)
     f = {
-        date(ano, 1, 1): "Confraternização Universal",
-        p - timedelta(days=2): "Sexta-feira Santa",
-        date(ano, 4, 21): "Tiradentes",
-        date(ano, 5, 1): "Dia do Trabalho",
-        date(ano, 9, 7): "Independência",
-        date(ano, 10, 12): "Nossa Senhora Aparecida",
-        date(ano, 11, 2): "Finados",
-        date(ano, 11, 15): "Proclamação da República",
-        date(ano, 11, 20): "Consciência Negra",
-        date(ano, 12, 25): "Natal",
+        date(ano, 1, 1): _("Confraternização Universal"),
+        p - timedelta(days=2): _("Sexta-feira Santa"),
+        date(ano, 4, 21): _("Tiradentes"),
+        date(ano, 5, 1): _("Dia do Trabalho"),
+        date(ano, 9, 7): _("Independência"),
+        date(ano, 10, 12): _("Nossa Senhora Aparecida"),
+        date(ano, 11, 2): _("Finados"),
+        date(ano, 11, 15): _("Proclamação da República"),
+        date(ano, 11, 20): _("Consciência Negra"),
+        date(ano, 12, 25): _("Natal"),
     }
     if incluir_facultativos:
-        f[p - timedelta(days=48)] = "Carnaval"
-        f[p - timedelta(days=47)] = "Carnaval"
-        f[p + timedelta(days=60)] = "Corpus Christi"
+        f[p - timedelta(days=48)] = _("Carnaval")
+        f[p - timedelta(days=47)] = _("Carnaval")
+        f[p + timedelta(days=60)] = _("Corpus Christi")
     return f
 
 
@@ -347,7 +364,7 @@ class Escala:
     def dia(self, d: date) -> Dia:
         ajuste = self.perfil.tipo(self.ajustes.get(d))
         if ajuste:
-            return Dia(d, ajuste.id, ajuste.nome.upper(), "ajuste manual", "manual")
+            return Dia(d, ajuste.id, ajuste.nome.upper(), _("ajuste manual"), "manual")
         if d in self.agenda:
             tipo, codigo, detalhe = min(self.agenda[d], key=lambda r: self.perfil.prioridade(r[0]))
             return Dia(d, tipo, codigo, detalhe, "agenda")
@@ -356,7 +373,7 @@ class Escala:
         if vira:
             nome = self.feriado(d)
             if nome:
-                return Dia(d, vira, "FERIADO", nome, "feriado")
+                return Dia(d, vira, _("FERIADO"), nome, "feriado")
         return Dia(d, e.tipo, e.codigo, e.detalhe, "escala")
 
     def intervalo(self, inicio: date, fim: date) -> list[Dia]:

@@ -5,6 +5,7 @@ import shutil
 import subprocess
 from datetime import datetime, time
 from gettext import gettext as _
+from gettext import ngettext
 
 from .config import DIR_DADOS
 
@@ -21,7 +22,7 @@ def _hora(txt: str) -> time:
 
 def _duracao(minutos: int) -> str:
     h, m = divmod(int(minutos), 60)
-    return f"{h}h{m:02d}" if h and m else f"{h}h" if h else f"{m} min"
+    return f"{h}h{m:02d}" if h and m else f"{h}h" if h else _("{m} min").format(m=m)
 
 
 def _enviar(titulo: str, corpo: str) -> None:
@@ -49,11 +50,18 @@ def verificar(servico, agora: datetime | None = None) -> list[tuple[str, str]]:
     silencioso = bool(tipo and tipo.silencioso)
     if agora.time() >= _hora(cfg["lembrete_hora"]) and not silencioso and dm.feito < dm.meta:
         msgs.append(
-            ("meta", "Meta de hoje", f"Faltam {_duracao(dm.meta - dm.feito)}. Se não der, a semana ainda compensa.")
+            (
+                "meta",
+                _("Meta de hoje"),
+                _("Faltam {tempo}. Se não der, a semana ainda compensa.").format(tempo=_duracao(dm.meta - dm.feito)),
+            )
         )
     pend = len(e.baralho.pendentes(e.agora))
     if pend >= int(cfg["revisoes_minimo"]) and not silencioso:
-        msgs.append(("revisao", "Revisões", f"{pend} cartões esperando. Uns 10 minutos resolvem."))
+        corpo = ngettext(
+            "{n} cartão esperando. Uns 10 minutos resolvem.", "{n} cartões esperando. Uns 10 minutos resolvem.", pend
+        ).format(n=pend)
+        msgs.append(("revisao", _("Revisões"), corpo))
     if agora.weekday() == 6:
         if agora.time() >= _hora(cfg["planejamento_domingo"]):
             msgs.append(
@@ -72,8 +80,12 @@ def verificar(servico, agora: datetime | None = None) -> list[tuple[str, str]]:
             msgs.append(
                 (
                     "commit",
-                    "Projeto da fase",
-                    f"{dias} dias sem commit em {repo.split('/')[-1]}. Um commit pequeno já conta.",
+                    _("Projeto da fase"),
+                    ngettext(
+                        "{n} dia sem commit em {repo}. Um commit pequeno já conta.",
+                        "{n} dias sem commit em {repo}. Um commit pequeno já conta.",
+                        dias,
+                    ).format(n=dias, repo=repo.split("/")[-1]),
                 )
             )
     saida = []

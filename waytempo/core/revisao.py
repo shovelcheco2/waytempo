@@ -2,8 +2,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from gettext import gettext as _
+from gettext import ngettext
 
 from fsrs import Card, Rating, Scheduler
+
+from ..i18n import N_, Textos, decimal
 
 NOTAS = {
     "de_novo": Rating.Again,
@@ -11,7 +15,7 @@ NOTAS = {
     "bom": Rating.Good,
     "facil": Rating.Easy,
 }
-ROTULOS = {"de_novo": "De novo", "dificil": "Difícil", "bom": "Bom", "facil": "Fácil"}
+ROTULOS = Textos({"de_novo": N_("De novo"), "dificil": N_("Difícil"), "bom": N_("Bom"), "facil": N_("Fácil")})
 
 
 @dataclass
@@ -77,12 +81,13 @@ class Baralho:
 def intervalo_legivel(de: datetime, ate: datetime) -> str:
     seg = max(0, (ate - de).total_seconds())
     if seg < 3600:
-        return f"{max(1, round(seg / 60))} min"
+        return _("{n} min").format(n=max(1, round(seg / 60)))
     if seg < 86400:
-        return f"{round(seg / 3600)} h"
+        return _("{n} h").format(n=round(seg / 3600))
     dias = round(seg / 86400)
     if dias < 31:
-        return f"{dias} d"
+        return _("{n} d").format(n=dias)
     if dias < 365:
-        return f"{round(dias / 30)} mês" if round(dias / 30) == 1 else f"{round(dias / 30)} meses"
-    return f"{dias / 365:.1f} anos".replace(".", ",")
+        meses = round(dias / 30)
+        return ngettext("{n} mês", "{n} meses", meses).format(n=meses)
+    return _("{n} anos").format(n=decimal(dias / 365))

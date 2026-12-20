@@ -6,11 +6,12 @@ import uuid
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from gettext import gettext as _
+from gettext import ngettext
 from pathlib import Path
 
 from .config import ARQ_ESCALA, DIR_DADOS, DIR_RECURSOS, Config
 from .core import conquistas as mod_conquistas
-from .core import pacote_rota
+from .core import datas, pacote_rota
 from .core.catalogo import (
     ID_USUARIO,
     ResumoRota,
@@ -54,7 +55,7 @@ class Servico:
         self.erro_escala: str | None = None
         self.perfil = self._carregar_perfil()
         self.agenda: list[tuple[date, str]] = []
-        self.agenda_status = "sem agenda"
+        self.agenda_status = _("sem agenda")
         self._ouvintes: list[Callable[[], None]] = []
         self._estado: Estado | None = None
         self.garantir_pastas()
@@ -85,7 +86,7 @@ class Servico:
             curriculo = Curriculo.carregar(DIR_RECURSOS / "rotas" / rid)
         self.curriculo = curriculo or Curriculo.carregar(DIR_RECURSOS / "rotas" / rota_padrao(self.config.idioma))
         self.conquistas = mod_conquistas.juntar(
-            mod_conquistas.carregar(DIR_RECURSOS / "conquistas.toml"), self.curriculo.conquistas
+            mod_conquistas.carregar(DIR_RECURSOS / "conquistas.toml", traduzir=True), self.curriculo.conquistas
         )
 
     def catalogo(self, idioma: str | None = None) -> list[ResumoRota]:
@@ -93,7 +94,7 @@ class Servico:
 
     def trocar_rota(self, rid: str) -> None:
         if not (self.pasta_rota(rid) / "rota.toml").is_file():
-            raise ValueError(f"rota desconhecida: {rid}")
+            raise ValueError(_("Rota desconhecida: {id}").format(id=rid))
         self.config.definir("geral", "rota", rid)
         self._carregar_rota()
         self.mudou()
@@ -140,7 +141,7 @@ class Servico:
                 return carregar_perfil(ARQ_ESCALA)
             except ValueError as e:
                 self.erro_escala = str(e)
-        return carregar_perfil(DIR_RECURSOS / "escala-padrao.toml")
+        return carregar_perfil(DIR_RECURSOS / "escala-padrao.toml", traduzir=True)
 
     @property
     def pasta_estudos(self) -> Path:
@@ -256,7 +257,8 @@ class Servico:
             return
         p = self.garantir_nota(t)
         atual = p.read_text(encoding="utf-8").rstrip()
-        self.salvar_anotacao(t, f"{atual}\n\n## Resumo de {self.hoje():%d/%m/%Y}\n\n{texto}\n")
+        titulo = _("Resumo de {data}").format(data=datas.br(self.hoje()))
+        self.salvar_anotacao(t, f"{atual}\n\n## {titulo}\n\n{texto}\n")
 
     def criar_cartao(self, frente: str, verso: str, topico: str = "") -> str:
         cid = uuid.uuid4().hex[:12]
@@ -282,18 +284,22 @@ class Servico:
             return erro
         preco = p.preco(item, dia)
         if preco > self.estado.moedas:
-            return f"Faltam {preco - self.estado.moedas} moedas."
+            return self._faltam_moedas(preco)
         dados = {"item": item, "data": dia.isoformat(), "preco": preco}
         if para:
             dados["para"] = para.isoformat()
         self.evento("compra", dados)
         return None
 
+    def _faltam_moedas(self, preco: int) -> str:
+        n = preco - self.estado.moedas
+        return ngettext("Falta {n} moeda.", "Faltam {n} moedas.", n).format(n=n)
+
     def comprar_cosmetico(self, item: str, preco: int) -> str | None:
         if item in self.estado.cosmeticos:
-            return "Você já tem esse item."
+            return _("Você já tem esse item.")
         if preco > self.estado.moedas:
-            return f"Faltam {preco - self.estado.moedas} moedas."
+            return self._faltam_moedas(preco)
         self.evento("cosmetico", {"item": item, "preco": preco})
         return None
 
@@ -364,7 +370,12 @@ class Servico:
             return False
         if texto is None:
             texto = self.ler_anotacao(t)
-        modelo = {l.strip() for l in self.modelo_anotacao(t).splitlines()} | {f"# {t.titulo}"}
+        # Os títulos do modelo nos dois idiomas: a nota pode ter sido criada antes de trocar o idioma.
+        modelo = {l.strip() for l in self.modelo_anotacao(t).splitlines()} | {
+            f"# {t.titulo}",
+            "## O que aprendi",
+            "## Dúvidas",
+        }
         linhas = [l for l in texto.splitlines() if l.strip() and l.strip() not in modelo]
         if len(linhas) >= 5:
             self.evento("anotacao_bonus", {"topico": t.id})
@@ -373,7 +384,7 @@ class Servico:
 
     def modelo_anotacao(self, t: Topico) -> str:
         links = "\n".join(f"- [{l.titulo}]({l.url})" for l in t.links)
-        return f"{links}\n\n## O que aprendi\n\n\n## Dúvidas\n\n"
+        return f"{links}\n\n## {_('O que aprendi')}\n\n\n## {_('Dúvidas')}\n\n"
 
     def metricas_conquistas(self) -> tuple[dict[str, float], set[str]]:
         m = self.estado.metricas()
@@ -407,14 +418,14 @@ class Servico:
                 self.registro.adicionar("commit", {k: c[k] for k in ("repo", "sha", "data", "mensagem")})
                 n_commits += 1
         if n_commits:
-            novidades.append(f"{n_commits} commit(s) novo(s)")
+            novidades.append(ngettext("{n} commit novo", "{n} commits novos", n_commits).format(n=n_commits))
         n_ex = 0
         for x in r.exercicios:
             if x["id"] not in e.exercicios:
                 self.registro.adicionar("exercicio", x)
                 n_ex += 1
         if n_ex:
-            novidades.append(f"{n_ex} exercício(s) do Exercism")
+            novidades.append(ngettext("{n} exercício do Exercism", "{n} exercícios do Exercism", n_ex).format(n=n_ex))
         self._estado = None
         e = self.estado
         for f in self.curriculo.fases:

@@ -3,9 +3,12 @@ from __future__ import annotations
 import tomllib
 from collections.abc import Callable
 from dataclasses import dataclass
+from gettext import gettext as _
 from pathlib import Path
 
-RARIDADES = {"comum": "Comum", "rara": "Rara", "epica": "Épica", "lendaria": "Lendária"}
+from ..i18n import N_, Textos
+
+RARIDADES = Textos({"comum": N_("Comum"), "rara": N_("Rara"), "epica": N_("Épica"), "lendaria": N_("Lendária")})
 
 
 @dataclass(frozen=True)
@@ -43,8 +46,12 @@ def construir(itens: list[dict], qualificar: Callable[[str], str] | None = None)
     return out
 
 
-def carregar(caminho: Path) -> list[Conquista]:
-    return construir(tomllib.loads(Path(caminho).read_text(encoding="utf-8"))["conquista"])
+def carregar(caminho: Path, traduzir: bool = False) -> list[Conquista]:
+    itens = tomllib.loads(Path(caminho).read_text(encoding="utf-8"))["conquista"]
+    if traduzir:
+        # As conquistas do app têm o texto no catálogo (scripts/po.py extrai do TOML); as das rotas, não.
+        itens = [{**c, "nome": _(c["nome"]), "descricao": _(c["descricao"])} for c in itens]
+    return construir(itens)
 
 
 def juntar(*listas: list[Conquista]) -> list[Conquista]:

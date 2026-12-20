@@ -2,6 +2,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import StrEnum
+from gettext import gettext as _
+
+from ..i18n import N_
 
 
 class Fase(StrEnum):
@@ -13,13 +16,15 @@ class Fase(StrEnum):
 
     @property
     def rotulo(self) -> str:
-        return {
-            "parado": "Pronto",
-            "foco": "Foco",
-            "pausa_curta": "Pausa curta",
-            "pausa_longa": "Pausa longa",
-            "livre": "Foco livre",
-        }[self.value]
+        return _(
+            {
+                "parado": N_("Pronto"),
+                "foco": N_("Foco"),
+                "pausa_curta": N_("Pausa curta"),
+                "pausa_longa": N_("Pausa longa"),
+                "livre": N_("Foco livre"),
+            }[self.value]
+        )
 
 
 @dataclass

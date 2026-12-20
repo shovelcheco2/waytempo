@@ -3,6 +3,7 @@ from __future__ import annotations
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta
+from gettext import gettext as _
 from pathlib import Path
 
 import icalendar
@@ -37,26 +38,32 @@ def baixar(url: str, cache: Path, timeout: int = 20) -> bytes:
 
 def problema_url(url: str) -> str | None:
     if "/public/" in url and "calendar.google.com" in url:
-        return "Esse é o endereço público. Use o “Endereço secreto no formato iCal”, logo abaixo dele."
+        return _("Esse é o endereço público. Use o “Endereço secreto no formato iCal”, logo abaixo dele.")
     if not (url.startswith("https://") or url.startswith("webcal://")) or ".ics" not in url:
-        return "Isso não parece um endereço iCal (.ics)."
+        return _("Isso não parece um endereço iCal (.ics).")
     return None
+
+
+def atualizada() -> str:
+    return _("atualizada")
 
 
 def carregar(url: str | None, cache: Path, inicio: date, fim: date) -> tuple[list[tuple[date, str]], str]:
     motivo = ""
     if url:
         try:
-            return eventos_do_ics(baixar(url, cache), inicio, fim), "atualizada"
+            return eventos_do_ics(baixar(url, cache), inicio, fim), atualizada()
         except urllib.error.HTTPError as e:
-            motivo = problema_url(url) or ("endereço não encontrado (404)" if e.code == 404 else f"erro {e.code}")
+            if e.code == 404:
+                motivo = problema_url(url) or _("endereço não encontrado (404)")
+            else:
+                motivo = problema_url(url) or _("erro {codigo}").format(codigo=e.code)
         except Exception:
-            motivo = "sem conexão"
+            motivo = _("sem conexão")
     if cache.exists():
         try:
-            return eventos_do_ics(
-                cache.read_bytes(), inicio, fim
-            ), f"cópia local ({motivo})" if motivo else "cópia local"
+            eventos = eventos_do_ics(cache.read_bytes(), inicio, fim)
+            return eventos, _("cópia local ({motivo})").format(motivo=motivo) if motivo else _("cópia local")
         except Exception:
             pass
-    return [], motivo or "sem agenda"
+    return [], motivo or _("sem agenda")

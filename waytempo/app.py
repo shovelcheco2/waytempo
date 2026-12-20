@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import sys
+from gettext import gettext as _
 
+from . import i18n
 from .config import APP_ID, DIR_DADOS
 
 
@@ -41,7 +43,7 @@ def _cli(args: list[str]) -> int | None:
         app = Gio.Application(application_id=APP_ID, flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
         app.register(None)
         if not app.get_is_remote():
-            print("O Waytempo não está aberto.", file=sys.stderr)
+            print(_("O Waytempo não está aberto."), file=sys.stderr)
             return 1
         app.activate_action("pausar", None)
         return 0
@@ -54,6 +56,7 @@ def _cli(args: list[str]) -> int | None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    i18n.configurar()
     args = list(sys.argv[1:] if argv is None else argv)
     r = _cli(args)
     if r is not None:

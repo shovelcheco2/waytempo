@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+from gettext import gettext as _
 from math import ceil
 
 from . import regras
@@ -198,17 +199,17 @@ class Planejador:
 
     def pode_comprar(self, item: str, d: date, para: date | None = None) -> str | None:
         if d < self.hoje:
-            return "Só dá para comprar para hoje ou dias futuros."
+            return _("Só dá para comprar para hoje ou dias futuros.")
         dm = self.dia(d)
         if dm.meta <= 0:
-            return "Esse dia já não tem meta."
+            return _("Esse dia já não tem meta.")
         if item == "dia_livre" and "dia_livre" in dm.itens:
-            return "Esse dia já é livre."
+            return _("Esse dia já é livre.")
         if item == "meia_meta" and "meia_meta" in dm.itens:
-            return "Esse dia já está com meia meta."
+            return _("Esse dia já está com meia meta.")
         if item == "trocar_dia":
             if para is None or inicio_semana(para) != inicio_semana(d) or para == d:
-                return "A troca precisa ser para outro dia da mesma semana."
+                return _("A troca precisa ser para outro dia da mesma semana.")
             if para < self.hoje:
-                return "Não dá para mandar meta para um dia que já passou."
+                return _("Não dá para mandar meta para um dia que já passou.")
         return None

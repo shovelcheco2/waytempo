@@ -23,10 +23,10 @@ def coletar(cache_agenda, janela: tuple[date, date], repos: dict[int, str], usar
     if usar_agenda:
         url = chaveiro.ler("agenda_ics")
         r.agenda, r.agenda_status = agenda.carregar(url, cache_agenda, *janela)
-        if url and r.agenda_status != "atualizada":
-            r.avisos.append(f"Agenda: {r.agenda_status}")
+        if url and r.agenda_status != agenda.atualizada():
+            r.avisos.append(_("Agenda: {status}").format(status=r.agenda_status))
     else:
-        r.agenda, r.agenda_status = [], "desligada"
+        r.agenda, r.agenda_status = [], _("desligada")
     if repos:
         if github.disponivel():
             for repo in set(repos.values()):
@@ -50,5 +50,5 @@ def coletar(cache_agenda, janela: tuple[date, date], repos: dict[int, str], usar
                 if n:
                     r.exercicios.append(n)
         except Exception:
-            r.avisos.append("Exercism fora do ar: tento de novo mais tarde.")
+            r.avisos.append(_("Exercism fora do ar: tento de novo mais tarde."))
     return r
