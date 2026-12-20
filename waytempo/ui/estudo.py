@@ -8,6 +8,7 @@ from gettext import gettext as _
 from gi.repository import Adw, Gdk, GLib, Gtk
 
 from ..core.pomodoro import Fase
+from ..i18n import N_
 from ..integracoes import ferramentas
 from .comum import botao, hbox, limpar, modo_jogo, painel, rotulo, vbox
 
@@ -48,7 +49,7 @@ def mmss(seg: float) -> str:
 
 
 class PaginaEstudo(Gtk.Box):
-    titulo = "Estudando"
+    titulo = N_("Estudando")
     icone = "media-playback-start-symbolic"
 
     def __init__(self, janela):
@@ -93,11 +94,14 @@ class PaginaEstudo(Gtk.Box):
         info.append(self.l_fase)
         info.append(self.l_tempo)
         linha_rel.append(info)
-        self.b_sessao = botao("Começar", "suggested-action", "pill", ao_clicar=self._botao_sessao)
+        self.b_sessao = botao(_("Começar"), "suggested-action", "pill", ao_clicar=self._botao_sessao)
         self.b_sessao.set_valign(Gtk.Align.CENTER)
         linha_rel.append(self.b_sessao)
         self.b_parar = botao(
-            "Parar por hoje", "pill", ao_clicar=self.parar_por_hoje, dica="Salva onde você parou e encerra a sessão"
+            _("Parar por hoje"),
+            "pill",
+            ao_clicar=self.parar_por_hoje,
+            dica=_("Salva onde você parou e encerra a sessão"),
         )
         self.b_parar.set_valign(Gtk.Align.CENTER)
         linha_rel.append(self.b_parar)
@@ -107,7 +111,7 @@ class PaginaEstudo(Gtk.Box):
             "circular",
             icone="list-add-symbolic",
             ao_clicar=self._registrar_tempo,
-            dica="Registrar tempo que o cronômetro não pegou",
+            dica=_("Registrar tempo que o cronômetro não pegou"),
         )
         b_tempo.set_valign(Gtk.Align.CENTER)
         linha_rel.append(b_tempo)
@@ -143,7 +147,7 @@ class PaginaEstudo(Gtk.Box):
         t = self.t
         fase = s.curriculo.fase(t.fase)
         tr = next(x for x in fase.trilhas if x.id == t.trilha)
-        self.l_onde.set_text(f"Fase {fase.id} · {tr.nome}")
+        self.l_onde.set_text(_("Fase {n} · {trilha}").format(n=fase.id, trilha=tr.nome))
         self.l_titulo.set_text(t.titulo)
         self._barra(tr)
         if recarregar or not self.area.get_first_child():
@@ -183,20 +187,20 @@ class PaginaEstudo(Gtk.Box):
             seletor.append(self.l_pos)
             seletor.append(
                 botao(
-                    "Tela cheia",
+                    _("Tela cheia"),
                     "flat",
                     icone="view-fullscreen-symbolic",
                     ao_clicar=lambda: self.tela_cheia(True),
-                    dica="Vídeo na tela toda (Esc para sair)",
+                    dica=_("Vídeo na tela toda (Esc para sair)"),
                 )
             )
             seletor.append(
                 botao(
-                    "Abrir no navegador",
+                    _("Abrir no navegador"),
                     "flat",
                     icone="adw-external-link-symbolic",
                     ao_clicar=self._no_navegador,
-                    dica="Abre no YouTube no minuto em que você está",
+                    dica=_("Abre no YouTube no minuto em que você está"),
                 )
             )
             self.area.append(seletor)
@@ -205,12 +209,12 @@ class PaginaEstudo(Gtk.Box):
             self.salvo_pos = self.pos
             self._atualizar_pos()
             if WebKit is None:
-                self.area.append(self._sem_player("O player embutido precisa do pacote gir1.2-webkit-6.0."))
+                self.area.append(self._sem_player(_("O player embutido precisa do pacote gir1.2-webkit-6.0.")))
             else:
                 self._player()
         else:
             p = painel(10)
-            p.append(rotulo("Este tópico é leitura ou prática no site do curso.", "sutil"))
+            p.append(rotulo(_("Este tópico é leitura ou prática no site do curso."), "sutil"))
             lista = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
             lista.add_css_class("boxed-list")
             for l in t.links:
@@ -220,7 +224,7 @@ class PaginaEstudo(Gtk.Box):
                 lista.append(row)
             p.append(lista)
             self.onde = Adw.EntryRow(
-                title="Onde parei (ex.: cap. 2.3, nível 7)",
+                title=_("Onde parei (ex.: cap. 2.3, nível 7)"),
                 text=self._pos_salva().get("texto", ""),
                 show_apply_button=True,
             )
@@ -236,7 +240,7 @@ class PaginaEstudo(Gtk.Box):
         c.append(rotulo(motivo, "sutil", wrap=True, xalign=0.5))
         c.append(
             botao(
-                f"Assistir no navegador a partir de {mmss(self.pos)}",
+                _("Assistir no navegador a partir de {tempo}").format(tempo=mmss(self.pos)),
                 "suggested-action",
                 "pill",
                 ao_clicar=self._no_navegador,
@@ -318,7 +322,7 @@ class PaginaEstudo(Gtk.Box):
             self._montar_area_erro()
 
     def _montar_area_erro(self) -> None:
-        self.area.append(self._sem_player("O YouTube não deixou tocar este vídeo aqui dentro."))
+        self.area.append(self._sem_player(_("O YouTube não deixou tocar este vídeo aqui dentro.")))
 
     def _atualizar_pos(self) -> None:
         if getattr(self, "l_pos", None) is not None and self.video:
@@ -375,7 +379,7 @@ class PaginaEstudo(Gtk.Box):
         if self.t.links and self.t.videos:
             self.barra.append(
                 botao(
-                    "Material da aula",
+                    _("Material da aula"),
                     "flat",
                     icone="adw-external-link-symbolic",
                     ao_clicar=lambda: ferramentas.abrir_url(self.t.links[0].url),
@@ -384,7 +388,7 @@ class PaginaEstudo(Gtk.Box):
         if tr.ambiente:
             self.barra.append(
                 botao(
-                    f"Abrir o {tr.ambiente.titulo}",
+                    _("Abrir o {ambiente}").format(ambiente=tr.ambiente.titulo),
                     "flat",
                     icone="utilities-terminal-symbolic",
                     ao_clicar=lambda: ferramentas.abrir_url(tr.ambiente.url),
@@ -392,12 +396,14 @@ class PaginaEstudo(Gtk.Box):
             )
         self.barra.append(Gtk.Box(hexpand=True))
         self.barra.append(
-            rotulo("Ctrl+Alt+P pausa a sessão de qualquer janela", "minusculo", "sutil", valign=Gtk.Align.CENTER)
+            rotulo(_("Ctrl+Alt+P pausa a sessão de qualquer janela"), "minusculo", "sutil", valign=Gtk.Align.CENTER)
         )
-        self.barra.append(botao("Ver tópico", "flat", ao_clicar=lambda: self.janela.abrir_topico(self.t.id)))
+        self.barra.append(botao(_("Ver tópico"), "flat", ao_clicar=lambda: self.janela.abrir_topico(self.t.id)))
         feito = self.t.id in self.servico.estado.concluidos_set()
         if not feito:
-            self.barra.append(botao("Concluir aula", "flat", icone="object-select-symbolic", ao_clicar=self._concluir))
+            self.barra.append(
+                botao(_("Concluir aula"), "flat", icone="object-select-symbolic", ao_clicar=self._concluir)
+            )
 
     def _nota(self) -> None:
         p = self.servico.garantir_nota(self.t)
@@ -406,7 +412,7 @@ class PaginaEstudo(Gtk.Box):
     def _concluir(self) -> None:
         self._salvar_posicao(forcar=True)
         self.servico.concluir_topico(self.t.id)
-        self.janela.mostrar_toast(f"{self.t.titulo} concluído.")
+        self.janela.mostrar_toast(_("{titulo} concluído.").format(titulo=self.t.titulo))
         self.t = None
         self.video = None
         self.atualizar(recarregar=True)
@@ -433,21 +439,21 @@ class PaginaEstudo(Gtk.Box):
             return
         ses = self.sessao
         if not ses.ativa:
-            self.l_fase.set_text("Sessão parada")
+            self.l_fase.set_text(_("Sessão parada"))
             self.l_tempo.set_text("--:--")
-            self.b_sessao.set_label("Começar")
+            self.b_sessao.set_label(_("Começar"))
             self.b_parar.set_sensitive(self.t is not None)
             return
         fase = ses.timer.fase
         nome = {
-            Fase.FOCO: "Foco",
-            Fase.LIVRE: "Foco livre",
-            Fase.PAUSA_CURTA: "Pausa",
-            Fase.PAUSA_LONGA: "Pausa longa",
+            Fase.FOCO: _("Foco"),
+            Fase.LIVRE: _("Foco livre"),
+            Fase.PAUSA_CURTA: _("Pausa"),
+            Fase.PAUSA_LONGA: _("Pausa longa"),
         }.get(fase, "")
-        self.l_fase.set_text(nome + (" · pausado" if ses.timer.pausado else ""))
+        self.l_fase.set_text(_("{fase} · pausado").format(fase=nome) if ses.timer.pausado else nome)
         self.l_tempo.set_text(ses.texto_relogio())
-        self.b_sessao.set_label("Retomar" if ses.timer.pausado else "Pausar")
+        self.b_sessao.set_label(_("Retomar") if ses.timer.pausado else _("Pausar"))
         self.b_parar.set_sensitive(True)
 
     def _fase_trocada(self, _s, _antes: str, depois: str) -> None:
@@ -481,26 +487,30 @@ class PaginaEstudo(Gtk.Box):
 
 class DialogoResumo(Adw.Dialog):
     def __init__(self, janela, t):
-        super().__init__(title="Parar por hoje", content_width=560)
+        super().__init__(title=_("Parar por hoje"), content_width=560)
         self.janela = janela
         self.t = t
         tv = Adw.ToolbarView()
         hb = Adw.HeaderBar(show_end_title_buttons=False, show_start_title_buttons=False)
-        hb.pack_start(botao("Pular", ao_clicar=self._fim))
-        hb.pack_end(botao("Salvar na nota", "suggested-action", ao_clicar=self._salvar))
+        hb.pack_start(botao(_("Pular"), ao_clicar=self._fim))
+        hb.pack_end(botao(_("Salvar na nota"), "suggested-action", ao_clicar=self._salvar))
         tv.add_top_bar(hb)
         c = vbox(10, margin_top=12, margin_bottom=18, margin_start=18, margin_end=18)
         pos = janela.servico.estado.posicoes.get(t.id, {}) if t else {}
         onde = ""
         if pos.get("video"):
-            onde = f"Você parou em {mmss(pos['videos'][pos['video']])}. O Início vai mostrar Retomar."
+            onde = _("Você parou em {tempo}. O Início vai mostrar Retomar.").format(
+                tempo=mmss(pos["videos"][pos["video"]])
+            )
         elif pos.get("texto"):
-            onde = f"Você parou em: {pos['texto']}. O Início vai mostrar Retomar."
+            onde = _("Você parou em: {lugar}. O Início vai mostrar Retomar.").format(lugar=pos["texto"])
         if onde:
             c.append(rotulo(onde, "destaque", wrap=True))
         c.append(
             rotulo(
-                "Resumo rápido (opcional). Vai para o fim da nota desta aula, com a data de hoje.", "sutil", wrap=True
+                _("Resumo rápido (opcional). Vai para o fim da nota desta aula, com a data de hoje."),
+                "sutil",
+                wrap=True,
             )
         )
         self.texto = Gtk.TextView(
@@ -517,7 +527,7 @@ class DialogoResumo(Adw.Dialog):
         texto = b.get_text(b.get_start_iter(), b.get_end_iter(), False)
         if self.t and texto.strip():
             self.janela.servico.anexar_resumo(self.t, texto)
-            self.janela.mostrar_toast("Resumo salvo na nota.")
+            self.janela.mostrar_toast(_("Resumo salvo na nota."))
         self._fim()
 
     def _fim(self) -> None:
@@ -536,7 +546,7 @@ def ler_mmss(texto: str) -> float:
 
 class DialogoAjuste(Adw.Dialog):
     def __init__(self, pagina: PaginaEstudo):
-        super().__init__(title="Ajustar tempo e posição", content_width=520)
+        super().__init__(title=_("Ajustar tempo e posição"), content_width=520)
         self.pagina = pagina
         s = pagina.servico
         t = pagina.t
@@ -546,23 +556,25 @@ class DialogoAjuste(Adw.Dialog):
         )
         tv = Adw.ToolbarView()
         hb = Adw.HeaderBar(show_end_title_buttons=False, show_start_title_buttons=False)
-        hb.pack_start(botao("Cancelar", ao_clicar=self.close))
-        hb.pack_end(botao("Salvar", "suggested-action", ao_clicar=self._salvar))
+        hb.pack_start(botao(_("Cancelar"), ao_clicar=self.close))
+        hb.pack_end(botao(_("Salvar"), "suggested-action", ao_clicar=self._salvar))
         tv.add_top_bar(hb)
         c = vbox(18, margin_top=12, margin_bottom=18, margin_start=18, margin_end=18)
 
-        g = Adw.PreferencesGroup(title="Tempo de estudo")
+        g = Adw.PreferencesGroup(title=_("Tempo de estudo"))
         sessao = pagina.sessao
-        extra = ""
-        if sessao.ativa and sessao.topico == t.id and sessao.em_foco:
-            extra = f" O bloco que está rodando agora ({sessao.texto_relogio()}) entra quando fechar."
-        g.set_description(
+        descricao = _(
             "Se o cronômetro perdeu tempo, aumente o total; a diferença entra como tempo registrado à mão. "
-            "Para tirar tempo, apague o bloco na tela Foco." + extra
+            "Para tirar tempo, apague o bloco na tela Foco."
         )
-        g.add(Adw.ActionRow(use_markup=False, title="Tópico", subtitle=t.titulo))
+        if sessao.ativa and sessao.topico == t.id and sessao.em_foco:
+            descricao += " " + _("O bloco que está rodando agora ({tempo}) entra quando fechar.").format(
+                tempo=sessao.texto_relogio()
+            )
+        g.set_description(descricao)
+        g.add(Adw.ActionRow(use_markup=False, title=_("Tópico"), subtitle=t.titulo))
         self.minutos = Adw.SpinRow.new_with_range(self.registrado, self.registrado + 600, 5)
-        self.minutos.set_title("Estudado hoje nesta aula (min)")
+        self.minutos.set_title(_("Estudado hoje nesta aula (min)"))
         self.minutos.set_value(self.registrado)
         g.add(self.minutos)
         c.append(g)
@@ -570,10 +582,12 @@ class DialogoAjuste(Adw.Dialog):
         self.posicao = None
         if pagina.video:
             gv = Adw.PreferencesGroup(
-                title="Vídeo",
-                description="Onde a aula está. Mude se o ponto de retomada se perdeu; o player pula para lá.",
+                title=_("Vídeo"),
+                description=_("Onde a aula está. Mude se o ponto de retomada se perdeu; o player pula para lá."),
             )
-            self.posicao = Adw.EntryRow(title=f"Posição em {pagina.video.titulo} (mm:ss)", text=mmss(pagina.pos))
+            self.posicao = Adw.EntryRow(
+                title=_("Posição em {video} (mm:ss)").format(video=pagina.video.titulo), text=mmss(pagina.pos)
+            )
             gv.add(self.posicao)
             c.append(gv)
         tv.set_content(c)
@@ -586,7 +600,7 @@ class DialogoAjuste(Adw.Dialog):
             try:
                 nova_pos = ler_mmss(self.posicao.get_text())
             except ValueError:
-                p.janela.mostrar_toast("Posição inválida. Use mm:ss, por exemplo 32:13 ou 1:05:00.")
+                p.janela.mostrar_toast(_("Posição inválida. Use mm:ss, por exemplo 32:13 ou 1:05:00."))
                 return
         a_mais = int(self.minutos.get_value()) - self.registrado
         if a_mais > 0:
@@ -596,4 +610,4 @@ class DialogoAjuste(Adw.Dialog):
             p.ir_para(nova_pos)
         self.close()
         if a_mais > 0:
-            p.janela.mostrar_toast(f"+{a_mais} min registrados.")
+            p.janela.mostrar_toast(_("+{n} min registrados.").format(n=a_mais))
