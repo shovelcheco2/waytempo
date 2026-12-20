@@ -1,0 +1,23 @@
+id = 0
+nome = "Intro CS"
+curto = "Intro CS"
+descricao = "A first course to try out computer science and programming and see if it is right for you."
+como_seguir = "One course, about 14 weeks. If you finish it wanting more, move on to Core CS."
+roteiro = ["introduction-computer-science-programming-python"]
+
+[[trilhas]]
+id = "intro-cs"
+nome = "Intro CS"
+
+[[trilhas.topicos]]
+id = "introduction-computer-science-programming-python"
+titulo = "Introduction to Computer Science and Programming using Python"
+horas = 112.0
+requer = []
+resumo = "14 weeks, 6-10 hours/week. Also assumes: high school algebra."
+links = [
+  { titulo = "Introduction to Computer Science and Programming using Python", url = "https://github.com/ossu/computer-science/blob/master/coursepages/intro-cs/README.md" },
+]
+apoio = [
+  { titulo = "Discord", url = "https://discord.gg/jvchSm9" },
+]

@@ -1,0 +1,65 @@
+id = 2
+nome = "Advanced CS and final project"
+curto = "Final project"
+descricao = "Electives from Advanced CS chosen by interest, then a project that solves a real problem with what you learned."
+como_seguir = "Advanced CS is listed as extras: take the courses relevant to the field you intend to go into, not all of them. Then build the final project."
+roteiro = ["final-project"]
+opcionais = [
+  { titulo = "Advanced programming · Parallel Programming", url = "https://www.coursera.org/learn/scala-parallel-programming", nota = "4 weeks, 6-8 hours/week. Prerequisites: Scala programming." },
+  { titulo = "Advanced programming · Compilers", url = "https://www.edx.org/learn/computer-science/stanford-university-compilers", nota = "9 weeks, 6-8 hours/week." },
+  { titulo = "Advanced programming · Introduction to Haskell", url = "https://www.seas.upenn.edu/~cis194/fall16/", nota = "14 weeks." },
+  { titulo = "Advanced programming · Learn Prolog Now!", url = "https://www.let.rug.nl/bos/lpn//lpnpage.php?pageid=online", nota = "12 weeks." },
+  { titulo = "Advanced programming · Software Debugging", url = "https://www.youtube.com/playlist?list=PLAwxTw4SYaPkxK63TiT88oEe-AIBhr96A", nota = "8 weeks, 6 hours/week. Prerequisites: Python, object-oriented programming." },
+  { titulo = "Advanced programming · Software Testing", url = "https://www.youtube.com/playlist?list=PLAwxTw4SYaPkWVHeC_8aSIbSxE_NXI76g", nota = "4 weeks, 6 hours/week. Prerequisites: Python, programming experience." },
+  { titulo = "Advanced systems · Computation Structures 1: Digital Circuits", url = "https://learning.edx.org/course/course-v1:MITx+6.004.1x_3+3T2016", nota = "10 weeks, 6 hours/week. Prerequisites: Nand2Tetris II." },
+  { titulo = "Advanced systems · Computation Structures 2: Computer Architecture", url = "https://learning.edx.org/course/course-v1:MITx+6.004.2x+3T2015", nota = "10 weeks, 6 hours/week. Prerequisites: Computation Structures 1." },
+  { titulo = "Advanced systems · Computation Structures 3: Computer Organization", url = "https://learning.edx.org/course/course-v1:MITx+6.004.3x_2+1T2017", nota = "10 weeks, 6 hours/week. Prerequisites: Computation Structures 2." },
+  { titulo = "Advanced theory · Theory of Computation", url = "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/", nota = "13 weeks, 10 hours/week. Prerequisites: Mathematics for Computer Science, logic, algorithms." },
+  { titulo = "Advanced theory · Computational Geometry", url = "https://www.edx.org/learn/geometry/tsinghua-university-ji-suan-ji-he-computational-geometry", nota = "16 weeks, 8 hours/week. Prerequisites: algorithms, C++." },
+  { titulo = "Advanced theory · Algorithmic Game Theory", url = "https://timroughgarden.org/f13/f13.html", nota = "10 weeks, 12 hours/week. Prerequisites: Core Theory." },
+  { titulo = "Advanced Information Security · Web Security Fundamentals", url = "https://www.edx.org/learn/computer-security/ku-leuven-web-security-fundamentals", nota = "5 weeks, 4-6 hours/week. Prerequisites: understanding basic web technologies." },
+  { titulo = "Advanced Information Security · Security Governance & Compliance", url = "https://www.coursera.org/learn/security-governance-compliance", nota = "3 weeks, 3 hours/week." },
+  { titulo = "Advanced Information Security · Digital Forensics Concepts", url = "https://www.coursera.org/learn/digital-forensics-concepts", nota = "3 weeks, 2-3 hours/week. Prerequisites: Core Security." },
+  { titulo = "Advanced Information Security · Secure Software Development: Requirements, Design, and Reuse", url = "https://www.edx.org/learn/software-development/the-linux-foundation-secure-software-development-requirements-design-and-reuse", nota = "7 weeks, 1-2 hours/week. Prerequisites: Core Programming and Core Security." },
+  { titulo = "Advanced Information Security · Secure Software Development: Implementation", url = "https://www.edx.org/learn/software-development/the-linux-foundation-secure-software-development-implementation", nota = "7 weeks, 1-2 hours/week. Prerequisites: Secure Software Development: Requirements, Design, and Reuse." },
+  { titulo = "Advanced Information Security · Secure Software Development: Verification and More Specialized Topics", url = "https://www.edx.org/learn/software-engineering/the-linux-foundation-secure-software-development-verification-and-more-specialized-topics", nota = "7 weeks, 1-2 hours/week. Prerequisites: Secure Software Development: Implementation." },
+  { titulo = "Advanced math · Essence of Linear Algebra", url = "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab", nota = "Prerequisites: high school math." },
+  { titulo = "Advanced math · Linear Algebra", url = "https://ocw.mit.edu/courses/mathematics/18-06sc-linear-algebra-fall-2011/", nota = "14 weeks, 12 hours/week. Prerequisites: corequisite: Essence of Linear Algebra." },
+  { titulo = "Advanced math · Introduction to Numerical Methods", url = "https://ocw.mit.edu/courses/mathematics/18-335j-introduction-to-numerical-methods-spring-2019/index.htm", nota = "14 weeks, 12 hours/week. Prerequisites: Linear Algebra." },
+  { titulo = "Advanced math · Introduction to Formal Logic", url = "https://forallx.openlogicproject.org/", nota = "10 weeks, 4-8 hours/week. Prerequisites: Set Theory." },
+  { titulo = "Advanced math · Probability", url = "https://stat110.hsites.harvard.edu/", nota = "15 weeks, 5-10 hours/week. Prerequisites: Differentiation and Integration." },
+  { titulo = "Project-oriented · Fullstack Open", url = "https://fullstackopen.com/en/", nota = "12 weeks, 15 hours/week. Prerequisites: programming." },
+  { titulo = "Project-oriented · Modern Robotics", url = "https://modernrobotics.northwestern.edu", nota = "26 weeks, 2-5 hours/week. Prerequisites: freshman-level physics, linear algebra, calculus, linear ordinary differential equations." },
+  { titulo = "Project-oriented · Data Mining (Specialization)", url = "https://www.coursera.org/specializations/data-mining", nota = "30 weeks, 2-5 hours/week. Prerequisites: machine learning." },
+  { titulo = "Project-oriented · Big Data (Specialization)", url = "https://www.coursera.org/specializations/big-data", nota = "30 weeks, 3-5 hours/week." },
+  { titulo = "Project-oriented · Internet of Things (Specialization)", url = "https://www.coursera.org/specializations/internet-of-things", nota = "30 weeks, 1-5 hours/week. Prerequisites: strong programming." },
+  { titulo = "Project-oriented · Cloud Computing (Specialization)", url = "https://www.coursera.org/specializations/cloud-computing", nota = "30 weeks, 2-6 hours/week. Prerequisites: C++ programming." },
+  { titulo = "Project-oriented · Data Science (Specialization)", url = "https://www.coursera.org/specializations/jhu-data-science", nota = "43 weeks, 1-6 hours/week." },
+  { titulo = "Project-oriented · Functional Programming in Scala (Specialization)", url = "https://www.coursera.org/specializations/scala", nota = "29 weeks, 4-5 hours/week. Prerequisites: One year programming experience." },
+  { titulo = "Project-oriented · Game Design and Development with Unity 2020 (Specialization)", url = "https://www.coursera.org/specializations/game-design-and-development", nota = "6 months, 5 hours/week. Prerequisites: programming, interactive design." },
+]
+
+[[trilhas]]
+id = "final-project"
+nome = "Final project"
+
+[[trilhas.topicos]]
+id = "final-project"
+titulo = "Final project"
+horas = 100.0
+requer = []
+resumo = "Identify a problem you can solve with what you learned and build the solution, either something new or an improvement to a tool you use. Estimated hours: the source gives no duration."
+links = [
+  { titulo = "Final project (OSSU)", url = "https://github.com/ossu/computer-science#final-project" },
+]
+
+[chefao]
+nome = "OSSU final project"
+descricao = "A project of your own that validates, consolidates and displays your knowledge."
+requisitos = [
+  { id = "final-problem", titulo = "Problem chosen and scope written", peso = 50 },
+  { id = "final-repo", titulo = "Repository linked to the phase", peso = 50, auto = "repo" },
+  { id = "final-readme", titulo = "README explaining the project", peso = 75, auto = "readme" },
+  { id = "final-done", titulo = "Project working and finished", peso = 150 },
+  { id = "final-peers", titulo = "Shared with the community for feedback", peso = 75 },
+]

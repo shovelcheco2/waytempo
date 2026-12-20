@@ -1,0 +1,11 @@
+id = "ossu-cs"
+nome = "OSSU Computer Science"
+versao = "1"
+idioma = "en"
+licenca = "MIT"
+atribuicao = "Open Source Society University, Computer Science curriculum (MIT), github.com/ossu/computer-science"
+gerada_por = "scripts/rotas/ossu.py"
+
+[fonte]
+url = "https://github.com/ossu/computer-science"
+commit = "17275e47f3279992637d35383e6ac103f153d56e"
