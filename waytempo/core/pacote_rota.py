@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from gettext import gettext as _
 from pathlib import Path
 
 ANTERIOR = ".anterior"
@@ -148,7 +149,7 @@ def tem_anterior(pasta: Path) -> bool:
 def desfazer(pasta: Path) -> None:
     pasta = Path(pasta)
     if not tem_anterior(pasta):
-        raise ValueError("rota sem versão anterior")
+        raise ValueError(_("rota sem versão anterior"))
     fora = _irma(pasta, ANTERIOR)
     _apagar(fora)
     (pasta / ANTERIOR).rename(fora)

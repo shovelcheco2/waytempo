@@ -5,6 +5,7 @@ from datetime import datetime
 from gettext import gettext as _
 from pathlib import Path
 
+from ..core import datas
 from .processo import rodar, tem
 
 IGNORAR = "Materiais/\nBackups/\n*.parcial\n**/.obsidian/workspace*.json\n**/.trash/\n"
@@ -28,7 +29,7 @@ def puxar(pasta: Path) -> str | None:
     if not tem_remoto(pasta):
         return None
     r = rodar(["git", "-C", str(pasta), "pull", "--rebase", "--autostash", "-q"], timeout=60)
-    return None if r.returncode == 0 else (r.stderr.strip().splitlines() or ["falha no pull"])[-1]
+    return None if r.returncode == 0 else (r.stderr.strip().splitlines() or [_("falha no pull")])[-1]
 
 
 def enviar(pasta: Path) -> str | None:
@@ -37,14 +38,15 @@ def enviar(pasta: Path) -> str | None:
     garantir_identidade(pasta)
     rodar(["git", "-C", str(pasta), "add", "-A"], timeout=30)
     if rodar(["git", "-C", str(pasta), "diff", "--cached", "--quiet"], timeout=30).returncode != 0:
-        msg = f"Progresso e anotações ({socket.gethostname()}, {datetime.now():%d/%m/%Y %H:%M})"
+        quando = f"{datas.br(datetime.now().date())} {datetime.now():%H:%M}"
+        msg = _("Progresso e anotações ({maquina}, {quando})").format(maquina=socket.gethostname(), quando=quando)
         r = rodar(["git", "-C", str(pasta), "commit", "-q", "-m", msg], timeout=30)
         if r.returncode != 0:
-            return r.stderr.strip() or "falha no commit"
+            return r.stderr.strip() or _("falha no commit")
     if tem_remoto(pasta):
         r = rodar(["git", "-C", str(pasta), "push", "-q"], timeout=60)
         if r.returncode != 0:
-            return (r.stderr.strip().splitlines() or ["falha no push"])[-1]
+            return (r.stderr.strip().splitlines() or [_("falha no push")])[-1]
     return None
 
 
@@ -77,11 +79,11 @@ def criar(pasta: Path, nome: str = "estudos") -> tuple[bool, str]:
     rodar(["git", "-C", str(pasta), "add", "-A"], timeout=30)
     tem_commit = rodar(["git", "-C", str(pasta), "rev-parse", "HEAD"], timeout=10).returncode == 0
     if not tem_commit:
-        r = rodar(["git", "-C", str(pasta), "commit", "-q", "-m", "Início dos estudos"], timeout=30)
+        r = rodar(["git", "-C", str(pasta), "commit", "-q", "-m", _("Início dos estudos")], timeout=30)
         if r.returncode != 0:
-            return False, (r.stderr or r.stdout).strip() or "falha no commit"
+            return False, (r.stderr or r.stdout).strip() or _("falha no commit")
     if tem_remoto(pasta):
-        return True, "Repositório já tinha remoto."
+        return True, _("Repositório já tinha remoto.")
     r = rodar(
         [
             "gh",
@@ -95,7 +97,7 @@ def criar(pasta: Path, nome: str = "estudos") -> tuple[bool, str]:
             "origin",
             "--push",
             "--description",
-            "Anotações, certificados e progresso de estudos",
+            _("Anotações, certificados e progresso de estudos"),
         ],
         timeout=120,
     )

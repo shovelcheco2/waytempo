@@ -70,8 +70,9 @@ fi
 
 azul "Copiando o app para $DESTINO…"
 mkdir -p "$DESTINO"
-rm -rf "$DESTINO/waytempo" "$DESTINO/data" "$DESTINO/scripts"
+rm -rf "$DESTINO/waytempo" "$DESTINO/data" "$DESTINO/scripts" "$DESTINO/locale"
 cp -r "$ORIGEM/waytempo" "$ORIGEM/data" "$ORIGEM/scripts" "$ORIGEM/requirements.txt" "$DESTINO/"
+python3 "$ORIGEM/scripts/po.py" compilar --destino "$DESTINO/locale" >/dev/null
 find "$DESTINO" -name __pycache__ -type d -prune -exec rm -rf {} +
 
 if [[ ! -x "$DESTINO/venv/bin/python" ]]; then

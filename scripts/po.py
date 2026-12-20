@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import re
 import shutil
 import struct
 import subprocess
@@ -19,6 +20,7 @@ BUILD = RAIZ / "build"
 POT = BUILD / "waytempo.pot"
 LOCALE = BUILD / "locale"
 DOMINIO = "waytempo"
+CAMPO = re.compile(r"\{(\w*)[^{}]*\}")
 CABECALHO = """msgid ""
 msgstr ""
 "Project-Id-Version: Waytempo\\n"
@@ -103,7 +105,7 @@ def _com_cabecalho(parte: Path, destino: Path) -> Path:
 
 
 def juntar() -> None:
-    _exigir("msgcat", "msgmerge")
+    _exigir("msgcat", "msgmerge", "msgattrib")
     pot = extrair()
     partes = sorted(PARTES.glob("*.po"))
     if not partes:
@@ -119,9 +121,13 @@ def juntar() -> None:
 
 
 def _ler(po: Path) -> dict[str | tuple[str, str], list[str]]:
+    return _ler_texto(po.read_text(encoding="utf-8"))
+
+
+def _ler_texto(texto: str) -> dict[str | tuple[str, str], list[str]]:
     """Lê um PO sem o gettext instalado; como o msgfmt, ignora entradas fuzzy e obsoletas."""
     entradas: dict[str | tuple[str, str], list[str]] = {}
-    blocos = po.read_text(encoding="utf-8").split("\n\n")
+    blocos = texto.split("\n\n")
     for bloco in blocos:
         campos: dict[str, str] = {}
         campo = ""
@@ -178,10 +184,16 @@ def _escrever_mo(entradas: dict, destino: Path) -> None:
 
 
 def compilar(destino: Path = LOCALE) -> Path:
-    if not CATALOGO.exists():
-        sys.exit("Falta po/en_US.po: rode scripts/po.py juntar")
+    if CATALOGO.exists():
+        entradas = _ler(CATALOGO)
+    else:
+        # Sem o catálogo juntado, os fragmentos bastam: a instalação não depende do gettext.
+        entradas = _ler_texto(CABECALHO)
+        for parte in sorted(PARTES.glob("*.po")):
+            for chave, formas in _ler(parte).items():
+                entradas.setdefault(chave, formas)
     mo = destino / "en_US" / "LC_MESSAGES" / f"{DOMINIO}.mo"
-    _escrever_mo(_ler(CATALOGO), mo)
+    _escrever_mo(entradas, mo)
     print(mo)
     return mo
 
@@ -196,16 +208,32 @@ def faltando() -> int:
     return len(sem)
 
 
+def campos_trocados(po: Path) -> list[str]:
+    """O msgfmt não confere os campos de str.format: um {nome} trocado só quebraria ao abrir a tela."""
+    erros = []
+    for chave, formas in _ler(po).items():
+        original = chave[0] if isinstance(chave, tuple) else chave
+        esperados = set(CAMPO.findall(original))
+        for forma in formas:
+            if forma and set(CAMPO.findall(forma)) - esperados:
+                erros.append(f"{po.name}: {original!r} -> {forma!r}")
+    return erros
+
+
 def checar(estrito: bool) -> int:
     _exigir("msgfmt")
+    arquivos = sorted(PARTES.glob("*.po")) + ([CATALOGO] if CATALOGO.exists() else [])
     with tempfile.TemporaryDirectory() as tmp:
         for parte in sorted(PARTES.glob("*.po")):
             _rodar("msgfmt", "--check", "-o", "/dev/null", str(_com_cabecalho(parte, Path(tmp) / parte.name)))
     if CATALOGO.exists():
         _rodar("msgfmt", "--check", "-o", "/dev/null", str(CATALOGO))
+    trocados = [e for arq in arquivos for e in campos_trocados(arq)]
+    for e in trocados:
+        print(f"campo de format que não existe no original: {e}")
     extrair()
     sem = faltando()
-    return 1 if estrito and sem else 0
+    return 1 if trocados or (estrito and sem) else 0
 
 
 def main() -> int:

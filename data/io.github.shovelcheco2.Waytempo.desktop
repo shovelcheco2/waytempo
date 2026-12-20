@@ -2,11 +2,14 @@
 Type=Application
 Name=Waytempo
 GenericName=Trilha de estudos
+GenericName[en]=Study path
 Comment=Rotas de estudo com metas que se ajustam à sua rotina de trabalho
+Comment[en]=Study routes with goals that adapt to your work routine
 Exec=waytempo
 Icon=io.github.shovelcheco2.Waytempo
 Terminal=false
 Categories=Education;Development;GTK;
 Keywords=estudo;pomodoro;flashcards;trilha;programação;
+Keywords[en]=study;pomodoro;flashcards;path;programming;
 StartupNotify=true
 DBusActivatable=false

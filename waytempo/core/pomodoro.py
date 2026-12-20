@@ -6,6 +6,14 @@ from gettext import gettext as _
 
 from ..i18n import N_
 
+_ROTULOS = {
+    "parado": N_("Pronto"),
+    "foco": N_("Foco"),
+    "pausa_curta": N_("Pausa curta"),
+    "pausa_longa": N_("Pausa longa"),
+    "livre": N_("Foco livre"),
+}
+
 
 class Fase(StrEnum):
     PARADO = "parado"
@@ -16,15 +24,7 @@ class Fase(StrEnum):
 
     @property
     def rotulo(self) -> str:
-        return _(
-            {
-                "parado": N_("Pronto"),
-                "foco": N_("Foco"),
-                "pausa_curta": N_("Pausa curta"),
-                "pausa_longa": N_("Pausa longa"),
-                "livre": N_("Foco livre"),
-            }[self.value]
-        )
+        return _(_ROTULOS[self.value])
 
 
 @dataclass

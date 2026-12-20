@@ -27,7 +27,7 @@ def construir(itens: list[dict], qualificar: Callable[[str], str] | None = None)
     out = []
     for c in itens:
         if c["raridade"] not in RARIDADES:
-            raise ValueError(f"raridade inválida em {c['id']}")
+            raise ValueError(_("raridade inválida em {id}").format(id=c["id"]))
         metrica = c["metrica"]
         if qualificar and metrica.startswith("requisito:"):
             metrica = "requisito:" + qualificar(metrica.removeprefix("requisito:"))
@@ -59,7 +59,7 @@ def juntar(*listas: list[Conquista]) -> list[Conquista]:
     vistos: set[str] = set()
     for c in (c for lista in listas for c in lista):
         if c.id in vistos:
-            raise ValueError(f"conquista repetida: {c.id}")
+            raise ValueError(_("conquista repetida: {id}").format(id=c.id))
         vistos.add(c.id)
         out.append(c)
     return out

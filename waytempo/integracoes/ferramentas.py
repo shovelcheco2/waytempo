@@ -4,23 +4,33 @@ import os
 import shlex
 import urllib.parse
 from dataclasses import dataclass
+from gettext import gettext as _
 from pathlib import Path
 
 from gi.repository import Gio
 
+from ..i18n import N_
 from .processo import soltar, tem
 
 
 @dataclass(frozen=True)
 class Ferramenta:
     id: str
-    nome: str
+    nome_original: str
     icone: str
-    dica: str
+    dica_original: str
     binario: str
     desktop: str = ""
     item_setup: str = ""
     grafica: bool = True
+
+    @property
+    def nome(self) -> str:
+        return _(self.nome_original)
+
+    @property
+    def dica(self) -> str:
+        return _(self.dica_original)
 
 
 CATALOGO = {
@@ -30,7 +40,7 @@ CATALOGO = {
             "vscode",
             "VS Code",
             "text-editor-symbolic",
-            "Editor de código: abre a pasta do projeto atual",
+            N_("Editor de código: abre a pasta do projeto atual"),
             "code",
             "code.desktop",
             "vscode",
@@ -39,7 +49,7 @@ CATALOGO = {
             "terminal",
             "Terminal",
             "utilities-terminal-symbolic",
-            "Terminal (Ptyxis) na pasta do projeto atual",
+            N_("Terminal (Ptyxis) na pasta do projeto atual"),
             "ptyxis",
             "org.gnome.Ptyxis.desktop",
         ),
@@ -47,7 +57,7 @@ CATALOGO = {
             "dbeaver",
             "DBeaver",
             "drive-multidisk-symbolic",
-            "Cliente de banco de dados: abre a conexão do projeto",
+            N_("Cliente de banco de dados: abre a conexão do projeto"),
             "dbeaver",
             "dbeaver-ce.desktop",
             "dbeaver",
@@ -56,7 +66,7 @@ CATALOGO = {
             "bruno",
             "Bruno",
             "network-transmit-receive-symbolic",
-            "Cliente de API para testar as rotas do projeto",
+            N_("Cliente de API para testar as rotas do projeto"),
             "bruno",
             "bruno.desktop",
             "bruno",
@@ -65,23 +75,23 @@ CATALOGO = {
             "obsidian",
             "Obsidian",
             "accessories-text-editor-symbolic",
-            "Suas anotações, no mesmo vault do Waytempo",
+            N_("Suas anotações, no mesmo vault do Waytempo"),
             "obsidian",
             "obsidian.desktop",
             "obsidian",
         ),
         Ferramenta(
             "navegador",
-            "Navegador",
+            N_("Navegador"),
             "web-browser-symbolic",
-            "Abre o material do tópico atual no navegador padrão",
+            N_("Abre o material do tópico atual no navegador padrão"),
             "xdg-open",
         ),
         Ferramenta(
             "docker",
             "Docker",
             "application-x-executable-symbolic",
-            "Contêineres do projeto (docker compose ps)",
+            N_("Contêineres do projeto (docker compose ps)"),
             "docker",
             item_setup="docker",
             grafica=False,

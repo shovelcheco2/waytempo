@@ -4,9 +4,11 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
   <name>Waytempo</name>
-  <summary>Rotas de estudo com metas que se ajustam à sua rotina de trabalho</summary>
+  <summary>Rotas de estudo no seu ritmo</summary>
+  <summary xml:lang="en">Study routes at your pace</summary>
   <description>
     <p>Rotas de estudo com fases, projetos de fase, foco com Pomodoro, revisão espaçada, anotações em Markdown e metas diárias que se ajustam à rotina de trabalho.</p>
+    <p xml:lang="en">Study routes with phases, phase projects, Pomodoro focus, spaced review, Markdown notes and daily goals that adapt to your work routine.</p>
   </description>
   <launchable type="desktop-id">io.github.shovelcheco2.Waytempo.desktop</launchable>
   <url type="homepage">https://github.com/shovelcheco2/waytempo</url>

@@ -4,6 +4,7 @@ import json
 import re
 from dataclasses import dataclass, field
 from gettext import gettext as _
+from gettext import ngettext
 
 from .trilha import Curriculo, fase_de_dict
 
@@ -188,7 +189,11 @@ def montar(cur: Curriculo, rota_toml: dict, resposta: dict) -> Preparo:
     faltando = [t for t in originais if t not in vistos]
     if faltando:
         raise ValueError(
-            _("A resposta deixou de fora {n} tópico(s): {ids}").format(n=len(faltando), ids=", ".join(faltando[:5]))
+            ngettext(
+                "A resposta deixou de fora {n} tópico: {ids}",
+                "A resposta deixou de fora {n} tópicos: {ids}",
+                len(faltando),
+            ).format(n=len(faltando), ids=", ".join(faltando[:5]))
         )
 
     requer: dict[str, list[str]] = {}

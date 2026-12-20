@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import replace
+from gettext import gettext as _
 from pathlib import Path
 
 from .eventos import Evento, ler_pasta
@@ -53,14 +54,14 @@ def _arquivo_de(destino: Path, maquina: str) -> Path:
     # Arquivo próprio do importador: o `<maquina>.jsonl` do destino é o que a outra máquina sincroniza.
     arq = destino / f"importado-{maquina.replace('/', '-') or 'sem-maquina'}.jsonl"
     if arq.is_symlink() or arq.resolve().parent != destino:
-        raise ValueError(f"destino inválido: {arq}")
+        raise ValueError(_("destino inválido: {arquivo}").format(arquivo=arq))
     return arq
 
 
 def importar(origem: Path, destino: Path, rota: str = ROTA_SINAPSE) -> int:
     origem, destino = Path(origem).resolve(), Path(destino).resolve()
     if destino == origem or destino.is_relative_to(origem):
-        raise ValueError("o destino não pode ser a origem nem ficar dentro dela")
+        raise ValueError(_("o destino não pode ser a origem nem ficar dentro dela"))
     destino.mkdir(parents=True, exist_ok=True)
     existentes = ler_pasta(destino)
     novos: dict[str, list[Evento]] = defaultdict(list)

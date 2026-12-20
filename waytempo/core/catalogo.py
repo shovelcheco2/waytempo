@@ -4,6 +4,7 @@ import dataclasses
 import re
 import unicodedata
 from dataclasses import dataclass
+from gettext import gettext as _
 from pathlib import Path
 
 from .pacote_rota import recuperar
@@ -72,7 +73,7 @@ def novo_id(nome: str, existentes) -> str:
 def pasta_da_rota(rid: str, embutidas: Path, usuario: Path) -> Path:
     if e_do_usuario(rid):
         if not ID_USUARIO.fullmatch(rid):
-            raise ValueError(f"id de rota inválido: {rid}")
+            raise ValueError(_("id de rota inválido: {id}").format(id=rid))
         return Path(usuario) / rid
     return Path(embutidas) / rid
 

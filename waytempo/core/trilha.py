@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import tomllib
 from dataclasses import dataclass, field
+from gettext import gettext as _
 from pathlib import Path
 
 from .conquistas import Conquista, construir
@@ -149,7 +150,7 @@ def _links(itens) -> tuple[Link, ...]:
 
 def _id_local(ident: str) -> str:
     if "/" in ident:
-        raise ValueError(f"id com barra: {ident}")
+        raise ValueError(_("id com barra: {id}").format(id=ident))
     return ident
 
 
@@ -286,46 +287,46 @@ class Curriculo:
 
     def validar(self) -> None:
         if not self.fases:
-            raise ValueError("rota sem fases")
+            raise ValueError(_("rota sem fases"))
         fids = {f.id for f in self.fases}
         if self.banco_desde_fase is not None and self.banco_desde_fase not in fids:
-            raise ValueError(f"banco_desde_fase cita fase inexistente: {self.banco_desde_fase}")
+            raise ValueError(_("banco_desde_fase cita fase inexistente: {fase}").format(fase=self.banco_desde_fase))
         for fid in self.repositorios:
             if fid not in fids:
-                raise ValueError(f"repositório para fase inexistente: {fid}")
+                raise ValueError(_("repositório para fase inexistente: {fase}").format(fase=fid))
         if len({c.id for c in self.cursos}) != len(self.cursos):
-            raise ValueError("curso com id duplicado")
+            raise ValueError(_("curso com id duplicado"))
         if len({c.id for c in self.conquistas}) != len(self.conquistas):
-            raise ValueError("conquista da rota com id duplicado")
+            raise ValueError(_("conquista da rota com id duplicado"))
         ids: set[str] = set()
         for t in self.topicos():
             if t.id in ids:
-                raise ValueError(f"tópico duplicado: {t.id}")
+                raise ValueError(_("tópico duplicado: {id}").format(id=t.id))
             ids.add(t.id)
         for t in self.topicos():
             for r in t.requer:
                 if r not in ids:
-                    raise ValueError(f"{t.id} requer tópico inexistente: {r}")
+                    raise ValueError(_("{id} requer tópico inexistente: {r}").format(id=t.id, r=r))
         ex: set[str] = set()
         for t in self.topicos():
             for e in t.exercicios:
                 if e.id in ex:
-                    raise ValueError(f"exercício duplicado: {e.id}")
+                    raise ValueError(_("exercício duplicado: {id}").format(id=e.id))
                 ex.add(e.id)
         posicao: dict[str, int] = {}
         for f in self.fases:
             ids_fase = {t.id for t in f.topicos}
             if len(set(f.roteiro)) != len(f.roteiro):
-                raise ValueError(f"roteiro da fase {f.id} repete tópico")
+                raise ValueError(_("roteiro da fase {fase} repete tópico").format(fase=f.id))
             for i in f.roteiro:
                 if i not in ids_fase:
-                    raise ValueError(f"roteiro da fase {f.id} cita tópico de fora: {i}")
+                    raise ValueError(_("roteiro da fase {fase} cita tópico de fora: {id}").format(fase=f.id, id=i))
             for t in f.ordem():
                 posicao[t.id] = len(posicao)
         for t in self.topicos():
             for r in t.requer:
                 if posicao[r] > posicao[t.id]:
-                    raise ValueError(f"no roteiro, {t.id} vem antes de {r}, que é pré-requisito")
+                    raise ValueError(_("no roteiro, {id} vem antes de {r}, que é pré-requisito").format(id=t.id, r=r))
 
     def topicos(self) -> list[Topico]:
         return [t for f in self.fases for t in f.topicos]

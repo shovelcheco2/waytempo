@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from gettext import gettext as _
+
 import gi
 
 gi.require_version("Secret", "1")
@@ -10,13 +12,13 @@ _ESQUEMA = Secret.Schema.new(
     Secret.SchemaFlags.NONE,
     {"chave": Secret.SchemaAttributeType.STRING},
 )
-ROTULOS = {"agenda_ics": "Waytempo: endereço secreto da agenda", "exercism": "Waytempo: token do Exercism"}
 
 
 def rotulo(chave: str) -> str:
     if chave.startswith("ia:"):
-        return f"Waytempo: chave do serviço de IA ({chave.removeprefix('ia:')})"
-    return ROTULOS.get(chave, f"Waytempo: {chave}")
+        return _("Waytempo: chave do serviço de IA ({servico})").format(servico=chave.removeprefix("ia:"))
+    rotulos = {"agenda_ics": _("Waytempo: endereço secreto da agenda"), "exercism": _("Waytempo: token do Exercism")}
+    return rotulos.get(chave, f"Waytempo: {chave}")
 
 
 def ler(chave: str) -> str | None:

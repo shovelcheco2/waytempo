@@ -1,0 +1,764 @@
+msgid "O Waytempo não está aberto."
+msgstr "Waytempo is not running."
+
+#, python-brace-format
+msgid "{m} min"
+msgstr "{m} min"
+
+msgid "Meta de hoje"
+msgstr "Today's goal"
+
+#, python-brace-format
+msgid "Faltam {tempo}. Se não der, a semana ainda compensa."
+msgstr "{tempo} to go. If today doesn't work out, the rest of the week can make up for it."
+
+#, python-brace-format
+msgid "{n} cartão esperando. Uns 10 minutos resolvem."
+msgid_plural "{n} cartões esperando. Uns 10 minutos resolvem."
+msgstr[0] "{n} card waiting. About 10 minutes will clear it."
+msgstr[1] "{n} cards waiting. About 10 minutes will clear them."
+
+msgid "Revisões"
+msgstr "Reviews"
+
+msgid "Semana nova amanhã"
+msgstr "New week tomorrow"
+
+msgid "Dá uma olhada na agenda: trocas na escala, dias livres para comprar."
+msgstr "Take a look at the schedule: shift changes, days off to buy."
+
+msgid "Projeto da fase"
+msgstr "Phase project"
+
+#, python-brace-format
+msgid "{n} dia sem commit em {repo}. Um commit pequeno já conta."
+msgid_plural "{n} dias sem commit em {repo}. Um commit pequeno já conta."
+msgstr[0] "{n} day without a commit in {repo}. A small commit already counts."
+msgstr[1] "{n} days without a commit in {repo}. A small commit already counts."
+
+msgid "sem agenda"
+msgstr "no calendar"
+
+#, python-brace-format
+msgid "Rota desconhecida: {id}"
+msgstr "Unknown route: {id}"
+
+msgid "Só rotas importadas podem ser removidas."
+msgstr "Only imported routes can be removed."
+
+msgid "Esta é a rota atual. Troque de rota antes de removê-la."
+msgstr "This is the current route. Switch to another route before removing it."
+
+msgid "Só rotas importadas podem ser preparadas."
+msgstr "Only imported routes can be prepared."
+
+#, python-brace-format
+msgid "Resumo de {data}"
+msgstr "Summary of {data}"
+
+#, python-brace-format
+msgid "Falta {n} moeda."
+msgid_plural "Faltam {n} moedas."
+msgstr[0] "You need {n} more coin."
+msgstr[1] "You need {n} more coins."
+
+msgid "Você já tem esse item."
+msgstr "You already have this item."
+
+msgid "Só dá para mudar hoje ou dias futuros."
+msgstr "Only today or future days can be changed."
+
+msgid "Esse dia já não tem meta."
+msgstr "This day has no goal anymore."
+
+msgid "O que aprendi"
+msgstr "What I learned"
+
+msgid "Dúvidas"
+msgstr "Questions"
+
+#, python-brace-format
+msgid "{n} commit novo"
+msgid_plural "{n} commits novos"
+msgstr[0] "{n} new commit"
+msgstr[1] "{n} new commits"
+
+#, python-brace-format
+msgid "{n} exercício do Exercism"
+msgid_plural "{n} exercícios do Exercism"
+msgstr[0] "{n} Exercism exercise"
+msgstr[1] "{n} Exercism exercises"
+
+#, python-brace-format
+msgid "requisito do projeto: {titulo}"
+msgstr "project requirement: {titulo}"
+
+#, python-brace-format
+msgid "id de rota inválido: {id}"
+msgstr "invalid route id: {id}"
+
+msgid "Comum"
+msgstr "Common"
+
+msgid "Rara"
+msgstr "Rare"
+
+msgid "Épica"
+msgstr "Epic"
+
+msgid "Lendária"
+msgstr "Legendary"
+
+#, python-brace-format
+msgid "raridade inválida em {id}"
+msgstr "invalid rarity in {id}"
+
+#, python-brace-format
+msgid "conquista repetida: {id}"
+msgstr "duplicate achievement: {id}"
+
+#, python-brace-format
+msgid "{onde}: '{chave}' tem de ser texto"
+msgstr "{onde}: '{chave}' must be text"
+
+#, python-brace-format
+msgid "{onde}: falta '{chave}'"
+msgstr "{onde}: missing '{chave}'"
+
+#, python-brace-format
+msgid "{onde}: '{chave}' tem de ser true ou false"
+msgstr "{onde}: '{chave}' must be true or false"
+
+#, python-brace-format
+msgid "{onde}: tipo '{tipo}' não existe em [[tipos]]"
+msgstr "{onde}: type '{tipo}' does not exist in [[tipos]]"
+
+#, python-brace-format
+msgid "'{chave}' tem de ser uma lista de tabelas [[{chave}]]"
+msgstr "'{chave}' must be a list of [[{chave}]] tables"
+
+#, python-brace-format
+msgid "o perfil precisa de pelo menos um [[{chave}]]"
+msgstr "the profile needs at least one [[{chave}]]"
+
+#, python-brace-format
+msgid "{chave} #{i}: tem de ser uma tabela [[{chave}]]"
+msgstr "{chave} #{i}: must be a [[{chave}]] table"
+
+#, python-brace-format
+msgid "{onde}: id '{id}' só pode ter a-z, 0-9, _ e -"
+msgstr "{onde}: id '{id}' may only contain a-z, 0-9, _ and -"
+
+#, python-brace-format
+msgid "{onde}: id '{id}' repetido"
+msgstr "{onde}: duplicate id '{id}'"
+
+#, python-brace-format
+msgid "{onde}: 'meta' tem de ser um inteiro >= 0"
+msgstr "{onde}: 'meta' must be an integer >= 0"
+
+#, python-brace-format
+msgid "{onde}: cor '{cor}' inválida (use {validas})"
+msgstr "{onde}: invalid color '{cor}' (use {validas})"
+
+#, python-brace-format
+msgid "tipos #{i}: feriado_vira '{tipo}' não existe em [[tipos]]"
+msgstr "tipos #{i}: feriado_vira '{tipo}' does not exist in [[tipos]]"
+
+#, python-brace-format
+msgid "{onde}: use exatamente uma de {formas}"
+msgstr "{onde}: use exactly one of {formas}"
+
+#, python-brace-format
+msgid "{onde}: regex inválida ({erro})"
+msgstr "{onde}: invalid regex ({erro})"
+
+#, python-brace-format
+msgid "{onde}: codigo ou detalhe usa um grupo que a regex não tem"
+msgstr "{onde}: codigo or detalhe uses a group the regex does not have"
+
+#, python-brace-format
+msgid "ciclo_inicio '{valor}' não é uma data AAAA-MM-DD"
+msgstr "ciclo_inicio '{valor}' is not a YYYY-MM-DD date"
+
+msgid "ciclo_inicio tem de ser uma data AAAA-MM-DD"
+msgstr "ciclo_inicio must be a YYYY-MM-DD date"
+
+msgid "Pós-trabalho"
+msgstr "After work"
+
+msgid "Confraternização Universal"
+msgstr "New Year's Day"
+
+msgid "Sexta-feira Santa"
+msgstr "Good Friday"
+
+msgid "Tiradentes"
+msgstr "Tiradentes Day"
+
+msgid "Dia do Trabalho"
+msgstr "Labour Day"
+
+msgid "Independência"
+msgstr "Independence Day"
+
+msgid "Nossa Senhora Aparecida"
+msgstr "Our Lady of Aparecida"
+
+msgid "Finados"
+msgstr "All Souls' Day"
+
+msgid "Proclamação da República"
+msgstr "Republic Day"
+
+msgid "Consciência Negra"
+msgstr "Black Consciousness Day"
+
+msgid "Natal"
+msgstr "Christmas"
+
+msgid "Carnaval"
+msgstr "Carnival"
+
+msgid "Corpus Christi"
+msgstr "Corpus Christi"
+
+msgid "ajuste manual"
+msgstr "manual change"
+
+msgid "FERIADO"
+msgstr "HOLIDAY"
+
+#, python-brace-format
+msgid "destino inválido: {arquivo}"
+msgstr "invalid destination: {arquivo}"
+
+msgid "o destino não pode ser a origem nem ficar dentro dela"
+msgstr "the destination cannot be the source or be inside it"
+
+msgid "Só dá para comprar para hoje ou dias futuros."
+msgstr "You can only buy for today or future days."
+
+msgid "Esse dia já é livre."
+msgstr "This day is already a day off."
+
+msgid "Esse dia já está com meia meta."
+msgstr "This day already has a half goal."
+
+msgid "A troca precisa ser para outro dia da mesma semana."
+msgstr "The swap has to be with another day of the same week."
+
+msgid "Não dá para mandar meta para um dia que já passou."
+msgstr "You can't move a goal to a day that has passed."
+
+msgid "rota sem versão anterior"
+msgstr "route has no previous version"
+
+msgid "Pronto"
+msgstr "Ready"
+
+msgid "Foco"
+msgstr "Focus"
+
+msgid "Pausa curta"
+msgstr "Short break"
+
+msgid "Pausa longa"
+msgstr "Long break"
+
+msgid "Foco livre"
+msgstr "Free focus"
+
+#, python-brace-format
+msgid "{onde}: esperava uma lista de textos."
+msgstr "{onde}: expected a list of strings."
+
+msgid "A resposta não trouxe fases."
+msgstr "The response has no phases."
+
+msgid "“topicos” deveria ser um objeto com um item por id."
+msgstr "“topicos” should be an object with one item per id."
+
+#, python-brace-format
+msgid "A resposta cita um tópico que não está no rascunho: {id}"
+msgstr "The response mentions a topic that is not in the draft: {id}"
+
+#, python-brace-format
+msgid "A fase {n} da resposta está sem nome."
+msgstr "Phase {n} in the response has no name."
+
+#, python-brace-format
+msgid "A fase {n} da resposta está sem trilhas."
+msgstr "Phase {n} in the response has no tracks."
+
+#, python-brace-format
+msgid "A fase {n} tem uma trilha inválida."
+msgstr "Phase {n} has an invalid track."
+
+#, python-brace-format
+msgid "trilha “{t}”"
+msgstr "track “{t}”"
+
+#, python-brace-format
+msgid "O tópico {id} aparece mais de uma vez."
+msgstr "Topic {id} appears more than once."
+
+#, python-brace-format
+msgid "A fase {n} da resposta está sem tópicos."
+msgstr "Phase {n} in the response has no topics."
+
+#, python-brace-format
+msgid "A resposta deixou de fora {n} tópico: {ids}"
+msgid_plural "A resposta deixou de fora {n} tópicos: {ids}"
+msgstr[0] "The response left out {n} topic: {ids}"
+msgstr[1] "The response left out {n} topics: {ids}"
+
+#, python-brace-format
+msgid "Dados inválidos para o tópico {id}."
+msgstr "Invalid data for topic {id}."
+
+#, python-brace-format
+msgid "{id} requer um tópico que não está no rascunho: {r}"
+msgstr "{id} requires a topic that is not in the draft: {r}"
+
+#, python-brace-format
+msgid "{id} requer {r}, que ficou numa fase posterior."
+msgstr "{id} requires {r}, which ended up in a later phase."
+
+#, python-brace-format
+msgid "A resposta cita um link que não está no rascunho: {url}"
+msgstr "The response mentions a link that is not in the draft: {url}"
+
+#, python-brace-format
+msgid "Horas inválidas para {id}: {h}"
+msgstr "Invalid hours for {id}: {h}"
+
+#, python-brace-format
+msgid "Os pré-requisitos formam um ciclo: {c}"
+msgstr "The prerequisites form a cycle: {c}"
+
+msgid "Horas estimadas"
+msgstr "Estimated hours"
+
+#, python-brace-format
+msgid "roteiro da fase {n}"
+msgstr "phase {n} outline"
+
+#, python-brace-format
+msgid "O projeto final da fase {n} está sem nome."
+msgstr "The final project of phase {n} has no name."
+
+#, python-brace-format
+msgid "O projeto final da fase {n} está sem requisitos."
+msgstr "The final project of phase {n} has no requirements."
+
+#, python-brace-format
+msgid "Requisito {m} do projeto final da fase {n} está sem título."
+msgstr "Requirement {m} of the phase {n} final project has no title."
+
+#, python-brace-format
+msgid "Regra automática desconhecida: {auto}"
+msgstr "Unknown automatic rule: {auto}"
+
+msgid "Use um endereço http ou https."
+msgstr "Use an http or https address."
+
+msgid "Este endereço do GitHub não aponta para um arquivo Markdown."
+msgstr "This GitHub address does not point to a Markdown file."
+
+msgid "Rota importada"
+msgstr "Imported route"
+
+msgid "Fase"
+msgstr "Phase"
+
+msgid "Rascunho importado de um link. As horas são estimadas."
+msgstr "Draft imported from a link. Hours are estimates."
+
+msgid "fonte importada: confira a licença"
+msgstr "imported source: check the license"
+
+#, python-brace-format
+msgid "Importada de {url}"
+msgstr "Imported from {url}"
+
+msgid "De novo"
+msgstr "Again"
+
+msgid "Difícil"
+msgstr "Hard"
+
+msgid "Bom"
+msgstr "Good"
+
+msgid "Fácil"
+msgstr "Easy"
+
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} min"
+
+#, python-brace-format
+msgid "{n} h"
+msgstr "{n} h"
+
+#, python-brace-format
+msgid "{n} d"
+msgstr "{n} d"
+
+#, python-brace-format
+msgid "{n} mês"
+msgid_plural "{n} meses"
+msgstr[0] "{n} month"
+msgstr[1] "{n} months"
+
+#, python-brace-format
+msgid "{n} anos"
+msgstr "{n} years"
+
+#, python-brace-format
+msgid "id com barra: {id}"
+msgstr "id with a slash: {id}"
+
+msgid "rota sem fases"
+msgstr "route has no phases"
+
+#, python-brace-format
+msgid "banco_desde_fase cita fase inexistente: {fase}"
+msgstr "banco_desde_fase refers to a missing phase: {fase}"
+
+#, python-brace-format
+msgid "repositório para fase inexistente: {fase}"
+msgstr "repository for a missing phase: {fase}"
+
+msgid "curso com id duplicado"
+msgstr "course with duplicate id"
+
+msgid "conquista da rota com id duplicado"
+msgstr "route achievement with duplicate id"
+
+#, python-brace-format
+msgid "tópico duplicado: {id}"
+msgstr "duplicate topic: {id}"
+
+#, python-brace-format
+msgid "{id} requer tópico inexistente: {r}"
+msgstr "{id} requires a missing topic: {r}"
+
+#, python-brace-format
+msgid "exercício duplicado: {id}"
+msgstr "duplicate exercise: {id}"
+
+#, python-brace-format
+msgid "roteiro da fase {fase} repete tópico"
+msgstr "phase {fase} outline repeats a topic"
+
+#, python-brace-format
+msgid "roteiro da fase {fase} cita tópico de fora: {id}"
+msgstr "phase {fase} outline mentions an outside topic: {id}"
+
+#, python-brace-format
+msgid "no roteiro, {id} vem antes de {r}, que é pré-requisito"
+msgstr "in the outline, {id} comes before its prerequisite {r}"
+
+msgid "Esse é o endereço público. Use o “Endereço secreto no formato iCal”, logo abaixo dele."
+msgstr "That is the public address. Use the “Secret address in iCal format” just below it."
+
+msgid "Isso não parece um endereço iCal (.ics)."
+msgstr "This doesn't look like an iCal (.ics) address."
+
+msgid "atualizada"
+msgstr "up to date"
+
+msgid "endereço não encontrado (404)"
+msgstr "address not found (404)"
+
+#, python-brace-format
+msgid "erro {codigo}"
+msgstr "error {codigo}"
+
+msgid "sem conexão"
+msgstr "offline"
+
+#, python-brace-format
+msgid "cópia local ({motivo})"
+msgstr "local copy ({motivo})"
+
+msgid "cópia local"
+msgstr "local copy"
+
+msgid "O endereço redirecionou para um lugar inseguro ou que não é http ou https."
+msgstr "The address redirected to an insecure location or one that is not http or https."
+
+#, python-brace-format
+msgid "O arquivo passa de {mb} MB."
+msgstr "The file is larger than {mb} MB."
+
+msgid "O download veio incompleto. Tente de novo."
+msgstr "The download was incomplete. Try again."
+
+msgid "Arquivo não encontrado (HTTP 404). Confira o endereço."
+msgstr "File not found (HTTP 404). Check the address."
+
+#, python-brace-format
+msgid "O servidor recusou o pedido (HTTP {codigo})."
+msgstr "The server refused the request (HTTP {codigo})."
+
+msgid "O servidor demorou demais para responder."
+msgstr "The server took too long to respond."
+
+#, python-brace-format
+msgid "Não foi possível conectar a {host}."
+msgstr "Could not connect to {host}."
+
+#, python-brace-format
+msgid "A conexão com {host} caiu. Tente de novo."
+msgstr "The connection to {host} dropped. Try again."
+
+msgid "O endereço devolveu uma página da web, não um arquivo Markdown."
+msgstr "The address returned a web page, not a Markdown file."
+
+#, python-brace-format
+msgid "Waytempo: chave do serviço de IA ({servico})"
+msgstr "Waytempo: AI service key ({servico})"
+
+msgid "Waytempo: endereço secreto da agenda"
+msgstr "Waytempo: secret calendar address"
+
+msgid "Waytempo: token do Exercism"
+msgstr "Waytempo: Exercism token"
+
+#, python-brace-format
+msgid "Agenda: {status}"
+msgstr "Calendar: {status}"
+
+msgid "desligada"
+msgstr "off"
+
+msgid "GitHub CLI (gh) ausente ou sem login: commits não foram lidos."
+msgstr "GitHub CLI (gh) missing or not logged in: commits were not read."
+
+msgid "Exercism fora do ar: tento de novo mais tarde."
+msgstr "Exercism is down: will try again later."
+
+msgid "Editor de código: abre a pasta do projeto atual"
+msgstr "Code editor: opens the current project folder"
+
+msgid "Terminal (Ptyxis) na pasta do projeto atual"
+msgstr "Terminal (Ptyxis) in the current project folder"
+
+msgid "Cliente de banco de dados: abre a conexão do projeto"
+msgstr "Database client: opens the project connection"
+
+msgid "Cliente de API para testar as rotas do projeto"
+msgstr "API client to test the project endpoints"
+
+msgid "Suas anotações, no mesmo vault do Waytempo"
+msgstr "Your notes, in the same vault as Waytempo"
+
+msgid "Navegador"
+msgstr "Browser"
+
+msgid "Abre o material do tópico atual no navegador padrão"
+msgstr "Opens the current topic's material in the default browser"
+
+msgid "Contêineres do projeto (docker compose ps)"
+msgstr "Project containers (docker compose ps)"
+
+msgid "falha no pull"
+msgstr "pull failed"
+
+#, python-brace-format
+msgid "Progresso e anotações ({maquina}, {quando})"
+msgstr "Progress and notes ({maquina}, {quando})"
+
+msgid "falha no commit"
+msgstr "commit failed"
+
+msgid "falha no push"
+msgstr "push failed"
+
+msgid "Git não encontrado."
+msgstr "Git not found."
+
+msgid "GitHub CLI não encontrado."
+msgstr "GitHub CLI not found."
+
+msgid "Início dos estudos"
+msgstr "Start of studies"
+
+msgid "Repositório já tinha remoto."
+msgstr "Repository already had a remote."
+
+msgid "Anotações, certificados e progresso de estudos"
+msgstr "Notes, certificates and study progress"
+
+msgid "Ollama (local)"
+msgstr "Ollama (local)"
+
+msgid "LM Studio (local)"
+msgstr "LM Studio (local)"
+
+msgid "Outro"
+msgstr "Other"
+
+#, python-brace-format
+msgid "A chave foi recusada (HTTP {codigo})."
+msgstr "The key was rejected (HTTP {codigo})."
+
+#, python-brace-format
+msgid "Endereço ou modelo não encontrado (HTTP {codigo})."
+msgstr "Address or model not found (HTTP {codigo})."
+
+#, python-brace-format
+msgid "Limite de uso atingido. Tente mais tarde (HTTP {codigo})."
+msgstr "Usage limit reached. Try again later (HTTP {codigo})."
+
+#, python-brace-format
+msgid "O serviço falhou (HTTP {codigo}). Tente mais tarde."
+msgstr "The service failed (HTTP {codigo}). Try again later."
+
+#, python-brace-format
+msgid "O serviço recusou o pedido (HTTP {codigo})."
+msgstr "The service refused the request (HTTP {codigo})."
+
+msgid "Configure um endereço base http ou https."
+msgstr "Set an http or https base address."
+
+msgid "A chave só é enviada por https, ou por http para um serviço local."
+msgstr "The key is only sent over https, or over http to a local service."
+
+msgid "Configure o modelo."
+msgstr "Set the model."
+
+msgid "A resposta do serviço é grande demais."
+msgstr "The service response is too large."
+
+msgid "A resposta do serviço veio incompleta. Tente de novo."
+msgstr "The service response was incomplete. Try again."
+
+msgid "O serviço respondeu com redirecionamento; confira o endereço base."
+msgstr "The service replied with a redirect; check the base address."
+
+msgid "O serviço demorou demais para responder."
+msgstr "The service took too long to respond."
+
+msgid "Resposta inesperada do serviço."
+msgstr "Unexpected response from the service."
+
+msgid "O serviço respondeu vazio."
+msgstr "The service returned an empty response."
+
+msgid "A resposta não trouxe um objeto JSON válido."
+msgstr "The response did not contain a valid JSON object."
+
+msgid "o servidor"
+msgstr "the server"
+
+msgid "Primeiro passo"
+msgstr "First step"
+
+msgid "Concluir o primeiro tópico da trilha."
+msgstr "Finish the first topic of the path."
+
+msgid "Primeiro commit"
+msgstr "First commit"
+
+msgid "Fazer o primeiro commit num repositório da trilha."
+msgstr "Make the first commit in a path repository."
+
+msgid "Mão na massa"
+msgstr "Hands on"
+
+msgid "Resolver o primeiro exercício."
+msgstr "Solve the first exercise."
+
+msgid "Memória de longo prazo"
+msgstr "Long-term memory"
+
+msgid "Criar o primeiro flashcard."
+msgstr "Create the first flashcard."
+
+msgid "Dez horas"
+msgstr "Ten hours"
+
+msgid "Somar 10 horas de foco."
+msgstr "Reach 10 hours of focus."
+
+msgid "7 dias de foco"
+msgstr "7 days of focus"
+
+msgid "Cumprir a meta por 7 dias seguidos (dias sem meta não quebram)."
+msgstr "Meet the goal 7 days in a row (days without a goal don't break it)."
+
+msgid "Semana fechada"
+msgstr "Week complete"
+
+msgid "Cumprir a meta de uma semana inteira."
+msgstr "Meet the goal for a whole week."
+
+msgid "Cem horas"
+msgstr "One hundred hours"
+
+msgid "Somar 100 horas de foco."
+msgstr "Reach 100 hours of focus."
+
+msgid "Um mês firme"
+msgstr "A solid month"
+
+msgid "Sequência de 30 dias."
+msgstr "30-day streak."
+
+msgid "25 no Exercism"
+msgstr "25 on Exercism"
+
+msgid "Enviar 25 exercícios pelo Exercism."
+msgstr "Submit 25 exercises on Exercism."
+
+msgid "Cem commits"
+msgstr "One hundred commits"
+
+msgid "Chegar a 100 commits nos repositórios da trilha."
+msgstr "Reach 100 commits in the path repositories."
+
+msgid "Revisões em dia por 30 dias"
+msgstr "Reviews up to date for 30 days"
+
+msgid "Zerar as revisões do dia 30 dias seguidos."
+msgstr "Clear the day's reviews 30 days in a row."
+
+msgid "100 exercícios no Exercism"
+msgstr "100 exercises on Exercism"
+
+msgid "Enviar 100 exercícios pelo Exercism."
+msgstr "Submit 100 exercises on Exercism."
+
+msgid "Doze semanas fechadas"
+msgstr "Twelve weeks complete"
+
+msgid "Cumprir a meta semanal em 12 semanas."
+msgstr "Meet the weekly goal in 12 weeks."
+
+msgid "Cem dias"
+msgstr "One hundred days"
+
+msgid "Sequência de 100 dias."
+msgstr "100-day streak."
+
+msgid "Waytempo completa"
+msgstr "Waytempo complete"
+
+msgid "Concluir a trilha inteira."
+msgstr "Finish the whole path."
+
+msgid "Indisponível"
+msgstr "Unavailable"
+
+msgid "Férias"
+msgstr "Vacation"
+
+msgid "Folga"
+msgstr "Rest day"
+
+msgid "Trabalho"
+msgstr "Work"
