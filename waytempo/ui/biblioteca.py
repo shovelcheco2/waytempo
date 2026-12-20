@@ -8,14 +8,15 @@ from pathlib import Path
 from gi.repository import Adw, Gio, Gtk
 
 from ..core import datas
+from ..i18n import N_
 from ..integracoes import ferramentas
 from .comum import botao, confirmar, hbox, limpar, rolavel, rotulo, vbox
 
-STATUS = {"feita": "Feita", "pendente": "Pendente", "manual": "Terminar manualmente"}
+STATUS = {"feita": N_("Feita"), "pendente": N_("Pendente"), "manual": N_("Terminar manualmente")}
 
 
 class PaginaBiblioteca(Gtk.Box):
-    titulo = "Biblioteca"
+    titulo = N_("Biblioteca")
     icone = "folder-documents-symbolic"
 
     def __init__(self, janela):
@@ -30,10 +31,10 @@ class PaginaBiblioteca(Gtk.Box):
         s = self.servico
         e = s.estado
         cab = hbox(8)
-        cab.append(rotulo("Biblioteca", "titulo-dia", hexpand=True))
+        cab.append(rotulo(_("Biblioteca"), "titulo-dia", hexpand=True))
         cab.append(
             botao(
-                "Abrir pasta de estudos",
+                _("Abrir pasta de estudos"),
                 "flat",
                 icone="folder-open-symbolic",
                 ao_clicar=lambda: ferramentas.abrir_url(s.pasta_estudos.as_uri()),
@@ -42,29 +43,34 @@ class PaginaBiblioteca(Gtk.Box):
         self.corpo.append(cab)
 
         g = Adw.PreferencesGroup(
-            title="Materiais para ler offline", description="Só downloads gratuitos e legais, com a licença indicada."
+            title=_("Materiais para ler offline"),
+            description=_("Só downloads gratuitos e legais, com a licença indicada."),
         )
         for t in s.curriculo.topicos():
             for d in t.downloads:
                 destino = s.material(t, d.arquivo)
-                row = Adw.ActionRow(use_markup=False, title=d.titulo, subtitle=f"Fase {t.fase} · {d.licenca}")
+                row = Adw.ActionRow(
+                    use_markup=False,
+                    title=d.titulo,
+                    subtitle=_("Fase {fase} · {licenca}").format(fase=t.fase, licenca=d.licenca),
+                )
                 if destino.exists():
-                    b = botao("Abrir", "flat", ao_clicar=lambda p=destino: ferramentas.abrir_url(p.as_uri()))
+                    b = botao(_("Abrir"), "flat", ao_clicar=lambda p=destino: ferramentas.abrir_url(p.as_uri()))
                 else:
-                    b = botao("Ver no tópico", "flat", ao_clicar=lambda tid=t.id: self.janela.abrir_topico(tid))
+                    b = botao(_("Ver no tópico"), "flat", ao_clicar=lambda tid=t.id: self.janela.abrir_topico(tid))
                 b.set_valign(Gtk.Align.CENTER)
                 row.add_suffix(b)
                 g.add(row)
         self.corpo.append(g)
 
-        g = Adw.PreferencesGroup(title="Certificados")
-        add = botao("Adicionar", "flat", icone="list-add-symbolic", ao_clicar=self._novo_certificado)
+        g = Adw.PreferencesGroup(title=_("Certificados"))
+        add = botao(_("Adicionar"), "flat", icone="list-add-symbolic", ao_clicar=self._novo_certificado)
         g.set_header_suffix(add)
         if not e.certificados:
             g.add(
                 Adw.ActionRow(
                     use_markup=False,
-                    title="Nenhum certificado ainda",
+                    title=_("Nenhum certificado ainda"),
                     subtitle=_("Adicione os certificados dos cursos que concluir."),
                 )
             )
@@ -76,7 +82,7 @@ class PaginaBiblioteca(Gtk.Box):
             )
             if c.get("arquivo"):
                 b = Gtk.Button(
-                    icon_name="document-open-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Abrir arquivo"
+                    icon_name="document-open-symbolic", valign=Gtk.Align.CENTER, tooltip_text=_("Abrir arquivo")
                 )
                 b.add_css_class("flat")
                 b.connect(
@@ -85,16 +91,16 @@ class PaginaBiblioteca(Gtk.Box):
                 )
                 row.add_suffix(b)
             rm = Gtk.Button(
-                icon_name="user-trash-symbolic", valign=Gtk.Align.CENTER, tooltip_text="Remover do registro"
+                icon_name="user-trash-symbolic", valign=Gtk.Align.CENTER, tooltip_text=_("Remover do registro")
             )
             rm.add_css_class("flat")
             rm.connect(
                 "clicked",
                 lambda *_, cc=c: confirmar(
                     self,
-                    "Remover certificado?",
-                    "O arquivo continua na pasta Certificados.",
-                    "Remover",
+                    _("Remover certificado?"),
+                    _("O arquivo continua na pasta Certificados."),
+                    _("Remover"),
                     lambda: s.evento("certificado_removido", {"id": cc["id"]}),
                     destrutivo=True,
                 ),
@@ -106,19 +112,24 @@ class PaginaBiblioteca(Gtk.Box):
         if not s.curriculo.cursos:
             return
         g = Adw.PreferencesGroup(
-            title="Inscrições",
-            description="Login, senha, código e CAPTCHA são sempre seus. Nada pago é aceito: se só houver opção paga, fica pendente.",
+            title=_("Inscrições"),
+            description=_(
+                "Login, senha, código e CAPTCHA são sempre seus. "
+                "Nada pago é aceito: se só houver opção paga, fica pendente."
+            ),
         )
         for curso in s.curriculo.cursos:
             atual = e.inscricoes.get(curso.id, {}).get("status", "pendente")
-            row = Adw.ComboRow(title=curso.nome, subtitle=curso.nota, model=Gtk.StringList.new(list(STATUS.values())))
+            row = Adw.ComboRow(
+                title=curso.nome, subtitle=curso.nota, model=Gtk.StringList.new([_(v) for v in STATUS.values()])
+            )
             row.set_subtitle_lines(3)
             row.set_selected(list(STATUS).index(atual))
             row.connect("notify::selected", lambda r, *_, c=curso.id: self._status(c, list(STATUS)[r.get_selected()]))
             b = Gtk.Button(
                 icon_name="adw-external-link-symbolic",
                 valign=Gtk.Align.CENTER,
-                tooltip_text="Abrir página de inscrição",
+                tooltip_text=_("Abrir página de inscrição"),
             )
             b.add_css_class("flat")
             b.connect("clicked", lambda *_, u=curso.url: ferramentas.abrir_url(u))
@@ -136,28 +147,28 @@ class PaginaBiblioteca(Gtk.Box):
 
 class DialogoCertificado(Adw.Dialog):
     def __init__(self, janela):
-        super().__init__(title="Novo certificado", content_width=520)
+        super().__init__(title=_("Novo certificado"), content_width=520)
         self.janela = janela
         self.arquivo = None
         tv = Adw.ToolbarView()
         hb = Adw.HeaderBar(show_end_title_buttons=False, show_start_title_buttons=False)
-        hb.pack_start(botao("Cancelar", ao_clicar=self.close))
-        hb.pack_end(botao("Salvar", "suggested-action", ao_clicar=self._salvar))
+        hb.pack_start(botao(_("Cancelar"), ao_clicar=self.close))
+        hb.pack_end(botao(_("Salvar"), "suggested-action", ao_clicar=self._salvar))
         tv.add_top_bar(hb)
         g = Adw.PreferencesGroup(margin_top=12, margin_bottom=18, margin_start=18, margin_end=18)
-        self.nome = Adw.EntryRow(title="Nome do curso")
-        self.emissor = Adw.EntryRow(title="Emissor")
-        self.data = Adw.EntryRow(title="Data (dd/mm/aaaa)", text=datas.br(date.today()))
-        self.r_arq = Adw.ActionRow(use_markup=False, title="Arquivo", subtitle="PDF ou imagem")
-        self.r_arq.add_suffix(botao("Escolher", "flat", ao_clicar=self._escolher))
+        self.nome = Adw.EntryRow(title=_("Nome do curso"))
+        self.emissor = Adw.EntryRow(title=_("Emissor"))
+        self.data = Adw.EntryRow(title=_("Data (dd/mm/aaaa)"), text=datas.br(date.today()))
+        self.r_arq = Adw.ActionRow(use_markup=False, title=_("Arquivo"), subtitle=_("PDF ou imagem"))
+        self.r_arq.add_suffix(botao(_("Escolher"), "flat", ao_clicar=self._escolher))
         for w in (self.nome, self.emissor, self.data, self.r_arq):
             g.add(w)
         tv.set_content(g)
         self.set_child(tv)
 
     def _escolher(self) -> None:
-        d = Gtk.FileDialog(title="Arquivo do certificado")
-        f = Gtk.FileFilter(name="PDF e imagens")
+        d = Gtk.FileDialog(title=_("Arquivo do certificado"))
+        f = Gtk.FileFilter(name=_("PDF e imagens"))
         for m in ("application/pdf", "image/png", "image/jpeg"):
             f.add_mime_type(m)
         lista = Gio.ListStore.new(Gtk.FileFilter)
@@ -179,10 +190,10 @@ class DialogoCertificado(Adw.Dialog):
         try:
             dia = datas.ler(self.data.get_text())
         except ValueError:
-            self.janela.mostrar_toast("Data inválida. Use dd/mm/aaaa.")
+            self.janela.mostrar_toast(_("Data inválida. Use dd/mm/aaaa."))
             return
         if not nome:
-            self.janela.mostrar_toast("Dê um nome ao certificado.")
+            self.janela.mostrar_toast(_("Dê um nome ao certificado."))
             return
         arq = ""
         if self.arquivo:
@@ -197,5 +208,5 @@ class DialogoCertificado(Adw.Dialog):
             "certificado",
             {"nome": nome, "emissor": self.emissor.get_text().strip(), "data": dia.isoformat(), "arquivo": arq},
         )
-        self.janela.mostrar_toast("Certificado registrado.")
+        self.janela.mostrar_toast(_("Certificado registrado."))
         self.close()

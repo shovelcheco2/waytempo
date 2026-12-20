@@ -74,7 +74,7 @@ def texto_como_estudar(jogo: bool = True) -> str:
 
 class BoasVindas(Adw.Dialog):
     def __init__(self, janela):
-        super().__init__(title="Como usar o Waytempo", content_width=600, content_height=560)
+        super().__init__(title=_("Como usar o Waytempo"), content_width=600, content_height=560)
         self.janela = janela
         self.servico = janela.servico
         tv = Adw.ToolbarView()
@@ -96,10 +96,10 @@ class BoasVindas(Adw.Dialog):
         corpo.append(self.carrossel)
         corpo.append(Adw.CarouselIndicatorDots(carousel=self.carrossel))
         nav = hbox(8, margin_start=24, margin_end=24)
-        self.voltar = botao("Voltar", ao_clicar=lambda: self._ir(-1))
+        self.voltar = botao(_("Voltar"), ao_clicar=lambda: self._ir(-1))
         nav.append(self.voltar)
         nav.append(Gtk.Box(hexpand=True))
-        self.avancar = botao("Próximo", "suggested-action", "pill", ao_clicar=lambda: self._ir(1))
+        self.avancar = botao(_("Próximo"), "suggested-action", "pill", ao_clicar=lambda: self._ir(1))
         nav.append(self.avancar)
         corpo.append(nav)
         tv.set_content(corpo)
@@ -118,21 +118,21 @@ class BoasVindas(Adw.Dialog):
 
     def _ultima(self) -> Gtk.Widget:
         p = vbox(14, margin_start=40, margin_end=40, margin_top=24, valign=Gtk.Align.CENTER, hexpand=True)
-        p.append(rotulo("Quando você começa?", "titulo-dia"))
+        p.append(rotulo(_("Quando você começa?"), "titulo-dia"))
         p.append(
             rotulo(
-                "Antes desta data os dias não têm meta, e a sequência começa a contar a partir dela.",
+                _("Antes desta data os dias não têm meta, e a sequência começa a contar a partir dela."),
                 "sutil",
                 wrap=True,
             )
         )
         g = Adw.PreferencesGroup()
-        self.inicio = Adw.EntryRow(title="Início da trilha (dd/mm/aaaa)", text=datas.br(self.servico.config.inicio))
+        self.inicio = Adw.EntryRow(title=_("Início da trilha (dd/mm/aaaa)"), text=datas.br(self.servico.config.inicio))
         g.add(self.inicio)
         r = Adw.ActionRow(
             use_markup=False, title=_("Agenda"), subtitle=_("Opcional: lê exceções da escala de uma agenda iCal")
         )
-        b = botao("Configurar", "flat", ao_clicar=self.janela.configurar_agenda)
+        b = botao(_("Configurar"), "flat", ao_clicar=self.janela.configurar_agenda)
         b.set_valign(Gtk.Align.CENTER)
         r.add_suffix(b)
         g.add(r)
@@ -150,13 +150,13 @@ class BoasVindas(Adw.Dialog):
     def _botoes(self) -> None:
         i = round(self.carrossel.get_position())
         self.voltar.set_sensitive(i > 0)
-        self.avancar.set_label("Começar" if i == self.carrossel.get_n_pages() - 1 else "Próximo")
+        self.avancar.set_label(_("Começar") if i == self.carrossel.get_n_pages() - 1 else _("Próximo"))
 
     def _concluir(self) -> None:
         try:
             inicio = datas.ler(self.inicio.get_text())
         except ValueError:
-            self.janela.mostrar_toast("Data inválida. Use dd/mm/aaaa.")
+            self.janela.mostrar_toast(_("Data inválida. Use dd/mm/aaaa."))
             return
         cfg = self.servico.config
         cfg.dados["geral"]["inicio"] = inicio.isoformat()
@@ -170,14 +170,14 @@ def passos_iniciais(servico) -> list[tuple[str, bool, str]]:
     e = servico.estado
     cfg = servico.config
     passos = [
-        ("Definir quando a trilha começa", bool(cfg["geral"].get("boas_vindas")), "boas_vindas"),
+        (_("Definir quando a trilha começa"), bool(cfg["geral"].get("boas_vindas")), "boas_vindas"),
         (
             _("Ligar a agenda"),
             bool(cfg["escala"]["agenda_ativa"]) and servico.agenda_status.startswith("atualizada"),
             "agenda",
         ),
-        ("Fazer a primeira sessão de foco", bool(e.minutos), "sessao"),
-        ("Concluir o primeiro tópico", bool(e.concluidos), "topico"),
+        (_("Fazer a primeira sessão de foco"), bool(e.minutos), "sessao"),
+        (_("Concluir o primeiro tópico"), bool(e.concluidos), "topico"),
     ]
     if git_estudos.disponivel() and tem("gh"):
         passos.append(
