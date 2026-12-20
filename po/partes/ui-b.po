@@ -1,0 +1,819 @@
+msgid "Trilha"
+msgstr "Path"
+
+msgid "Roteiro"
+msgstr "Route"
+
+msgid "Árvore"
+msgstr "Tree"
+
+#, python-brace-format
+msgid "Fase {n} · {nome}"
+msgstr "Phase {n} · {nome}"
+
+#, python-brace-format
+msgid "{feitas:.0f} de {total:.0f} h · {meses}"
+msgstr "{feitas:.0f} of {total:.0f} h · {meses}"
+
+msgid "Como seguir esta fase"
+msgstr "How to follow this phase"
+
+#, python-brace-format
+msgid "{trilha} · {horas:g} h"
+msgstr "{trilha} · {horas:g} h"
+
+msgid "agora"
+msgstr "now"
+
+msgid "Extras"
+msgstr "Extras"
+
+msgid "opcional · não conta na trilha, na meta nem no chefão"
+msgstr "optional · doesn't count toward the path, the goal or the boss"
+
+msgid "opcional · não conta na trilha, na meta nem no projeto"
+msgstr "optional · doesn't count toward the path, the goal or the project"
+
+#, python-brace-format
+msgid "{n}º no roteiro"
+msgstr "#{n} on the route"
+
+#, python-brace-format
+msgid "{horas:g}h"
+msgstr "{horas:g}h"
+
+#, python-brace-format
+msgid "Depois de: {topicos}"
+msgstr "After: {topicos}"
+
+msgid "Chefão"
+msgstr "Boss"
+
+msgid "Projeto da fase"
+msgstr "Phase project"
+
+#, python-brace-format
+msgid "{n} de {total} requisitos"
+msgstr "{n} of {total} requirements"
+
+msgid "libera com a fase anterior em 80%"
+msgstr "unlocks when the previous phase reaches 80%"
+
+msgid "derrotado"
+msgstr "defeated"
+
+#, python-brace-format
+msgid "vida {n}%"
+msgstr "health {n}%"
+
+msgid "dormindo"
+msgstr "asleep"
+
+msgid "acorda com a fase anterior em 80%"
+msgstr "wakes up when the previous phase reaches 80%"
+
+#, python-brace-format
+msgid "−{n} de vida"
+msgstr "−{n} health"
+
+#, python-brace-format
+msgid "confere sozinho em {repo}"
+msgstr "checked automatically in {repo}"
+
+msgid "confere sozinho quando houver repositório vinculado"
+msgstr "checked automatically once a repository is linked"
+
+#, python-brace-format
+msgid "Repositório: {repo}"
+msgstr "Repository: {repo}"
+
+msgid "Sem repositório vinculado a esta fase."
+msgstr "No repository linked to this phase."
+
+msgid "Vincular repositório"
+msgstr "Link repository"
+
+#, python-brace-format
+msgid "Fase {n} · {trilha} · {horas:g} h estimadas"
+msgstr "Phase {n} · {trilha} · {horas:g} h estimated"
+
+#, python-brace-format
+msgid "{tempo} de foco registrados neste tópico"
+msgstr "{tempo} of focus logged on this topic"
+
+msgid "Estudar agora"
+msgstr "Study now"
+
+msgid "Reabrir"
+msgstr "Reopen"
+
+msgid "Concluir tópico"
+msgstr "Complete topic"
+
+msgid "Fazer deste o próximo passo"
+msgstr "Make this the next step"
+
+#, python-brace-format
+msgid "Sugestão de ordem: antes vem {topicos}. Nada impede de começar já."
+msgstr ""
+"Suggested order: {topicos} comes first. Nothing stops you from starting now."
+
+msgid "Material"
+msgstr "Material"
+
+msgid "Onde programar"
+msgstr "Where to code"
+
+#, python-brace-format
+msgid "Abrir o {ambiente}"
+msgstr "Open {ambiente}"
+
+msgid "Travou?"
+msgstr "Stuck?"
+
+msgid ""
+"Empacar faz parte. Pergunte a quem já passou por isso, mostrando o que tentou."
+msgstr ""
+"Getting stuck is part of it. Ask people who've been there, and show what you tried."
+
+#, python-brace-format
+msgid "Pedir ajuda: {lugar}"
+msgstr "Ask for help: {lugar}"
+
+msgid "Apoio"
+msgstr "Support"
+
+msgid "Downloads gratuitos"
+msgstr "Free downloads"
+
+#, python-brace-format
+msgid "Licença {licenca}"
+msgstr "License {licenca}"
+
+msgid "Baixar"
+msgstr "Download"
+
+msgid "Exercícios"
+msgstr "Exercises"
+
+msgid "Evidência (link do commit, print, gist) é opcional e dá +50% de XP."
+msgstr ""
+"Evidence (commit link, screenshot, gist) is optional and gives +50% XP."
+
+msgid "Evidência (link do commit, print, gist) é opcional."
+msgstr "Evidence (commit link, screenshot, gist) is optional."
+
+msgid "feito · com evidência"
+msgstr "done · with evidence"
+
+msgid "feito"
+msgstr "done"
+
+msgid "Abrir enunciado"
+msgstr "Open instructions"
+
+msgid "Anotação"
+msgstr "Note"
+
+msgid "XP de anotação recebido"
+msgstr "Note XP earned"
+
+msgid "5 linhas suas rendem +15 XP"
+msgstr "5 lines of your own earn +15 XP"
+
+msgid "Criar cartão da seleção"
+msgstr "Create card from selection"
+
+msgid "Abrir nota"
+msgstr "Open note"
+
+msgid "Abrir"
+msgstr "Open"
+
+#, python-brace-format
+msgid "+10 XP · {titulo}"
+msgstr "+10 XP · {titulo}"
+
+#, python-brace-format
+msgid "Tópico concluído · {titulo}"
+msgstr "Topic completed · {titulo}"
+
+msgid "Exercício feito"
+msgstr "Exercise done"
+
+msgid "Quer anexar uma evidência? É opcional e vale +50% de XP."
+msgstr "Attach evidence? It’s optional and worth +50% XP."
+
+msgid "Quer anexar uma evidência? É opcional."
+msgstr "Attach evidence? It’s optional."
+
+msgid "Link do commit, gist ou caminho do print"
+msgstr "Commit link, gist or screenshot path"
+
+msgid "Cancelar"
+msgstr "Cancel"
+
+msgid "Sem evidência"
+msgstr "No evidence"
+
+msgid "Registrar"
+msgstr "Log"
+
+#, python-brace-format
+msgid "+{xp} XP · {titulo}"
+msgstr "+{xp} XP · {titulo}"
+
+#, python-brace-format
+msgid "Exercício registrado · {titulo}"
+msgstr "Exercise logged · {titulo}"
+
+msgid "Baixando…"
+msgstr "Downloading…"
+
+#, python-brace-format
+msgid "Não deu para baixar: {erro}"
+msgstr "Couldn't download: {erro}"
+
+#, python-brace-format
+msgid "Salvo em Materiais: {arquivo}"
+msgstr "Saved to Materials: {arquivo}"
+
+msgid "+15 XP · anotação"
+msgstr "+15 XP · note"
+
+msgid "Estudando"
+msgstr "Studying"
+
+msgid "Começar"
+msgstr "Start"
+
+msgid "Parar por hoje"
+msgstr "Stop for today"
+
+msgid "Salva onde você parou e encerra a sessão"
+msgstr "Saves where you stopped and ends the session"
+
+msgid "Registrar tempo que o cronômetro não pegou"
+msgstr "Log time the timer didn't catch"
+
+#, python-brace-format
+msgid "Fase {n} · {trilha}"
+msgstr "Phase {n} · {trilha}"
+
+msgid "Tela cheia"
+msgstr "Fullscreen"
+
+msgid "Vídeo na tela toda (Esc para sair)"
+msgstr "Video fills the screen (Esc to exit)"
+
+msgid "Abrir no navegador"
+msgstr "Open in browser"
+
+msgid "Abre no YouTube no minuto em que você está"
+msgstr "Opens YouTube at the minute you’re on"
+
+msgid "O player embutido precisa do pacote gir1.2-webkit-6.0."
+msgstr "The built-in player needs the gir1.2-webkit-6.0 package."
+
+msgid "Este tópico é leitura ou prática no site do curso."
+msgstr "This topic is reading or practice on the course website."
+
+msgid "Onde parei (ex.: cap. 2.3, nível 7)"
+msgstr "Where I stopped (e.g. ch. 2.3, level 7)"
+
+#, python-brace-format
+msgid "Assistir no navegador a partir de {tempo}"
+msgstr "Watch in browser from {tempo}"
+
+msgid "O YouTube não deixou tocar este vídeo aqui dentro."
+msgstr "YouTube didn't allow this video to play here."
+
+msgid "Cria a nota desta aula, se ainda não existir, e abre no seu editor"
+msgstr ""
+"Creates this lesson's note if it doesn't exist yet and opens it in your editor"
+
+msgid "Material da aula"
+msgstr "Lesson material"
+
+msgid "Ctrl+Alt+P pausa a sessão de qualquer janela"
+msgstr "Ctrl+Alt+P pauses the session from any window"
+
+msgid "Ver tópico"
+msgstr "View topic"
+
+msgid "Concluir aula"
+msgstr "Complete lesson"
+
+#, python-brace-format
+msgid "{titulo} concluído."
+msgstr "{titulo} completed."
+
+msgid "Sessão parada"
+msgstr "Session stopped"
+
+msgid "Foco"
+msgstr "Focus"
+
+msgid "Foco livre"
+msgstr "Free focus"
+
+msgid "Pausa"
+msgstr "Break"
+
+msgid "Pausa longa"
+msgstr "Long break"
+
+#, python-brace-format
+msgid "{fase} · pausado"
+msgstr "{fase} · paused"
+
+msgid "Retomar"
+msgstr "Resume"
+
+msgid "Pausar"
+msgstr "Pause"
+
+msgid "Pular"
+msgstr "Skip"
+
+msgid "Salvar na nota"
+msgstr "Save to note"
+
+#, python-brace-format
+msgid "Você parou em {tempo}. O Início vai mostrar Retomar."
+msgstr "You stopped at {tempo}. Home will show Resume."
+
+#, python-brace-format
+msgid "Você parou em: {lugar}. O Início vai mostrar Retomar."
+msgstr "You stopped at: {lugar}. Home will show Resume."
+
+msgid ""
+"Resumo rápido (opcional). Vai para o fim da nota desta aula, com a data de hoje."
+msgstr ""
+"Quick summary (optional). It goes to the end of this lesson's note, with today's date."
+
+msgid "Resumo salvo na nota."
+msgstr "Summary saved to the note."
+
+msgid "Ajustar tempo e posição"
+msgstr "Adjust time and position"
+
+msgid "Salvar"
+msgstr "Save"
+
+msgid "Tempo de estudo"
+msgstr "Study time"
+
+msgid ""
+"Se o cronômetro perdeu tempo, aumente o total; a diferença entra como tempo registrado à mão. Para tirar tempo, apague o bloco na tela Foco."
+msgstr ""
+"If the timer missed time, raise the total; the difference is logged as manual time. To remove time, delete the block on the Focus screen."
+
+#, python-brace-format
+msgid "O bloco que está rodando agora ({tempo}) entra quando fechar."
+msgstr "The block running now ({tempo}) is added when it ends."
+
+msgid "Tópico"
+msgstr "Topic"
+
+msgid "Estudado hoje nesta aula (min)"
+msgstr "Studied today in this lesson (min)"
+
+msgid "Vídeo"
+msgstr "Video"
+
+msgid ""
+"Onde a aula está. Mude se o ponto de retomada se perdeu; o player pula para lá."
+msgstr ""
+"Where the lesson is. Change it if the resume point got lost; the player jumps there."
+
+#, python-brace-format
+msgid "Posição em {video} (mm:ss)"
+msgstr "Position in {video} (mm:ss)"
+
+msgid "Posição inválida. Use mm:ss, por exemplo 32:13 ou 1:05:00."
+msgstr "Invalid position. Use mm:ss, for example 32:13 or 1:05:00."
+
+#, python-brace-format
+msgid "+{n} min registrados."
+msgstr "+{n} min logged."
+
+msgid "Pomodoro"
+msgstr "Pomodoro"
+
+msgid "Livre"
+msgstr "Free"
+
+msgid "Pronto"
+msgstr "Ready"
+
+msgid "Sem tópico específico"
+msgstr "No specific topic"
+
+#, python-brace-format
+msgid "F{fase} · {titulo}"
+msgstr "P{fase} · {titulo}"
+
+msgid "Hoje"
+msgstr "Today"
+
+#, python-brace-format
+msgid "{feito} / {meta} min"
+msgstr "{feito} / {meta} min"
+
+#, python-brace-format
+msgid "{feito} min"
+msgstr "{feito} min"
+
+msgid "Registrar tempo"
+msgstr "Log time"
+
+msgid ""
+"Nenhum bloco ainda. Um bloco de 25 min já vale 10 XP e 5 moedas. Estudou sem o cronômetro? Use Registrar tempo."
+msgstr ""
+"No blocks yet. A 25 min block is worth 10 XP and 5 coins. Studied without the timer? Use Log time."
+
+msgid "Nenhum bloco ainda. Estudou sem o cronômetro? Use Registrar tempo."
+msgstr "No blocks yet. Studied without the timer? Use Log time."
+
+msgid "Estudo livre"
+msgstr "Free study"
+
+#, python-brace-format
+msgid "{hora} · registrado à mão"
+msgstr "{hora} · logged manually"
+
+msgid "Apagar este bloco"
+msgstr "Delete this block"
+
+msgid "Apagar este bloco?"
+msgstr "Delete this block?"
+
+msgid "O tempo sai do dia, do tópico e das estatísticas."
+msgstr "The time is removed from the day, the topic and the statistics."
+
+msgid "Apagar"
+msgstr "Delete"
+
+#, python-brace-format
+msgid "{n} bloco nesta sessão"
+msgid_plural "{n} blocos nesta sessão"
+msgstr[0] "{n} block in this session"
+msgstr[1] "{n} blocks in this session"
+
+msgid "Fazer pausa"
+msgstr "Take a break"
+
+msgid "Voltar ao foco"
+msgstr "Back to focus"
+
+msgid "Encerrar"
+msgstr "End"
+
+msgid ""
+"Para o tempo que o cronômetro não pegou. Vale XP e moedas como qualquer bloco."
+msgstr "For time the timer didn't catch. Earns XP and coins like any block."
+
+msgid ""
+"Para o tempo que o cronômetro não pegou. Conta na meta como qualquer bloco."
+msgstr ""
+"For time the timer didn't catch. Counts toward the goal like any block."
+
+msgid "Minutos"
+msgstr "Minutes"
+
+msgid "Dia (dd/mm/aaaa)"
+msgstr "Day (dd/mm/yyyy)"
+
+msgid "Terminou às (hh:mm)"
+msgstr "Ended at (hh:mm)"
+
+msgid "Confira o dia (dd/mm/aaaa) e a hora (hh:mm)."
+msgstr "Check the day (dd/mm/yyyy) and the time (hh:mm)."
+
+msgid "Esse horário ainda não chegou."
+msgstr "That time hasn't come yet."
+
+#, python-brace-format
+msgid "{n} min registrados."
+msgstr "{n} min logged."
+
+msgid "Revisão"
+msgstr "Review"
+
+msgid "Revisão espaçada"
+msgstr "Spaced review"
+
+msgid "Novo cartão"
+msgstr "New card"
+
+#, python-brace-format
+msgid "{n} para hoje"
+msgstr "{n} due today"
+
+msgid "Mostrar resposta"
+msgstr "Show answer"
+
+msgid "Tudo revisado"
+msgstr "All reviewed"
+
+msgid ""
+"Crie cartões a partir das suas anotações: selecione um trecho e use “Criar cartão da seleção”."
+msgstr ""
+"Create cards from your notes: select some text and use “Create card from selection”."
+
+#, python-brace-format
+msgid "{n} cartão"
+msgid_plural "{n} cartões"
+msgstr[0] "{n} card"
+msgstr[1] "{n} cards"
+
+msgid "Baralho"
+msgstr "Deck"
+
+#, python-brace-format
+msgid "vence em {intervalo}"
+msgstr "due in {intervalo}"
+
+msgid "para hoje"
+msgstr "due today"
+
+msgid "Editar"
+msgstr "Edit"
+
+msgid "Apagar cartão?"
+msgstr "Delete card?"
+
+#, python-brace-format
+msgid "Próximo cartão em {intervalo}."
+msgstr "Next card in {intervalo}."
+
+msgid "Revisões do dia zeradas · +20 XP"
+msgstr "Today's reviews cleared · +20 XP"
+
+msgid "Revisões do dia zeradas"
+msgstr "Today's reviews cleared"
+
+msgid "Editar cartão"
+msgstr "Edit card"
+
+msgid "Pergunta"
+msgstr "Question"
+
+msgid "Resposta"
+msgstr "Answer"
+
+msgid ""
+"Dica: uma ideia por cartão, com a pergunta escrita do jeito que você lembraria."
+msgstr ""
+"Tip: one idea per card, with the question written the way you'd remember it."
+
+msgid "Preencha pergunta e resposta."
+msgstr "Fill in the question and the answer."
+
+msgid "Cartão criado. Aparece na revisão de hoje."
+msgstr "Card created. It shows up in today's review."
+
+msgid "Feita"
+msgstr "Done"
+
+msgid "Pendente"
+msgstr "Pending"
+
+msgid "Terminar manualmente"
+msgstr "Finish manually"
+
+msgid "Biblioteca"
+msgstr "Library"
+
+msgid "Abrir pasta de estudos"
+msgstr "Open study folder"
+
+msgid "Materiais para ler offline"
+msgstr "Materials to read offline"
+
+msgid "Só downloads gratuitos e legais, com a licença indicada."
+msgstr "Only free and legal downloads, with the license shown."
+
+#, python-brace-format
+msgid "Fase {fase} · {licenca}"
+msgstr "Phase {fase} · {licenca}"
+
+msgid "Ver no tópico"
+msgstr "View in topic"
+
+msgid "Certificados"
+msgstr "Certificates"
+
+msgid "Adicionar"
+msgstr "Add"
+
+msgid "Nenhum certificado ainda"
+msgstr "No certificates yet"
+
+msgid "Adicione os certificados dos cursos que concluir."
+msgstr "Add the certificates of the courses you complete."
+
+msgid "Abrir arquivo"
+msgstr "Open file"
+
+msgid "Remover do registro"
+msgstr "Remove from records"
+
+msgid "Remover certificado?"
+msgstr "Remove certificate?"
+
+msgid "O arquivo continua na pasta Certificados."
+msgstr "The file stays in the Certificates folder."
+
+msgid "Remover"
+msgstr "Remove"
+
+msgid "Inscrições"
+msgstr "Enrollments"
+
+msgid ""
+"Login, senha, código e CAPTCHA são sempre seus. Nada pago é aceito: se só houver opção paga, fica pendente."
+msgstr ""
+"Login, password, code and CAPTCHA are always up to you. Nothing paid is accepted: if there is only a paid option, it stays pending."
+
+msgid "Abrir página de inscrição"
+msgstr "Open enrollment page"
+
+msgid "Novo certificado"
+msgstr "New certificate"
+
+msgid "Nome do curso"
+msgstr "Course name"
+
+msgid "Emissor"
+msgstr "Issuer"
+
+msgid "Data (dd/mm/aaaa)"
+msgstr "Date (dd/mm/yyyy)"
+
+msgid "Arquivo"
+msgstr "File"
+
+msgid "PDF ou imagem"
+msgstr "PDF or image"
+
+msgid "Escolher"
+msgstr "Choose"
+
+msgid "Arquivo do certificado"
+msgstr "Certificate file"
+
+msgid "PDF e imagens"
+msgstr "PDF and images"
+
+msgid "Data inválida. Use dd/mm/aaaa."
+msgstr "Invalid date. Use dd/mm/yyyy."
+
+msgid "Dê um nome ao certificado."
+msgstr "Give the certificate a name."
+
+msgid "Certificado registrado."
+msgstr "Certificate saved."
+
+#, python-brace-format
+msgid "A rota tem uma fase: {nome}."
+msgstr "The route has one phase: {nome}."
+
+#, python-brace-format
+msgid "São {n} fase, de {primeira} até {ultima}."
+msgid_plural "São {n} fases, de {primeira} até {ultima}."
+msgstr[0] "There is {n} phase, from {primeira} to {ultima}."
+msgstr[1] "There are {n} phases, from {primeira} to {ultima}."
+
+msgid "Uma fase pode terminar num projeto seu, o chefão."
+msgstr "A phase may end with a project of your own, the boss."
+
+msgid "Uma fase pode terminar num projeto seu."
+msgstr "A phase may end with a project of your own."
+
+#, python-brace-format
+msgid ""
+"Você não precisa decidir o que estudar: o Início sempre mostra a sua prioridade, o próximo tópico da trilha na ordem certa. Agora é: {proximo}."
+msgstr ""
+"You don't need to decide what to study: Home always shows your priority, the next topic on the path in the right order. Right now it's: {proximo}."
+
+#, python-brace-format
+msgid "Cada dia tem uma meta em minutos: {lista}."
+msgstr "Each day has a goal in minutes: {lista}."
+
+#, python-brace-format
+msgid ""
+"{tipo} nunca bloqueia: se o dia for tranquilo, tudo o que você estudar conta."
+msgstr "{tipo} never blocks: if the day is quiet, everything you study counts."
+
+msgid ""
+"Se um dia não render, a semana compensa. As moedas compram dias livres quando precisar."
+msgstr ""
+"If a day doesn't go well, the week makes up for it. Coins buy days off when you need them."
+
+msgid ""
+"Se um dia não render, a semana compensa. Na Agenda dá para tirar um dia livre quando precisar."
+msgstr ""
+"If a day doesn't go well, the week makes up for it. You can take a day off in the Schedule when you need it."
+
+msgid ""
+"1. Clique em Continuar: abre a aula no navegador e liga o timer.\n"
+"2. Anote no tópico o que aprendeu (5 linhas suas valem XP).\n"
+"3. Faça o exercício e marque como feito.\n"
+"4. Clique em Concluir tópico. O próximo passo avança sozinho.\n"
+"\n"
+"Uma vez por dia, passe na Revisão para os cartões que vencerem."
+msgstr ""
+"1. Click Continue: it opens the lesson in the browser and starts the timer.\n"
+"2. Write down in the topic what you learned (5 lines of your own earn XP).\n"
+"3. Do the exercise and mark it as done.\n"
+"4. Click Complete topic. The next step moves forward on its own.\n"
+"\n"
+"Once a day, stop by Review for the cards that are due."
+
+msgid ""
+"1. Clique em Continuar: abre a aula no navegador e liga o timer.\n"
+"2. Anote no tópico o que aprendeu.\n"
+"3. Faça o exercício e marque como feito.\n"
+"4. Clique em Concluir tópico. O próximo passo avança sozinho.\n"
+"\n"
+"Uma vez por dia, passe na Revisão para os cartões que vencerem."
+msgstr ""
+"1. Click Continue: it opens the lesson in the browser and starts the timer.\n"
+"2. Write down in the topic what you learned.\n"
+"3. Do the exercise and mark it as done.\n"
+"4. Click Complete topic. The next step moves forward on its own.\n"
+"\n"
+"Once a day, stop by Review for the cards that are due."
+
+msgid "Como usar o Waytempo"
+msgstr "How to use Waytempo"
+
+msgid "a trilha está completa"
+msgstr "the path is complete"
+
+msgid "Uma trilha, um passo por vez"
+msgstr "One path, one step at a time"
+
+msgid "A meta segue a sua escala"
+msgstr "The goal follows your shift pattern"
+
+msgid "Como estudar"
+msgstr "How to study"
+
+msgid "Voltar"
+msgstr "Back"
+
+msgid "Próximo"
+msgstr "Next"
+
+msgid "Quando você começa?"
+msgstr "When do you start?"
+
+msgid ""
+"Antes desta data os dias não têm meta, e a sequência começa a contar a partir dela."
+msgstr ""
+"Days before this date have no goal, and the streak starts counting from it."
+
+msgid "Início da trilha (dd/mm/aaaa)"
+msgstr "Path start (dd/mm/yyyy)"
+
+msgid "Agenda"
+msgstr "Schedule"
+
+msgid "Opcional: lê exceções da escala de uma agenda iCal"
+msgstr "Optional: reads shift pattern exceptions from an iCal calendar"
+
+msgid "Configurar"
+msgstr "Set up"
+
+msgid "Definir quando a trilha começa"
+msgstr "Set when the path starts"
+
+msgid "Ligar a agenda"
+msgstr "Connect the calendar"
+
+msgid "Fazer a primeira sessão de foco"
+msgstr "Do the first focus session"
+
+msgid "Concluir o primeiro tópico"
+msgstr "Complete the first topic"
+
+msgid "Criar o repositório de estudos (sincroniza entre PCs)"
+msgstr "Create the study repository (syncs between computers)"
+
+msgid "Pausa curta"
+msgstr "Short break"
+
+msgid "De novo"
+msgstr "Again"
+
+msgid "Difícil"
+msgstr "Hard"
+
+msgid "Bom"
+msgstr "Good"
+
+msgid "Fácil"
+msgstr "Easy"
