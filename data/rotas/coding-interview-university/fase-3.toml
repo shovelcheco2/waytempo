@@ -1,0 +1,109 @@
+id = 3
+nome = "System Design, Scalability, Data Handling"
+curto = "System design"
+descricao = "Optional. The original plan recommends it for people with 4+ years of experience."
+
+[[trilhas]]
+id = "system-design-scalability-data-handling"
+nome = "System Design, Scalability, Data Handling"
+
+[[trilhas.topicos]]
+id = "system-design-scalability-data-handling"
+titulo = "System Design, Scalability, Data Handling"
+horas = 30.0
+nota = "Horas estimadas em parte: 27.3 h de vídeos do YouTube medidas, 2.8 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "The System Design Primer", url = "https://github.com/donnemartin/system-design-primer" },
+  { titulo = "System Design from HiredInTech", url = "https://www.hiredintech.com/system-design/" },
+  { titulo = "How Do I Prepare To Answer Design Questions In A Technical Interview?", url = "https://www.quora.com/How-do-I-prepare-to-answer-design-questions-in-a-technical-interview?redirected_qid=1500023" },
+  { titulo = "8 steps guide to ace your system design interview", url = "https://javascript.plainenglish.io/8-steps-guide-to-ace-a-system-design-interview-7a5a797f4d7d" },
+  { titulo = "System Design Interview", url = "https://github.com/checkcheckzz/system-design-interview" },
+  { titulo = "How to ace a systems design interview", url = "https://web.archive.org/web/20120716060051/http://www.palantir.com/2011/10/how-to-rock-a-systems-design-interview/" },
+  { titulo = "Numbers Everyone Should Know", url = "https://everythingisdata.wordpress.com/2009/10/17/numbers-everyone-should-know/" },
+  { titulo = "How long does it take to make a context switch?", url = "https://blog.tsunanet.net/2010/11/how-long-does-it-take-to-make-context.html" },
+  { titulo = "A plain English introduction to CAP Theorem", url = "http://ksat.me/a-plain-english-introduction-to-cap-theorem" },
+  { titulo = "MIT 6.824: Distributed Systems, Spring 2020 (20 videos)", url = "https://www.youtube.com/watch?v=cQP8WApzIQQ&list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB" },
+  { titulo = "Consistent Hashing", url = "https://www.tom-e-white.com/2007/11/consistent-hashing.html" },
+  { titulo = "NoSQL Patterns", url = "https://horicky.blogspot.com/2009/11/nosql-patterns.html" },
+]
+videos = [
+  { yt = "UrYLYV7WSHM", titulo = "Database Normalization - 1NF, 2NF, 3NF and 4NF", idioma = "en" },
+  { yt = "srOgpXECblk", titulo = "Transactions Across Datacenters", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "consensus-algorithms"
+titulo = "Consensus Algorithms"
+horas = 1.1
+nota = "Horas estimadas em parte: 33 min de vídeos do YouTube medidas, 30 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Easy-to-read paper", url = "https://raft.github.io/" },
+  { titulo = "Consensus Algorithms: Infographic", url = "https://thesecretlivesofdata.com/raft/" },
+]
+videos = [
+  { yt = "s8JqcZtvnsM", titulo = "Paxos Agreement - Computerphile", idioma = "en" },
+  { yt = "P9Ydif5_qvE", titulo = "An Introduction to the Raft Distributed Consensus Algorithm", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "scalability"
+titulo = "Scalability"
+horas = 14.4
+nota = "Horas estimadas em parte: 6.6 h de vídeos do YouTube medidas, 7.8 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Short series: Clones", url = "https://www.lecloud.net/post/7295452622/scalability-for-dummies-part-1-clones" },
+  { titulo = "Short series: Database", url = "https://www.lecloud.net/post/7994751381/scalability-for-dummies-part-2-database" },
+  { titulo = "Short series: Cache", url = "https://www.lecloud.net/post/9246290032/scalability-for-dummies-part-3-cache" },
+  { titulo = "Short series: Asynchronism", url = "https://www.lecloud.net/post/9699762917/scalability-for-dummies-part-4-asynchronism" },
+  { titulo = "Scalable Web Architecture and Distributed Systems", url = "https://www.aosabook.org/en/distsys.html" },
+  { titulo = "Fallacies of Distributed Computing Explained", url = "https://pages.cs.wisc.edu/~zuyu/files/fallacies.pdf" },
+  { titulo = "Introduction to Architecting Systems for Scale", url = "https://lethain.com/introduction-to-architecting-systems-for-scale/" },
+  { titulo = "The Importance of Algorithms", url = "https://www.topcoder.com/thrive/articles/The%20Importance%20of%20Algorithms" },
+  { titulo = "Scalability: Sharding", url = "https://highscalability.com/blog/2009/8/6/an-unorthodox-approach-to-database-design-the-coming-of-the.html" },
+  { titulo = "7 Years Of YouTube Scalability Lessons In 30 Minutes", url = "https://highscalability.com/blog/2012/3/26/7-years-of-youtube-scalability-lessons-in-30-minutes.html" },
+  { titulo = "How PayPal Scaled To Billions Of Transactions Daily Using Just 8VMs", url = "https://highscalability.com/blog/2016/8/15/how-paypal-scaled-to-billions-of-transactions-daily-using-ju.html" },
+  { titulo = "How to Remove Duplicates in Large Datasets", url = "https://blog.clevertap.com/how-to-remove-duplicates-in-large-datasets/" },
+  { titulo = "What Led Amazon to its Own Microservices Architecture", url = "https://thenewstack.io/led-amazon-microservices-architecture/" },
+  { titulo = "To Compress Or Not To Compress, That Was Uber's Question", url = "https://eng.uber.com/trip-data-squeeze/" },
+  { titulo = "When Should Approximate Query Processing Be Used?", url = "https://highscalability.com/blog/2016/2/25/when-should-approximate-query-processing-be-used.html" },
+  { titulo = "Google's Transition From Single Datacenter To Failover, To A Native Multihomed Architecture", url = "https://highscalability.com/blog/2016/2/23/googles-transition-from-single-datacenter-to-failover-to-a-n.html" },
+  { titulo = "The Image Optimization Technology That Serves Millions Of Requests Per Day", url = "https://highscalability.com/blog/2016/6/15/the-image-optimization-technology-that-serves-millions-of-re.html" },
+  { titulo = "A Patreon Architecture Short", url = "https://highscalability.com/blog/2016/2/1/a-patreon-architecture-short.html" },
+  { titulo = "Tinder: How Does One Of The Largest Recommendation Engines Decide Who You'll See Next?", url = "https://highscalability.com/blog/2016/1/27/tinder-how-does-one-of-the-largest-recommendation-engines-de.html" },
+  { titulo = "Design Of A Modern Cache", url = "https://highscalability.com/blog/2016/1/25/design-of-a-modern-cache.html" },
+  { titulo = "Live Video Streaming At Facebook Scale", url = "https://highscalability.com/blog/2016/1/13/live-video-streaming-at-facebook-scale.html" },
+  { titulo = "A Beginner's Guide To Scaling To 11 Million+ Users On Amazon's AWS", url = "https://highscalability.com/blog/2016/1/11/a-beginners-guide-to-scaling-to-11-million-users-on-amazons.html" },
+  { titulo = "A 360 Degree View Of The Entire Netflix Stack", url = "https://highscalability.com/blog/2015/11/9/a-360-degree-view-of-the-entire-netflix-stack.html" },
+  { titulo = "Latency Is Everywhere And It Costs You Sales - How To Crush It", url = "http://highscalability.com/latency-everywhere-and-it-costs-you-sales-how-crush-it" },
+  { titulo = "What Powers Instagram: Hundreds of Instances, Dozens of Technologies", url = "http://instagram-engineering.tumblr.com/post/13649370142/what-powers-instagram-hundreds-of-instances" },
+  { titulo = "Salesforce Architecture - How They Handle 1.3 Billion Transactions A Day", url = "https://highscalability.com/blog/2013/9/23/salesforce-architecture-how-they-handle-13-billion-transacti.html" },
+  { titulo = "ESPN's Architecture At Scale - Operating At 100,000 Duh Nuh Nuhs Per Second", url = "https://highscalability.com/blog/2013/11/4/espns-architecture-at-scale-operating-at-100000-duh-nuh-nuhs.html" },
+  { titulo = "Timelines at Scale", url = "https://www.infoq.com/presentations/Twitter-Timeline-Scalability" },
+]
+videos = [
+  { yt = "-W9F__D3oY4", titulo = "Great overview", idioma = "en" },
+  { yt = "modXC5IWTJI", titulo = "Jeff Dean - Building Software Systems At Google and Lessons Learned", idioma = "en" },
+  { yt = "9nWyWwY2Onc", titulo = "Scaling mobile games to a global audience using App Engine and Cloud Datastore", idioma = "en" },
+  { yt = "H4vMcD7zKM0", titulo = "How Google Does Planet-Scale Engineering for Planet-Scale Infra", idioma = "en" },
+  { yt = "p0jGmgIrf_M", titulo = "Engineering for the Long Game - Astrid Atkinson Keynote", idioma = "en" },
+  { yt = "G-lGCC4KKok", titulo = "Scalability: video", idioma = "en" },
+  { yt = "3vV4YiqKm1o", titulo = "A look inside Etsy's scale and engineering culture with Jon Cowie", idioma = "en" },
+  { yt = "5cKTP36HVgI", titulo = "O'Reilly MySQL CE 2011: Jeremy Cole, \"Big and Small Data at @Twitter\"", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "practicing-the-system-design-process"
+titulo = "Practicing the system design process"
+horas = 2.2
+nota = "Horas estimadas: 2.2 h para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "The System Design Primer", url = "https://github.com/donnemartin/system-design-primer" },
+  { titulo = "System Design from HiredInTech", url = "https://www.hiredintech.com/system-design/" },
+  { titulo = "Practicing the system design process: Here are some ideas to try working through on paper, each with some documentation on how it was handled in the real world: cheat sheet", url = "https://github.com/jwasham/coding-interview-university/blob/main/extras/cheat%20sheets/system-design.pdf" },
+  { titulo = "Design a random unique ID generation system", url = "https://blog.twitter.com/2010/announcing-snowflake" },
+  { titulo = "Design a key-value database", url = "https://www.slideshare.net/dvirsky/introduction-to-redis" },
+  { titulo = "Design a picture sharing system", url = "https://highscalability.com/blog/2011/12/6/instagram-architecture-14-million-users-terabytes-of-photos.html" },
+  { titulo = "Design a recommendation system", url = "https://ijcai13.org/files/tutorial_slides/td3.pdf" },
+  { titulo = "Design a URL-shortener system: copied from above", url = "https://www.hiredintech.com/system-design/the-system-design-process/" },
+  { titulo = "Design a cache system", url = "https://web.archive.org/web/20220217064329/https://adayinthelifeof.nl/2011/02/06/memcache-internals/" },
+]

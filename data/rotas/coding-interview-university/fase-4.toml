@@ -1,0 +1,540 @@
+id = 4
+nome = "Additional Learning"
+curto = "Additional learning"
+descricao = "Optional extras: compilers, editors, Unix tools, information theory, security, advanced data structures and more detail on earlier subjects."
+
+[[trilhas]]
+id = "additional-learning"
+nome = "Additional Learning"
+
+[[trilhas.topicos]]
+id = "compilers"
+titulo = "Compilers"
+horas = 2.1
+videos = [
+  { yt = "IhC7sdYe-Jg", titulo = "How a Compiler Works in ~1 minute", idioma = "en" },
+  { yt = "CSZLNYF4Klo", titulo = "Harvard CS50 - Compilers", idioma = "en" },
+  { yt = "twodd1KFfGk", titulo = "C++", idioma = "en" },
+  { yt = "FnGCDLhaxKU", titulo = "Understanding Compiler Optimization (C++)", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "emacs-and-vi-m"
+titulo = "Emacs and vi(m)"
+horas = 4.3
+nota = "Horas estimadas em parte: 3.3 h de vídeos do YouTube medidas, 1.0 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "VIM Adventures", url = "https://vim-adventures.com/" },
+  { titulo = "Using Vi Instead of Emacs", url = "https://www.cs.yale.edu/homes/aspnes/classes/223/notes.html#Using_Vi_instead_of_Emacs" },
+  { titulo = "Writing C Programs With Emacs", url = "https://www.cs.yale.edu/homes/aspnes/classes/223/notes.html#Writing_C_programs_with_Emacs" },
+  { titulo = "The Absolute Beginner's Guide to Emacs (notes by David Wilson)", url = "https://systemcrafters.net/emacs-essentials/absolute-beginners-guide-to-emacs/" },
+]
+videos = [
+  { yt = "5givLEMcINQ", titulo = "Editing With Vim 01 - Installation, Setup, and The Modes", idioma = "en" },
+  { yt = "SI8TeVMX8pk", titulo = "The vi/vim editor - Lesson 1", idioma = "en" },
+  { yt = "F3OO7ZIOaJE", titulo = "The vi/vim editor - Lesson 2", idioma = "en" },
+  { yt = "ZYEccA_nMaI", titulo = "The vi/vim editor - Lesson 3", idioma = "en" },
+  { yt = "1lYD5gwgZIA", titulo = "The vi/vim editor - Lesson 4", idioma = "en" },
+  { yt = "hbmV1bnQ-i0", titulo = "Basics Emacs Tutorial", idioma = "en" },
+  { yt = "ujODL7MD04Q", titulo = "Emacs Tutorial (Beginners) -Part 1- File commands, cut/copy/paste, cursor commands", idioma = "en" },
+  { yt = "XWpsRupJ4II", titulo = "Emacs Tutorial (Beginners) -Part 2- Buffer management, search, M-x grep and rgrep modes", idioma = "en" },
+  { yt = "paSgzPso-yc", titulo = "Emacs Tutorial (Beginners) -Part 3- Expressions, Statements, ~/.emacs file, and packages", idioma = "en" },
+  { yt = "JWD1Fpdd4Pc", titulo = "Evil Mode: Or, How I Learned to Stop Worrying and Love Emacs", idioma = "en" },
+  { yt = "48JlgiBpw_I", titulo = "The Absolute Beginner's Guide to Emacs (video by David Wilson)", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "unix-linux-command-line-tools"
+titulo = "Unix/Linux command line tools"
+horas = 0.8
+nota = "Horas estimadas: 45 min para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "strace", url = "https://en.wikipedia.org/wiki/Strace" },
+  { titulo = "tcpdump", url = "https://danielmiessler.com/study/tcpdump/" },
+  { titulo = "Essential Linux Commands Tutorial", url = "https://labex.io/tutorials/practice-linux-commands-hands-on-labs-398420" },
+]
+
+[[trilhas.topicos]]
+id = "devops"
+titulo = "DevOps"
+horas = 0.5
+nota = "Horas estimadas: 15 min para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "DevOps Roadmap", url = "https://roadmap.sh/devops" },
+]
+
+[[trilhas.topicos]]
+id = "information-theory"
+titulo = "Information theory"
+horas = 1.8
+nota = "Horas estimadas: 1.8 h para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Khan Academy", url = "https://www.khanacademy.org/computing/computer-science/informationtheory" },
+  { titulo = "Core Markov Text Generation", url = "https://www.coursera.org/learn/data-structures-optimizing-performance/lecture/waxgx/core-markov-text-generation" },
+  { titulo = "Core Implementing Markov Text Generation", url = "https://www.coursera.org/learn/data-structures-optimizing-performance/lecture/gZhiC/core-implementing-markov-text-generation" },
+  { titulo = "Project = Markov Text Generation Walk Through", url = "https://www.coursera.org/learn/data-structures-optimizing-performance/lecture/EUjrq/project-markov-text-generation-walk-through" },
+]
+
+[[trilhas.topicos]]
+id = "parity-hamming-code"
+titulo = "Parity & Hamming Code"
+horas = 0.7
+videos = [
+  { yt = "q-3BctoUpHE", titulo = "Intro", idioma = "en" },
+  { yt = "DdMcAUlxh1M", titulo = "Parity", idioma = "en" },
+  { yt = "1A_NcXxdoCc", titulo = "Error detection", idioma = "en" },
+  { yt = "JAMLuxdHH8o", titulo = "Error correction", idioma = "en" },
+  { yt = "wbH2VxzmoZk", titulo = "Error Checking", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "entropy"
+titulo = "Entropy"
+horas = 0.5
+videos = [
+  { yt = "JnJq3Py0dyM", titulo = "Information Theory, Claude Shannon, Entropy, Redundancy, Data Compression & Bits", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "cryptography"
+titulo = "Cryptography"
+horas = 3.0
+nota = "Horas estimadas em parte: 2.8 h de vídeos do YouTube medidas, 15 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Khan Academy Series", url = "https://www.khanacademy.org/computing/computer-science/cryptography" },
+]
+videos = [
+  { yt = "KqqOXndnvic", titulo = "Cryptography: Hash Functions", idioma = "en" },
+  { yt = "9TNI2wHmaeI", titulo = "Cryptography: Encryption", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "compression"
+titulo = "Compression"
+horas = 3.6
+links = [
+  { titulo = "Compressor Head videos", url = "https://www.youtube.com/playlist?list=PLOU2XLYxmsIJGErt5rrCqaSGTMyyqNt2H" },
+]
+videos = [
+  { yt = "Lto-ajuqW3w", titulo = "Computerphile: Compression", idioma = "en" },
+  { yt = "M5c_RFKVkko", titulo = "Entropy in Compression", idioma = "en" },
+  { yt = "umTbivyJoiI", titulo = "Upside Down Trees (Huffman Trees)", idioma = "en" },
+  { yt = "DV8efuB3h2g", titulo = "EXTRA BITS/TRITS - Huffman Trees", idioma = "en" },
+  { yt = "goOa3DGezUA", titulo = "Elegant Compression in Text (The LZ 77 Method)", idioma = "en" },
+  { yt = "cCDCfoHTsaU", titulo = "Text Compression Meets Probabilities", idioma = "en" },
+  { yt = "whGwm0Lky2s", titulo = "(optional) Google Developers Live: GZIP is not enough!", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "computer-security"
+titulo = "Computer Security"
+horas = 46.1
+links = [
+  { titulo = "MIT (23 videos)", url = "https://www.youtube.com/playlist?list=PLUl4u3cNGP62K2DjQLRxDNRi0z2IRWnNh" },
+]
+videos = [
+  { yt = "GqmQg-cszw4", titulo = "Introduction, Threat Models", idioma = "en" },
+  { yt = "6bwzNg5qQ0o", titulo = "Control Hijacking Attacks", idioma = "en" },
+  { yt = "drQyrzRoRiA", titulo = "Buffer Overflow Exploits and Defenses", idioma = "en" },
+  { yt = "6SIJmoE9L9g", titulo = "Privilege Separation", idioma = "en" },
+  { yt = "8VqTSY-11F4", titulo = "Capabilities", idioma = "en" },
+  { yt = "VEV74hwASeU", titulo = "Sandboxing Native Code", idioma = "en" },
+  { yt = "chkFBigodIw", titulo = "Web Security Model", idioma = "en" },
+  { yt = "EBQIGy1ROLY", titulo = "Securing Web Applications", idioma = "en" },
+  { yt = "yRVZPvHYHzw", titulo = "Symbolic Execution", idioma = "en" },
+  { yt = "SIEVvk3NVuk", titulo = "Network Security", idioma = "en" },
+  { yt = "QOtA76ga_fY", titulo = "Network Protocols", idioma = "en" },
+  { yt = "PuVMkSEcPiI", titulo = "Side-Channel Attacks", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "garbage-collection"
+titulo = "Garbage collection"
+horas = 1.2
+nota = "Horas estimadas em parte: 55 min de vídeos do YouTube medidas, 15 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Deep Dive Java: Garbage Collection is Good!", url = "https://www.infoq.com/presentations/garbage-collection-benefits" },
+]
+videos = [
+  { yt = "iHVs_HkjdmI", titulo = "GC in Python", idioma = "en" },
+  { yt = "P-8Z0-MhdQs", titulo = "Deep Dive Python: Garbage Collection in CPython", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "parallel-programming"
+titulo = "Parallel Programming"
+horas = 3.6
+nota = "Horas estimadas em parte: 3.4 h de vídeos do YouTube medidas, 15 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Coursera (Scala)", url = "https://www.coursera.org/learn/parprog1/home/week/1" },
+]
+videos = [
+  { yt = "uY85GkaYzBk", titulo = "Efficient Python for High-Performance Parallel Computing", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "messaging-serialization-and-queueing-systems"
+titulo = "Messaging, Serialization, and Queueing Systems"
+horas = 5.4
+nota = "Horas estimadas em parte: 40 min de vídeos do YouTube medidas, 4.8 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Thrift", url = "https://thrift.apache.org/" },
+  { titulo = "Tutorial", url = "https://thrift-tutorial.readthedocs.io/en/latest/intro.html" },
+  { titulo = "Protocol Buffers", url = "https://developers.google.com/protocol-buffers/" },
+  { titulo = "Tutorials", url = "https://developers.google.com/protocol-buffers/docs/tutorials" },
+  { titulo = "gRPC", url = "https://www.grpc.io/" },
+  { titulo = "Redis", url = "https://redis.io/" },
+  { titulo = "Tutorial", url = "http://try.redis.io/" },
+  { titulo = "Amazon SQS (queue)", url = "https://aws.amazon.com/sqs/" },
+  { titulo = "Amazon SNS (pub-sub)", url = "https://aws.amazon.com/sns/" },
+  { titulo = "RabbitMQ", url = "https://www.rabbitmq.com/" },
+  { titulo = "Get Started", url = "https://www.rabbitmq.com/getstarted.html" },
+  { titulo = "Celery", url = "https://www.celeryproject.org/" },
+  { titulo = "First Steps With Celery", url = "https://docs.celeryproject.org/en/latest/getting-started/first-steps-with-celery.html" },
+  { titulo = "ZeroMQ", url = "https://zeromq.org/" },
+  { titulo = "Intro - Read The Manual", url = "https://zeromq.org/intro:read-the-manual" },
+  { titulo = "ActiveMQ", url = "https://activemq.apache.org/" },
+  { titulo = "Kafka", url = "https://kafka.apache.org/documentation.html#introduction" },
+  { titulo = "MessagePack", url = "https://msgpack.org/index.html" },
+  { titulo = "Avro", url = "https://avro.apache.org/" },
+]
+videos = [
+  { yt = "5tmPvSe7xXQ", titulo = "gRPC 101 for Java Developers", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "a-star"
+titulo = "A*"
+horas = 0.5
+nota = "Horas estimadas em parte: 12 min de vídeos do YouTube medidas, 15 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "A Search Algorithm", url = "https://en.wikipedia.org/wiki/A*_search_algorithm" },
+]
+videos = [
+  { yt = "-L-WgKMFuhE", titulo = "A* Pathfinding (E01: algorithm explanation)", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "fast-fourier-transform"
+titulo = "Fast Fourier Transform"
+horas = 2.2
+nota = "Horas estimadas em parte: 1.4 h de vídeos do YouTube medidas, 45 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "An Interactive Guide To The Fourier Transform", url = "https://betterexplained.com/articles/an-interactive-guide-to-the-fourier-transform/" },
+  { titulo = "What is a Fourier transform? What is it used for?", url = "http://www.askamathematician.com/2012/09/q-what-is-a-fourier-transform-what-is-it-used-for/" },
+  { titulo = "Understanding The FFT", url = "https://jakevdp.github.io/blog/2013/08/28/understanding-the-fft/" },
+]
+videos = [
+  { yt = "Xxut2PN-V8Q", titulo = "What is the Fourier Transform?", idioma = "en" },
+  { yt = "iTMn0Kt18tg", titulo = "Divide & Conquer: FFT", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "bloom-filter"
+titulo = "Bloom Filter"
+horas = 0.9
+nota = "Horas estimadas em parte: 22 min de vídeos do YouTube medidas, 30 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Tutorial", url = "https://billmill.org/bloomfilter-tutorial/" },
+  { titulo = "How To Write A Bloom Filter App", url = "http://blog.michaelschmatz.com/2016/04/11/how-to-write-a-bloom-filter-cpp/" },
+]
+videos = [
+  { yt = "-SuTGoFYjZs", titulo = "Bloom Filters", idioma = "en" },
+  { yt = "qBTdukbzc78", titulo = "Bloom Filters | Mining of Massive Datasets | Stanford University", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "hyperloglog"
+titulo = "HyperLogLog"
+horas = 0.5
+nota = "Horas estimadas: 15 min para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "How To Count A Billion Distinct Objects Using Only 1.5KB Of Memory", url = "https://highscalability.com/blog/2012/4/5/big-data-counting-how-to-count-a-billion-distinct-objects-us.html" },
+]
+
+[[trilhas.topicos]]
+id = "locality-sensitive-hashing"
+titulo = "Locality-Sensitive Hashing"
+horas = 0.5
+nota = "Horas estimadas: 15 min para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Simhashing (hopefully) made simple", url = "https://ferd.ca/simhashing-hopefully-made-simple.html" },
+]
+
+[[trilhas.topicos]]
+id = "van-emde-boas-trees"
+titulo = "van Emde Boas Trees"
+horas = 1.6
+nota = "Horas estimadas em parte: 1.3 h de vídeos do YouTube medidas, 15 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "MIT Lecture Notes", url = "https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-046j-design-and-analysis-of-algorithms-spring-2012/lecture-notes/MIT6_046JS12_lec15.pdf" },
+]
+videos = [
+  { yt = "hmReJCupbNU", titulo = "Divide & Conquer: van Emde Boas Trees", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "augmented-data-structures"
+titulo = "Augmented Data Structures"
+horas = 0.5
+nota = "Horas estimadas: 30 min para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "CS 61B Lecture 39: Augmenting Data Structures", url = "https://archive.org/details/ucberkeley_webcast_zksIj9O8_jc" },
+]
+
+[[trilhas.topicos]]
+id = "balanced-search-trees"
+titulo = "Balanced search trees"
+horas = 12.4
+nota = "Horas estimadas em parte: 8.4 h de vídeos do YouTube medidas, 4.0 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Self-balancing binary search tree", url = "https://en.wikipedia.org/wiki/Self-balancing_binary_search_tree" },
+  { titulo = "AVL trees: AVL Trees", url = "https://www.coursera.org/learn/data-structures/lecture/Qq5E0/avl-trees" },
+  { titulo = "AVL Tree Implementation", url = "https://www.coursera.org/learn/data-structures/lecture/PKEBC/avl-tree-implementation" },
+  { titulo = "Split And Merge", url = "https://www.coursera.org/learn/data-structures/lecture/22BgE/split-and-merge" },
+  { titulo = "[Review] AVL Trees (playlist) in 19 minutes", url = "https://www.youtube.com/playlist?list=PL9xmBV_5YoZOUFgdIeOPuH6cfSnNRMau-" },
+  { titulo = "CS 61B: Splay Trees", url = "https://archive.org/details/ucberkeley_webcast_G5QIXywcJlY" },
+  { titulo = "Red-Black Tree", url = "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree" },
+  { titulo = "An Introduction To Binary Search And Red Black Tree", url = "https://www.topcoder.com/thrive/articles/An%20Introduction%20to%20Binary%20Search%20and%20Red-Black%20Trees" },
+  { titulo = "[Review] Red-Black Trees (playlist) in 30 minutes", url = "https://www.youtube.com/playlist?list=PL9xmBV_5YoZNqDI8qfOZgzbqahCUmUEin" },
+  { titulo = "CS 61B Lecture 26: Balanced Search Trees", url = "https://archive.org/details/ucberkeley_webcast_zqrqYXkth6Q" },
+  { titulo = "N-ary (K-ary, M-ary) trees: K-Ary Tree", url = "https://en.wikipedia.org/wiki/K-ary_tree" },
+  { titulo = "B-Trees: B-Tree", url = "https://en.wikipedia.org/wiki/B-tree" },
+  { titulo = "B-Tree Datastructure", url = "http://btechsmartclass.com/data_structures/b-trees.html" },
+  { titulo = "[Review] B-Trees (playlist) in 26 minutes", url = "https://www.youtube.com/playlist?list=PL9xmBV_5YoZNFPPv98DjTdD9X6UI9KMHz" },
+]
+videos = [
+  { yt = "FNeL18KsWPc", titulo = "MIT AVL Trees / AVL Sort", idioma = "en" },
+  { yt = "QnPl_Y6EqMo", titulo = "MIT Lecture: Splay Trees: Video", idioma = "en" },
+  { yt = "1W3x0f_RmUo", titulo = "Aduni - Algorithms - Lecture 4 (link jumps to the starting point)", idioma = "en" },
+  { yt = "hm2GHwyKF1o", titulo = "Aduni - Algorithms - Lecture 5", idioma = "en" },
+  { yt = "C3SsdUqasD4", titulo = "23-Tree Intuition and Definition", idioma = "en" },
+  { yt = "iYvBtGKsqSg", titulo = "Binary View of 23-Tree", idioma = "en" },
+  { yt = "TOb1tuEZ2X4", titulo = "2-3 Trees (student recitation)", idioma = "en" },
+  { yt = "DQdMYevEyE4", titulo = "Bottom Up 234-Trees", idioma = "en" },
+  { yt = "2679VQ26Fp4", titulo = "Top Down 234-Trees", idioma = "en" },
+  { yt = "I22wEC1tTGo", titulo = "Introduction to B-Trees", idioma = "en" },
+  { yt = "s3bCdZGrgpA", titulo = "B-Tree Definition and Insertion", idioma = "en" },
+  { yt = "svfnVhJOfMc", titulo = "B-Tree Deletion", idioma = "en" },
+  { yt = "V3omVLzI0WE", titulo = "MIT 6.851 - Memory Hierarchy Models", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "k-d-trees"
+titulo = "k-D Trees"
+horas = 0.5
+videos = [
+  { yt = "Y4ZgLlDfKDg", titulo = "kNN K-d tree algorithm", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "skip-lists"
+titulo = "Skip lists"
+horas = 1.6
+nota = "Horas estimadas em parte: 1.3 h de vídeos do YouTube medidas, 15 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "For animations and a little more detail", url = "https://en.wikipedia.org/wiki/Skip_list" },
+]
+videos = [
+  { yt = "2g9OSRKJuzM", titulo = "Randomization: Skip Lists", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "network-flows"
+titulo = "Network Flows"
+horas = 0.7
+videos = [
+  { yt = "Tl90tNtKvxs", titulo = "Ford-Fulkerson in 5 minutes — Step by step example", idioma = "en" },
+  { yt = "v1VgJmkEJW0", titulo = "Ford-Fulkerson Algorithm", idioma = "en" },
+  { yt = "2vhN4Ice5jI", titulo = "Network Flows", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "disjoint-sets-union-find"
+titulo = "Disjoint Sets & Union Find"
+horas = 1.7
+nota = "Horas estimadas: 1.7 h para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "UCB 61B - Disjoint Sets; Sorting & selection", url = "https://archive.org/details/ucberkeley_webcast_MAEGXTwmUsI" },
+  { titulo = "Sedgewick Algorithms - Union-Find (6 videos)", url = "https://www.coursera.org/learn/algorithms-part1/home/week/1" },
+]
+
+[[trilhas.topicos]]
+id = "math-for-fast-processing"
+titulo = "Math for Fast Processing"
+horas = 0.9
+videos = [
+  { yt = "eCaXlAaN2uE", titulo = "Integer Arithmetic, Karatsuba Multiplication", idioma = "en" },
+  { yt = "ru7mWZJlRQg", titulo = "The Chinese Remainder Theorem (used in cryptography)", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "treap"
+titulo = "Treap"
+horas = 0.6
+nota = "Horas estimadas em parte: 8 min de vídeos do YouTube medidas, 30 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Treap", url = "https://en.wikipedia.org/wiki/Treap" },
+  { titulo = "Applications in set operations", url = "https://www.cs.cmu.edu/~scandal/papers/treaps-spaa98.pdf" },
+]
+videos = [
+  { yt = "6podLUYinH8", titulo = "Data Structures: Treaps explained", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "linear-programming"
+titulo = "Linear Programming"
+horas = 0.7
+videos = [
+  { yt = "M4K6HYLHREQ", titulo = "Linear Programming", idioma = "en" },
+  { yt = "2ACJ9ewUC6U", titulo = "Finding minimum cost", idioma = "en" },
+  { yt = "8AA_81xI3ik", titulo = "Finding maximum value", idioma = "en" },
+  { yt = "44pAWI7v5Zk", titulo = "Solve Linear Equations with Python - Simplex Algorithm", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "geometry-convex-hull"
+titulo = "Geometry, Convex hull"
+horas = 3.4
+videos = [
+  { yt = "XIAQRlNkJAw", titulo = "Graph Alg. IV: Intro to geometric algorithms - Lecture 9", idioma = "en" },
+  { yt = "J5aJEcOr6Eo", titulo = "Geometric Algorithms: Graham & Jarvis - Lecture 10", idioma = "en" },
+  { yt = "EzeYI7p9MjU", titulo = "Divide & Conquer: Convex Hull, Median Finding", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "discrete-math"
+titulo = "Discrete math"
+horas = 24.2
+nota = "Horas estimadas em parte: 23.7 h de vídeos do YouTube medidas, 30 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Computer Science 70, 001 - Spring 2015 - Discrete Mathematics and Probability Theory", url = "http://www.infocobuild.com/education/audio-video-courses/computer-science/cs70-spring2015-berkeley.html" },
+  { titulo = "Discrete Mathematics by Shai Simonson (19 videos)", url = "https://www.youtube.com/playlist?list=PLWX710qNZo_sNlSWRMVIh6kfTjolNaZ8t" },
+  { titulo = "Discrete Mathematics By IIT Ropar NPTEL", url = "https://nptel.ac.in/courses/106106183" },
+]
+
+[[trilhas]]
+id = "additional-detail-on-some-subjects"
+nome = "Additional Detail on Some Subjects"
+
+[[trilhas.topicos]]
+id = "solid"
+titulo = "SOLID"
+horas = 5.0
+nota = "Horas estimadas em parte: 1.5 h de vídeos do YouTube medidas, 3.5 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Single Responsibility Principle", url = "https://www.oodesign.com/single-responsibility-principle.html" },
+  { titulo = "Single responsibility to each Object", url = "https://www.javacodegeeks.com/2011/11/solid-single-responsibility-principle.html" },
+  { titulo = "SOLID: more flavor", url = "https://docs.google.com/open?id=0ByOwmqah_nuGNHEtcU5OekdDMkk" },
+  { titulo = "Open/Closed Principle", url = "https://www.oodesign.com/open-close-principle.html" },
+  { titulo = "On production level Objects are ready for extension but not for modification", url = "https://en.wikipedia.org/wiki/Open/closed_principle" },
+  { titulo = "SOLID: more flavor", url = "http://docs.google.com/a/cleancoder.com/viewer?a=v&pid=explorer&chrome=true&srcid=0BwhCYaYDn8EgN2M5MTkwM2EtNWFkZC00ZTI3LWFjZTUtNTFhZGZiYmUzODc1&hl=en" },
+  { titulo = "Liskov Substitution Principle", url = "https://www.oodesign.com/liskov-s-substitution-principle.html" },
+  { titulo = "Base Class and Derived class follow ‘IS A’ Principle", url = "http://stackoverflow.com/questions/56860/what-is-the-liskov-substitution-principle" },
+  { titulo = "SOLID: more flavor", url = "http://docs.google.com/a/cleancoder.com/viewer?a=v&pid=explorer&chrome=true&srcid=0BwhCYaYDn8EgNzAzZjA5ZmItNjU3NS00MzQ5LTkwYjMtMDJhNDU5ZTM0MTlh&hl=en" },
+  { titulo = "Interface segregation principle", url = "https://www.oodesign.com/interface-segregation-principle.html" },
+  { titulo = "SOLID: more flavor", url = "http://docs.google.com/a/cleancoder.com/viewer?a=v&pid=explorer&chrome=true&srcid=0BwhCYaYDn8EgOTViYjJhYzMtMzYxMC00MzFjLWJjMzYtOGJiMDc5N2JkYmJi&hl=en" },
+  { titulo = "Dependency Inversion principle", url = "https://www.oodesign.com/dependency-inversion-principle.html" },
+  { titulo = "Why Is The Dependency Inversion Principle And Why Is It Important", url = "http://stackoverflow.com/questions/62539/what-is-the-dependency-inversion-principle-and-why-is-it-important" },
+  { titulo = "SOLID: more flavor", url = "http://docs.google.com/a/cleancoder.com/viewer?a=v&pid=explorer&chrome=true&srcid=0BwhCYaYDn8EgMjdlMWIzNGUtZTQ0NC00ZjQ5LTkwYzQtZjRhMDRlNTQ3ZGMz&hl=en" },
+]
+videos = [
+  { yt = "TMuno5RZNeE", titulo = "Bob Martin SOLID Principles of Object Oriented and Agile Design", idioma = "en" },
+  { yt = "3CtAfl7aXAQ", titulo = "Interface Segregation Principle in 5 minutes", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "union-find"
+titulo = "Union-Find"
+horas = 3.0
+nota = "Horas estimadas: 3.0 h para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Union-Find: Overview", url = "https://www.coursera.org/learn/data-structures/lecture/JssSY/overview" },
+  { titulo = "Naive Implementation", url = "https://www.coursera.org/learn/data-structures/lecture/EM5D0/naive-implementations" },
+  { titulo = "Union-Find: Trees", url = "https://www.coursera.org/learn/data-structures/lecture/Mxu0w/trees" },
+  { titulo = "Union By Rank", url = "https://www.coursera.org/learn/data-structures/lecture/qb4c2/union-by-rank" },
+  { titulo = "Path Compression", url = "https://www.coursera.org/learn/data-structures/lecture/Q9CVI/path-compression" },
+  { titulo = "Analysis Options", url = "https://www.coursera.org/learn/data-structures/lecture/GQQLN/analysis-optional" },
+]
+
+[[trilhas.topicos]]
+id = "more-dynamic-programming"
+titulo = "More Dynamic Programming"
+horas = 7.6
+videos = [
+  { yt = "r4-cftqTcdI", titulo = "6.006: Dynamic Programming I: Fibonacci, Shortest Paths", idioma = "en" },
+  { yt = "KLBCUx1is2c", titulo = "6.006: Dynamic Programming II: Text Justification, Blackjack", idioma = "en" },
+  { yt = "TDo3r5M1LNo", titulo = "6.006: DP III: Parenthesization, Edit Distance, Knapsack", idioma = "en" },
+  { yt = "i9OAOk0CUQE", titulo = "6.006: DP IV: Guitar Fingering, Tetris, Super Mario Bros.", idioma = "en" },
+  { yt = "Tw1k46ywN6E", titulo = "6.046: Dynamic Programming & Advanced DP", idioma = "en" },
+  { yt = "NzgFUwOaoIw", titulo = "6.046: Dynamic Programming: All-Pairs Shortest Paths", idioma = "en" },
+  { yt = "krZI60lKPek", titulo = "6.046: Dynamic Programming (student recitation)", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "advanced-graph-processing"
+titulo = "Advanced Graph Processing"
+horas = 2.5
+videos = [
+  { yt = "mUBmcbbJNf4", titulo = "Synchronous Distributed Algorithms: Symmetry-Breaking. Shortest-Paths Spanning Trees", idioma = "en" },
+  { yt = "kQ-UQAzcnzA", titulo = "Asynchronous Distributed Algorithms: Shortest-Paths Spanning Trees", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "mit-probability-mathy-and-go-slowly-which-is-good-for-mathy-things"
+titulo = "MIT Probability (mathy, and go slowly, which is good for mathy things)"
+horas = 11.0
+videos = [
+  { yt = "SmFwFdESMHI", titulo = "MIT 6.042J - Probability Introduction", idioma = "en" },
+  { yt = "E6FbvM-FGZ8", titulo = "MIT 6.042J - Conditional Probability", idioma = "en" },
+  { yt = "l1BCv3qqW4A", titulo = "MIT 6.042J - Independence", idioma = "en" },
+  { yt = "MOfhhFaQdjw", titulo = "MIT 6.042J - Random Variables", idioma = "en" },
+  { yt = "gGlMSe7uEkA", titulo = "MIT 6.042J - Expectation I", idioma = "en" },
+  { yt = "oI9fMUqgfxY", titulo = "MIT 6.042J - Expectation II", idioma = "en" },
+  { yt = "q4mwO2qS2z4", titulo = "MIT 6.042J - Large Deviations", idioma = "en" },
+  { yt = "56iFMY8QW2k", titulo = "MIT 6.042J - Random Walks", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "additional-detail-on-some-subjects"
+titulo = "Additional Detail on Some Subjects"
+horas = 21.4
+nota = "Horas estimadas em parte: 1.4 h de vídeos do YouTube medidas, 20.0 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Build a Modern Computer from First Principles", url = "https://www.coursera.org/learn/build-a-computer" },
+]
+videos = [
+  { yt = "oDniZCmNmNw", titulo = "Simonson: Approximation Algorithms", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "string-matching"
+titulo = "String Matching"
+horas = 4.2
+nota = "Horas estimadas em parte: 2.2 h de vídeos do YouTube medidas, 2.0 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Rabin Karps Algorithm", url = "https://www.coursera.org/lecture/data-structures/rabin-karps-algorithm-c0Qkw" },
+  { titulo = "Rabin-Karp: Precomputing", url = "https://www.coursera.org/learn/data-structures/lecture/nYrc8/optimization-precomputation" },
+  { titulo = "Optimization: Implementation and Analysis", url = "https://www.coursera.org/learn/data-structures/lecture/h4ZLc/optimization-implementation-and-analysis" },
+  { titulo = "Boyer-Moore String Search Algorithm", url = "https://en.wikipedia.org/wiki/Boyer%E2%80%93Moore_string_search_algorithm" },
+  { titulo = "Coursera: Algorithms on Strings", url = "https://www.coursera.org/learn/algorithms-on-strings/home/week/1" },
+]
+videos = [
+  { yt = "BRO7mVIFt08", titulo = "Table Doubling, Karp-Rabin", idioma = "en" },
+  { yt = "w6nuXg0BISo", titulo = "Rolling Hashes, Amortized Analysis", idioma = "en" },
+  { yt = "5i7oKodCRJo", titulo = "The Knuth-Morris-Pratt (KMP) String Matching Algorithm", idioma = "en" },
+  { yt = "QDZpzctPf10", titulo = "Advanced String Searching Boyer-Moore-Horspool Algorithms", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "sorting-2"
+titulo = "Sorting"
+horas = 6.7
+videos = [
+  { yt = "ENp00xylP7c", titulo = "Lecture 15 | Programming Abstractions", idioma = "en" },
+  { yt = "y4M9IVgrVKo", titulo = "Lecture 16 | Programming Abstractions", idioma = "en" },
+  { yt = "odNJmw5TOEE", titulo = "Algorithms - Sorting - Lecture 2", idioma = "en" },
+  { yt = "hj8YKFTFKEE", titulo = "Algorithms - Sorting II - Lecture 3", idioma = "en" },
+  { yt = "jUf-UQ3a0kg", titulo = "CSE373 2020 - Mergesort/Quicksort", idioma = "en" },
+  { yt = "0ksyQKmre84", titulo = "CSE373 2020 - Linear Sorting", idioma = "en" },
+]

@@ -1,0 +1,11 @@
+id = "coding-interview-university"
+nome = "Coding Interview University"
+versao = "1"
+idioma = "en"
+licenca = "CC-BY-SA-4.0"
+atribuicao = "Coding Interview University, by John Washam and contributors (https://github.com/jwasham/coding-interview-university), CC BY-SA 4.0. Adapted: sections grouped into phases, interview preparation left out."
+gerada_por = "scripts/rotas/ciu.py"
+
+[fonte]
+url = "https://github.com/jwasham/coding-interview-university"
+commit = "2399df2f688ba9fafe11c399cc067d7270921bb1"

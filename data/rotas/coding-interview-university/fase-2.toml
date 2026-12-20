@@ -1,0 +1,279 @@
+id = 2
+nome = "Even More Knowledge"
+curto = "More knowledge"
+descricao = "Recursion, dynamic programming, design patterns, probability, NP-completeness, how computers run programs, caches, processes, testing, strings, tries, numbers, Unicode and networking, closing with a short review."
+
+[[trilhas]]
+id = "even-more-knowledge"
+nome = "Even More Knowledge"
+
+[[trilhas.topicos]]
+id = "recursion"
+titulo = "Recursion"
+horas = 4.7
+nota = "Horas estimadas em parte: 3.4 h de vídeos do YouTube medidas, 1.2 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "What Is Tail Recursion Why Is It So Bad?", url = "https://www.quora.com/What-is-tail-recursion-Why-is-it-so-bad" },
+  { titulo = "Tail Recursion", url = "https://www.coursera.org/lecture/programming-languages/tail-recursion-YZic1" },
+  { titulo = "Java", url = "https://leetcode.com/problems/combination-sum/discuss/16502/A-general-approach-to-backtracking-questions-in-Java-(Subsets-Permutations-Combination-Sum-Palindrome-Partitioning)" },
+  { titulo = "Python", url = "https://leetcode.com/problems/combination-sum/discuss/429538/General-Backtracking-questions-solutions-in-Python-for-reference-%3A" },
+]
+videos = [
+  { yt = "gl3emqCuueQ", titulo = "Lecture 8 | Programming Abstractions", idioma = "en" },
+  { yt = "uFJhEPrbycQ", titulo = "Lecture 9 | Programming Abstractions", idioma = "en" },
+  { yt = "NdF1QDTRkck", titulo = "Lecture 10 | Programming Abstractions", idioma = "en" },
+  { yt = "p-gpaIGRCQI", titulo = "Lecture 11 | Programming Abstractions", idioma = "en" },
+  { yt = "ngCos392W4w", titulo = "5 Simple Steps for Solving Any Recursive Problem", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "dynamic-programming"
+titulo = "Dynamic Programming"
+horas = 20.9
+nota = "Horas estimadas em parte: 17.1 h de vídeos do YouTube medidas, 3.8 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Dynamic Programming", url = "https://www.youtube.com/playlist?list=PLrmLmBdmIlpsHaNTPP_jHHDx_os9ItYXr" },
+  { titulo = "Dynamic Programming", url = "https://www.cs.yale.edu/homes/aspnes/classes/223/notes.html#dynamicProgramming" },
+  { titulo = "The RNA secondary structure problem", url = "https://www.coursera.org/learn/algorithmic-thinking-2/lecture/80RrW/the-rna-secondary-structure-problem" },
+  { titulo = "A dynamic programming algorithm", url = "https://www.coursera.org/lecture/algorithmic-thinking-2/a-dynamic-programming-algorithm-PSonq" },
+  { titulo = "Illustrating the DP algorithm", url = "https://www.coursera.org/lecture/algorithmic-thinking-2/illustrating-the-dp-algorithm-oUEK2" },
+  { titulo = "Running time of the DP algorithm", url = "https://www.coursera.org/learn/algorithmic-thinking-2/lecture/nfK2r/running-time-of-the-dp-algorithm" },
+  { titulo = "DP vs. recursive implementation", url = "https://www.coursera.org/learn/algorithmic-thinking-2/lecture/M999a/dp-vs-recursive-implementation" },
+  { titulo = "Global pairwise sequence alignment", url = "https://www.coursera.org/lecture/algorithmic-thinking-2/global-pairwise-sequence-alignment-UZ7o6" },
+  { titulo = "Local pairwise sequence alignment", url = "https://www.coursera.org/learn/algorithmic-thinking-2/lecture/WnNau/local-pairwise-sequence-alignment" },
+]
+videos = [
+  { yt = "wAA0AMfcJHQ", titulo = "Skiena: CSE373 2020 - Lecture 19 - Introduction to Dynamic Programming", idioma = "en" },
+  { yt = "T3A4jlHlhtA", titulo = "Skiena: CSE373 2020 - Lecture 20 - Edit Distance", idioma = "en" },
+  { yt = "iPnPVcZmRbE", titulo = "Skiena: CSE373 2020 - Lecture 20 - Edit Distance (continued)", idioma = "en" },
+  { yt = "2xPE4Wq8coQ", titulo = "Skiena: CSE373 2020 - Lecture 21 - Dynamic Programming", idioma = "en" },
+  { yt = "Yh3RzqQGsyI", titulo = "Skiena: CSE373 2020 - Lecture 22 - Dynamic Programming and Review", idioma = "en" },
+  { yt = "J5aJEcOr6Eo", titulo = "Simonson: Dynamic Programming 0 (starts at 59:18)", idioma = "en" },
+  { yt = "0EzHjQ_SOeU", titulo = "Simonson: Dynamic Programming I - Lecture 11", idioma = "en" },
+  { yt = "v1qiRwuJU7g", titulo = "Simonson: Dynamic programming II - Lecture 12", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "design-patterns"
+titulo = "Design patterns"
+horas = 18.1
+nota = "Horas estimadas em parte: 7.3 h de vídeos do YouTube medidas, 10.8 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Series of videos (27 videos)", url = "https://www.youtube.com/playlist?list=PLF206E906175C7E07" },
+  { titulo = "Book: Head First Design Patterns", url = "https://www.amazon.com/Head-First-Design-Patterns-Freeman/dp/0596007124" },
+  { titulo = "Handy reference: 101 Design Patterns & Tips for Developers", url = "https://sourcemaking.com/design-patterns-and-tips" },
+]
+videos = [
+  { yt = "3cmzqZzwNDM", titulo = "Quick UML review", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "combinatorics-n-choose-k-probability"
+titulo = "Combinatorics (n choose k) & Probability"
+horas = 2.6
+nota = "Horas estimadas em parte: 2.4 h de vídeos do YouTube medidas, 15 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Basic Theoretical Probability", url = "https://www.khanacademy.org/math/probability/probability-and-combinatorics-topic" },
+]
+videos = [
+  { yt = "8RRo6Ti9d0U", titulo = "Math Skills: How to find Factorial, Permutation, and Combination (Choose)", idioma = "en" },
+  { yt = "sZkAAk9Wwa4", titulo = "Make School: Probability", idioma = "en" },
+  { yt = "dNaJg-mLobQ", titulo = "Make School: More Probability and Markov Chains", idioma = "en" },
+  { yt = "uzkc-qNVoOk", titulo = "Probability Explained", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "np-np-complete-and-approximation-algorithms"
+titulo = "NP, NP-Complete and Approximation Algorithms"
+horas = 15.4
+nota = "Horas estimadas em parte: 15.2 h de vídeos do YouTube medidas, 15 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Jupyter Notebook", url = "http://nbviewer.jupyter.org/url/norvig.com/ipython/TSP.ipynb" },
+]
+videos = [
+  { yt = "moPtwq_cVH8", titulo = "Computational Complexity", idioma = "en" },
+  { yt = "qcGnJ47Smlo", titulo = "Greedy Algs. II & Intro to NP-Completeness", idioma = "en" },
+  { yt = "e0tGC6ZQdQE", titulo = "NP Completeness II & Reductions", idioma = "en" },
+  { yt = "fCX1BGT3wjE", titulo = "NP Completeness III", idioma = "en" },
+  { yt = "NKLDp3Rch3M", titulo = "NP Completeness IV", idioma = "en" },
+  { yt = "ItHp5laE1VE", titulo = "CSE373 2020 - Lecture 23 - NP-Completeness", idioma = "en" },
+  { yt = "inaFJeCzGxU", titulo = "CSE373 2020 - Lecture 24 - Satisfiability", idioma = "en" },
+  { yt = "B-bhKxjZLlc", titulo = "CSE373 2020 - Lecture 25 - More NP-Completeness", idioma = "en" },
+  { yt = "_EzetTkG_Cc", titulo = "CSE373 2020 - Lecture 26 - NP-Completeness Challenge", idioma = "en" },
+  { yt = "eHZifpgyH_4", titulo = "Complexity: P, NP, NP-completeness, Reductions", idioma = "en" },
+  { yt = "MEz1J9wY2iM", titulo = "Complexity: Approximation Algorithms", idioma = "en" },
+  { yt = "4q-jmGrmxKs", titulo = "Complexity: Fixed-Parameter Algorithms", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "how-computers-process-a-program"
+titulo = "How computers process a program"
+horas = 0.8
+videos = [
+  { yt = "XM4lGflQFvA", titulo = "How CPU executes a program", idioma = "en" },
+  { yt = "1I5ZMmrOfnA", titulo = "How computers calculate - ALU", idioma = "en" },
+  { yt = "fpnE6UAfbtU", titulo = "Registers and RAM", idioma = "en" },
+  { yt = "FZGugFqdr60", titulo = "The Central Processing Unit (CPU)", idioma = "en" },
+  { yt = "zltgXvg6r3k", titulo = "Instructions and Programs", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "caches"
+titulo = "Caches"
+horas = 2.2
+videos = [
+  { yt = "R5ON3iwx78M", titulo = "The Magic of LRU Cache (100 Days of Google Dev)", idioma = "en" },
+  { yt = "bq6N7Ym81iI", titulo = "Implementing LRU", idioma = "en" },
+  { yt = "8-FZRAjR7qU", titulo = "LeetCode - 146 LRU Cache (C++)", idioma = "en" },
+  { yt = "vjYF_fAZI5E", titulo = "MIT 6.004 L15: The Memory Hierarchy", idioma = "en" },
+  { yt = "ajgC3-pyGlk", titulo = "MIT 6.004 L16: Cache Issues", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "processes-and-threads"
+titulo = "Processes and Threads"
+horas = 33.1
+nota = "Horas estimadas em parte: 31.3 h de vídeos do YouTube medidas, 1.8 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Operating Systems and System Programming", url = "https://archive.org/details/ucberkeley-webcast-PL-XXv-cvA_iBDyz-ba4yDskqMDY6A1w_c" },
+  { titulo = "What Is The Difference Between A Process And A Thread?", url = "https://www.quora.com/What-is-the-difference-between-a-process-and-a-thread" },
+  { titulo = "How context switching is initiated by the operating system and underlying hardware?", url = "https://www.javatpoint.com/what-is-the-context-switching-in-the-operating-system" },
+  { titulo = "threads in C++ (series - 10 videos)", url = "https://www.youtube.com/playlist?list=PL5jc9xFGsL8E12so1wlMS0r0hTQoJL74M" },
+  { titulo = "CS 377 Spring '14: Operating Systems from University of Massachusetts", url = "https://www.youtube.com/playlist?list=PLacuG5pysFbDQU8kKxbUh4K5c1iL5_k7k" },
+  { titulo = "Short series on threads", url = "https://www.youtube.com/playlist?list=PL1H1sBF1VAKVMONJWJkmUh6_p8g4F2oy1" },
+  { titulo = "Understanding the Python GIL (2010)", url = "https://www.youtube.com/watch?v=Obt-vMVdM8s" },
+  { titulo = "concurrency in Python: reference", url = "https://www.dabeaz.com/GIL" },
+]
+videos = [
+  { yt = "O4nwUqQodAg", titulo = "Paging, segmentation, and virtual memory", idioma = "en" },
+  { yt = "iKlAWIKEyuw", titulo = "Covers: Interrupts", idioma = "en" },
+  { yt = "Bs7vPNbB9JM", titulo = "Python Threads", idioma = "en" },
+  { yt = "MCs5OvhV9S4", titulo = "David Beazley - Python Concurrency From the Ground Up LIVE! - PyCon 2015", idioma = "en" },
+  { yt = "ZzfHjytDceU", titulo = "Keynote David Beazley - Topics of Interest (Python Asyncio)", idioma = "en" },
+  { yt = "0zaPs8OtyKY", titulo = "Mutex in Python", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "testing"
+titulo = "Testing"
+horas = 3.9
+nota = "Horas estimadas em parte: 2.7 h de vídeos do YouTube medidas, 1.2 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Steve Freeman - Test-Driven Development (that’s not what we meant)", url = "https://vimeo.com/83960706" },
+  { titulo = "slides", url = "http://gotocon.com/dl/goto-berlin-2013/slides/SteveFreeman_TestDrivenDevelopmentThatsNotWhatWeMeant.pdf" },
+  { titulo = "Tao Of Testing", url = "https://jasonpolites.github.io/tao-of-testing/ch3-1.1.html" },
+  { titulo = "How to write tests", url = "https://jasonpolites.github.io/tao-of-testing/ch4-1.1.html" },
+]
+videos = [
+  { yt = "SAhJf36_u5U", titulo = "Agile Software Testing with James Bach", idioma = "en" },
+  { yt = "ILkT_HV9DVU", titulo = "Open Lecture by James Bach on Software Testing", idioma = "en" },
+  { yt = "IKD2-MAkXyQ", titulo = "Dependency injection: video", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "string-searching-manipulations"
+titulo = "String searching & manipulations"
+horas = 3.8
+nota = "Horas estimadas: 3.8 h para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Sedgewick - Suffix Arrays", url = "https://www.coursera.org/learn/algorithms-part2/lecture/TH18W/suffix-arrays" },
+  { titulo = "Sedgewick - Substring Search", url = "https://www.coursera.org/learn/algorithms-part2/home/week/4" },
+  { titulo = "1. Introduction to Substring Search", url = "https://www.coursera.org/lecture/algorithms-part2/introduction-to-substring-search-n3ZpG" },
+  { titulo = "2. Brute-Force Substring Search", url = "https://www.coursera.org/learn/algorithms-part2/lecture/2Kn5i/brute-force-substring-search" },
+  { titulo = "3. Knuth-Morris Pratt", url = "https://www.coursera.org/learn/algorithms-part2/lecture/TAtDr/knuth-morris-pratt" },
+  { titulo = "4. Boyer-Moore", url = "https://www.coursera.org/learn/algorithms-part2/lecture/CYxOT/boyer-moore" },
+  { titulo = "5. Rabin-Karp", url = "https://www.coursera.org/lecture/algorithms-part2/rabin-karp-3KiqT" },
+  { titulo = "Search pattern in a text", url = "https://www.coursera.org/learn/data-structures/lecture/tAfHI/search-pattern-in-text" },
+]
+
+[[trilhas.topicos]]
+id = "tries"
+titulo = "Tries"
+horas = 6.6
+nota = "Horas estimadas em parte: 2.3 h de vídeos do YouTube medidas, 4.3 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Sedgewick - Tries (3 videos)", url = "https://www.coursera.org/learn/algorithms-part2/home/week/4" },
+  { titulo = "1. R Way Tries", url = "https://www.coursera.org/learn/algorithms-part2/lecture/CPVdr/r-way-tries" },
+  { titulo = "2. Ternary Search Tries", url = "https://www.coursera.org/learn/algorithms-part2/lecture/yQM8K/ternary-search-tries" },
+  { titulo = "3. Character Based Operations", url = "https://www.coursera.org/learn/algorithms-part2/lecture/jwNmV/character-based-operations" },
+  { titulo = "Notes on Data Structures and Programming Techniques", url = "https://www.cs.yale.edu/homes/aspnes/classes/223/notes.html#Tries" },
+  { titulo = "Introduction To Tries", url = "https://www.coursera.org/learn/data-structures-optimizing-performance/lecture/08Xyf/core-introduction-to-tries" },
+  { titulo = "Performance Of Tries", url = "https://www.coursera.org/learn/data-structures-optimizing-performance/lecture/PvlZW/core-performance-of-tries" },
+  { titulo = "Implementing A Trie", url = "https://www.coursera.org/learn/data-structures-optimizing-performance/lecture/DFvd3/core-implementing-a-trie" },
+  { titulo = "The Trie: A Neglected Data Structure", url = "https://www.toptal.com/java/the-trie-a-neglected-data-structure" },
+  { titulo = "TopCoder - Using Tries", url = "https://www.topcoder.com/thrive/articles/Using%20Tries" },
+]
+videos = [
+  { yt = "TJ8SkcUSdbU", titulo = "Stanford Lecture (real-world use case)", idioma = "en" },
+  { yt = "NinWEPPrkDQ", titulo = "MIT, Advanced Data Structures, Strings (can get pretty obscure about halfway through)", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "floating-point-numbers"
+titulo = "Floating Point Numbers"
+horas = 0.5
+videos = [
+  { yt = "ji3SfClm8TU", titulo = "Representation of Floating Point Numbers - 1 (video - there is an error in calculations - see video description)", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "unicode"
+titulo = "Unicode"
+horas = 0.5
+nota = "Horas estimadas: 30 min para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "The Absolute Minimum Every Software Developer Absolutely, Positively Must Know About Unicode and Character Sets", url = "https://www.joelonsoftware.com/articles/Unicode.html" },
+  { titulo = "What Every Programmer Absolutely, Positively Needs To Know About Encodings And Character Sets To Work With Text", url = "https://kunststube.net/encoding/" },
+]
+
+[[trilhas.topicos]]
+id = "endianness"
+titulo = "Endianness"
+horas = 1.2
+nota = "Horas estimadas em parte: 55 min de vídeos do YouTube medidas, 15 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Big And Little Endian", url = "https://web.archive.org/web/20180107141940/http://www.cs.umd.edu:80/class/sum2003/cmsc311/Notes/Data/endian.html" },
+]
+videos = [
+  { yt = "JrNF0KRAlyo", titulo = "Big Endian Vs Little Endian", idioma = "en" },
+  { yt = "oBSuXP-1Tc0", titulo = "Big And Little Endian Inside/Out", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "networking"
+titulo = "Networking"
+horas = 15.4
+nota = "Horas estimadas em parte: 15.1 h de vídeos do YouTube medidas, 15 min estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Khan Academy", url = "https://www.khanacademy.org/computing/code-org/computers-and-the-internet" },
+  { titulo = "Video Series (21 videos)", url = "https://www.youtube.com/playlist?list=PLEbnTDJUr_IegfoqO4iPnPYQui46QqT0j" },
+]
+videos = [
+  { yt = "Vdc8TCESIg8", titulo = "UDP and TCP: Comparison of Transport Protocols", idioma = "en" },
+  { yt = "e5DEVa9eSN0", titulo = "TCP/IP and the OSI Model Explained!", idioma = "en" },
+  { yt = "nomyRJehhnM", titulo = "Packet Transmission across the Internet. Networking & TCP/IP tutorial.", idioma = "en" },
+  { yt = "WGJrLqtX7As", titulo = "HTTP", idioma = "en" },
+  { yt = "S2iBR2ZlZf0", titulo = "SSL and HTTPS", idioma = "en" },
+  { yt = "Rp3iZUvXWlM", titulo = "SSL/TLS", idioma = "en" },
+  { yt = "E9FxNzv1Tr8", titulo = "HTTP 2.0", idioma = "en" },
+  { yt = "t5xYI0jzOf4", titulo = "Subnetting Demystified - Part 5 CIDR Notation", idioma = "en" },
+  { yt = "6G_W54zuadg", titulo = "Java - Sockets - Introduction", idioma = "en" },
+  { yt = "G75vN2mnJeQ", titulo = "Socket Programming", idioma = "en" },
+]
+
+[[trilhas]]
+id = "final-review"
+nome = "Final Review"
+
+[[trilhas.topicos]]
+id = "final-review"
+titulo = "Final Review"
+horas = 53.1
+nota = "Horas estimadas em parte: 3.3 h de vídeos do YouTube medidas, 49.9 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Series of 2-3 minutes short subject videos (23 videos): Videos", url = "https://www.youtube.com/watch?v=r4r1DZcx1cM&list=PLmVb1OknmNJuC5POdcDv5oCS7_OUkDgpj&index=22" },
+  { titulo = "Series of 2-5 minutes short subject videos - Michael Sambol (48 videos): Videos", url = "https://www.youtube.com/@MichaelSambol" },
+  { titulo = "Code Examples", url = "https://github.com/msambol/dsa" },
+  { titulo = "Sedgewick Videos - Algorithms I", url = "https://www.coursera.org/learn/algorithms-part1" },
+  { titulo = "Sedgewick Videos - Algorithms II", url = "https://www.coursera.org/learn/algorithms-part2" },
+]

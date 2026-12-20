@@ -1,0 +1,175 @@
+id = 1
+nome = "Trees, Sorting and Graphs"
+curto = "Trees, sorting, graphs"
+descricao = "Binary search trees, heaps, the classic sorting algorithms and graph representations and traversals."
+
+[[trilhas]]
+id = "trees"
+nome = "Trees"
+
+[[trilhas.topicos]]
+id = "trees-intro"
+titulo = "Trees - Intro"
+horas = 1.8
+nota = "Horas estimadas em parte: 19 min de vídeos do YouTube medidas, 1.5 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Intro to Trees", url = "https://www.coursera.org/lecture/data-structures/trees-95qda" },
+  { titulo = "Tree Traversal", url = "https://www.coursera.org/lecture/data-structures/tree-traversal-fr51b" },
+  { titulo = "BFS(breadth-first search) and DFS(depth-first search)", url = "https://www.youtube.com/watch?v=uWL6FJhq5fM" },
+  { titulo = "[Review] Tree Traversal (playlist) in 11 minutes", url = "https://www.youtube.com/playlist?list=PL9xmBV_5YoZO1JC2RgEi04nLy6D-rKk6b" },
+]
+videos = [
+  { yt = "HZ5YTanv5QE", titulo = "[Review] Breadth-first search in 4 minutes", idioma = "en" },
+  { yt = "Urx87-NMm6c", titulo = "[Review] Depth-first search in 4 minutes", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "binary-search-trees-bsts"
+titulo = "Binary search trees: BSTs"
+horas = 8.5
+nota = "Horas estimadas em parte: 3.3 h de vídeos do YouTube medidas, 5.2 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Introduction", url = "https://www.coursera.org/learn/data-structures/lecture/E7cXP/introduction" },
+  { titulo = "insert    // insert value into tree", url = "https://leetcode.com/problems/insert-into-a-binary-search-tree/submissions/987660183/" },
+  { titulo = "get_height // returns the height in nodes (single node's height is 1)", url = "https://www.geeksforgeeks.org/find-the-maximum-depth-or-height-of-a-tree/" },
+  { titulo = "is_binary_search_tree", url = "https://leetcode.com/problems/validate-binary-search-tree/" },
+]
+videos = [
+  { yt = "x6At0nzX92o", titulo = "Binary Search Tree Review", idioma = "en" },
+  { yt = "76dhtgZt38A", titulo = "MIT", idioma = "en" },
+  { yt = "COZK7NATh4k", titulo = "Binary search tree - Implementation in C/C++", idioma = "en" },
+  { yt = "hWokyBoo0aI", titulo = "BST implementation - memory allocation in stack and heap", idioma = "en" },
+  { yt = "Ut90klNN264", titulo = "Find min and max element in a binary search tree", idioma = "en" },
+  { yt = "_pnqMz5nrRs", titulo = "Find the height of a binary tree", idioma = "en" },
+  { yt = "9RHO6jU--GU", titulo = "Binary tree traversal - breadth-first and depth-first strategies", idioma = "en" },
+  { yt = "86g8jAQug04", titulo = "Binary tree: Level Order Traversal", idioma = "en" },
+  { yt = "gm8DUJJhmY4", titulo = "Binary tree traversal: Preorder, Inorder, Postorder", idioma = "en" },
+  { yt = "yEwSGhSsT0U", titulo = "Check if a binary tree is a binary search tree or not", idioma = "en" },
+  { yt = "gcULXE7ViZw", titulo = "Delete a node from Binary Search Tree", idioma = "en" },
+  { yt = "5cPbNCrdotA", titulo = "Inorder Successor in a binary search tree", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "heap-priority-queue-binary-heap"
+titulo = "Heap / Priority Queue / Binary Heap"
+horas = 11.3
+nota = "Horas estimadas em parte: 1.8 h de vídeos do YouTube medidas, 9.5 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Heap", url = "https://en.wikipedia.org/wiki/Heap_(data_structure)" },
+  { titulo = "Introduction", url = "https://www.coursera.org/lecture/data-structures/introduction-2OpTs" },
+  { titulo = "Binary Trees", url = "https://www.coursera.org/learn/data-structures/lecture/GRV2q/binary-trees" },
+  { titulo = "Tree Height Remark", url = "https://www.coursera.org/learn/data-structures/supplement/S5xxz/tree-height-remark" },
+  { titulo = "Basic Operations", url = "https://www.coursera.org/learn/data-structures/lecture/0g1dl/basic-operations" },
+  { titulo = "Complete Binary Trees", url = "https://www.coursera.org/learn/data-structures/lecture/gl5Ni/complete-binary-trees" },
+  { titulo = "Pseudocode", url = "https://www.coursera.org/learn/data-structures/lecture/HxQo9/pseudocode" },
+  { titulo = "Heap Sort", url = "https://www.coursera.org/lecture/data-structures/heap-sort-hSzMO" },
+  { titulo = "Building a heap", url = "https://www.coursera.org/lecture/data-structures/building-a-heap-dwrOS" },
+  { titulo = "CS 61B Lecture 24: Priority Queues", url = "https://archive.org/details/ucberkeley_webcast_yIUFT6AKBGE" },
+  { titulo = "[Review] Heap (playlist) in 13 minutes", url = "https://www.youtube.com/playlist?list=PL9xmBV_5YoZNsyqgPW-DNwUeT8F8uhWc6" },
+]
+videos = [
+  { yt = "odNJmw5TOEE", titulo = "Heap Sort - jumps to start", idioma = "en" },
+  { yt = "Xnpo1atN-Iw", titulo = "MIT 6.006 Introduction to Algorithms: Binary Heaps", idioma = "en" },
+  { yt = "MiyLo8adrWw", titulo = "Linear Time BuildHeap (max-heap)", idioma = "en" },
+]
+
+[[trilhas]]
+id = "sorting"
+nome = "Sorting"
+
+[[trilhas.topicos]]
+id = "sorting"
+titulo = "Sorting"
+horas = 22.0
+nota = "Horas estimadas em parte: 5.8 h de vídeos do YouTube medidas, 16.2 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Sorting Algorithm Stability", url = "https://en.wikipedia.org/wiki/Sorting_algorithm#Stability" },
+  { titulo = "Stability In Sorting Algorithms", url = "http://stackoverflow.com/questions/1517793/stability-in-sorting-algorithms" },
+  { titulo = "Stability In Sorting Algorithms", url = "https://www.geeksforgeeks.org/stability-in-sorting-algorithms/" },
+  { titulo = "Sorting Algorithms - Stability", url = "https://homepages.math.uic.edu/~leon/cs-mcs401-s08/handouts/stability.pdf" },
+  { titulo = "Merge Sort For Linked List", url = "https://www.geeksforgeeks.org/merge-sort-for-linked-list/" },
+  { titulo = "Sedgewick - Mergesort (5 videos)", url = "https://www.coursera.org/learn/algorithms-part1/home/week/3" },
+  { titulo = "1. Mergesort", url = "https://www.coursera.org/lecture/algorithms-part1/mergesort-ARWDq" },
+  { titulo = "2. Bottom-up Mergesort", url = "https://www.coursera.org/learn/algorithms-part1/lecture/PWNEl/bottom-up-mergesort" },
+  { titulo = "3. Sorting Complexity", url = "https://www.coursera.org/lecture/algorithms-part1/sorting-complexity-xAltF" },
+  { titulo = "4. Comparators", url = "https://www.coursera.org/lecture/algorithms-part1/comparators-9FYhS" },
+  { titulo = "5. Stability", url = "https://www.coursera.org/learn/algorithms-part1/lecture/pvvLZ/stability" },
+  { titulo = "1. Quicksort", url = "https://www.coursera.org/lecture/algorithms-part1/quicksort-vjvnC" },
+  { titulo = "2. Selection", url = "https://www.coursera.org/lecture/algorithms-part1/selection-UQxFT" },
+  { titulo = "3. Duplicate Keys", url = "https://www.coursera.org/lecture/algorithms-part1/duplicate-keys-XvjPd" },
+  { titulo = "4. System Sorts", url = "https://www.coursera.org/lecture/algorithms-part1/system-sorts-QBNZ7" },
+  { titulo = "CS 61B Lecture 29: Sorting I", url = "https://archive.org/details/ucberkeley_webcast_EiUvYS2DT6I" },
+  { titulo = "CS 61B Lecture 30: Sorting II", url = "https://archive.org/details/ucberkeley_webcast_2hTY3t80Qsk" },
+  { titulo = "CS 61B Lecture 32: Sorting III", url = "https://archive.org/details/ucberkeley_webcast_Y6LOLpxg6Dc" },
+  { titulo = "CS 61B Lecture 33: Sorting V", url = "https://archive.org/details/ucberkeley_webcast_qNMQ4ly43p4" },
+  { titulo = "CS 61B 2014-04-21: Radix Sort", url = "https://archive.org/details/ucberkeley_webcast_pvbBMd-3NoI" },
+  { titulo = "Using output array (C)", url = "https://www.cs.yale.edu/homes/aspnes/classes/223/examples/sorting/mergesort.c" },
+  { titulo = "Using output array (Python)", url = "https://github.com/jwasham/practice-python/blob/master/merge_sort/merge_sort.py" },
+  { titulo = "In-place (C++)", url = "https://github.com/jwasham/practice-cpp/blob/master/merge_sort/merge_sort.cc" },
+  { titulo = "Implementation (C)", url = "https://www.cs.yale.edu/homes/aspnes/classes/223/examples/randomization/quick.c" },
+  { titulo = "Implementation (C)", url = "https://github.com/jwasham/practice-c/blob/master/quick_sort/quick_sort.c" },
+  { titulo = "Implementation (Python)", url = "https://github.com/jwasham/practice-python/blob/master/quick_sort/quick_sort.py" },
+  { titulo = "[Review] Sorting (playlist) in 18 minutes", url = "https://www.youtube.com/playlist?list=PL9xmBV_5YoZOZSbGAXAPIq1BeUf4j20pl" },
+  { titulo = "Sedgewick - Radix Sorts (6 videos)", url = "https://www.coursera.org/learn/algorithms-part2/home/week/3" },
+  { titulo = "1. Strings in Java", url = "https://www.coursera.org/learn/algorithms-part2/lecture/vGHvb/strings-in-java" },
+  { titulo = "2. Key Indexed Counting", url = "https://www.coursera.org/lecture/algorithms-part2/key-indexed-counting-2pi1Z" },
+  { titulo = "3. Least Significant Digit First String Radix Sort", url = "https://www.coursera.org/learn/algorithms-part2/lecture/c1U7L/lsd-radix-sort" },
+  { titulo = "4. Most Significant Digit First String Radix Sort", url = "https://www.coursera.org/learn/algorithms-part2/lecture/gFxwG/msd-radix-sort" },
+  { titulo = "5. 3 Way Radix Quicksort", url = "https://www.coursera.org/lecture/algorithms-part2/3-way-radix-quicksort-crkd5" },
+  { titulo = "6. Suffix Arrays", url = "https://www.coursera.org/learn/algorithms-part2/lecture/TH18W/suffix-arrays" },
+  { titulo = "Not required, but I recommended them: Radix Sort", url = "https://www.cs.yale.edu/homes/aspnes/classes/223/notes.html#radixSort" },
+]
+videos = [
+  { yt = "P00xJgWzz2c", titulo = "Bubble Sort", idioma = "en" },
+  { yt = "ni_zk257Nqo", titulo = "Analyzing Bubble Sort", idioma = "en" },
+  { yt = "Kg4bqzAqRBM", titulo = "Insertion Sort, Merge Sort", idioma = "en" },
+  { yt = "c4BRHC7kTaQ", titulo = "Insertion Sort", idioma = "en" },
+  { yt = "GCae1WNvnZM", titulo = "Merge Sort", idioma = "en" },
+  { yt = "y_G9BkAm6B8", titulo = "Quicksort", idioma = "en" },
+  { yt = "6nDMgr0-Yyo", titulo = "Selection Sort", idioma = "en" },
+  { yt = "Hoixgm4-P4M", titulo = "Quick sort in 4 minutes", idioma = "en" },
+  { yt = "2DmK_H7IdTo", titulo = "Heap sort in 4 minutes", idioma = "en" },
+  { yt = "4VqmGXwpLqc", titulo = "Merge sort in 3 minutes", idioma = "en" },
+  { yt = "xli_FI7CuzA", titulo = "Bubble sort in 2 minutes", idioma = "en" },
+  { yt = "g-PGLbMth_g", titulo = "Selection sort in 3 minutes", idioma = "en" },
+  { yt = "JU767SDMDvA", titulo = "Insertion sort in 2 minutes", idioma = "en" },
+  { yt = "xhr26ia4k38", titulo = "Not required, but I recommended them: Radix Sort", idioma = "en" },
+  { yt = "Nz1KZXbghj8", titulo = "Radix Sort, Counting Sort (linear time given constraints)", idioma = "en" },
+  { yt = "cNB2lADK3_s", titulo = "Randomization: Matrix Multiply, Quicksort, Freivalds' algorithm", idioma = "en" },
+  { yt = "pOKy3RZbSws", titulo = "Sorting in Linear Time", idioma = "en" },
+  { yt = "kPRA0W1kECg", titulo = "15 sorting algorithms", idioma = "en" },
+]
+
+[[trilhas]]
+id = "graphs"
+nome = "Graphs"
+
+[[trilhas.topicos]]
+id = "graphs"
+titulo = "Graphs"
+horas = 26.5
+nota = "Horas estimadas em parte: 18.3 h de vídeos do YouTube medidas, 8.2 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "CS 61B 2014: Weighted graphs", url = "https://archive.org/details/ucberkeley_webcast_zFbq8vOZ_0k" },
+  { titulo = "[Review] Shortest Path Algorithms (playlist) in 16 minutes", url = "https://www.youtube.com/playlist?list=PL9xmBV_5YoZO-Y-H3xIC9DGSfVYJng9Yw" },
+  { titulo = "[Review] Minimum Spanning Trees (playlist) in 4 minutes", url = "https://www.youtube.com/playlist?list=PL9xmBV_5YoZObEi3Hf6lmyW-CBfs7nkOV" },
+  { titulo = "Algorithms on Graphs", url = "https://www.coursera.org/learn/algorithms-on-graphs/home/welcome" },
+]
+videos = [
+  { yt = "oFVYVzlvk9c", titulo = "Breadth-First Search", idioma = "en" },
+  { yt = "IBfWDYSffUU", titulo = "Depth-First Search", idioma = "en" },
+  { yt = "Sjk0xqWWPCc", titulo = "CSE373 2020 - Lecture 10 - Graph Data Structures", idioma = "en" },
+  { yt = "ZTwjXj81NVY", titulo = "CSE373 2020 - Lecture 11 - Graph Traversal", idioma = "en" },
+  { yt = "KyordYB3BOs", titulo = "CSE373 2020 - Lecture 12 - Depth First Search", idioma = "en" },
+  { yt = "oolm2VnJUKw", titulo = "CSE373 2020 - Lecture 13 - Minimum Spanning Trees", idioma = "en" },
+  { yt = "RktgPx0MarY", titulo = "CSE373 2020 - Lecture 14 - Minimum Spanning Trees (con't)", idioma = "en" },
+  { yt = "MUe5DXRhyAo", titulo = "CSE373 2020 - Lecture 15 - Graph Algorithms (con't 2)", idioma = "en" },
+  { yt = "Aa2sqUhIn-E", titulo = "6.006 Single-Source Shortest Paths Problem", idioma = "en" },
+  { yt = "NSHizBK9JD8", titulo = "6.006 Dijkstra", idioma = "en" },
+  { yt = "f9cVS_URPc0", titulo = "6.006 Bellman-Ford", idioma = "en" },
+  { yt = "CHvQ3q_gJ7E", titulo = "6.006 Speeding Up Dijkstra", idioma = "en" },
+  { yt = "DiedsPsMKXc", titulo = "Aduni: Graph Algorithms III: Shortest Path - Lecture 8", idioma = "en" },
+  { yt = "XIAQRlNkJAw", titulo = "Aduni: Graph Alg. IV: Intro to geometric algorithms - Lecture 9", idioma = "en" },
+  { yt = "tKwnms5iRBU", titulo = "Greedy Algorithms: Minimum Spanning Tree", idioma = "en" },
+  { yt = "RpgcYiky7uw", titulo = "Strongly Connected Components Kosaraju's Algorithm Graph Algorithm", idioma = "en" },
+]

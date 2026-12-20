@@ -1,0 +1,175 @@
+id = 0
+nome = "Complexity and Data Structures"
+curto = "Big-O and data structures"
+descricao = "Big-O notation, then arrays, linked lists, stacks, queues and hash tables, implemented by hand."
+opcionais = [
+  { titulo = "Coding Interview Patterns: Nail Your Next Coding Interview", url = "https://geni.us/q7svoz" },
+  { titulo = "Algorithms in C, Parts 1-5 (Bundle), 3rd Edition", url = "https://www.amazon.com/Algorithms-Parts-1-5-Bundle-Fundamentals/dp/0201756080" },
+  { titulo = "Data Structures and Algorithms in Java", url = "https://www.amazon.com/Data-Structures-Algorithms-Michael-Goodrich/dp/1118771338/" },
+  { titulo = "Sedgewick and Wayne: Algorithms", url = "https://www.amazon.com/Algorithms-4th-Robert-Sedgewick/dp/032157351X/" },
+  { titulo = "Free Coursera course that covers the book (taught by the authors!): Algorithms I", url = "https://www.coursera.org/learn/algorithms-part1" },
+  { titulo = "Algorithms II", url = "https://www.coursera.org/learn/algorithms-part2" },
+  { titulo = "Data Structures and Algorithms in C++, 2nd Edition", url = "https://www.amazon.com/Data-Structures-Algorithms-Michael-Goodrich/dp/0470383275" },
+  { titulo = "Algorithms in C++, Parts 1-4: Fundamentals, Data Structure, Sorting, Searching", url = "https://www.amazon.com/Algorithms-Parts-1-4-Fundamentals-Structure/dp/0201350882/" },
+  { titulo = "Algorithms in C++ Part 5: Graph Algorithms", url = "https://www.amazon.com/Algorithms-Part-Graph-3rd-Pt-5/dp/0201361183/" },
+]
+
+[[trilhas]]
+id = "algorithmic-complexity-big-o-asymptotic-analysis"
+nome = "Algorithmic complexity / Big-O / Asymptotic analysis"
+
+[[trilhas.topicos]]
+id = "algorithmic-complexity-big-o-asymptotic-analysis"
+titulo = "Algorithmic complexity / Big-O / Asymptotic analysis"
+horas = 4.8
+nota = "Horas estimadas em parte: 3.5 h de vídeos do YouTube medidas, 1.2 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "UC Berkeley Big O", url = "https://archive.org/details/ucberkeley_webcast_VIS4YDpuP98" },
+  { titulo = "Computational Complexity: Section 1", url = "https://www.topcoder.com/thrive/articles/Computational%20Complexity%20part%20one" },
+  { titulo = "Computational Complexity: Section 2", url = "https://www.topcoder.com/thrive/articles/Computational%20Complexity%20part%20two" },
+  { titulo = "Cheat sheet", url = "https://bigocheatsheet.com/" },
+  { titulo = "[Review] Analyzing Algorithms (playlist) in 18 minutes", url = "https://www.youtube.com/playlist?list=PL9xmBV_5YoZMxejjIyFHWa-4nKg6sdoIv" },
+]
+videos = [
+  { yt = "iOq5kSKqeR4", titulo = "Harvard CS50 - Asymptotic Notation", idioma = "en" },
+  { yt = "V6mKVRU1evU", titulo = "Big O Notations (general quick tutorial)", idioma = "en" },
+  { yt = "ei-A_wy5Yxw", titulo = "Big O Notation (and Omega and Theta) - best mathematical explanation", idioma = "en" },
+  { yt = "z1mkCe3kVUA", titulo = "Skiena", idioma = "en" },
+  { yt = "B3SpQZaAZP4", titulo = "Amortized Analysis", idioma = "en" },
+]
+
+[[trilhas]]
+id = "data-structures"
+nome = "Data Structures"
+
+[[trilhas.topicos]]
+id = "arrays"
+titulo = "Arrays"
+horas = 11.2
+nota = "Horas estimadas em parte: 1.6 h de vídeos do YouTube medidas, 9.5 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "About Arrays: Arrays", url = "https://www.coursera.org/lecture/data-structures/arrays-OsBSF" },
+  { titulo = "UC Berkeley CS61B - Linear and Multi-Dim Arrays", url = "https://archive.org/details/ucberkeley_webcast_Wp8oiO_CZZE" },
+  { titulo = "Dynamic Arrays", url = "https://www.coursera.org/lecture/data-structures/dynamic-arrays-EwbnV" },
+]
+videos = [
+  { yt = "tI_tIZFyKBw", titulo = "Arrays CS50 Harvard University", idioma = "en" },
+  { yt = "1jtrQqYpt7g", titulo = "Jagged Arrays", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "linked-lists"
+titulo = "Linked Lists"
+horas = 13.4
+nota = "Horas estimadas em parte: 2.7 h de vídeos do YouTube medidas, 10.8 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Singly Linked Lists", url = "https://www.coursera.org/lecture/data-structures/singly-linked-lists-kHhgK" },
+  { titulo = "CS 61B - Linked Lists 1", url = "https://archive.org/details/ucberkeley_webcast_htzJdKoEmO0" },
+  { titulo = "CS 61B - Linked Lists 2", url = "https://archive.org/details/ucberkeley_webcast_-c4I3gFYe3w" },
+  { titulo = "Core Linked Lists Vs Arrays", url = "https://www.coursera.org/lecture/data-structures-optimizing-performance/core-linked-lists-vs-arrays-rjBs9" },
+  { titulo = "In The Real World Linked Lists Vs Arrays", url = "https://www.coursera.org/lecture/data-structures-optimizing-performance/in-the-real-world-lists-vs-arrays-QUaUd" },
+  { titulo = "Why you should avoid linked lists", url = "https://www.youtube.com/watch?v=YQs6IC-vgmo" },
+  { titulo = "Pointers to Pointers", url = "https://www.eskimo.com/~scs/cclass/int/sx8.html" },
+  { titulo = "Doubly-linked List: Description", url = "https://www.coursera.org/lecture/data-structures/doubly-linked-lists-jpGKD" },
+]
+videos = [
+  { yt = "2T-A_GFuoTo", titulo = "Linked Lists CS50 Harvard University", idioma = "en" },
+  { yt = "F8AbOfQwl1c", titulo = "[Review] Linked lists in 4 minutes", idioma = "en" },
+  { yt = "QN6FPiD0Gzo", titulo = "C Code", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "stack"
+titulo = "Stack"
+horas = 1.0
+nota = "Horas estimadas em parte: 3 min de vídeos do YouTube medidas, 1.0 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Stacks", url = "https://www.coursera.org/lecture/data-structures/stacks-UdKzQ" },
+]
+videos = [
+  { yt = "KcT3aVgrrpU", titulo = "[Review] Stacks in 3 minutes", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "queue"
+titulo = "Queue"
+horas = 2.3
+nota = "Horas estimadas em parte: 3 min de vídeos do YouTube medidas, 2.2 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Queue", url = "https://www.coursera.org/lecture/data-structures/queues-EShpq" },
+  { titulo = "Circular buffer/FIFO", url = "https://en.wikipedia.org/wiki/Circular_buffer" },
+]
+videos = [
+  { yt = "D6gu-_tmEpQ", titulo = "[Review] Queues in 3 minutes", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "hash-table"
+titulo = "Hash table"
+horas = 9.4
+nota = "Horas estimadas em parte: 6.6 h de vídeos do YouTube medidas, 2.8 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Core Hash Tables", url = "https://www.coursera.org/lecture/data-structures-optimizing-performance/core-hash-tables-m7UuP" },
+  { titulo = "Data Structures", url = "https://www.coursera.org/learn/data-structures/home/week/4" },
+  { titulo = "Phone Book Problem", url = "https://www.coursera.org/lecture/data-structures/phone-book-problem-NYZZP" },
+  { titulo = "Instant Uploads And Storage Optimization In Dropbox", url = "https://www.coursera.org/lecture/data-structures/instant-uploads-and-storage-optimization-in-dropbox-DvaIb" },
+  { titulo = "Distributed Hash Tables", url = "https://www.coursera.org/lecture/data-structures/distributed-hash-tables-tvH8H" },
+]
+videos = [
+  { yt = "0M_kIqhwbFo", titulo = "Hashing with Chaining", idioma = "en" },
+  { yt = "BRO7mVIFt08", titulo = "Table Doubling, Karp-Rabin", idioma = "en" },
+  { yt = "rvdJDijO2Ro", titulo = "Open Addressing, Cryptographic Hashing", idioma = "en" },
+  { yt = "C4Kc8xzcA68", titulo = "PyCon 2010: The Mighty Dictionary", idioma = "en" },
+  { yt = "66P5FMkWoVU", titulo = "PyCon 2017: The Dictionary Even Mightier", idioma = "en" },
+  { yt = "z0lJ2k0sl1g", titulo = "(Advanced) Randomization: Universal & Perfect Hashing", idioma = "en" },
+  { yt = "N0COwN14gt0", titulo = "(Advanced) Perfect hashing", idioma = "en" },
+  { yt = "knV86FlSXJ8", titulo = "[Review] Hash tables in 4 minutes", idioma = "en" },
+]
+
+[[trilhas]]
+id = "more-knowledge"
+nome = "More Knowledge"
+
+[[trilhas.topicos]]
+id = "binary-search"
+titulo = "Binary search"
+horas = 1.5
+nota = "Horas estimadas em parte: 16 min de vídeos do YouTube medidas, 1.2 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Binary Search", url = "https://www.khanacademy.org/computing/computer-science/algorithms/binary-search/a/binary-search" },
+  { titulo = "detail", url = "https://www.topcoder.com/thrive/articles/Binary%20Search" },
+  { titulo = "blueprint", url = "https://leetcode.com/discuss/general-discussion/786126/python-powerful-ultimate-binary-search-template-solved-many-problems" },
+]
+videos = [
+  { yt = "D5SrAga1pno", titulo = "Binary Search", idioma = "en" },
+  { yt = "fDKIpRe8GW4", titulo = "[Review] Binary search in 4 minutes", idioma = "en" },
+]
+
+[[trilhas.topicos]]
+id = "bitwise-operations"
+titulo = "Bitwise operations"
+horas = 6.0
+nota = "Horas estimadas em parte: 2.5 h de vídeos do YouTube medidas, 3.5 h estimadas para artigos, livros, exercícios e vídeos fora do YouTube."
+links = [
+  { titulo = "Bits cheat sheet", url = "https://github.com/jwasham/coding-interview-university/blob/main/extras/cheat%20sheets/bits-cheat-sheet.pdf" },
+  { titulo = "Get a really good understanding of manipulating bits with: &, |, ^, ~, >>, <<: words", url = "https://en.wikipedia.org/wiki/Word_(computer_architecture)" },
+  { titulo = "Bit Manipulation", url = "https://en.wikipedia.org/wiki/Bit_manipulation" },
+  { titulo = "Bitwise Operation", url = "https://en.wikipedia.org/wiki/Bitwise_operation" },
+  { titulo = "Get a really good understanding of manipulating bits with: &, |, ^, ~, >>, <<: Bithacks", url = "https://graphics.stanford.edu/~seander/bithacks.html" },
+  { titulo = "The Bit Twiddler", url = "https://bits.stephan-brumme.com/" },
+  { titulo = "The Bit Twiddler Interactive", url = "https://bits.stephan-brumme.com/interactive.html" },
+  { titulo = "Practice Operations", url = "https://pconrad.github.io/old_pconrad_cs16/topics/bitOps/" },
+  { titulo = "1s Complement", url = "https://en.wikipedia.org/wiki/Ones%27_complement" },
+  { titulo = "2s Complement", url = "https://en.wikipedia.org/wiki/Two%27s_complement" },
+  { titulo = "Count set bits: Count Bits", url = "https://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetKernighan" },
+  { titulo = "How To Count The Number Of Set Bits In a 32 Bit Integer", url = "http://stackoverflow.com/questions/109023/how-to-count-the-number-of-set-bits-in-a-32-bit-integer" },
+  { titulo = "Swap values: Swap", url = "https://bits.stephan-brumme.com/swap.html" },
+  { titulo = "Absolute Integer", url = "https://bits.stephan-brumme.com/absInteger.html" },
+]
+videos = [
+  { yt = "7jkIUgLC29I", titulo = "Bit Manipulation", idioma = "en" },
+  { yt = "d0AwjSpNXR0", titulo = "C Programming Tutorial 2-10: Bitwise Operators", idioma = "en" },
+  { yt = "ZusiKXcz_ac", titulo = "Get a really good understanding of manipulating bits with: &, |, ^, ~, >>, <<: Bit Hacks", idioma = "en" },
+  { yt = "lKTsv6iVxV4", titulo = "Binary: Plusses & Minuses (Why We Use Two's Complement)", idioma = "en" },
+  { yt = "Hzuzo9NJrlc", titulo = "4 ways to count bits in a byte", idioma = "en" },
+]
