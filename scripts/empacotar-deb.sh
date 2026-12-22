@@ -13,16 +13,16 @@ mkdir -p "$LIB" "$PKG/usr/bin" "$PKG/usr/share/applications" "$PKG/usr/share/met
     "$PKG/usr/share/icons/hicolor/scalable/apps" "$PKG/usr/share/icons/hicolor/symbolic/apps" \
     "$PKG/usr/lib/systemd/user" "$PKG/DEBIAN"
 cp -r "$RAIZ/waytempo" "$RAIZ/data" "$RAIZ/scripts" "$LIB/"
-python3 "$RAIZ/scripts/po.py" compilar --destino "$LIB/locale" >/dev/null
+/usr/bin/python3 "$RAIZ/scripts/po.py" compilar --destino "$LIB/locale" >/dev/null
 find "$LIB" -name __pycache__ -type d -prune -exec rm -rf {} +
-python3 -m venv "$TMP/venv"
+/usr/bin/python3 -m venv "$TMP/venv"
 "$TMP/venv/bin/pip" install -q --disable-pip-version-check --no-compile --target "$LIB/vendor" -r "$RAIZ/requirements.txt"
 rm -rf "$LIB/vendor/bin"
 
 cat > "$PKG/usr/bin/waytempo" <<'EOF'
 #!/bin/sh
 export PYTHONPATH="/usr/lib/waytempo:/usr/lib/waytempo/vendor${PYTHONPATH:+:$PYTHONPATH}"
-exec python3 -m waytempo "$@"
+exec /usr/bin/python3 -m waytempo "$@"
 EOF
 chmod 755 "$PKG/usr/bin/waytempo"
 cp "$RAIZ/data/$APP_ID.desktop" "$PKG/usr/share/applications/"

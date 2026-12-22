@@ -23,10 +23,10 @@ atalho_global() {
     local lista
     lista="$(gsettings get "$ATALHO_SCHEMA" custom-keybindings)"
     if [[ "$1" == "ligar" && "$lista" != *"$ATALHO_CAMINHO"* ]]; then
-        lista="$(python3 -c 'import ast,sys; l=ast.literal_eval(sys.argv[1].replace("@as ","")); l.append(sys.argv[2]); print(l)' "$lista" "$ATALHO_CAMINHO")"
+        lista="$(/usr/bin/python3 -c 'import ast,sys; l=ast.literal_eval(sys.argv[1].replace("@as ","")); l.append(sys.argv[2]); print(l)' "$lista" "$ATALHO_CAMINHO")"
         gsettings set "$ATALHO_SCHEMA" custom-keybindings "$lista"
     elif [[ "$1" == "desligar" && "$lista" == *"$ATALHO_CAMINHO"* ]]; then
-        lista="$(python3 -c 'import ast,sys; l=ast.literal_eval(sys.argv[1].replace("@as ","")); l.remove(sys.argv[2]); print(l)' "$lista" "$ATALHO_CAMINHO")"
+        lista="$(/usr/bin/python3 -c 'import ast,sys; l=ast.literal_eval(sys.argv[1].replace("@as ","")); l.remove(sys.argv[2]); print(l)' "$lista" "$ATALHO_CAMINHO")"
         gsettings set "$ATALHO_SCHEMA" custom-keybindings "$lista"
         return 0
     fi
@@ -56,7 +56,7 @@ fi
 if [[ ! -d "$ORIGEM/waytempo" ]]; then
     TMP="$(mktemp -d)"
     trap 'rm -rf "$TMP"' EXIT
-    TAG="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])' 2>/dev/null || true)"
+    TAG="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" 2>/dev/null | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])' 2>/dev/null || true)"
     azul "Baixando o Waytempo ${TAG:-(main)}…"
     REF="refs/heads/main"
     [[ -n "$TAG" ]] && REF="refs/tags/$TAG"
@@ -66,14 +66,14 @@ fi
 
 azul "Conferindo dependências do sistema…"
 faltam=()
-python3 - <<'PY' || faltam+=("python3-gi gir1.2-gtk-4.0 gir1.2-adw-1")
+/usr/bin/python3 - <<'PY' || faltam+=("python3-gi gir1.2-gtk-4.0 gir1.2-adw-1")
 import gi
 gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")
 from gi.repository import Gtk, Adw
 assert (Adw.get_major_version(), Adw.get_minor_version()) >= (1, 7)
 PY
-python3 -c 'import gi; gi.require_version("Secret", "1"); from gi.repository import Secret' 2>/dev/null || faltam+=("gir1.2-secret-1")
-python3 -c 'import venv, ensurepip' 2>/dev/null || faltam+=("python3-venv")
+/usr/bin/python3 -c 'import gi; gi.require_version("Secret", "1"); from gi.repository import Secret' 2>/dev/null || faltam+=("gir1.2-secret-1")
+/usr/bin/python3 -c 'import venv, ensurepip' 2>/dev/null || faltam+=("python3-venv")
 if ((${#faltam[@]})); then
     erro "Faltam pacotes do sistema: ${faltam[*]}"
     echo "Instale com: sudo apt install ${faltam[*]}"
@@ -84,12 +84,12 @@ azul "Copiando o app para $DESTINO…"
 mkdir -p "$DESTINO"
 rm -rf "$DESTINO/waytempo" "$DESTINO/data" "$DESTINO/scripts" "$DESTINO/locale"
 cp -r "$ORIGEM/waytempo" "$ORIGEM/data" "$ORIGEM/scripts" "$ORIGEM/requirements.txt" "$DESTINO/"
-python3 "$ORIGEM/scripts/po.py" compilar --destino "$DESTINO/locale" >/dev/null
+/usr/bin/python3 "$ORIGEM/scripts/po.py" compilar --destino "$DESTINO/locale" >/dev/null
 find "$DESTINO" -name __pycache__ -type d -prune -exec rm -rf {} +
 
 if [[ ! -x "$DESTINO/venv/bin/python" ]]; then
     azul "Criando ambiente Python…"
-    python3 -m venv --system-site-packages "$DESTINO/venv"
+    /usr/bin/python3 -m venv --system-site-packages "$DESTINO/venv"
 fi
 azul "Instalando bibliotecas Python (fsrs, icalendar)…"
 "$DESTINO/venv/bin/pip" install -q --disable-pip-version-check -r "$DESTINO/requirements.txt"
